@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinuvasan · Symmetries of Differential Equations</title>
+  <meta name="description" content="Sinuvasan — mathematician working on Lie symmetries, conservation laws and exact solutions of differential equations. Research, teaching (MAT1023) and open-source software.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sinuvasan.com/">
+  <meta property="og:title" content="Sinuvasan · Symmetries of Differential Equations">
+  <meta property="og:description" content="Research on Lie symmetries and exact solutions of differential equations; interactive engineering-mathematics courses; open-source tools.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="assets/js/flowfield.js"></script>
+  <script defer src="assets/js/home.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sinuvasan",
+    "url": "https://sinuvasan.com/",
+    "sameAs": ["https://github.com/sinuvasan"],
+    "knowsAbout": ["Lie symmetry analysis", "Differential equations", "Conservation laws", "Integrable systems", "Engineering mathematics"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="./" aria-current="page"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="teaching/">Teaching</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="home-hero" aria-labelledby="homeName">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <span class="eyebrow">Mathematics · Differential Equations</span>
+        <h1 class="home-name" id="homeName">Sinuvasan</h1>
+        <p class="home-tag">Finding the hidden symmetries of differential equations.</p>
+        <p class="home-lede">
+          I study how continuous symmetries (Lie groups) reduce, solve and explain the
+          differential equations of science and engineering, and I teach engineering
+          mathematics with interactive, visual lessons.
+        </p>
+        <div class="home-actions">
+          <a class="btn btn-primary" href="#research">Research
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+          <a class="btn" href="teaching/mat1023/">Course · MAT1023</a>
+        </div>
+      </div>
+      <figure class="hero-eq" aria-hidden="true">
+        <span>orbits of</span>
+        <span data-tex="X = (-y\,\partial_x + x\,\partial_y) + \varepsilon\,(x\,\partial_x + y\,\partial_y)"></span>
+      </figure>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
+
+    <!-- ============ About ============ -->
+    <section class="home-section" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <span class="eyebrow">About</span>
+            <h2 class="section-title" id="aboutTitle">Symmetry is a <em>solution method</em></h2>
+            <p style="margin-top:28px">
+              Most nonlinear differential equations cannot be solved by a formula, but many of them
+              have symmetries: transformations that map solutions to solutions. Sophus Lie showed
+              that finding these symmetries is a systematic, algorithmic process, and that each one
+              lowers the order of an ODE or reduces a PDE to fewer variables.
+            </p>
+            <p>
+              My work uses this machinery (Lie point and Noether symmetries, conservation laws
+              and group-invariant solutions) and turns it into open, reproducible software. In the
+              classroom I teach the calculus that engineers use every day, with lessons you can
+              interact with rather than just read.
+            </p>
+          </div>
+          <!-- EDIT: add your position, institution and education below -->
+          <ul class="facts reveal" style="--d:.1s">
+            <li><span>Field</span>Applied mathematics: symmetry analysis of differential equations</li>
+            <li><span>Teaching</span>MAT1023 · Multivariable Calculus &amp; Differential Equations</li>
+            <li><span>Software</span>Lie Symmetry Toolkit (Python, open source)</li>
+            <li><span>Code</span><a href="https://github.com/sinuvasan" rel="me noopener" target="_blank">github.com/sinuvasan</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Research ============ -->
+    <section class="home-section" id="research" aria-labelledby="researchTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Research</span>
+          <h2 class="section-title" id="researchTitle">Four <em>threads</em></h2>
+          <p class="section-lede">The questions I keep coming back to. Each is a different way of exploiting symmetry.</p>
+        </div>
+        <div class="interest-grid">
+          <article class="interest reveal">
+            <span class="interest-num">01</span>
+            <h3>Lie point symmetries</h3>
+            <p>Finding the continuous groups that leave an equation invariant, by solving the linear determining equations given by the prolongation formula.</p>
+            <div class="eq" data-tex="\mathrm{pr}^{(n)}X\,\big(\Delta\big)\Big|_{\Delta = 0} = 0"></div>
+          </article>
+          <article class="interest reveal" style="--d:.06s">
+            <span class="interest-num">02</span>
+            <h3>Noether symmetries &amp; conservation laws</h3>
+            <p>Variational symmetries give conserved quantities directly; multipliers give conservation laws even without a Lagrangian.</p>
+            <div class="eq" data-tex="D_i\,T^i\,\big|_{\Delta = 0} = 0"></div>
+          </article>
+          <article class="interest reveal">
+            <span class="interest-num">03</span>
+            <h3>Exact &amp; similarity solutions</h3>
+            <p>Group-invariant solutions, optimal systems of subalgebras and reductions of nonlinear PDEs to ODEs.</p>
+            <div class="eq" data-tex="u(x,t) = t^{\alpha}\,F\!\big(x\,t^{-\beta}\big)"></div>
+          </article>
+          <article class="interest reveal" style="--d:.06s">
+            <span class="interest-num">04</span>
+            <h3>Integrable systems</h3>
+            <p>Equations with unusually rich structure (infinitely many symmetries and conservation laws) and how symmetry methods detect it.</p>
+            <div class="eq" data-tex="u_t + 6\,u\,u_x + u_{xxx} = 0"></div>
+          </article>
+        </div>
+        <!-- EDIT: replace with your publication list or a Google Scholar / ORCID link -->
+        <div class="pubs-note reveal">Publications: a full list with links will appear here soon.</div>
+      </div>
+    </section>
+
+    <!-- ============ Teaching ============ -->
+    <section class="home-section" id="teaching" aria-labelledby="teachingTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Teaching</span>
+          <h2 class="section-title" id="teachingTitle">Mathematics you can <em>touch</em></h2>
+          <p class="section-lede">Course pages built around live graphs: drag a point, bend a surface or change a parameter, and watch the theorem respond.</p>
+        </div>
+        <a class="feature reveal" href="teaching/mat1023/">
+          <div class="feature-body">
+            <span class="chip chip--gold">MAT1023 · Mathematics – I</span>
+            <h3>Multivariable Calculus &amp; Differential Equations</h3>
+            <p>Partial derivatives, multiple integrals, vector calculus, second-order ODEs, Laplace transforms and Fourier series, with worked examples, step-by-step solutions, MATLAB labs and assignments.</p>
+            <div class="module-dots" aria-label="3 of 6 module lessons available"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+            <span class="module-dots-label">Lessons for Modules 1–3 available · 21 live graphs</span>
+            <p style="margin:18px 0 0"><span class="feature-cta">Open the course hub →</span></p>
+          </div>
+          <div class="feature-art"><canvas id="teachArt" aria-hidden="true"></canvas></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Projects ============ -->
+    <section class="home-section" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Projects</span>
+          <h2 class="section-title" id="projectsTitle">Open <em>tools</em></h2>
+        </div>
+        <a class="feature reveal" href="https://github.com/sinuvasan/lie_symmetry_toolkit" target="_blank" rel="noopener">
+          <div class="feature-body">
+            <span class="chip chip--gold">Python · SymPy · open source</span>
+            <h3>Lie Symmetry Toolkit</h3>
+            <p>A from-scratch, open-source package for symmetry analysis of differential equations, in the spirit of Mathematica's SYM and Maple's GeM. It covers prolongation, determining equations, canonical coordinates and reduction of order, and moves on to PDE systems, conservation laws and more.</p>
+            <div class="feature-chips">
+              <span class="chip">ODEs &amp; PDEs</span><span class="chip">Determining equations</span><span class="chip">Canonical coordinates</span>
+            </div>
+            <span class="feature-cta">View on GitHub ↗</span>
+          </div>
+          <div class="feature-art">
+<pre class="code-art"><b>import</b> sympy <b>as</b> sp
+<b>from</b> liesym.solve_determining <b>import</b> lie_point_symmetries
+
+x, y = sp.symbols(<b>"x y"</b>)
+<i># y'' = 0  →  rhs = 0, order 2</i>
+X = lie_point_symmetries(sp.S(0), x, y, 2)
+len(X)   <i># 8: the algebra sl(3, R)</i>
+<i>#  ∂x, ∂y, x∂x, y∂x, x∂y, y∂y,</i>
+<i>#  x²∂x + xy∂y,  xy∂x + y²∂y</i></pre>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="home-section" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title" id="contactTitle">Say <em>hello</em></h2>
+        </div>
+        <!-- EDIT: add an email link here when you decide which address to publish -->
+        <div class="contact-card reveal">
+          <p>Students in MAT1023: questions about the course are welcome in class and during office hours. Collaborators: the quickest way to reach me is through GitHub for now; an email address will be added here soon.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="https://github.com/sinuvasan" target="_blank" rel="me noopener">GitHub ↗</a>
+            <a class="btn" href="teaching/mat1023/">MAT1023 course hub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span id="year">2026</span> Sinuvasan · sinuvasan.com</div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAT1023 · Multivariable Calculus &amp; Differential Equations</title>
+  <meta name="description" content="Course hub for MAT1023 Mathematics – I: functions of several variables, multiple integrals, vector calculus, second-order ODEs, Laplace transforms and Fourier series. Lecture notes, problem sets, MATLAB lab and interactive demos.">
+  <meta name="theme-color" content="#070a14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAT1023 · Multivariable Calculus & Differential Equations">
+  <meta property="og:description" content="Six modules, 45 lecture hours and 30 lab hours of engineering mathematics, with notes, problem sets and interactive demos.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="course.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="../../assets/js/flowfield.js"></script>
+  <script defer src="course.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "courseCode": "MAT1023",
+    "name": "Multivariable Calculus and Differential Equations",
+    "description": "Functions of several variables, multiple integrals, vector calculus, second-order ordinary differential equations, Laplace transforms and Fourier series.",
+    "coursePrerequisites": "MAT1022",
+    "numberOfCredits": 4
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Site navigation ===================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">∂</span>
+        <span>Sinuvasan</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#research">Research</a></li>
+        <li><a href="../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="courseTitle">
+      <canvas class="hero-canvas" id="flow" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <span aria-current="page">MAT1023</span>
+        </nav>
+
+        <div class="hero-chips">
+          <span class="chip chip--gold">MAT1023</span>
+          <span class="chip">Mathematics – I</span>
+          <span class="chip">Syllabus v1.0</span>
+        </div>
+
+        <h1 class="hero-title" id="courseTitle">
+          Multivariable Calculus<br>
+          <em>&amp;</em> Differential Equations
+        </h1>
+
+        <p class="hero-lede">
+          Foundational engineering mathematics, from functions of several variables
+          and the theorems of vector calculus to the differential equations,
+          transforms and series used to model real systems.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modules">
+            Explore the modules
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn" href="MAT1023-syllabus-v1.0.docx" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>
+            Syllabus (.docx)
+          </a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>Credits</dt><dd>4</dd></div>
+          <div><dt>Theory · Practical</dt><dd>3 · 2</dd></div>
+          <div><dt>Lecture hours</dt><dd>45</dd></div>
+          <div><dt>Lab hours</dt><dd>30</dd></div>
+          <div><dt>Prerequisite</dt><dd class="mono">MAT1022</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-caption" aria-hidden="true">
+        <span class="hero-caption-label">orbits of</span>
+        <span data-tex="X = (-y\,\partial_x + x\,\partial_y) + \varepsilon\,(x\,\partial_x + y\,\partial_y)"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== Sticky course tabs ===================== -->
+    <nav class="course-tabs" id="courseTabs" aria-label="Course sections">
+      <div class="container">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+          <li><a href="#books">Books</a></li>
+        </ul>
+        <span class="tabs-progress" aria-hidden="true"><span id="tabsProgressBar"></span></span>
+      </div>
+    </nav>
+
+    <!-- ===================== Overview ===================== -->
+    <section class="section" id="overview" aria-labelledby="overviewTitle">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="reveal">
+            <span class="eyebrow">Overview</span>
+            <h2 class="section-title" id="overviewTitle">What this course <em>builds</em></h2>
+            <p class="section-lede">
+              Advanced mathematics that engineers and scientists use every day: optimise in many
+              variables, integrate over curved regions, read a vector field, and solve the
+              differential equations that govern springs, circuits and signals.
+            </p>
+
+            <ol class="objectives">
+              <li>
+                <span class="obj-num">i</span>
+                <p>Provide essential foundational knowledge in engineering mathematics, so students master the advanced concepts relevant to their field.</p>
+              </li>
+              <li>
+                <span class="obj-num">ii</span>
+                <p>Strengthen problem-solving through vector calculus (gradient, divergence, curl and the fundamental integral theorems) applied to real engineering problems.</p>
+              </li>
+              <li>
+                <span class="obj-num">iii</span>
+                <p>Develop expertise in solving differential equations by several techniques, for modelling and simulating complex systems.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="reveal" style="--d:.1s">
+            <h3 class="sub-title">Course outcomes</h3>
+            <p class="sub-lede">By the end of the course, students will be able to:</p>
+            <ul class="outcomes" id="outcomes"></ul>
+          </div>
+        </div>
+
+        <!-- Hours budget -->
+        <div class="budget card reveal">
+          <div class="budget-head">
+            <h3 class="sub-title">Where the 75 hours go</h3>
+            <p class="sub-lede">45 lecture hours across six modules, plus 30 hours of MATLAB lab.</p>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Lectures <b>45 h</b></span>
+            <div class="budget-bar" id="budgetLectures" role="img"></div>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Lab <b>30 h</b></span>
+            <div class="budget-bar" id="budgetLab" role="img"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Modules ===================== -->
+    <section class="section" id="modules" aria-labelledby="modulesTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Syllabus</span>
+            <h2 class="section-title" id="modulesTitle">Six modules, <em>one</em> story</h2>
+            <p class="section-lede">
+              Open a module to see its topics, its key results, the lab experiments that go
+              with it and its materials. New materials appear here as they are published.
+            </p>
+          </div>
+          <div class="progress-card" id="progressCard" aria-live="polite"></div>
+        </div>
+
+        <div class="module-list" id="moduleList"></div>
+
+        <noscript>
+          <p class="section-lede">Turn on JavaScript to see the interactive module list, or download the syllabus above.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== Explore (interactive demos) ===================== -->
+    <section class="section" id="explore" aria-labelledby="exploreTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Explore</span>
+          <h2 class="section-title" id="exploreTitle">Play with the <em>mathematics</em></h2>
+          <p class="section-lede">
+            Two interactive labs from the second half of the course. Move the sliders and watch the theory respond.
+          </p>
+        </div>
+
+        <div class="demo card reveal" style="--d:.05s">
+          <div class="demo-tabs" role="tablist" aria-label="Interactive demos">
+            <button role="tab" id="tab-fourier" aria-controls="panel-fourier" aria-selected="true">
+              <span class="mono">M6</span> Fourier partial sums
+            </button>
+            <button role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="false" tabindex="-1">
+              <span class="mono">M4</span> Mass–spring–damper
+            </button>
+          </div>
+
+          <!-- Fourier -->
+          <div class="demo-panel" role="tabpanel" id="panel-fourier" aria-labelledby="tab-fourier">
+            <div class="demo-stage">
+              <canvas id="fourierCanvas" aria-label="Plot of a periodic function and its Fourier partial sum"></canvas>
+            </div>
+            <div class="demo-controls">
+              <div class="seg" role="radiogroup" aria-label="Waveform" id="waveSeg">
+                <button role="radio" aria-checked="true" data-wave="square">Square</button>
+                <button role="radio" aria-checked="false" data-wave="saw">Sawtooth</button>
+                <button role="radio" aria-checked="false" data-wave="tri">Triangle</button>
+              </div>
+              <label class="slider">
+                <span>Harmonics <b id="nOut">5</b></span>
+                <input type="range" id="nSlider" min="1" max="60" value="5">
+              </label>
+              <button class="btn btn-small" id="fourierPlay" aria-pressed="false">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+                <span>Build it up</span>
+              </button>
+              <div class="readout">
+                <span class="readout-label">Energy captured (Parseval)</span>
+                <span class="readout-value" id="energyOut">—</span>
+                <span class="meter"><span id="energyMeter"></span></span>
+              </div>
+              <div class="demo-formula" id="fourierFormula"></div>
+              <p class="demo-note">Look for the overshoot near each jump: the <em>Gibbs phenomenon</em> never disappears, however many terms you add.</p>
+            </div>
+          </div>
+
+          <!-- Spring -->
+          <div class="demo-panel" role="tabpanel" id="panel-spring" aria-labelledby="tab-spring" hidden>
+            <div class="demo-stage">
+              <canvas id="springCanvas" aria-label="Animated mass-spring-damper and its displacement over time"></canvas>
+            </div>
+            <div class="demo-controls">
+              <label class="slider">
+                <span>Mass <i>m</i> <b id="mOut">1.0</b></span>
+                <input type="range" id="mSlider" min="0.5" max="5" step="0.1" value="1">
+              </label>
+              <label class="slider">
+                <span>Damping <i>c</i> <b id="cOut">0.5</b></span>
+                <input type="range" id="cSlider" min="0" max="8" step="0.05" value="0.5">
+              </label>
+              <label class="slider">
+                <span>Stiffness <i>k</i> <b id="kOut">4.0</b></span>
+                <input type="range" id="kSlider" min="0.5" max="12" step="0.1" value="4">
+              </label>
+              <div class="readout">
+                <span class="readout-label">Regime</span>
+                <span class="readout-value" id="regimeOut">—</span>
+                <span class="readout-sub" id="rootsOut"></span>
+              </div>
+              <div class="demo-formula" data-tex="m\,y'' + c\,y' + k\,y = 0,\quad y(0)=1,\; y'(0)=0" data-display></div>
+              <p class="demo-note">The same equation describes an <em>LCR circuit</em>: <span data-tex="L\,q'' + R\,q' + \tfrac{1}{C}\,q = 0"></span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Lab ===================== -->
+    <section class="section" id="lab" aria-labelledby="labTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Laboratory · MATLAB</span>
+            <h2 class="section-title" id="labTitle">Ten <em>experiments</em>, thirty hours</h2>
+            <p class="section-lede">
+              Symbolic and numerical computation alongside the lectures: plot, optimise,
+              integrate, visualise fields and solve ODEs.
+            </p>
+          </div>
+        </div>
+        <ol class="lab-list" id="labList"></ol>
+      </div>
+    </section>
+
+    <!-- ===================== Assessment ===================== -->
+    <section class="section" id="assessment" aria-labelledby="assessTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Evaluation</span>
+          <h2 class="section-title" id="assessTitle">How you are <em>assessed</em></h2>
+        </div>
+
+        <div class="assess-grid">
+          <div class="card assess-card reveal">
+            <h3 class="sub-title">Theory</h3>
+            <p class="sub-lede">Continuous assessment: quizzes, CATs, FAT and assignments.</p>
+            <div class="donut-wrap" id="donutTheory"></div>
+          </div>
+          <div class="card assess-card reveal" style="--d:.08s">
+            <h3 class="sub-title">Lab</h3>
+            <p class="sub-lede">Internal evaluation across experiments, plus a final lab exam.</p>
+            <div class="donut-wrap" id="donutLab"></div>
+          </div>
+        </div>
+
+        <div class="card matrix-card reveal">
+          <div class="matrix-head">
+            <div>
+              <h3 class="sub-title">Outcome → programme mapping</h3>
+              <p class="sub-lede">How strongly each course outcome (CO) supports programme outcomes PO1–PO5.</p>
+            </div>
+            <div class="matrix-legend" aria-hidden="true">
+              <span><i class="lv lv1"></i>1 · low</span>
+              <span><i class="lv lv2"></i>2 · medium</span>
+              <span><i class="lv lv3"></i>3 · high</span>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix" id="coPoMatrix"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Books ===================== -->
+    <section class="section" id="books" aria-labelledby="booksTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Reading</span>
+          <h2 class="section-title" id="booksTitle">The <em>bookshelf</em></h2>
+        </div>
+        <div class="shelf" id="shelf"></div>
+
+        <div class="card guide-card reveal">
+          <h3 class="sub-title">Reading guide</h3>
+          <p class="sub-lede">Where each module lives in the two main books. Section numbers refer to Kreyszig's 10th edition and Thomas' 14th edition; the syllabus editions (Kreyszig 11th Indian adaptation, Thomas 15th) may number some sections differently. Each lesson page also lists textbook exercises per topic.</p>
+          <div class="matrix-scroll"><table class="guide" id="readingGuide"></table></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <div>MAT1023 · Syllabus version 1.0</div>
+        <div>Recommended by the Board of Studies on 29 Jul 2026 · Approved by the Academic Council (16th meeting) on 21 Sep 2026</div>
+      </div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

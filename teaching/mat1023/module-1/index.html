@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 1 · Functions of Several Variables · MAT1023</title>
+  <meta name="description" content="Interactive lesson: functions of two variables, partial derivatives, total differential, Jacobians, Taylor expansion, maxima and minima, Lagrange multipliers and simple PDEs, with live graphs, worked examples and exercises.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1023</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 1</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">01</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Functions of <em>Several</em> Variables</h1>
+        <p class="lesson-sub">
+          How a quantity changes when it depends on more than one thing: slopes in every direction,
+          linear and quadratic approximations, the best value with or without a constraint, and a first
+          look at partial differential equations.
+        </p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip">Outcome CO1</span>
+          <span class="chip">MATLAB labs 1–4</span>
+          <span class="chip">8 live graphs</span>
+        </div>
+        <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) ch. 14 and §15.8, and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §9.6, §10.3 and §12.1. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect" style="position:absolute;left:-9999px">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     1.1  Functions of two variables
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Functions of two variables" data-num="1.1">
+  <div class="lesson-head"><span class="lesson-num">1.1</span><h2>Functions of two variables</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.1 Functions of Several Variables</span><span class="ref"><b>Thomas</b> §14.2 Limits and Continuity</span><span class="ref"><b>Kreyszig</b> §9.6 Calculus Review</span></div>
+
+  <div class="prose">
+    <p>The temperature on a metal plate depends on <em>where</em> you measure it; the volume of a cylinder depends on its radius <em>and</em> its height. A <strong>function of two variables</strong> assigns one real number to each point of a region in the plane:</p>
+    <div class="box"><span class="box-label">Definition</span>
+      <p>Let \(D \subseteq \mathbb{R}^2\). A function \(f : D \to \mathbb{R}\) assigns to each point \((x, y) \in D\) a unique real number \(z = f(x, y)\). \(D\) is the <strong>domain</strong>; the set of values taken is the <strong>range</strong>.</p>
+    </div>
+    <p>There are two ways to picture \(f\):</p>
+    <ul>
+      <li><strong>The graph</strong>: the surface \(z = f(x, y)\) in three dimensions.</li>
+      <li><strong>Level curves</strong>: the curves \(f(x, y) = c\) in the \(xy\)-plane, like contour lines on a map or isotherms on a weather chart. Level curves packed closely together mean the function changes quickly there.</li>
+    </ul>
+  </div>
+
+  <h3><span class="kind">Method</span> Finding the domain</h3>
+  <ol class="method">
+    <li><div>Look for operations that are only sometimes defined: denominators (must be \(\neq 0\)), even roots (argument \(\ge 0\)), logarithms (argument \(&gt; 0\)).</div></li>
+    <li><div>Write each requirement as an inequality in \(x\) and \(y\).</div></li>
+    <li><div>Sketch the region where <em>all</em> the inequalities hold; say whether boundary curves are included.</div></li>
+  </ol>
+
+  <div class="widget" id="w-surface">
+    <div class="widget-head">
+      <span class="widget-title">Surface ↔ level curves</span>
+      <span class="widget-hint">Drag the surface to rotate · hover the map to read values</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><span class="stage-label">graph z = f(x, y)</span><canvas id="surf3d" class="grab" aria-label="Rotatable 3D surface"></canvas></div>
+        <div><span class="stage-label">level curves in the xy-plane</span><canvas id="surfContour" aria-label="Contour map"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div class="seg" id="surfSeg">
+          <button aria-pressed="true" data-value="bowl">Bowl</button>
+          <button aria-pressed="false" data-value="saddle">Saddle</button>
+          <button aria-pressed="false" data-value="waves">Waves</button>
+          <button aria-pressed="false" data-value="plate">Hot plate</button>
+        </div>
+        <div id="surfTex" class="no-math"></div>
+        <label class="slider"><span>Level \(c\) <b id="surfLevelOut">0</b></span>
+          <input type="range" id="surfLevel" min="0" max="100" value="30"></label>
+        <p class="side-note">The gold curve is where the surface has height \(c\). Its dashed shadow on the floor is the level curve \(f(x,y) = c\), drawn in gold on the map. Move \(c\) and watch the two pictures agree.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.1</span><span class="worked-title">Domain, range and level curves</span></div>
+    <div class="problem"><p>Find the domain and range of \(f(x, y) = \sqrt{4 - x^2 - y^2}\) and describe its level curves.</p></div>
+    <ol class="steps">
+      <li><p>The square root needs a non-negative argument: \(4 - x^2 - y^2 \ge 0\), i.e. \(x^2 + y^2 \le 4\).</p></li>
+      <li><p>So the domain is the <strong>closed disc of radius 2</strong> centred at the origin, boundary circle included.</p></li>
+      <li><p>On this disc \(0 \le 4 - x^2 - y^2 \le 4\), so \(0 \le f \le 2\). Range \(= [0, 2]\).</p></li>
+      <li><p>Level curves: \(\sqrt{4 - x^2 - y^2} = c \iff x^2 + y^2 = 4 - c^2\) for \(0 \le c \le 2\): concentric circles, shrinking to the origin as \(c \to 2\).</p></li>
+      <li class="answer"><p>Domain \(x^2 + y^2 \le 4\); range \([0, 2]\); the graph is the upper hemisphere of radius 2.</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.2</span><span class="worked-title">A limit that depends on the path</span></div>
+    <div class="problem"><p>Show that \(\displaystyle \lim_{(x,y)\to(0,0)} \frac{xy}{x^2 + y^2}\) does not exist.</p></div>
+    <ol class="steps">
+      <li><p>In two variables a point can approach \((0,0)\) along infinitely many paths, and a limit must give the same value along all of them.</p></li>
+      <li><p>Along the line \(y = mx\): \(\dfrac{x(mx)}{x^2 + m^2x^2} = \dfrac{m}{1 + m^2}\), a constant that depends on \(m\).</p></li>
+      <li><p>Along \(y = 0\) (\(m = 0\)) the value is \(0\); along \(y = x\) (\(m = 1\)) it is \(\tfrac12\).</p></li>
+      <li class="answer"><p>Different paths give different limits, so the limit does not exist, and \(f\) cannot be made continuous at the origin.</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Isotherms</span>
+    <p>Choose <em>Hot plate</em> in the graph above. The level curves of \(T(x,y)\) are <strong>isotherms</strong>, curves of equal temperature. Heat flows across them from hot to cold, fastest where they are packed closely. Engineers read thermal images and pressure maps exactly this way.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.1</span></div>
+    <div class="problem"><p>Find and sketch the domain of \(f(x, y) = \ln(x + y - 1)\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>A logarithm needs a strictly positive argument.</div></details>
+    <ol class="steps">
+      <li><p>Need \(x + y - 1 &gt; 0\), i.e. \(y &gt; 1 - x\).</p></li>
+      <li class="answer"><p>The open half-plane above the line \(x + y = 1\). The line itself is <em>not</em> included (draw it dashed).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.2</span></div>
+    <div class="problem"><p>Describe the level curves of \(f(x, y) = y - x^2\).</p></div>
+    <ol class="steps">
+      <li><p>\(y - x^2 = c \iff y = x^2 + c\).</p></li>
+      <li class="answer"><p>A family of identical upward parabolas, each the parabola \(y = x^2\) shifted vertically by \(c\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.1</b><span>Ex. 5–12</span><em>find and sketch domains</em></li><li><b>Thomas §14.1</b><span>Ex. 13–30</span><em>level curves; domain and range</em></li><li><b>Thomas §14.2</b><span>Ex. 41–54</span><em>limits that do not exist (two-path test)</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.2  Partial derivatives
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="Partial derivatives" data-num="1.2">
+  <div class="lesson-head"><span class="lesson-num">1.2</span><h2>Partial derivatives</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.3 Partial Derivatives</span><span class="ref"><b>Thomas</b> §14.4 The Chain Rule</span></div>
+
+  <div class="prose">
+    <p>Freeze every variable except one, and you are back to ordinary calculus. The derivative you get is a <strong>partial derivative</strong>.</p>
+    <div class="box"><span class="box-label">Definition</span>
+      \[ f_x(a,b) = \frac{\partial f}{\partial x}(a,b) = \lim_{h\to 0}\frac{f(a+h,\,b) - f(a,b)}{h}, \qquad f_y(a,b) = \lim_{h\to 0}\frac{f(a,\,b+h) - f(a,b)}{h}. \]
+    </div>
+    <p><strong>Geometric meaning.</strong> Cut the surface with the plane \(y = b\). The cut is a curve \(z = f(x, b)\), and \(f_x(a,b)\) is its slope at \(x = a\). Likewise \(f_y\) is the slope of the cut \(x = a\).</p>
+    <p><strong>Higher order.</strong> Differentiating again gives \(f_{xx},\ f_{yy}\) and the mixed derivatives \(f_{xy} = (f_x)_y\) and \(f_{yx} = (f_y)_x\).</p>
+    <div class="box box--note"><span class="box-label">Theorem (Clairaut / Schwarz)</span>
+      <p>If \(f_{xy}\) and \(f_{yx}\) are continuous near a point, then \(f_{xy} = f_{yx}\) there. The order of differentiation does not matter.</p>
+    </div>
+    <div class="box box--note"><span class="box-label">Chain rule (Thomas §14.4)</span>
+      <p>If \(w = f(x,y)\) with \(x = x(r,s),\ y = y(r,s)\), then \(\dfrac{\partial w}{\partial r} = \dfrac{\partial w}{\partial x}\dfrac{\partial x}{\partial r} + \dfrac{\partial w}{\partial y}\dfrac{\partial y}{\partial r}\), and similarly for \(s\). We use it for Jacobians (§1.4) and for PDEs (§1.8).</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Computing partial derivatives</h3>
+  <ol class="method">
+    <li><div>To find \(f_x\): treat \(y\) as a <strong>constant</strong> and differentiate with respect to \(x\) using the usual rules.</div></li>
+    <li><div>To find \(f_y\): treat \(x\) as a constant and differentiate with respect to \(y\).</div></li>
+    <li><div>For second derivatives, differentiate the first derivative again. Use \(f_{xy} = f_{yx}\) as a check on your algebra.</div></li>
+  </ol>
+
+  <div class="widget" id="w-partial">
+    <div class="widget-head">
+      <span class="widget-title">Partial derivatives are slopes of slices</span>
+      <span class="widget-hint">Drag the point on the map</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><span class="stage-label">f(x, y) = sin x · cos y</span><canvas id="partialMap" aria-label="Contour map with a draggable point"></canvas></div>
+        <div><canvas id="partialSlices" aria-label="The two slice curves through the point with their tangent lines"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div class="readouts">
+          <div class="ro"><span>Point \(P\)</span><b id="pP">—</b></div>
+          <div class="ro"><span>\(f(P)\)</span><b id="pF">—</b></div>
+          <div class="ro hl"><span>\(f_x = \cos x\cos y\)</span><b id="pFx">—</b></div>
+          <div class="ro hl"><span>\(f_y = -\sin x\sin y\)</span><b id="pFy">—</b></div>
+        </div>
+        <p class="side-note">The gold dashed line \(y = y_0\) on the map gives the gold slice; the cream line \(x = x_0\) gives the cream slice. The dashed tangent lines have slopes \(f_x\) and \(f_y\). Find a point where both slopes are zero: what is special there?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.3</span><span class="worked-title">First and mixed partials</span></div>
+    <div class="problem"><p>For \(f(x,y) = x^3y^2 + \sin(xy)\), find \(f_x,\ f_y\) and verify \(f_{xy} = f_{yx}\).</p></div>
+    <ol class="steps">
+      <li><p>Holding \(y\) fixed: \(f_x = 3x^2y^2 + y\cos(xy)\).</p></li>
+      <li><p>Holding \(x\) fixed: \(f_y = 2x^3y + x\cos(xy)\).</p></li>
+      <li><p>\(f_{xy} = \dfrac{\partial}{\partial y}\big(3x^2y^2 + y\cos xy\big) = 6x^2y + \cos(xy) - xy\sin(xy)\) (product rule on \(y\cos xy\)).</p></li>
+      <li><p>\(f_{yx} = \dfrac{\partial}{\partial x}\big(2x^3y + x\cos xy\big) = 6x^2y + \cos(xy) - xy\sin(xy)\).</p></li>
+      <li class="answer"><p>\(f_{xy} = f_{yx} = 6x^2y + \cos(xy) - xy\sin(xy)\), as Clairaut's theorem predicts.</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.4</span><span class="worked-title">A harmonic function</span></div>
+    <div class="problem"><p>If \(u = \log(x^2 + y^2)\), show that \(u_{xx} + u_{yy} = 0\) for \((x,y) \ne (0,0)\).</p></div>
+    <ol class="steps">
+      <li><p>\(u_x = \dfrac{2x}{x^2 + y^2}\).</p></li>
+      <li><p>Quotient rule: \(u_{xx} = \dfrac{2(x^2+y^2) - 2x\cdot 2x}{(x^2+y^2)^2} = \dfrac{2y^2 - 2x^2}{(x^2+y^2)^2}\).</p></li>
+      <li><p>By symmetry (swap \(x\) and \(y\)): \(u_{yy} = \dfrac{2x^2 - 2y^2}{(x^2+y^2)^2}\).</p></li>
+      <li class="answer"><p>Adding: \(u_{xx} + u_{yy} = 0\). Functions satisfying this <strong>Laplace equation</strong> describe steady temperatures, electrostatic potentials and ideal fluid flow.</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Thermodynamics</span>
+    <p>For an ideal gas \(PV = nRT\). Show the curious identity \(\dfrac{\partial P}{\partial V}\cdot\dfrac{\partial V}{\partial T}\cdot\dfrac{\partial T}{\partial P} = -1\). Partial derivatives do <em>not</em> cancel like fractions.</p>
+    <ol class="steps">
+      <li><p>\(P = \dfrac{nRT}{V} \Rightarrow \dfrac{\partial P}{\partial V} = -\dfrac{nRT}{V^2}\).</p></li>
+      <li><p>\(V = \dfrac{nRT}{P} \Rightarrow \dfrac{\partial V}{\partial T} = \dfrac{nR}{P}\), and \(T = \dfrac{PV}{nR} \Rightarrow \dfrac{\partial T}{\partial P} = \dfrac{V}{nR}\).</p></li>
+      <li class="answer"><p>Product \(= -\dfrac{nRT}{V^2}\cdot\dfrac{nR}{P}\cdot\dfrac{V}{nR} = -\dfrac{nRT}{PV} = -1.\)</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.3</span></div>
+    <div class="problem"><p>For \(f = e^x\cos y + x^2y^3\), find \(f_x,\ f_y\) and verify \(f_{xy} = f_{yx}\).</p></div>
+    <ol class="steps">
+      <li><p>\(f_x = e^x\cos y + 2xy^3\), \(\quad f_y = -e^x\sin y + 3x^2y^2\).</p></li>
+      <li class="answer"><p>\(f_{xy} = -e^x\sin y + 6xy^2 = f_{yx}\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.4</span></div>
+    <div class="problem"><p>If \(u = x^y\) \((x &gt; 0)\), verify that \(u_{xy} = u_{yx}\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Treat \(x^y\) as a power when differentiating in \(x\), and as an exponential \(e^{y\ln x}\) when differentiating in \(y\).</div></details>
+    <ol class="steps">
+      <li><p>\(u_x = yx^{y-1}\); \(\quad u_y = x^y\ln x\).</p></li>
+      <li><p>\(u_{xy} = \dfrac{\partial}{\partial y}\big(yx^{y-1}\big) = x^{y-1} + yx^{y-1}\ln x\).</p></li>
+      <li><p>\(u_{yx} = \dfrac{\partial}{\partial x}\big(x^y\ln x\big) = yx^{y-1}\ln x + x^y\cdot\dfrac1x = yx^{y-1}\ln x + x^{y-1}\).</p></li>
+      <li class="answer"><p>Both equal \(x^{y-1}(1 + y\ln x)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.3</b><span>Ex. 1–22</span><em>first-order partial derivatives</em></li><li><b>Thomas §14.3</b><span>Ex. 41–50</span><em>second-order partial derivatives</em></li><li><b>Thomas §14.3</b><span>Ex. 55–60</span><em>verify the mixed partials are equal</em></li><li><b>Thomas §14.3</b><span>Ex. 83–90</span><em>Laplace's equation</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.3  Total differential
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Total differential" data-num="1.3">
+  <div class="lesson-head"><span class="lesson-num">1.3</span><h2>Total differential</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.6 Tangent Planes and Differentials</span></div>
+
+  <div class="prose">
+    <p>If \(x\) changes by \(dx\) <em>and</em> \(y\) changes by \(dy\), how much does \(z = f(x,y)\) change? Add the effect of each change, one partial derivative at a time:</p>
+    <div class="box"><span class="box-label">Definition</span>
+      \[ dz = \frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy, \qquad \Delta z \approx dz \ \text{ for small } dx,\,dy. \]
+    </div>
+    <p>Equivalently, the <strong>linearization</strong> of \(f\) at \((x_0, y_0)\) is the tangent-plane approximation
+    \[ L(x,y) = f(x_0,y_0) + f_x(x_0,y_0)(x - x_0) + f_y(x_0,y_0)(y - y_0). \]
+    If the second partials satisfy \(|f_{xx}|, |f_{xy}|, |f_{yy}| \le M\) on a rectangle around \((x_0,y_0)\), the error obeys \(|f - L| \le \tfrac12 M\big(|x - x_0| + |y - y_0|\big)^2\).</p>
+    <p>The <strong>exact</strong> change is \(\Delta z = f(x+dx, y+dy) - f(x,y)\). The differential \(dz\) is its best <em>linear</em> approximation; the error is of second order (roughly \(dx^2,\ dx\,dy,\ dy^2\)).</p>
+    <p><strong>Errors.</strong> If \(dx, dy\) are measurement errors, then \(dz\) is the absolute error, \(dz/z\) the relative error and \(100\,dz/z\) the percentage error. For products of powers \(z = x^m y^n\), take logarithms first:</p>
+    \[ \frac{dz}{z} = m\,\frac{dx}{x} + n\,\frac{dy}{y}. \]
+  </div>
+
+  <h3><span class="kind">Method</span> Approximating a change</h3>
+  <ol class="method">
+    <li><div>Choose a nearby point \((a,b)\) where \(f\) is easy to evaluate, and set \(dx = x - a,\ dy = y - b\).</div></li>
+    <li><div>Compute \(f_x(a,b)\) and \(f_y(a,b)\).</div></li>
+    <li><div>\(f(x,y) \approx f(a,b) + f_x\,dx + f_y\,dy\). For maximum error, add the absolute values of the terms.</div></li>
+  </ol>
+
+  <div class="widget" id="w-diff">
+    <div class="widget-head">
+      <span class="widget-title">Exact change Δf vs differential df</span>
+      <span class="widget-hint">Change dx and dy</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="diffCanvas" aria-label="Exact change of f along the step compared with the linear model"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="diffSeg">
+          <button aria-pressed="true" data-value="diag">Diagonal √(x²+y²)</button>
+          <button aria-pressed="false" data-value="area">Area xy</button>
+        </div>
+        <label class="slider"><span>\(dx\) <b id="dxOut">0</b></span><input type="range" id="dxSlider" min="-1" max="1" step="0.01" value="0.3"></label>
+        <label class="slider"><span>\(dy\) <b id="dyOut">0</b></span><input type="range" id="dySlider" min="-1" max="1" step="0.01" value="-0.2"></label>
+        <div class="readouts">
+          <div class="ro"><span>exact \(\Delta f\)</span><b id="dExact">—</b></div>
+          <div class="ro"><span>differential \(df\)</span><b id="dLin">—</b></div>
+          <div class="ro hl"><span>error \(|\Delta f - df|\)</span><b id="dErr">—</b></div>
+          <div class="ro"><span>error / \(f\)</span><b id="dRel">—</b></div>
+        </div>
+        <p class="side-note" id="dNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.5</span><span class="worked-title">Error in a measured volume</span></div>
+    <div class="problem"><p>The radius and height of a cylinder are measured as \(r = 5\) cm and \(h = 12\) cm, with possible errors of \(0.1\) cm and \(0.2\) cm. Estimate the maximum error in the computed volume \(V = \pi r^2 h\).</p></div>
+    <ol class="steps">
+      <li><p>\(dV = V_r\,dr + V_h\,dh = 2\pi rh\,dr + \pi r^2\,dh\).</p></li>
+      <li><p>Substitute: \(dV = 2\pi(5)(12)(0.1) + \pi(25)(0.2) = 12\pi + 5\pi = 17\pi \approx 53.4\ \text{cm}^3\).</p></li>
+      <li><p>\(V = \pi(25)(12) = 300\pi \approx 942.5\ \text{cm}^3\), so the relative error is \(17\pi/300\pi \approx 0.0567\).</p></li>
+      <li><p>Check with logarithms: \(\dfrac{dV}{V} = 2\dfrac{dr}{r} + \dfrac{dh}{h} = 2(0.02) + 0.0167 = 0.0567\). ✓</p></li>
+      <li class="answer"><p>Maximum error \(\approx 53.4\ \text{cm}^3\), about \(5.7\%\). The radius error counts double because \(r\) is squared.</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.6</span><span class="worked-title">Approximating a value</span></div>
+    <div class="problem"><p>Use differentials to approximate \(\sqrt{(3.02)^2 + (3.97)^2}\).</p></div>
+    <ol class="steps">
+      <li><p>Let \(f = \sqrt{x^2+y^2}\) near \((3,4)\), where \(f = 5\). Take \(dx = 0.02,\ dy = -0.03\).</p></li>
+      <li><p>\(f_x = x/f = 3/5,\quad f_y = y/f = 4/5\).</p></li>
+      <li><p>\(df = 0.6(0.02) + 0.8(-0.03) = 0.012 - 0.024 = -0.012\).</p></li>
+      <li class="answer"><p>\(\sqrt{(3.02)^2 + (3.97)^2} \approx 5 - 0.012 = 4.988\). The true value is \(4.98812\ldots\)</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Measuring g with a pendulum</span>
+    <p>From \(T = 2\pi\sqrt{l/g}\) we get \(g = 4\pi^2 l / T^2\), so \(\dfrac{dg}{g} = \dfrac{dl}{l} - 2\dfrac{dT}{T}\). With a \(1\%\) error in length and a \(0.5\%\) error in timing, the worst case is \(1\% + 2(0.5\%) = 2\%\). <strong>Lesson for the lab:</strong> time many oscillations, because the period error counts twice.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.5</span></div>
+    <div class="problem"><p>The sides of a rectangle are measured as 6 cm and 8 cm, each with a possible error of 0.05 cm. Find the approximate maximum error in the length of the diagonal.</p></div>
+    <ol class="steps">
+      <li><p>\(d = \sqrt{x^2+y^2} = 10\); \(\ dd = \dfrac{x\,dx + y\,dy}{d}\).</p></li>
+      <li class="answer"><p>\(dd = \dfrac{6(0.05) + 8(0.05)}{10} = 0.07\) cm.</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.6</span></div>
+    <div class="problem"><p>If \(z = x^2y^3\), \(x\) increases by \(1\%\) and \(y\) decreases by \(2\%\), find the approximate percentage change in \(z\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Take logarithms: \(\ln z = 2\ln x + 3\ln y\).</div></details>
+    <ol class="steps">
+      <li><p>\(\dfrac{dz}{z} = 2\dfrac{dx}{x} + 3\dfrac{dy}{y} = 2(1\%) + 3(-2\%)\).</p></li>
+      <li class="answer"><p>\(z\) decreases by about \(4\%\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.6</b><span>Ex. 27–32</span><em>linearizations</em></li><li><b>Thomas §14.6</b><span>Ex. 35–40</span><em>bounding the error of a linearization</em></li><li><b>Thomas §14.6</b><span>Ex. 51–56</span><em>estimating error; sensitivity to change</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.4  Jacobians
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Jacobian and its properties" data-num="1.4">
+  <div class="lesson-head"><span class="lesson-num">1.4</span><h2>Jacobian and its properties</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.8 Substitutions in Multiple Integrals</span><span class="ref"><b>Kreyszig</b> §10.3 Change of Variables. Jacobian</span></div>
+
+  <div class="prose">
+    <p>When we change variables, for example from Cartesian \((x,y)\) to polar \((r,\theta)\), small regions get stretched. The <strong>Jacobian</strong> measures that local stretching factor.</p>
+    <div class="box"><span class="box-label">Definition</span>
+      <p>For \(u = u(x,y),\ v = v(x,y)\):</p>
+      \[ J = \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix} = u_x v_y - u_y v_x. \]
+      <p>For three functions of three variables, use the corresponding \(3\times3\) determinant.</p>
+    </div>
+    <p><strong>Properties.</strong></p>
+    <ol>
+      <li><strong>Inverse:</strong> if \(J = \dfrac{\partial(u,v)}{\partial(x,y)}\) and \(J' = \dfrac{\partial(x,y)}{\partial(u,v)}\), then \(J\,J' = 1\).</li>
+      <li><strong>Chain rule:</strong> if \(u, v\) are functions of \(r, s\), which are functions of \(x, y\), then \(\dfrac{\partial(u,v)}{\partial(x,y)} = \dfrac{\partial(u,v)}{\partial(r,s)}\cdot\dfrac{\partial(r,s)}{\partial(x,y)}\).</li>
+      <li><strong>Functional dependence:</strong> \(u\) and \(v\) are related by some equation \(F(u,v) = 0\) if and only if \(\dfrac{\partial(u,v)}{\partial(x,y)} \equiv 0\).</li>
+      <li><strong>Area scaling:</strong> \(dx\,dy = \left|\dfrac{\partial(x,y)}{\partial(u,v)}\right| du\,dv\).</li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Method</span> Computing a Jacobian</h3>
+  <ol class="method">
+    <li><div>Write the "new" functions as functions of the "old" variables, in the order the notation asks for.</div></li>
+    <li><div>Fill the matrix: row \(i\) holds the partial derivatives of the \(i\)-th function.</div></li>
+    <li><div>Expand the determinant and simplify (look for \(\sin^2 + \cos^2 = 1\)).</div></li>
+  </ol>
+
+  <div class="widget" id="w-jacobian">
+    <div class="widget-head">
+      <span class="widget-title">How the polar map stretches area</span>
+      <span class="widget-hint">Drag the cell in the (θ, r) plane · shrink it with the slider</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><span class="stage-label">(θ, r) plane</span><canvas id="jacRT" aria-label="Rectangle cell in the theta-r plane"></canvas></div>
+        <div><span class="stage-label">its image under x = r cos θ, y = r sin θ</span><canvas id="jacXY" aria-label="Image of the cell in the xy plane"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <label class="slider"><span>Cell size <b id="jSizeOut">—</b></span><input type="range" id="jacSize" min="0.08" max="1" step="0.01" value="0.5"></label>
+        <div class="readouts">
+          <div class="ro"><span>corner \(r\)</span><b id="jR">—</b></div>
+          <div class="ro"><span>area in \((\theta,r)\)</span><b id="jA1">—</b></div>
+          <div class="ro"><span>area in \((x,y)\)</span><b id="jA2">—</b></div>
+          <div class="ro hl"><span>ratio</span><b id="jRatio">—</b></div>
+          <div class="ro hl"><span>\(J = r\)</span><b id="jJ">—</b></div>
+        </div>
+        <p class="side-note">Make the cell small: the area ratio approaches the Jacobian \(J = r\). Cells far from the origin are stretched more, which is why \(dx\,dy = r\,dr\,d\theta\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.7</span><span class="worked-title">Polar coordinates, and the inverse property</span></div>
+    <div class="problem"><p>For \(x = r\cos\theta,\ y = r\sin\theta\), find \(J = \dfrac{\partial(x,y)}{\partial(r,\theta)}\) and \(J' = \dfrac{\partial(r,\theta)}{\partial(x,y)}\), and verify \(JJ' = 1\).</p></div>
+    <ol class="steps">
+      <li><p>\(J = \begin{vmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{vmatrix} = r\cos^2\theta + r\sin^2\theta = r.\)</p></li>
+      <li><p>Inversely \(r = \sqrt{x^2+y^2},\ \theta = \tan^{-1}(y/x)\): \(\ r_x = \dfrac{x}{r},\ r_y = \dfrac{y}{r},\ \theta_x = -\dfrac{y}{r^2},\ \theta_y = \dfrac{x}{r^2}\).</p></li>
+      <li><p>\(J' = \dfrac{x}{r}\cdot\dfrac{x}{r^2} - \dfrac{y}{r}\cdot\left(-\dfrac{y}{r^2}\right) = \dfrac{x^2 + y^2}{r^3} = \dfrac{1}{r}\).</p></li>
+      <li class="answer"><p>\(J = r,\ J' = 1/r\), and \(JJ' = 1\). ✓</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.8</span><span class="worked-title">Testing functional dependence</span></div>
+    <div class="problem"><p>Show that \(u = \dfrac{x+y}{1-xy}\) and \(v = \tan^{-1}x + \tan^{-1}y\) are functionally dependent, and find the relation.</p></div>
+    <ol class="steps">
+      <li><p>\(u_x = \dfrac{(1-xy) + y(x+y)}{(1-xy)^2} = \dfrac{1+y^2}{(1-xy)^2}\); by symmetry \(u_y = \dfrac{1+x^2}{(1-xy)^2}\).</p></li>
+      <li><p>\(v_x = \dfrac{1}{1+x^2},\quad v_y = \dfrac{1}{1+y^2}\).</p></li>
+      <li><p>\(J = u_xv_y - u_yv_x = \dfrac{1}{(1-xy)^2} - \dfrac{1}{(1-xy)^2} = 0\). The functions are dependent.</p></li>
+      <li class="answer"><p>The relation is the addition formula for tangent: \(\tan v = \dfrac{x+y}{1-xy}\), i.e. \(u = \tan v\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Changing variables in integrals (Module 2)</span>
+    <p>The area-scaling property is what makes Module 2 work: \(\iint f\,dx\,dy = \iint f\,r\,dr\,d\theta\) in polar coordinates, and \(dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta\) in spherical ones. You have just seen the factor \(r\) appear in the graph above.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.7</span></div>
+    <div class="problem"><p>For spherical coordinates \(x = r\sin\theta\cos\phi,\ y = r\sin\theta\sin\phi,\ z = r\cos\theta\), show that \(\dfrac{\partial(x,y,z)}{\partial(r,\theta,\phi)} = r^2\sin\theta\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Expand along the third row, which contains a zero.</div></details>
+    <ol class="steps">
+      <li><p>\(J = \begin{vmatrix} \sin\theta\cos\phi & r\cos\theta\cos\phi & -r\sin\theta\sin\phi \\ \sin\theta\sin\phi & r\cos\theta\sin\phi & r\sin\theta\cos\phi \\ \cos\theta & -r\sin\theta & 0 \end{vmatrix}\)</p></li>
+      <li><p>Cofactor of \(\cos\theta\): \(r^2\cos\theta\sin\theta(\cos^2\phi + \sin^2\phi) = r^2\sin\theta\cos\theta\).</p></li>
+      <li><p>Cofactor of \(-r\sin\theta\): \(-\big(r\sin^2\theta\cos^2\phi + r\sin^2\theta\sin^2\phi\big) = -r\sin^2\theta\).</p></li>
+      <li class="answer"><p>\(J = \cos\theta\cdot r^2\sin\theta\cos\theta + (-r\sin\theta)(-r\sin^2\theta) = r^2\sin\theta(\cos^2\theta + \sin^2\theta) = r^2\sin\theta.\)</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.8</span></div>
+    <div class="problem"><p>Are \(u = x + y\) and \(v = x^2 + 2xy + y^2\) functionally dependent? If so, find the relation.</p></div>
+    <ol class="steps">
+      <li><p>\(J = \begin{vmatrix} 1 & 1 \\ 2x+2y & 2x+2y \end{vmatrix} = 0\).</p></li>
+      <li class="answer"><p>Yes: \(v = (x+y)^2 = u^2\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §15.8</b><span>Ex. 1–4</span><em>Jacobians and transformed regions</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.5  Taylor's expansion
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Taylor's expansion" data-num="1.5">
+  <div class="lesson-head"><span class="lesson-num">1.5</span><h2>Taylor's expansion in two variables</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.9 Taylor's Formula for Two Variables</span></div>
+
+  <div class="prose">
+    <p>Near a point \((a,b)\), a smooth function looks like a polynomial: first a plane (the total differential), then a quadratic surface, and so on. With \(h = x - a,\ k = y - b\):</p>
+    <div class="box"><span class="box-label">Taylor's theorem</span>
+      \[ f(a+h,\,b+k) = f + \big(h f_x + k f_y\big) + \frac{1}{2!}\big(h^2 f_{xx} + 2hk\,f_{xy} + k^2 f_{yy}\big) + \frac{1}{3!}\Big(h\frac{\partial}{\partial x} + k\frac{\partial}{\partial y}\Big)^{3} f + \cdots \]
+      <p>All derivatives are evaluated at \((a,b)\). When \((a,b) = (0,0)\) this is the <strong>Maclaurin</strong> expansion.</p>
+    </div>
+    <p>The third-order term expands binomially: \(h^3f_{xxx} + 3h^2k\,f_{xxy} + 3hk^2f_{xyy} + k^3f_{yyy}\).</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Expanding up to second order</h3>
+  <ol class="method">
+    <li><div>Compute \(f,\ f_x,\ f_y,\ f_{xx},\ f_{xy},\ f_{yy}\) and evaluate them at \((a,b)\). A small table helps.</div></li>
+    <li><div>Substitute into the formula with \(h = x-a,\ k = y-b\). Keep the powers of \((x-a)\) and \((y-b)\) unexpanded.</div></li>
+    <li><div>Check: the polynomial and its first and second partials should agree with \(f\) at \((a,b)\).</div></li>
+  </ol>
+
+  <div class="widget" id="w-taylor">
+    <div class="widget-head">
+      <span class="widget-title">Where is the Taylor polynomial accurate?</span>
+      <span class="widget-hint">Drag the expansion point · hover to read the error</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="taylorCanvas" aria-label="Map of the error between f and its Taylor polynomial"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="taylorFunc">
+          <button aria-pressed="true" data-value="expsin">eˣ sin y</button>
+          <button aria-pressed="false" data-value="bump">1/(1+x²+y²)</button>
+        </div>
+        <div class="seg" id="taylorOrder">
+          <button aria-pressed="false" data-value="1">Order 1 (plane)</button>
+          <button aria-pressed="true" data-value="2">Order 2</button>
+        </div>
+        <div id="tFunc" class="no-math"></div>
+        <div class="readouts">
+          <div class="ro"><span>\((a,b)\)</span><b id="tA">—</b></div>
+        </div>
+        <div id="tPoly" class="no-math" style="overflow-x:auto"></div>
+        <p class="side-note">Bright = accurate. Inside the <span style="color:#f3d791">gold curve</span> the error is below 0.01; inside the dashed curve, below 0.1. Switch between order 1 and order 2 and watch the good region grow.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.9</span><span class="worked-title">A Maclaurin expansion</span></div>
+    <div class="problem"><p>Expand \(f = e^x\sin 2y\) about \((0,0)\) up to second-degree terms.</p></div>
+    <ol class="steps">
+      <li><p>\(f = e^x\sin 2y \to 0;\quad f_x = e^x\sin 2y \to 0;\quad f_y = 2e^x\cos 2y \to 2\).</p></li>
+      <li><p>\(f_{xx} = e^x\sin 2y \to 0;\quad f_{xy} = 2e^x\cos 2y \to 2;\quad f_{yy} = -4e^x\sin 2y \to 0\).</p></li>
+      <li><p>\(f \approx 0 + (x\cdot 0 + y\cdot 2) + \tfrac12\big(x^2\cdot 0 + 2xy\cdot 2 + y^2\cdot 0\big)\).</p></li>
+      <li class="answer"><p>\(e^x\sin 2y \approx 2y + 2xy\). In the graph above, choose \(e^x\sin y\) at \((0,0)\) and compare orders 1 and 2: the \(hk\) term is what makes order 2 so much better near the origin.</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.10</span><span class="worked-title">Expansion about a general point, then a computation</span></div>
+    <div class="problem"><p>Expand \(f = x^y\) about \((1,1)\) up to second-degree terms, and use it to evaluate \((1.1)^{1.02}\).</p></div>
+    <ol class="steps">
+      <li><p>At \((1,1)\): \(f = 1;\ \ f_x = yx^{y-1} = 1;\ \ f_y = x^y\ln x = 0\).</p></li>
+      <li><p>\(f_{xx} = y(y-1)x^{y-2} = 0;\ \ f_{xy} = x^{y-1}(1 + y\ln x) = 1;\ \ f_{yy} = x^y(\ln x)^2 = 0\).</p></li>
+      <li><p>\(x^y \approx 1 + (x-1) + (x-1)(y-1)\).</p></li>
+      <li><p>With \(x - 1 = 0.1,\ y - 1 = 0.02\): \(1 + 0.1 + 0.1\times 0.02 = 1.102\).</p></li>
+      <li class="answer"><p>\((1.1)^{1.02} \approx 1.102\). The calculator gives \(1.10210\ldots\)</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Linearising around an operating point</span>
+    <p>Engineers routinely replace a nonlinear model by its first-order Taylor polynomial near an operating point (small-signal analysis of circuits, linearised control of robots and aircraft). The second-order terms carry the <em>curvature</em>, and in the next section that is exactly what tells a maximum from a minimum.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.9</span></div>
+    <div class="problem"><p>Expand \(f = \sqrt{1 + x + 2y}\) about \((0,0)\) up to second-degree terms.</p></div>
+    <details class="hint"><summary>Hint</summary><div>Write \(f = g(u)\) with \(g(u) = \sqrt{1+u}\) and \(u = x + 2y\); then \(f_x = g'\), \(f_y = 2g'\), \(f_{xy} = 2g''\), and so on.</div></details>
+    <ol class="steps">
+      <li><p>\(g' = \tfrac12(1+u)^{-1/2} \to \tfrac12,\quad g'' = -\tfrac14(1+u)^{-3/2} \to -\tfrac14\).</p></li>
+      <li><p>At the origin: \(f = 1,\ f_x = \tfrac12,\ f_y = 1,\ f_{xx} = -\tfrac14,\ f_{xy} = -\tfrac12,\ f_{yy} = -1\).</p></li>
+      <li class="answer"><p>\(\sqrt{1+x+2y} \approx 1 + \tfrac{x}{2} + y - \tfrac{x^2}{8} - \tfrac{xy}{2} - \tfrac{y^2}{2}\). Check: this equals \(1 + \tfrac{u}{2} - \tfrac{u^2}{8}\) with \(u = x + 2y\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.10</span></div>
+    <div class="problem"><p>Expand \(f = x^2y + 3y - 2\) in powers of \((x-1)\) and \((y+2)\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>\(f\) is a cubic polynomial, so the expansion terminates after the third-order terms and is exact.</div></details>
+    <ol class="steps">
+      <li><p>At \((1,-2)\): \(f = -10,\ f_x = 2xy = -4,\ f_y = x^2 + 3 = 4\).</p></li>
+      <li><p>\(f_{xx} = 2y = -4,\ f_{xy} = 2x = 2,\ f_{yy} = 0\); the only non-zero third derivative is \(f_{xxy} = 2\).</p></li>
+      <li><p>Third-order term: \(\tfrac{1}{6}\cdot 3h^2k\cdot 2 = h^2k\).</p></li>
+      <li class="answer"><p>\(f = -10 - 4(x-1) + 4(y+2) - 2(x-1)^2 + 2(x-1)(y+2) + (x-1)^2(y+2)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.9</b><span>Ex. 1–10</span><em>quadratic and cubic approximations at the origin</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.6  Maxima and minima
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Maxima and minima" data-num="1.6">
+  <div class="lesson-head"><span class="lesson-num">1.6</span><h2>Maxima and minima</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.7 Extreme Values and Saddle Points</span></div>
+
+  <div class="prose">
+    <p>At the top of a smooth hill the ground is level in <em>every</em> direction, so both partial derivatives vanish. Points where \(f_x = f_y = 0\) are called <strong>stationary</strong> (critical) points. They can be maxima, minima or <strong>saddle points</strong> (up in one direction, down in another).</p>
+    <div class="box"><span class="box-label">Second-derivative test</span>
+      <p>At a stationary point compute the <strong>discriminant</strong> (Hessian) \(D = f_{xx}f_{yy} - f_{xy}^2\).</p>
+      <ul>
+        <li>\(D &gt; 0\) and \(f_{xx} &lt; 0\): <strong>local maximum</strong></li>
+        <li>\(D &gt; 0\) and \(f_{xx} &gt; 0\): <strong>local minimum</strong></li>
+        <li>\(D &lt; 0\): <strong>saddle point</strong></li>
+        <li>\(D = 0\): <strong>inconclusive</strong>, so investigate further</li>
+      </ul>
+      <p style="font-size:14px;color:var(--muted)">Grewal writes \(r = f_{xx},\ s = f_{xy},\ t = f_{yy}\), so \(D = rt - s^2\). It is the same test.</p>
+    </div>
+    <p>Why it works: by Taylor's theorem, near a stationary point \(f \approx f(a,b) + \tfrac12\big(f_{xx}h^2 + 2f_{xy}hk + f_{yy}k^2\big)\), and the sign of that quadratic is decided by \(D\) and \(f_{xx}\).</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Finding and classifying extrema</h3>
+  <ol class="method">
+    <li><div>Solve \(f_x = 0,\ f_y = 0\) simultaneously for all stationary points.</div></li>
+    <li><div>Compute \(f_{xx}, f_{xy}, f_{yy}\) and \(D = f_{xx}f_{yy} - f_{xy}^2\) as functions, then evaluate them at each point.</div></li>
+    <li><div>Apply the test, and present the results as a table: point, \(f_{xx}\), \(D\), nature, value of \(f\).</div></li>
+  </ol>
+
+  <div class="widget" id="w-crit">
+    <div class="widget-head">
+      <span class="widget-title">Stationary points of f = x³ + y³ − 3x − 12y + 20</span>
+      <span class="widget-hint">Drag the probe · roll it downhill or uphill</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="critCanvas" aria-label="Contour map with stationary points and a draggable probe"></canvas></div>
+      <div class="widget-side">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="step-btn primary" id="critDown">↓ Roll downhill</button>
+          <button class="step-btn" id="critUp">↑ Climb uphill</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>probe</span><b id="cP">—</b></div>
+          <div class="ro"><span>\(f\)</span><b id="cF">—</b></div>
+          <div class="ro"><span>\((f_x, f_y)\)</span><b id="cG">—</b></div>
+          <div class="ro"><span>\(f_{xx}, f_{xy}, f_{yy}\)</span><b id="cRST">—</b></div>
+          <div class="ro hl"><span>\(D = f_{xx}f_{yy} - f_{xy}^2\)</span><b id="cD">—</b></div>
+        </div>
+        <div class="verdict" id="cVerdict"></div>
+        <p class="side-note">The white arrow is the direction of fastest increase. Start near a saddle and roll downhill: the path slides <em>off</em> it. A saddle is not a minimum.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.11</span><span class="worked-title">Classify all stationary points</span></div>
+    <div class="problem"><p>Find the maxima and minima of \(f = x^3 + y^3 - 3x - 12y + 20\).</p></div>
+    <ol class="steps">
+      <li><p>\(f_x = 3x^2 - 3 = 0 \Rightarrow x = \pm1\); \(\ f_y = 3y^2 - 12 = 0 \Rightarrow y = \pm2\). Four stationary points.</p></li>
+      <li><p>\(f_{xx} = 6x,\ f_{xy} = 0,\ f_{yy} = 6y\), so \(D = 36xy\).</p></li>
+      <li>
+        <p>Evaluate at each point:</p>
+        <div style="overflow-x:auto">
+        <table class="mini">
+          <tr><th>Point</th><th>\(f_{xx}\)</th><th>\(D\)</th><th>Nature</th><th>\(f\)</th></tr>
+          <tr><td>\((1, 2)\)</td><td>6</td><td>72</td><td>minimum</td><td>2</td></tr>
+          <tr><td>\((-1, -2)\)</td><td>−6</td><td>72</td><td>maximum</td><td>38</td></tr>
+          <tr><td>\((1, -2)\)</td><td>6</td><td>−72</td><td>saddle</td><td>34</td></tr>
+          <tr><td>\((-1, 2)\)</td><td>−6</td><td>−72</td><td>saddle</td><td>6</td></tr>
+        </table>
+        </div>
+      </li>
+      <li class="answer"><p>Local minimum \(2\) at \((1,2)\); local maximum \(38\) at \((-1,-2)\); saddle points at \((1,-2)\) and \((-1,2)\). These are exactly the four marks on the map above.</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Cheapest open box</span>
+    <p>An open rectangular box (no lid) must hold \(32\ \text{m}^3\). Find the dimensions that use the least material.</p>
+    <ol class="steps">
+      <li><p>Surface \(S = xy + 2xz + 2yz\) with \(xyz = 32\). Eliminate \(z = 32/(xy)\): \(S = xy + \dfrac{64}{x} + \dfrac{64}{y}\).</p></li>
+      <li><p>\(S_x = y - \dfrac{64}{x^2} = 0,\ S_y = x - \dfrac{64}{y^2} = 0 \Rightarrow x^2y = xy^2 = 64 \Rightarrow x = y = 4\), so \(z = 2\).</p></li>
+      <li><p>\(S_{xx} = 128/x^3 = 2,\ S_{xy} = 1,\ S_{yy} = 2\): \(D = 3 &gt; 0,\ S_{xx} &gt; 0\), a minimum.</p></li>
+      <li class="answer"><p>Base \(4 \times 4\) m, height \(2\) m, with \(S_{\min} = 48\ \text{m}^2\). The best height is half the base side.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.11</span></div>
+    <div class="problem"><p>Find the extreme values of \(f = x^2 - 2xy + 3y^2 + 4x - 8y\).</p></div>
+    <ol class="steps">
+      <li><p>\(f_x = 2x - 2y + 4 = 0,\ f_y = -2x + 6y - 8 = 0\). Adding: \(4y - 4 = 0\), so \(y = 1,\ x = -1\).</p></li>
+      <li><p>\(f_{xx} = 2,\ f_{xy} = -2,\ f_{yy} = 6\): \(D = 12 - 4 = 8 &gt; 0,\ f_{xx} &gt; 0\).</p></li>
+      <li class="answer"><p>Minimum value \(f(-1, 1) = -6\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.12</span></div>
+    <div class="problem"><p>Examine \(f = x^4 + y^4 - 2x^2 + 4xy - 2y^2\) for extreme values.</p></div>
+    <details class="hint"><summary>Hint</summary><div>Add the two equations \(f_x = 0,\ f_y = 0\). At the origin the test is inconclusive, so try approaching it along two different lines.</div></details>
+    <ol class="steps">
+      <li><p>\(f_x = 4x^3 - 4x + 4y = 0,\ f_y = 4y^3 + 4x - 4y = 0\). Adding: \(x^3 + y^3 = 0 \Rightarrow y = -x\).</p></li>
+      <li><p>Then \(x^3 - 2x = 0 \Rightarrow x = 0, \pm\sqrt2\). Points: \((0,0),\ (\sqrt2, -\sqrt2),\ (-\sqrt2, \sqrt2)\).</p></li>
+      <li><p>At \((\pm\sqrt2, \mp\sqrt2)\): \(f_{xx} = 12x^2 - 4 = 20,\ f_{xy} = 4,\ f_{yy} = 20\); \(D = 384 &gt; 0\), a minimum with \(f = -8\).</p></li>
+      <li><p>At \((0,0)\): \(f_{xx} = -4,\ f_{xy} = 4,\ f_{yy} = -4\), so \(D = 0\): inconclusive.</p></li>
+      <li><p>Along \(y = 0\): \(f = x^4 - 2x^2 &lt; 0\) near 0. Along \(y = x\): \(f = 2x^4 &gt; 0\).</p></li>
+      <li class="answer"><p>Minima \(-8\) at \((\sqrt2,-\sqrt2)\) and \((-\sqrt2,\sqrt2)\); the origin is neither a maximum nor a minimum.</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.7</b><span>Ex. 1–30</span><em>local maxima, minima and saddle points</em></li><li><b>Thomas §14.7</b><span>Ex. 31–38</span><em>absolute extrema on closed regions</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.7  Constrained extrema & Lagrange multipliers
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Lagrange multipliers" data-num="1.7">
+  <div class="lesson-head"><span class="lesson-num">1.7</span><h2>Constrained maxima and minima: Lagrange's method</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.8 Lagrange Multipliers</span></div>
+
+  <div class="prose">
+    <p>Often we can't move freely: we must stay on a curve or surface \(g = 0\) (a fixed budget, volume or material). At the best point, moving along the constraint cannot increase \(f\) to first order. Geometrically, the level curve of \(f\) <strong>touches</strong> the constraint curve, so their normals line up:</p>
+    <div class="box"><span class="box-label">Lagrange's condition</span>
+      \[ \nabla f = \lambda\,\nabla g, \qquad g(x, y, z) = 0. \]
+      <p>Equivalently, form \(F = f - \lambda g\) and set \(F_x = F_y = F_z = 0\). The number \(\lambda\) is the <strong>Lagrange multiplier</strong>.</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Lagrange multipliers</h3>
+  <ol class="method">
+    <li><div>Identify the objective \(f\) and write the constraint as \(g = 0\).</div></li>
+    <li><div>Write the equations \(f_x = \lambda g_x,\ f_y = \lambda g_y\ (,\ f_z = \lambda g_z)\) together with \(g = 0\).</div></li>
+    <li><div>Eliminate \(\lambda\): divide or compare the equations to get relations between \(x, y, z\).</div></li>
+    <li><div>Substitute into the constraint, then compare the values of \(f\) at all candidates to decide which are maxima and which are minima.</div></li>
+  </ol>
+
+  <div class="widget" id="w-lagrange">
+    <div class="widget-head">
+      <span class="widget-title">Maximise f = xy on the ellipse x²/a² + y²/b² = 1</span>
+      <span class="widget-hint">Drag P along the ellipse</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="lagCanvas" aria-label="Level curves of xy, an ellipse constraint, and gradient arrows at a draggable point"></canvas></div>
+      <div class="widget-side">
+        <label class="slider"><span>\(a\) <b id="lagAOut">2</b></span><input type="range" id="lagA" min="0.6" max="3" step="0.05" value="2"></label>
+        <label class="slider"><span>\(b\) <b id="lagBOut">1</b></span><input type="range" id="lagB" min="0.6" max="3" step="0.05" value="1"></label>
+        <div class="readouts">
+          <div class="ro"><span>\(P\)</span><b id="lP">—</b></div>
+          <div class="ro"><span>\(f(P) = xy\)</span><b id="lF">—</b></div>
+          <div class="ro hl"><span>angle between \(\nabla f,\ \nabla g\)</span><b id="lAng">—</b></div>
+          <div class="ro"><span>theory: max \(= ab/2\)</span><b id="lMax">—</b></div>
+        </div>
+        <div class="verdict" id="lVerdict"></div>
+        <button class="step-btn" id="lagSnap" style="align-self:flex-start">Jump to the maximum</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.13</span><span class="worked-title">The problem in the graph</span></div>
+    <div class="problem"><p>Find the maximum and minimum of \(f = xy\) subject to \(\dfrac{x^2}{4} + y^2 = 1\).</p></div>
+    <ol class="steps">
+      <li><p>\(g = \dfrac{x^2}{4} + y^2 - 1\). Equations: \(y = \lambda\dfrac{x}{2},\quad x = 2\lambda y\).</p></li>
+      <li><p>Substituting the first into the second: \(x = 2\lambda\cdot\lambda\dfrac{x}{2} = \lambda^2 x\). Since \(x \neq 0\) (otherwise \(y = 0\), not on the ellipse), \(\lambda = \pm1\).</p></li>
+      <li><p>\(\lambda = 1\): \(y = x/2\). The constraint gives \(\dfrac{x^2}{4} + \dfrac{x^2}{4} = 1 \Rightarrow x = \pm\sqrt2,\ y = \pm\tfrac{1}{\sqrt2}\), and \(f = 1\).</p></li>
+      <li><p>\(\lambda = -1\): \(y = -x/2\), giving \(f = -1\).</p></li>
+      <li class="answer"><p>Maximum \(1\) at \(\pm(\sqrt2, \tfrac1{\sqrt2})\); minimum \(-1\) at \(\pm(\sqrt2, -\tfrac1{\sqrt2})\). Set \(a = 2,\ b = 1\) in the graph to check.</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.14</span><span class="worked-title">Nearest point on a plane</span></div>
+    <div class="problem"><p>Find the point on the plane \(x + 2y + 2z = 9\) nearest to the origin.</p></div>
+    <ol class="steps">
+      <li><p>Minimise the squared distance \(f = x^2 + y^2 + z^2\) subject to \(g = x + 2y + 2z - 9 = 0\).</p></li>
+      <li><p>\(2x = \lambda,\quad 2y = 2\lambda,\quad 2z = 2\lambda \Rightarrow y = z = 2x\).</p></li>
+      <li><p>Constraint: \(x + 4x + 4x = 9 \Rightarrow x = 1\), so the point is \((1, 2, 2)\).</p></li>
+      <li class="answer"><p>Nearest point \((1,2,2)\), at distance \(\sqrt{1+4+4} = 3\). This agrees with the point-to-plane distance formula \(9/\sqrt{1+4+4}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Designing a can</span>
+    <p>A closed cylindrical can must hold a fixed volume \(V\). Which shape uses the least metal?</p>
+    <ol class="steps">
+      <li><p>Minimise \(S = 2\pi r^2 + 2\pi rh\) subject to \(\pi r^2 h = V\).</p></li>
+      <li><p>\(S_h = \lambda g_h\): \(2\pi r = \lambda\pi r^2 \Rightarrow \lambda = 2/r\).</p></li>
+      <li><p>\(S_r = \lambda g_r\): \(4\pi r + 2\pi h = \dfrac{2}{r}\cdot 2\pi rh = 4\pi h \Rightarrow h = 2r\).</p></li>
+      <li class="answer"><p>The best can has <strong>height equal to its diameter</strong>. Notice that the answer doesn't depend on \(V\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.13</span></div>
+    <div class="problem"><p>Find the maximum of \(xyz\) for positive \(x, y, z\) with \(x + y + z = 12\).</p></div>
+    <ol class="steps">
+      <li><p>\(yz = \lambda,\ xz = \lambda,\ xy = \lambda \Rightarrow x = y = z\).</p></li>
+      <li class="answer"><p>\(x = y = z = 4\), maximum \(64\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.14</span></div>
+    <div class="problem"><p>Find the extreme values of \(f = 2x + 3y\) on the circle \(x^2 + y^2 = 13\).</p></div>
+    <ol class="steps">
+      <li><p>\(2 = 2\lambda x,\ 3 = 2\lambda y \Rightarrow x = \dfrac1\lambda,\ y = \dfrac{3}{2\lambda}\).</p></li>
+      <li><p>Constraint: \(\dfrac{1}{\lambda^2}\left(1 + \dfrac94\right) = 13 \Rightarrow \lambda = \pm\tfrac12\).</p></li>
+      <li class="answer"><p>Maximum \(13\) at \((2,3)\); minimum \(-13\) at \((-2,-3)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Thomas §14.8</b><span>Ex. 1–16</span><em>two variables, one constraint</em></li><li><b>Thomas §14.8</b><span>Ex. 17–36</span><em>three variables, one constraint</em></li><li><b>Thomas §14.8</b><span>Ex. 37–44</span><em>two constraints</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1.8  Simple PDEs
+     ===================================================================== -->
+<section class="lesson" id="s8" data-toc="Simple PDEs and their solutions" data-num="1.8">
+  <div class="lesson-head"><span class="lesson-num">1.8</span><h2>Introduction to simple partial differential equations</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §12.1 Basic Concepts of PDEs</span><span class="ref"><b>Thomas</b> §14.3 (Laplace and wave equations)</span></div>
+
+  <div class="prose">
+    <p>A <strong>partial differential equation</strong> (PDE) relates an unknown function of several variables to its partial derivatives. Its <strong>order</strong> is that of the highest derivative; it is <strong>linear</strong> if the unknown and its derivatives appear only to the first power and are not multiplied together.</p>
+    <div class="box box--note"><span class="box-label">Key difference from ODEs</span>
+      <p>When you integrate \(\partial z/\partial x\) with respect to \(x\), the "constant" of integration may depend on \(y\). <strong>Arbitrary constants become arbitrary functions.</strong></p>
+    </div>
+    <p>Famous examples you will meet later: the heat equation \(u_t = c^2u_{xx}\), the wave equation \(u_{tt} = c^2u_{xx}\), Laplace's equation \(u_{xx} + u_{yy} = 0\) (Example 1.4), and the transport equation \(u_t + c\,u_x = 0\) below.</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Solution by direct integration</h3>
+  <ol class="method">
+    <li><div>Integrate with respect to one variable, treating the others as constants. Add an <em>arbitrary function</em> of the other variables.</div></li>
+    <li><div>Repeat until \(z\) itself is found.</div></li>
+    <li><div>Use the given conditions to pin down the arbitrary functions, then verify by differentiating.</div></li>
+  </ol>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.15</span><span class="worked-title">Integrating with conditions</span></div>
+    <div class="problem"><p>Solve \(\dfrac{\partial^2 z}{\partial x\,\partial y} = \sin x\sin y\), given \(\dfrac{\partial z}{\partial y} = -2\sin y\) when \(x = 0\), and \(z = 0\) when \(y\) is an odd multiple of \(\pi/2\).</p></div>
+    <ol class="steps">
+      <li><p>Integrate in \(x\): \(\dfrac{\partial z}{\partial y} = -\cos x\sin y + g'(y)\). (We write the arbitrary function as \(g'(y)\) for convenience.)</p></li>
+      <li><p>At \(x = 0\): \(-\sin y + g'(y) = -2\sin y \Rightarrow g'(y) = -\sin y\).</p></li>
+      <li><p>So \(\dfrac{\partial z}{\partial y} = -\cos x\sin y - \sin y\). Integrate in \(y\): \(z = \cos x\cos y + \cos y + f(x)\).</p></li>
+      <li><p>When \(y = (2n+1)\pi/2\), \(\cos y = 0\), so \(0 = f(x)\).</p></li>
+      <li class="answer"><p>\(z = (1 + \cos x)\cos y\). Check: \(z_{xy} = \sin x\sin y\). ✓</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 1.16</span><span class="worked-title">The transport equation</span></div>
+    <div class="problem"><p>Show that \(u(x,t) = F(x - ct)\) solves \(u_t + c\,u_x = 0\) for <em>any</em> differentiable function \(F\). Interpret the solution.</p></div>
+    <ol class="steps">
+      <li><p>Let \(s = x - ct\). By the chain rule, \(u_t = F'(s)\cdot(-c)\) and \(u_x = F'(s)\cdot 1\).</p></li>
+      <li><p>\(u_t + c\,u_x = -cF'(s) + cF'(s) = 0\). ✓</p></li>
+      <li class="answer"><p>The initial profile \(u(x,0) = F(x)\) moves to the right with speed \(c\) without changing shape. It is constant along the lines \(x - ct = \text{const}\) (the <strong>characteristics</strong>).</p></li>
+    </ol>
+  </div>
+
+  <div class="widget" id="w-wave">
+    <div class="widget-head">
+      <span class="widget-title">u(x, t) = F(x − ct) solves u_t + c u_x = 0</span>
+      <button class="step-btn" id="wavePlay" aria-pressed="true">Pause</button>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="waveU" aria-label="Profile u(x,t) at the current time"></canvas></div>
+        <div><canvas id="waveXT" aria-label="Space-time map of u with characteristic lines"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div class="seg" id="waveSeg">
+          <button aria-pressed="true" data-value="pulse">Pulse</button>
+          <button aria-pressed="false" data-value="front">Front</button>
+          <button aria-pressed="false" data-value="packet">Packet</button>
+        </div>
+        <div id="waveTex" class="no-math"></div>
+        <label class="slider"><span>speed \(c\) <b id="waveCOut">1</b></span><input type="range" id="waveC" min="-2" max="2" step="0.05" value="1"></label>
+        <div class="readouts">
+          <div class="ro"><span>\(u_t\) at \(x = 0.7\)</span><b id="wUt">—</b></div>
+          <div class="ro"><span>\(u_x\) at \(x = 0.7\)</span><b id="wUx">—</b></div>
+          <div class="ro hl"><span>\(u_t + c\,u_x\)</span><b id="wRes">—</b></div>
+        </div>
+        <p class="side-note">The colour is constant along each slanted line \(x - ct = \text{const}\). Set \(c &lt; 0\) and the wave travels left; set \(c = 0\) and nothing moves.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · A pollutant in a river</span>
+    <p>A pollutant released into a river flowing at speed \(c\) (ignoring diffusion) has concentration \(u(x,t)\) satisfying \(u_t + c\,u_x = 0\). The spill simply drifts downstream: a town \(d\) km away sees it \(d/c\) hours later, with the same peak concentration. Add diffusion and you get the heat equation, which comes up later in your studies.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.15</span></div>
+    <div class="problem"><p>Solve \(\dfrac{\partial^2 z}{\partial x^2} = 6x\).</p></div>
+    <ol class="steps">
+      <li><p>\(z_x = 3x^2 + f(y)\).</p></li>
+      <li class="answer"><p>\(z = x^3 + x\,f(y) + g(y)\), where \(f, g\) are arbitrary functions.</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.16</span></div>
+    <div class="problem"><p>Solve \(\dfrac{\partial^2 z}{\partial x\,\partial y} = x^2 y\).</p></div>
+    <ol class="steps">
+      <li><p>Integrate in \(y\): \(z_x = \dfrac{x^2y^2}{2} + F(x)\).</p></li>
+      <li class="answer"><p>Integrate in \(x\): \(z = \dfrac{x^3y^2}{6} + f(x) + g(y)\), with \(f = \int F\,dx\) arbitrary.</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 1.17</span></div>
+    <div class="problem"><p>Verify that \(u = \sin(x - 2t)\) satisfies \(u_t + 2u_x = 0\).</p></div>
+    <ol class="steps">
+      <li class="answer"><p>\(u_t = -2\cos(x-2t),\ u_x = \cos(x-2t)\); so \(u_t + 2u_x = 0\). ✓</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice">
+    <span class="box-label">Textbook practice</span>
+    <ul><li><b>Kreyszig §12.1</b><span>Probs. 2–13</span><em>verify solutions of the wave, heat and Laplace equations</em></li><li><b>Kreyszig §12.1</b><span>Probs. 16–23</span><em>PDEs solvable like ODEs</em></li><li><b>Thomas §14.3</b><span>Ex. 91–97</span><em>solutions of the wave equation</em></li></ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     Lab
+     ===================================================================== -->
+<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
+  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
+  <div class="prose"><p>Labs 1–4 accompany this module. Starter scripts with the Symbolic Math Toolbox:</p></div>
+
+  <h3><span class="kind">Lab 1</span> Symbolic partial derivatives</h3>
+<pre class="code"><code>syms x y
+f   = x^3*y^2 + sin(x*y);
+fx  = diff(f, x)
+fy  = diff(f, y)
+simplify(diff(fx, y) - diff(fy, x))   % 0, so f_xy = f_yx (Example 1.3)</code></pre>
+
+  <h3><span class="kind">Lab 2</span> Surfaces and level curves</h3>
+<pre class="code"><code>[X, Y] = meshgrid(-2:0.05:2);
+Z = X.^2 - Y.^2;                      % the saddle
+surf(X, Y, Z), shading interp, hold on
+contour3(X, Y, Z, 15, 'k')
+figure, contour(X, Y, Z, 20), axis equal, colorbar</code></pre>
+
+  <h3><span class="kind">Lab 3</span> Maxima and minima</h3>
+<pre class="code"><code>syms x y
+f = x^3 + y^3 - 3*x - 12*y + 20;      % Example 1.11
+S = solve([diff(f,x) == 0, diff(f,y) == 0], [x y]);
+H = hessian(f, [x y]);
+for k = 1:numel(S.x)
+    Hk = subs(H, [x y], [S.x(k) S.y(k)]);
+    fprintf('(%s, %s): D = %s, fxx = %s, f = %s\n', ...
+        string(S.x(k)), string(S.y(k)), string(det(Hk)), ...
+        string(Hk(1,1)), string(subs(f, [x y], [S.x(k) S.y(k)])));
+end</code></pre>
+
+  <h3><span class="kind">Lab 4</span> Lagrange multipliers</h3>
+<pre class="code"><code>syms x y lam
+f = x*y;  g = x^2/4 + y^2 - 1;        % Example 1.13
+eqs = [gradient(f, [x y]) == lam*gradient(g, [x y]); g == 0];
+S = solve(eqs, [x y lam]);
+[S.x S.y subs(f, [x y], [S.x S.y])]</code></pre>
+</section>
+
+<!-- =====================================================================
+     Assignment
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 1" data-num="A1">
+  <div class="lesson-head"><span class="lesson-num">A1</span><h2>Assignment 1</h2></div>
+  <div class="assignment">
+    <p class="prose" style="margin:0">Answer all questions. Show every step, since method marks are awarded. Write your solutions by hand and submit them in class.</p>
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: to be announced</span>
+      <span class="chip">30 marks</span>
+      <span class="chip">Counts toward Assignments / Quizzes (30%)</span>
+    </div>
+    <ol class="assign-list">
+      <li><div>If \(u = f(r)\) where \(r^2 = x^2 + y^2\), prove that \(u_{xx} + u_{yy} = f''(r) + \dfrac{1}{r}f'(r)\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using the total differential, find the approximate value of \((1.98)^{3.01}\).</div><span class="marks">5 marks</span></li>
+      <li><div>If \(x = u(1 - v),\ y = uv\), find \(\dfrac{\partial(x,y)}{\partial(u,v)}\) and \(\dfrac{\partial(u,v)}{\partial(x,y)}\), and verify that their product is 1.</div><span class="marks">5 marks</span></li>
+      <li><div>Expand \(\sin x\sin y\) in powers of \(\left(x - \tfrac{\pi}{4}\right)\) and \(\left(y - \tfrac{\pi}{4}\right)\) up to second-degree terms.</div><span class="marks">5 marks</span></li>
+      <li><div>Find and classify all stationary points of \(f = x^3 + 3xy^2 - 15x^2 - 15y^2 + 72x\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using Lagrange's method, find the dimensions of the rectangular box of maximum volume that can be inscribed in the ellipsoid \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1\).</div><span class="marks">5 marks</span></li>
+    </ol>
+    <div class="locked">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      <span>Solutions will be released here after the submission deadline.</span>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../"><small>← Back to</small>MAT1023 course hub</a>
+    <a class="next" href="../module-2/"><small>Next →</small>Module 2 · Multiple Integrals</a>
+  </nav>
+</section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1023 · Module 1 · Functions of Several Variables</div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

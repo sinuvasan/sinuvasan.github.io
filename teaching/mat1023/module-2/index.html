@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 2 · Multiple Integrals · MAT1023</title>
+  <meta name="description" content="Interactive lesson: double integrals, change of order, polar coordinates, triple integrals, cylindrical and spherical coordinates, and applications to area, mass and volume — with live graphs, worked examples and exercises.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%AC%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1023</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 2</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">02</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title"><em>Multiple</em> Integrals</h1>
+        <p class="lesson-sub">
+          Adding up a quantity spread over a region (area, volume, mass) by slicing it into tiny pieces.
+          The skill is choosing the slices: the order of integration and the coordinate system
+          that make the integral simple.
+        </p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip">Outcome CO2</span>
+          <span class="chip">MATLAB labs 5–6</span>
+          <span class="chip">6 live graphs</span>
+        </div>
+        <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) §15.1–15.8 and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §10.3 and §10.7. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     2.1  Double integrals over rectangles
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Double integrals over rectangles" data-num="2.1">
+  <div class="lesson-head"><span class="lesson-num">2.1</span><h2>Double integrals over rectangles</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.1 Double and Iterated Integrals over Rectangles</span><span class="ref"><b>Kreyszig</b> §10.3 Calculus Review: Double Integrals</span></div>
+  <div class="prose">
+    <p>A single integral adds up \(f(x)\,dx\) along an interval. A <strong>double integral</strong> adds up \(f(x,y)\,dA\) over a region in the plane. If \(f \ge 0\), it is the <strong>volume</strong> of the solid between the surface \(z = f(x,y)\) and the region.</p>
+    <div class="box"><span class="box-label">Definition</span>
+      <p>Cut the rectangle \(R\) into small cells of area \(\Delta A_k\), pick a point \((x_k, y_k)\) in each, and form the <strong>Riemann sum</strong> \(\sum f(x_k, y_k)\,\Delta A_k\). As the cells shrink,</p>
+      \[ \iint_R f(x,y)\,dA = \lim_{\|P\|\to 0}\ \sum_k f(x_k, y_k)\,\Delta A_k . \]
+    </div>
+    <div class="box"><span class="box-label">Fubini's theorem (rectangles)</span>
+      <p>If \(f\) is continuous on \(R = [a,b]\times[c,d]\), the double integral equals either <strong>iterated integral</strong>:</p>
+      \[ \iint_R f\,dA = \int_c^d\!\!\int_a^b f(x,y)\,dx\,dy = \int_a^b\!\!\int_c^d f(x,y)\,dy\,dx. \]
+    </div>
+    <p>Work from the inside out: the inner integral treats the outer variable as a constant (just like a partial derivative in reverse).</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Evaluating over a rectangle</h3>
+  <ol class="method">
+    <li><div>Write the iterated integral in either order. Choose the order whose inner integral is easier.</div></li>
+    <li><div>Integrate the inner integral, holding the other variable constant; substitute its limits.</div></li>
+    <li><div>Integrate the result with respect to the outer variable.</div></li>
+  </ol>
+
+  <div class="widget" id="w-riemann">
+    <div class="widget-head">
+      <span class="widget-title">Riemann sums become the double integral</span>
+      <span class="widget-hint">Drag to rotate · increase the cells</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="riemann3d" aria-label="3D boxes approximating the volume under a surface"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="rmFunc">
+          <button aria-pressed="true" data-value="dome">Dome</button>
+          <button aria-pressed="false" data-value="tilt">Twist</button>
+          <button aria-pressed="false" data-value="wave">Wave</button>
+        </div>
+        <div id="rmTex" class="no-math" style="overflow-x:auto"></div>
+        <label class="slider"><span>Cells <b id="rmNOut">4 × 4</b></span><input type="range" id="rmN" min="1" max="20" value="4"></label>
+        <div class="seg" id="rmRule" aria-label="Sample point">
+          <button aria-pressed="false" data-value="low">Lower-left</button>
+          <button aria-pressed="true" data-value="mid">Midpoint</button>
+          <button aria-pressed="false" data-value="high">Upper-right</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>Riemann sum</span><b id="rmSum">—</b></div>
+          <div class="ro"><span>exact \(\iint_R f\,dA\)</span><b id="rmExact">—</b></div>
+          <div class="ro hl"><span>error</span><b id="rmErr">—</b></div>
+        </div>
+        <p class="side-note">Each box has volume \(f(x_k,y_k)\,\Delta A\). The faint mesh is the true surface. The midpoint rule converges fastest. Try <em>Wave</em>: its exact volume is just \(2 \times \text{area}\), because the bumps above and below cancel.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.1</span><span class="worked-title">Either order works</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R (x^2y + 2y)\,dA\) where \(R = [0,2]\times[1,3]\).</p></div>
+    <ol class="steps">
+      <li><p>Inner integral in \(x\): \(\displaystyle\int_0^2 (x^2y + 2y)\,dx = \Big[\tfrac{x^3}{3}y + 2xy\Big]_0^2 = \tfrac{8}{3}y + 4y = \tfrac{20}{3}y\).</p></li>
+      <li><p>Outer integral: \(\displaystyle\int_1^3 \tfrac{20}{3}y\,dy = \tfrac{20}{3}\cdot\tfrac{9-1}{2} = \tfrac{80}{3}\).</p></li>
+      <li><p>Check the other order: \(\displaystyle\int_0^2 (x^2+2)\Big[\tfrac{y^2}{2}\Big]_1^3 dx = 4\int_0^2 (x^2 + 2)\,dx = 4\cdot\tfrac{20}{3}\). ✓</p></li>
+      <li class="answer"><p>\(\displaystyle\iint_R (x^2y + 2y)\,dA = \tfrac{80}{3}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.2</span><span class="worked-title">When the order matters</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R \frac{y}{1 + xy}\,dA\), \(R = [0,1]\times[0,1]\).</p></div>
+    <ol class="steps">
+      <li><p>Integrating in \(y\) first needs a messy partial-fraction step. Integrating in \(x\) first is immediate, because \(y\) is the derivative of \(1 + xy\) with respect to \(x\).</p></li>
+      <li><p>\(\displaystyle\int_0^1 \frac{y}{1+xy}\,dx = \Big[\ln(1+xy)\Big]_{x=0}^{1} = \ln(1+y)\).</p></li>
+      <li><p>\(\displaystyle\int_0^1 \ln(1+y)\,dy = \Big[(1+y)\ln(1+y) - (1+y)\Big]_0^1 = (2\ln 2 - 2) - (0 - 1)\).</p></li>
+      <li class="answer"><p>\(\displaystyle\iint_R \frac{y}{1+xy}\,dA = 2\ln 2 - 1 \approx 0.386\). Fubini allows either order, so pick the one that is easy.</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Average temperature of a plate</span>
+    <p>The <strong>average value</strong> of \(f\) over \(R\) is \(\dfrac{1}{\text{area}(R)}\iint_R f\,dA\). A plate occupies \([0,2]\times[0,3]\) (metres) with temperature \(T = 20 + 4xy\) °C. Find its average temperature.</p>
+    <ol class="steps">
+      <li><p>\(\iint_R 20\,dA = 20 \times 6 = 120\), and \(\iint_R 4xy\,dA = 4\Big(\int_0^2 x\,dx\Big)\Big(\int_0^3 y\,dy\Big) = 4\cdot 2\cdot\tfrac92 = 36\).</p></li>
+      <li class="answer"><p>Average \(= \dfrac{120 + 36}{6} = 26\) °C.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.1</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R (3x - 2y + 1)\,dA\), \(R = [0,1]\times[0,2]\).</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^2 (3x - 2y + 1)\,dy = \Big[3xy - y^2 + y\Big]_0^2 = 6x - 2\).</p></li>
+      <li class="answer"><p>\(\displaystyle\int_0^1 (6x - 2)\,dx = 3 - 2 = 1\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.2</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R \frac{x}{(1+xy)^2}\,dA\), \(R = [0,1]\times[0,2]\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Integrate with respect to \(y\) first; \(x\) is the derivative of \(1 + xy\) with respect to \(y\).</div></details>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^2 \frac{x}{(1+xy)^2}\,dy = \Big[-\frac{1}{1+xy}\Big]_0^2 = 1 - \frac{1}{1+2x}\).</p></li>
+      <li class="answer"><p>\(\displaystyle\int_0^1 \Big(1 - \frac{1}{1+2x}\Big)dx = 1 - \tfrac12\ln 3 \approx 0.451\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.1</b><span>Ex. 1–14</span><em>iterated integrals</em></li>
+    <li><b>Thomas §15.1</b><span>Ex. 17–24</span><em>double integrals over rectangles</em></li>
+    <li><b>Kreyszig §10.3</b><span>Probs. 2–8</span><em>double integrals</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.2  General regions
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="Double integrals over general regions" data-num="2.2">
+  <div class="lesson-head"><span class="lesson-num">2.2</span><h2>Double integrals over general regions</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.2 Double Integrals over General Regions</span></div>
+  <div class="prose">
+    <p>Most regions are not rectangles. We describe them by the curves that bound them, and the inner limits become <em>functions</em> of the outer variable.</p>
+    <div class="box"><span class="box-label">Two ways to describe a region</span>
+      <p><strong>Vertical strips</strong> (type I): \(a \le x \le b,\ \ g_1(x) \le y \le g_2(x)\), so</p>
+      \[ \iint_R f\,dA = \int_a^b\!\!\int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx . \]
+      <p><strong>Horizontal strips</strong> (type II): \(c \le y \le d,\ \ h_1(y) \le x \le h_2(y)\), so</p>
+      \[ \iint_R f\,dA = \int_c^d\!\!\int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy . \]
+    </div>
+    <p>The outer limits are always <strong>constants</strong>. The inner limits say where a strip enters and leaves the region.</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Finding the limits</h3>
+  <ol class="method">
+    <li><div>Sketch the region and find where the boundary curves intersect.</div></li>
+    <li><div>Draw a typical strip (vertical for \(dy\,dx\), horizontal for \(dx\,dy\)). The curve where it <em>enters</em> gives the lower inner limit; where it <em>leaves</em>, the upper.</div></li>
+    <li><div>The outer limits are the smallest and largest values of the outer variable over the whole region.</div></li>
+    <li><div>If a strip's entry or exit curve changes part-way, split the region into pieces, or use the other order.</div></li>
+  </ol>
+
+  <div class="widget" id="w-region">
+    <div class="widget-head">
+      <span class="widget-title">Slicing a region: vertical or horizontal strips</span>
+      <span class="widget-hint">Move the strip · switch the order</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="regionCanvas" aria-label="A region with a movable strip showing integration limits"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="regPreset">
+          <button aria-pressed="true" data-value="A">Parabola &amp; line</button>
+          <button aria-pressed="false" data-value="B">Ex. 2.4</button>
+          <button aria-pressed="false" data-value="C">Ex. 2.5</button>
+          <button aria-pressed="false" data-value="D">Ex. 2.6</button>
+        </div>
+        <div class="seg" id="regOrder">
+          <button aria-pressed="true" data-value="I">Vertical · dy dx</button>
+          <button aria-pressed="false" data-value="II">Horizontal · dx dy</button>
+        </div>
+        <label class="slider"><span>Strip position <b></b></span><input type="range" id="regPos" min="0" max="100" value="45"></label>
+        <button class="step-btn" id="regSweep" style="align-self:flex-start">Sweep the strip</button>
+        <p class="side-note" id="regStrip"></p>
+        <div class="texbox" id="regBoxI"><small>dy dx</small><div id="regTexI" class="no-math"></div></div>
+        <div class="texbox" id="regBoxII"><small>dx dy</small><div id="regTexII" class="no-math"></div></div>
+        <div class="readouts">
+          <div class="ro"><span>area via dy dx</span><b id="regArea1">—</b></div>
+          <div class="ro"><span>area via dx dy</span><b id="regArea2">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.3</span><span class="worked-title">Between two curves</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R xy\,dA\), where \(R\) is the region in the first quadrant between \(y = x^3\) and \(y = x\).</p></div>
+    <ol class="steps">
+      <li><p>The curves meet where \(x^3 = x\), i.e. at \(x = 0\) and \(x = 1\). For \(0 &lt; x &lt; 1\), \(x^3 &lt; x\), so a vertical strip enters at \(y = x^3\) and leaves at \(y = x\).</p></li>
+      <li><p>\(\displaystyle\int_0^1\!\!\int_{x^3}^{x} xy\,dy\,dx = \int_0^1 x\,\frac{x^2 - x^6}{2}\,dx = \frac12\int_0^1 (x^3 - x^7)\,dx\).</p></li>
+      <li class="answer"><p>\(= \tfrac12\left(\tfrac14 - \tfrac18\right) = \tfrac{1}{16}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.4</span><span class="worked-title">Choosing horizontal strips</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R (x+y)\,dA\), where \(R\) is bounded by the parabola \(x = y^2\) and the line \(x = 2 - y\).</p></div>
+    <ol class="steps">
+      <li><p>Intersections: \(y^2 = 2 - y \Rightarrow y^2 + y - 2 = 0 \Rightarrow y = -2,\ 1\).</p></li>
+      <li><p>A <em>vertical</em> strip enters on the lower half of the parabola but leaves through the parabola for \(x &lt; 1\) and through the line for \(x &gt; 1\), giving two integrals (select <em>Ex. 2.4</em> in the graph). A <em>horizontal</em> strip always runs from \(x = y^2\) to \(x = 2 - y\): one integral.</p></li>
+      <li><p>Inner: \(\displaystyle\int_{y^2}^{2-y}(x+y)\,dx = \Big[\tfrac{x^2}{2} + xy\Big]_{y^2}^{2-y} = 2 - \tfrac{y^2}{2} - y^3 - \tfrac{y^4}{2}\).</p></li>
+      <li><p>Outer: \(\displaystyle\int_{-2}^{1}\Big(2 - \tfrac{y^2}{2} - y^3 - \tfrac{y^4}{2}\Big)dy = 6 - \tfrac32 + \tfrac{15}{4} - \tfrac{33}{10}\).</p></li>
+      <li class="answer"><p>\(\displaystyle\iint_R (x+y)\,dA = \tfrac{99}{20}\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.3</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R (x + 2y)\,dA\), where \(R\) is bounded by \(y = 0\), \(y = x^2\) and \(x = 1\).</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^1\!\!\int_0^{x^2}(x + 2y)\,dy\,dx = \int_0^1 (x^3 + x^4)\,dx\).</p></li>
+      <li class="answer"><p>\(= \tfrac14 + \tfrac15 = \tfrac{9}{20}\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.4</span></div>
+    <div class="problem"><p>\(R\) is the triangle with vertices \((0,0),\ (2,0),\ (2,1)\). Write \(\iint_R y\,dA\) in both orders and evaluate each.</p></div>
+    <ol class="steps">
+      <li><p>Vertical strips: \(0 \le x \le 2,\ 0 \le y \le x/2\): \(\displaystyle\int_0^2\!\!\int_0^{x/2} y\,dy\,dx = \int_0^2 \tfrac{x^2}{8}\,dx = \tfrac13\).</p></li>
+      <li><p>Horizontal strips: \(0 \le y \le 1,\ 2y \le x \le 2\): \(\displaystyle\int_0^1\!\!\int_{2y}^{2} y\,dx\,dy = \int_0^1 (2y - 2y^2)\,dy = \tfrac13\).</p></li>
+      <li class="answer"><p>Both give \(\tfrac13\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.2</b><span>Ex. 1–8</span><em>sketch regions of integration</em></li>
+    <li><b>Thomas §15.2</b><span>Ex. 9–18</span><em>find the limits of integration</em></li>
+    <li><b>Thomas §15.2</b><span>Ex. 19–28</span><em>sketch the region and evaluate</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.3  Change of order
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Change of order of integration" data-num="2.3">
+  <div class="lesson-head"><span class="lesson-num">2.3</span><h2>Change of order of integration</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.2 Reversing the Order of Integration</span></div>
+  <div class="prose">
+    <p>Sometimes the inner integral has <strong>no elementary antiderivative</strong> (\(\int \cos(y^3)\,dy\), \(\int e^{y^2}dy\), …) or the region needs several pieces. Describing the <em>same region</em> with strips in the other direction can make the problem easy.</p>
+    <div class="box box--note"><span class="box-label">Key idea</span>
+      <p>Changing the order never changes the region, only how you slice it. So the new limits must come from a <strong>sketch of the region</strong>, never from swapping the old limits.</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Reversing the order</h3>
+  <ol class="method">
+    <li><div>Read the region off the given limits as inequalities, e.g. \(0 \le x \le 4,\ \sqrt{x} \le y \le 2\).</div></li>
+    <li><div>Sketch it, marking each boundary curve and the corner points.</div></li>
+    <li><div>Describe it with strips in the other direction: solve each boundary curve for the new inner variable.</div></li>
+    <li><div>Evaluate the new iterated integral. Use the region explorer in §2.2 to check your limits.</div></li>
+  </ol>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.5</span><span class="worked-title">An impossible inner integral made easy</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\int_0^4\!\!\int_{\sqrt x}^{2} \cos(y^3)\,dy\,dx\).</p></div>
+    <ol class="steps">
+      <li><p>\(\int\cos(y^3)\,dy\) has no elementary formula, so we must reverse.</p></li>
+      <li><p>Region: \(0 \le x \le 4,\ \sqrt{x} \le y \le 2\). It is bounded by \(y = \sqrt{x}\) (that is, \(x = y^2\)), the line \(y = 2\) and the \(y\)-axis (select <em>Ex. 2.5</em> in the graph above).</p></li>
+      <li><p>Horizontal strips: \(0 \le y \le 2,\ 0 \le x \le y^2\). So the integral is \(\displaystyle\int_0^2\!\!\int_0^{y^2} \cos(y^3)\,dx\,dy = \int_0^2 y^2\cos(y^3)\,dy\).</p></li>
+      <li><p>Substitute \(u = y^3,\ du = 3y^2\,dy\): \(\displaystyle\Big[\tfrac13\sin(y^3)\Big]_0^2\).</p></li>
+      <li class="answer"><p>\(= \tfrac13\sin 8 \approx 0.330\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.6</span><span class="worked-title">Two integrals become one</span></div>
+    <div class="problem"><p>Write \(\displaystyle\int_0^1\!\!\int_0^{x} x\,dy\,dx + \int_1^2\!\!\int_0^{2-x} x\,dy\,dx\) as a single integral and evaluate it.</p></div>
+    <ol class="steps">
+      <li><p>The two pieces together form the triangle under \(y = x\) (left) and \(y = 2 - x\) (right), with base \([0,2]\) and apex \((1,1)\).</p></li>
+      <li><p>A horizontal strip at height \(y\) runs from \(x = y\) to \(x = 2 - y\), for \(0 \le y \le 1\).</p></li>
+      <li><p>\(\displaystyle\int_0^1\!\!\int_{y}^{2-y} x\,dx\,dy = \int_0^1 \frac{(2-y)^2 - y^2}{2}\,dy = \int_0^1 (2 - 2y)\,dy\).</p></li>
+      <li class="answer"><p>\(= 1\). (Check: the original two integrals give \(\tfrac13 + \tfrac23\).)</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.5</span></div>
+    <div class="problem"><p>Reverse the order and evaluate \(\displaystyle\int_0^1\!\!\int_{\sqrt y}^{1} \sqrt{1 + x^3}\,dx\,dy\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>The region is \(0 \le y \le 1,\ \sqrt y \le x \le 1\). Sketch it, then describe it with vertical strips.</div></details>
+    <ol class="steps">
+      <li><p>Region: \(0 \le x \le 1,\ 0 \le y \le x^2\).</p></li>
+      <li><p>\(\displaystyle\int_0^1\!\!\int_0^{x^2}\sqrt{1+x^3}\,dy\,dx = \int_0^1 x^2\sqrt{1 + x^3}\,dx\).</p></li>
+      <li class="answer"><p>\(= \Big[\tfrac29(1+x^3)^{3/2}\Big]_0^1 = \tfrac29\big(2\sqrt2 - 1\big) \approx 0.406\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.6</span></div>
+    <div class="problem"><p>Reverse the order of \(\displaystyle\int_0^2\!\!\int_{x^2}^{4} f(x,y)\,dy\,dx\) (limits only).</p></div>
+    <ol class="steps">
+      <li><p>Region: \(0 \le x \le 2,\ x^2 \le y \le 4\), which is the part of the first quadrant above \(y = x^2\) and below \(y = 4\).</p></li>
+      <li class="answer"><p>\(\displaystyle\int_0^4\!\!\int_0^{\sqrt y} f(x,y)\,dx\,dy\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.2</b><span>Ex. 33–46</span><em>sketch and write the reversed integral</em></li>
+    <li><b>Thomas §15.2</b><span>Ex. 47–56</span><em>reverse the order and evaluate</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.4  Polar
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Double integrals in polar coordinates" data-num="2.4">
+  <div class="lesson-head"><span class="lesson-num">2.4</span><h2>Change of variables: Cartesian ↔ polar</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.4 Double Integrals in Polar Form</span><span class="ref"><b>Kreyszig</b> §10.3 Change of Variables. Jacobian</span></div>
+  <div class="prose">
+    <p>Discs, rings, sectors and cardioids are awkward in \(x, y\) but simple in polar coordinates \(x = r\cos\theta,\ y = r\sin\theta\). In Module 1 (§1.4) we found the Jacobian of this map is \(r\). That factor is exactly how much a small polar cell is stretched:</p>
+    <div class="box"><span class="box-label">Polar form</span>
+      \[ \iint_R f(x,y)\,dA = \int_{\alpha}^{\beta}\!\!\int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta,\ r\sin\theta)\;r\,dr\,d\theta, \qquad dA = r\,dr\,d\theta. \]
+    </div>
+    <p>Useful facts: \(x^2 + y^2 = r^2\), and the area of the region is \(\displaystyle\int_\alpha^\beta\!\int_{r_1}^{r_2} r\,dr\,d\theta = \tfrac12\int_\alpha^\beta \big(r_2^2 - r_1^2\big)\,d\theta\).</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Converting to polar</h3>
+  <ol class="method">
+    <li><div>Sketch \(R\). Find the \(\theta\)-range of rays that meet it, and where each ray enters (\(r_1\)) and leaves (\(r_2\)).</div></li>
+    <li><div>Replace \(x, y\) by \(r\cos\theta, r\sin\theta\), and \(x^2 + y^2\) by \(r^2\).</div></li>
+    <li><div>Replace \(dx\,dy\) by \(r\,dr\,d\theta\). <strong>Don't forget the \(r\).</strong></div></li>
+  </ol>
+
+  <div class="widget" id="w-polar">
+    <div class="widget-head">
+      <span class="widget-title">Polar cells: dA = r dr dθ</span>
+      <span class="widget-hint">Refine the grid</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="polarCanvas" aria-label="A region filled with polar cells"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="polPreset">
+          <button aria-pressed="false" data-value="annulus">Ring</button>
+          <button aria-pressed="true" data-value="cardioid">Cardioid</button>
+          <button aria-pressed="false" data-value="quarter">Quarter disc</button>
+          <button aria-pressed="false" data-value="rose">Rose</button>
+        </div>
+        <div id="polTex" class="no-math"></div>
+        <label class="slider"><span>Radial divisions <b id="polNrOut">8</b></span><input type="range" id="polNr" min="2" max="40" value="8"></label>
+        <label class="slider"><span>Angular divisions <b id="polNtOut">24</b></span><input type="range" id="polNt" min="4" max="120" value="24"></label>
+        <div class="readouts">
+          <div class="ro"><span>cells used</span><b id="polCount">—</b></div>
+          <div class="ro"><span>\(\sum r\,\Delta r\,\Delta\theta\)</span><b id="polSum">—</b></div>
+          <div class="ro"><span>exact area</span><b id="polExact">—</b></div>
+          <div class="ro hl"><span>error</span><b id="polErr">—</b></div>
+        </div>
+        <p class="side-note">Brighter cells are farther out and larger: each has area \(\approx r\,\Delta r\,\Delta\theta\). Without the factor \(r\) the sum would be wrong.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.7</span><span class="worked-title">A ring</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R (x^2 + y^2)\,dA\) over the ring \(1 \le x^2 + y^2 \le 4\).</p></div>
+    <ol class="steps">
+      <li><p>In polar form the ring is \(1 \le r \le 2,\ 0 \le \theta \le 2\pi\), and \(x^2 + y^2 = r^2\).</p></li>
+      <li><p>\(\displaystyle\int_0^{2\pi}\!\!\int_1^2 r^2\cdot r\,dr\,d\theta = 2\pi\Big[\tfrac{r^4}{4}\Big]_1^2\).</p></li>
+      <li class="answer"><p>\(= 2\pi\cdot\tfrac{15}{4} = \tfrac{15\pi}{2}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.8</span><span class="worked-title">Converting a Cartesian integral</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\int_0^{\sqrt\pi}\!\!\int_0^{\sqrt{\pi - x^2}} \sin(x^2 + y^2)\,dy\,dx\).</p></div>
+    <ol class="steps">
+      <li><p>Region: \(0 \le x \le \sqrt\pi,\ 0 \le y \le \sqrt{\pi - x^2}\), the quarter disc of radius \(\sqrt\pi\) in the first quadrant.</p></li>
+      <li><p>Polar: \(0 \le \theta \le \tfrac\pi2,\ 0 \le r \le \sqrt\pi\). Integral \(= \displaystyle\int_0^{\pi/2}\!\!\int_0^{\sqrt\pi}\sin(r^2)\,r\,dr\,d\theta\).</p></li>
+      <li><p>\(u = r^2\): \(\displaystyle\int_0^{\sqrt\pi}\sin(r^2)\,r\,dr = \Big[-\tfrac12\cos(r^2)\Big]_0^{\sqrt\pi} = \tfrac12(1 - \cos\pi) = 1\).</p></li>
+      <li class="answer"><p>Integral \(= \tfrac{\pi}{2}\cdot 1 = \tfrac\pi2\). The factor \(r\) is what made the substitution possible.</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · The bell-curve integral</span>
+    <p>The normal distribution in statistics and the error function in heat conduction both need \(I = \displaystyle\int_{-\infty}^{\infty} e^{-x^2}dx\), which has no elementary antiderivative. Polar coordinates give its exact value.</p>
+    <ol class="steps">
+      <li><p>\(I^2 = \displaystyle\int_{-\infty}^{\infty}e^{-x^2}dx\int_{-\infty}^{\infty}e^{-y^2}dy = \iint_{\mathbb{R}^2} e^{-(x^2+y^2)}\,dA\).</p></li>
+      <li><p>Polar: \(\displaystyle\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,dr\,d\theta = 2\pi\cdot\tfrac12 = \pi\).</p></li>
+      <li class="answer"><p>\(I = \sqrt\pi\). A one-variable problem was solved by moving to two variables.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.7</span></div>
+    <div class="problem"><p>Find the area enclosed by the cardioid \(r = 2(1 - \cos\theta)\).</p></div>
+    <ol class="steps">
+      <li><p>\(A = \tfrac12\displaystyle\int_0^{2\pi} 4(1 - \cos\theta)^2\,d\theta = 2\int_0^{2\pi}\big(1 - 2\cos\theta + \cos^2\theta\big)\,d\theta\).</p></li>
+      <li class="answer"><p>\(= 2(2\pi - 0 + \pi) = 6\pi\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.8</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iint_R \sqrt{x^2 + y^2}\,dA\) over the disc \(x^2 + y^2 \le 9\).</p></div>
+    <ol class="steps">
+      <li class="answer"><p>\(\displaystyle\int_0^{2\pi}\!\!\int_0^3 r\cdot r\,dr\,d\theta = 2\pi\cdot 9 = 18\pi\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.4</b><span>Ex. 1–8</span><em>describe regions in polar coordinates</em></li>
+    <li><b>Thomas §15.4</b><span>Ex. 9–22</span><em>change Cartesian integrals to polar and evaluate</em></li>
+    <li><b>Thomas §15.4</b><span>Ex. 23–26</span><em>sketch the region and convert</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.5  Triple integrals
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Triple integrals" data-num="2.5">
+  <div class="lesson-head"><span class="lesson-num">2.5</span><h2>Evaluation of triple integrals</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.5 Triple Integrals in Rectangular Coordinates</span><span class="ref"><b>Kreyszig</b> §10.7 Triple Integrals</span></div>
+  <div class="prose">
+    <p>A <strong>triple integral</strong> \(\displaystyle\iiint_D f(x,y,z)\,dV\) adds up \(f\) over a solid \(D\). With \(f = 1\) it gives the volume of \(D\); with \(f\) a density it gives the mass.</p>
+    <div class="box"><span class="box-label">Iterated form</span>
+      <p>If \(D\) lies between two surfaces \(z = u_1(x,y)\) and \(z = u_2(x,y)\) above a plane region \(R\) (its "shadow" on the \(xy\)-plane), then</p>
+      \[ \iiint_D f\,dV = \iint_R\left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)\,dz\right]dA . \]
+    </div>
+    <p>Another useful view is to <strong>slice</strong> the solid horizontally. If the slice at height \(z\) has area \(A(z)\), then \(V = \int A(z)\,dz\). The graph below shows this.</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Setting up a triple integral</h3>
+  <ol class="method">
+    <li><div>Sketch \(D\). Identify its bottom surface \(z = u_1\) and top surface \(z = u_2\).</div></li>
+    <li><div>Find the shadow \(R\) on the \(xy\)-plane (often where the two surfaces meet), and describe it as in §2.2.</div></li>
+    <li><div>Integrate in \(z\) first, then do the double integral over \(R\). (Other orders work the same way.)</div></li>
+  </ol>
+
+  <div class="widget" id="w-slice">
+    <div class="widget-head">
+      <span class="widget-title">Volume by slicing: V = ∫ A(z) dz</span>
+      <span class="widget-hint">Drag to rotate · move the slice</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="slice3d" aria-label="A solid with a horizontal slice"></canvas></div>
+        <div><canvas id="sliceArea" aria-label="Graph of the slice area against height"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="slPreset">
+            <button aria-pressed="true" data-value="para">Paraboloid</button>
+            <button aria-pressed="false" data-value="cone">Cone</button>
+            <button aria-pressed="false" data-value="hemi">Hemisphere</button>
+          </div>
+          <div style="margin-top:12px" id="slTex" class="no-math"></div>
+          <div id="slATex" class="no-math"></div>
+        </div>
+        <label class="slider"><span>Slice height <b></b></span><input type="range" id="slZ" min="0" max="100" value="35"></label>
+        <div class="readouts">
+          <div class="ro"><span>slice area \(A(z)\)</span><b id="slA">—</b></div>
+          <div class="ro hl"><span>volume below the slice</span><b id="slV">—</b></div>
+          <div class="ro"><span>total volume</span><b id="slVt">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.9</span><span class="worked-title">A box</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iiint_B xyz\,dV\), where \(B = [0,1]\times[0,2]\times[0,3]\).</p></div>
+    <ol class="steps">
+      <li><p>For a box and a product integrand, the integral factorises: \(\displaystyle\int_0^1 x\,dx\int_0^2 y\,dy\int_0^3 z\,dz\).</p></li>
+      <li class="answer"><p>\(= \tfrac12\cdot 2\cdot\tfrac92 = \tfrac92\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.10</span><span class="worked-title">A tetrahedron</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iiint_T y\,dV\), where \(T\) is the solid bounded by the coordinate planes and the plane \(2x + y + z = 2\).</p></div>
+    <ol class="steps">
+      <li><p>Bottom \(z = 0\), top \(z = 2 - 2x - y\). The shadow is the triangle \(x \ge 0,\ y \ge 0,\ 2x + y \le 2\): \(0 \le x \le 1,\ 0 \le y \le 2 - 2x\).</p></li>
+      <li><p>Inner: \(\displaystyle\int_0^{2-2x-y} y\,dz = y(2 - 2x - y)\). With \(a = 2 - 2x\): \(\displaystyle\int_0^{a} y(a - y)\,dy = \tfrac{a^3}{6}\).</p></li>
+      <li><p>Outer: \(\displaystyle\int_0^1 \frac{(2-2x)^3}{6}\,dx = \tfrac86\int_0^1(1-x)^3\,dx = \tfrac86\cdot\tfrac14\).</p></li>
+      <li class="answer"><p>\(\displaystyle\iiint_T y\,dV = \tfrac13\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.9</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iiint_C (x + y + z)\,dV\) over the unit cube \(C = [0,1]^3\).</p></div>
+    <ol class="steps">
+      <li class="answer"><p>By symmetry each term contributes \(\int_0^1 x\,dx = \tfrac12\); the total is \(\tfrac32\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.10</span></div>
+    <div class="problem"><p>Find the volume of the solid below the plane \(z = x + y\) and above the triangle \(0 \le y \le x \le 1\) in the \(xy\)-plane.</p></div>
+    <ol class="steps">
+      <li><p>\(V = \displaystyle\int_0^1\!\!\int_0^{x}\!\!\int_0^{x+y}dz\,dy\,dx = \int_0^1\Big(x^2 + \tfrac{x^2}{2}\Big)dx\).</p></li>
+      <li class="answer"><p>\(V = \tfrac32\cdot\tfrac13 = \tfrac12\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.5</b><span>Ex. 7–20</span><em>evaluate triple iterated integrals</em></li>
+    <li><b>Thomas §15.5</b><span>Ex. 23–36</span><em>volumes using triple integrals</em></li>
+    <li><b>Thomas §15.5</b><span>Ex. 37–40</span><em>average values</em></li>
+    <li><b>Kreyszig §10.7</b><span>Probs. 1–8</span><em>mass distributions</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.6  Cylindrical and spherical
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Cylindrical and spherical coordinates" data-num="2.6">
+  <div class="lesson-head"><span class="lesson-num">2.6</span><h2>Cylindrical and spherical coordinates</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.7 Triple Integrals in Cylindrical and Spherical Coordinates</span><span class="ref"><b>Thomas</b> §15.8 Substitutions in Multiple Integrals</span></div>
+  <div class="prose">
+    <p>Solids with an axis of symmetry (cylinders, cones, paraboloids) are simple in <strong>cylindrical</strong> coordinates. Balls and cones from the origin are simple in <strong>spherical</strong> coordinates.</p>
+    <div class="box"><span class="box-label">Cylindrical \((r, \theta, z)\)</span>
+      <p>\(x = r\cos\theta,\quad y = r\sin\theta,\quad z = z\). This is polar coordinates with height \(z\) added:</p>
+      \[ dV = r\,dz\,dr\,d\theta . \]
+    </div>
+    <div class="box"><span class="box-label">Spherical \((\rho, \phi, \theta)\)</span>
+      <p>\(x = \rho\sin\phi\cos\theta,\quad y = \rho\sin\phi\sin\theta,\quad z = \rho\cos\phi\), with \(\rho \ge 0\) the distance from the origin, \(0 \le \phi \le \pi\) the angle from the positive \(z\)-axis, and \(\theta\) as in polar coordinates:</p>
+      \[ dV = \rho^2\sin\phi\;d\rho\,d\phi\,d\theta . \]
+      <p style="font-size:14px;color:var(--muted)">This is the Jacobian of Module 1, Exercise E 1.7, which used \(r\) for \(\rho\) and swapped the names of the two angles.</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Choosing coordinates</h3>
+  <ol class="method">
+    <li><div>Look at the boundary surfaces: \(x^2 + y^2\) appearing → cylindrical; \(x^2 + y^2 + z^2\) or a cone from the origin → spherical.</div></li>
+    <li><div>Rewrite the surfaces (e.g. \(x^2+y^2 = r^2\); the sphere \(x^2+y^2+z^2 = a^2\) is \(\rho = a\); the cone \(z = \sqrt{x^2+y^2}\) is \(\phi = \pi/4\)).</div></li>
+    <li><div>Read off the limits, innermost first, and include the volume factor \(r\) or \(\rho^2\sin\phi\).</div></li>
+  </ol>
+
+  <div class="widget" id="w-element">
+    <div class="widget-head">
+      <span class="widget-title">Where r and ρ² sin φ come from</span>
+      <span class="widget-hint">Drag to rotate · shrink the element</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="elem3d" aria-label="A curved volume element in cylindrical or spherical coordinates"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="elMode">
+          <button aria-pressed="true" data-value="cyl">Cylindrical</button>
+          <button aria-pressed="false" data-value="sph">Spherical</button>
+        </div>
+        <label class="slider"><span><span id="elALab">r</span> <b id="elAOut"></b></span><input type="range" id="elA" min="0.3" max="2" step="0.01" value="1.3"></label>
+        <label class="slider"><span><span id="elBLab">θ</span> <b id="elBOut"></b></span><input type="range" id="elB" min="0" max="6.2" step="0.01" value="0.6"></label>
+        <label class="slider"><span><span id="elCLab">z</span> <b id="elCOut"></b></span><input type="range" id="elC" min="-1" max="1.4" step="0.01" value="0.6"></label>
+        <label class="slider"><span>element size <b id="elDOut"></b></span><input type="range" id="elD" min="0.05" max="0.6" step="0.01" value="0.35"></label>
+        <div class="readouts">
+          <div class="ro"><span id="elE1L">dr</span><b id="elE1">—</b></div>
+          <div class="ro"><span id="elE2L">r dθ</span><b id="elE2">—</b></div>
+          <div class="ro"><span id="elE3L">dz</span><b id="elE3">—</b></div>
+          <div class="ro"><span>product of edges</span><b id="elProd">—</b></div>
+          <div class="ro"><span>true volume</span><b id="elExact">—</b></div>
+          <div class="ro hl"><span>ratio</span><b id="elRatio">—</b></div>
+        </div>
+        <div id="elTex" class="no-math" style="overflow-x:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.11</span><span class="worked-title">Cylindrical: a paraboloid cap</span></div>
+    <div class="problem"><p>Find the volume of the solid bounded by \(z = 4 - x^2 - y^2\) and the plane \(z = 0\).</p></div>
+    <ol class="steps">
+      <li><p>The top surface is \(z = 4 - r^2\); it meets \(z = 0\) on the circle \(r = 2\). Limits: \(0 \le z \le 4 - r^2,\ 0 \le r \le 2,\ 0 \le \theta \le 2\pi\).</p></li>
+      <li><p>\(V = \displaystyle\int_0^{2\pi}\!\!\int_0^2\!\!\int_0^{4 - r^2} r\,dz\,dr\,d\theta = 2\pi\int_0^2 (4r - r^3)\,dr\).</p></li>
+      <li class="answer"><p>\(V = 2\pi(8 - 4) = 8\pi\). (Compare with the paraboloid in the slicing graph of §2.5.)</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.12</span><span class="worked-title">Spherical: an ice-cream cone</span></div>
+    <div class="problem"><p>Find the volume of the solid inside the sphere \(x^2 + y^2 + z^2 = 4\) and above the cone \(z = \sqrt{x^2 + y^2}\).</p></div>
+    <ol class="steps">
+      <li><p>Sphere: \(\rho = 2\). Cone: \(\rho\cos\phi = \rho\sin\phi\), i.e. \(\phi = \pi/4\). Limits: \(0 \le \rho \le 2,\ 0 \le \phi \le \pi/4,\ 0 \le \theta \le 2\pi\).</p></li>
+      <li><p>\(V = \displaystyle\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_0^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\cdot\big(1 - \cos\tfrac\pi4\big)\cdot\tfrac83\).</p></li>
+      <li class="answer"><p>\(V = \tfrac{16\pi}{3}\Big(1 - \tfrac{\sqrt2}{2}\Big) \approx 4.91\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Mass of a planet with a dense core</span>
+    <p>A planet of radius \(R\) has density decreasing from \(\delta_0\) at the centre to \(0\) at the surface: \(\delta = \delta_0(1 - \rho/R)\). Find its mass.</p>
+    <ol class="steps">
+      <li><p>\(M = \displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^{R} \delta_0\Big(1 - \frac\rho R\Big)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 4\pi\delta_0\int_0^R\Big(\rho^2 - \frac{\rho^3}{R}\Big)d\rho\).</p></li>
+      <li class="answer"><p>\(M = 4\pi\delta_0\Big(\tfrac{R^3}{3} - \tfrac{R^3}{4}\Big) = \tfrac{\pi\delta_0R^3}{3}\), one quarter of a uniform planet with density \(\delta_0\) throughout.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.11</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iiint_B (x^2 + y^2 + z^2)\,dV\) over the unit ball \(x^2 + y^2 + z^2 \le 1\).</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^1 \rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\cdot 2\cdot\tfrac15\).</p></li>
+      <li class="answer"><p>\(= \tfrac{4\pi}{5}\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.12</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\iiint_D z\sqrt{x^2+y^2}\,dV\), where \(D\) is the cylinder \(x^2 + y^2 \le 1,\ 0 \le z \le 2\).</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^{2\pi}\!\!\int_0^1\!\!\int_0^2 z\cdot r\cdot r\,dz\,dr\,d\theta = 2\pi\cdot\tfrac13\cdot 2\).</p></li>
+      <li class="answer"><p>\(= \tfrac{4\pi}{3}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.7</b><span>Ex. 23–28</span><em>integrals in cylindrical coordinates</em></li>
+    <li><b>Thomas §15.7</b><span>Ex. 43–48</span><em>integrals in spherical coordinates</em></li>
+    <li><b>Thomas §15.7</b><span>Ex. 65–70</span><em>volumes</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     2.7  Applications
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Applications: area, mass, volume" data-num="2.7">
+  <div class="lesson-head"><span class="lesson-num">2.7</span><h2>Simple applications: area, mass and volume</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.3 Area by Double Integration</span><span class="ref"><b>Thomas</b> §15.6 Applications</span><span class="ref"><b>Kreyszig</b> §10.3 (center of gravity, moments of inertia)</span></div>
+  <div class="prose">
+    <div class="box"><span class="box-label">Formulas</span>
+      <ul>
+        <li><strong>Area:</strong> \(A = \iint_R dA\).</li>
+        <li><strong>Volume:</strong> \(V = \iint_R f\,dA\) (under \(z = f \ge 0\)), or \(V = \iiint_D dV\).</li>
+        <li><strong>Mass</strong> of a plate with density \(\delta(x,y)\): \(M = \iint_R \delta\,dA\). For a solid, \(M = \iiint_D\delta\,dV\).</li>
+        <li><strong>First moments:</strong> \(M_y = \iint_R x\,\delta\,dA,\quad M_x = \iint_R y\,\delta\,dA\).</li>
+        <li><strong>Centre of mass:</strong> \(\bar x = M_y/M,\quad \bar y = M_x/M\). With \(\delta = 1\) this is the <strong>centroid</strong>.</li>
+        <li><strong>Moment of inertia</strong> about the origin: \(I_0 = \iint_R (x^2 + y^2)\,\delta\,dA\).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="widget" id="w-lamina">
+    <div class="widget-head">
+      <span class="widget-title">Where does a plate balance?</span>
+      <span class="widget-hint">Change the shape and the density</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="laminaCanvas" aria-label="A plate coloured by density, with its centroid and centre of mass"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="lamRegion">
+          <button aria-pressed="true" data-value="tri">Triangle</button>
+          <button aria-pressed="false" data-value="half">Half-disc</button>
+          <button aria-pressed="false" data-value="rect">Rectangle</button>
+        </div>
+        <div class="seg" id="lamDens">
+          <button aria-pressed="false" data-value="uni">δ = 1</button>
+          <button aria-pressed="false" data-value="x1">δ = 1 + x</button>
+          <button aria-pressed="false" data-value="y1">δ = 1 + y</button>
+          <button aria-pressed="true" data-value="xy">δ = x + y</button>
+        </div>
+        <div id="lamTex" class="no-math" style="overflow-x:auto"></div>
+        <div class="verdict" id="lamWarn" hidden>δ = x + y is negative on part of the half-disc, which is not a physical density. Choose another density.</div>
+        <div class="readouts">
+          <div class="ro"><span>area</span><b id="lamArea">—</b></div>
+          <div class="ro"><span>mass \(M\)</span><b id="lamM">—</b></div>
+          <div class="ro"><span>\(M_y = \iint x\delta\,dA\)</span><b id="lamMy">—</b></div>
+          <div class="ro"><span>\(M_x = \iint y\delta\,dA\)</span><b id="lamMx">—</b></div>
+          <div class="ro hl"><span>centre of mass</span><b id="lamCM">—</b></div>
+          <div class="ro"><span>centroid</span><b id="lamCent">—</b></div>
+        </div>
+        <p class="side-note">Brighter = denser. The centre of mass (gold) shifts toward the heavier side; the centroid (dashed ring) depends only on the shape.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.13</span><span class="worked-title">Area between curves</span></div>
+    <div class="problem"><p>Find the area of the region bounded by \(y = x^2\) and \(y = 2x + 3\).</p></div>
+    <ol class="steps">
+      <li><p>Intersections: \(x^2 = 2x + 3 \Rightarrow x = -1,\ 3\). The line lies above the parabola between them.</p></li>
+      <li><p>\(A = \displaystyle\int_{-1}^{3}\!\!\int_{x^2}^{2x+3} dy\,dx = \int_{-1}^{3}(2x + 3 - x^2)\,dx = \Big[x^2 + 3x - \tfrac{x^3}{3}\Big]_{-1}^{3}\).</p></li>
+      <li class="answer"><p>\(A = 9 - \big(-\tfrac53\big) = \tfrac{32}{3}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 2.14</span><span class="worked-title">Centre of mass of a non-uniform plate</span></div>
+    <div class="problem"><p>A triangular plate occupies \(0 \le y \le x \le 1\) and has density \(\delta = x + y\). Find its mass and centre of mass.</p></div>
+    <ol class="steps">
+      <li><p>\(M = \displaystyle\int_0^1\!\!\int_0^x (x + y)\,dy\,dx = \int_0^1 \tfrac32x^2\,dx = \tfrac12\).</p></li>
+      <li><p>\(M_y = \displaystyle\int_0^1\!\!\int_0^x x(x+y)\,dy\,dx = \int_0^1\tfrac32x^3\,dx = \tfrac38\).</p></li>
+      <li><p>\(M_x = \displaystyle\int_0^1\!\!\int_0^x y(x+y)\,dy\,dx = \int_0^1\Big(\tfrac{x^3}{2} + \tfrac{x^3}{3}\Big)dx = \tfrac{5}{24}\).</p></li>
+      <li class="answer"><p>\(M = \tfrac12\), \((\bar x, \bar y) = \big(\tfrac34, \tfrac{5}{12}\big)\). The centroid is \(\big(\tfrac23, \tfrac13\big)\); the centre of mass is pulled toward the heavy corner \((1,1)\). This matches the graph's default setting.</p></li>
+    </ol>
+  </div>
+
+  <div class="application" data-steps>
+    <span class="box-label">Application · Why a flywheel is a disc</span>
+    <p>The moment of inertia measures resistance to spinning up. For a uniform disc of radius \(a\) and density \(\delta\):</p>
+    <ol class="steps">
+      <li><p>\(I_0 = \displaystyle\int_0^{2\pi}\!\!\int_0^a r^2\,\delta\,r\,dr\,d\theta = 2\pi\delta\,\tfrac{a^4}{4}\).</p></li>
+      <li class="answer"><p>Since \(M = \delta\pi a^2\), \(I_0 = \tfrac12Ma^2\). Mass far from the axis counts most (the \(r^2\)), so flywheels put their mass in a heavy rim.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.13</span></div>
+    <div class="problem"><p>Find the area between \(y = \sqrt{x}\) and \(y = x/2\).</p></div>
+    <ol class="steps">
+      <li><p>They meet at \(x = 0\) and \(x = 4\); \(\sqrt x\) is on top.</p></li>
+      <li class="answer"><p>\(A = \displaystyle\int_0^4\Big(\sqrt x - \tfrac x2\Big)dx = \tfrac{16}{3} - 4 = \tfrac43\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 2.14</span></div>
+    <div class="problem"><p>Find the centroid of the quarter disc \(x^2 + y^2 \le a^2,\ x, y \ge 0\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Use polar coordinates for \(M_y = \iint x\,dA\); by symmetry \(\bar x = \bar y\).</div></details>
+    <ol class="steps">
+      <li><p>Area \(= \tfrac{\pi a^2}{4}\). \(M_y = \displaystyle\int_0^{\pi/2}\!\!\int_0^a r\cos\theta\cdot r\,dr\,d\theta = \tfrac{a^3}{3}\).</p></li>
+      <li class="answer"><p>\(\bar x = \bar y = \dfrac{a^3/3}{\pi a^2/4} = \dfrac{4a}{3\pi}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Thomas §15.3</b><span>Ex. 1–12</span><em>areas by double integrals</em></li>
+    <li><b>Thomas §15.6</b><span>Ex. 1–20</span><em>plates of constant and varying density</em></li>
+    <li><b>Kreyszig §10.3</b><span>Probs. 9–20</span><em>volume, center of gravity, moments of inertia</em></li>
+    <li><b>Kreyszig §10.7</b><span>Probs. 19–23</span><em>moments of inertia of solids</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     Lab
+     ===================================================================== -->
+<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
+  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
+  <div class="prose"><p>Labs 5–6 accompany this module: numerical integration with <code>integral2</code>/<code>integral3</code>, and exact answers with the Symbolic Math Toolbox.</p></div>
+
+  <h3><span class="kind">Lab 5</span> Volume under a surface by double integrals</h3>
+<pre class="code"><code>f = @(x,y) 4 - x.^2 - y.^2;
+fsurf(f, [-2 2 -2 2]), hold on                 % see the solid first
+
+% numeric: over the disc x^2 + y^2 &lt;= 4 (variable y-limits)
+ytop = @(x)  sqrt(4 - x.^2);
+ybot = @(x) -sqrt(4 - x.^2);
+V = integral2(f, -2, 2, ybot, ytop)            % 25.1327 = 8*pi (Example 2.11)
+
+% exact, symbolic (Example 2.3)
+syms x y
+int(int(x*y, y, x^3, x), x, 0, 1)              % 1/16</code></pre>
+
+  <h3><span class="kind">Lab 6</span> Evaluating triple integrals</h3>
+<pre class="code"><code>syms x y z rho phi th
+% Example 2.10: tetrahedron 2x + y + z &lt;= 2
+int(int(int(y, z, 0, 2-2*x-y), y, 0, 2-2*x), x, 0, 1)        % 1/3
+
+% Example 2.12 in spherical coordinates (note the Jacobian)
+int(int(int(rho^2*sin(phi), rho, 0, 2), phi, 0, pi/4), th, 0, 2*pi)
+
+% numeric check with integral3 (E 2.9)
+g = @(x,y,z) x + y + z;
+integral3(g, 0,1, 0,1, 0,1)                                   % 1.5</code></pre>
+</section>
+
+<!-- =====================================================================
+     Assignment
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 2" data-num="A2">
+  <div class="lesson-head"><span class="lesson-num">A2</span><h2>Assignment 2</h2></div>
+  <div class="assignment">
+    <p class="prose" style="margin:0">Answer all questions. Sketch every region of integration, since sketches earn marks. Write your solutions by hand and submit them in class.</p>
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: to be announced</span>
+      <span class="chip">30 marks</span>
+      <span class="chip">Counts toward Assignments / Quizzes (30%)</span>
+    </div>
+    <ol class="assign-list">
+      <li><div>Evaluate \(\displaystyle\iint_R (x + y)^2\,dA\) over \(R = [0,1]\times[0,1]\), in both orders.</div><span class="marks">5 marks</span></li>
+      <li><div>Change the order of integration and evaluate \(\displaystyle\int_0^1\!\!\int_x^1 x^2 e^{y^4}\,dy\,dx\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using polar coordinates, evaluate \(\displaystyle\int_0^a\!\!\int_0^{\sqrt{a^2-x^2}} (x^2 + y^2)^{3/2}\,dy\,dx\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find the volume of the solid inside the cylinder \(x^2 + y^2 = 4\), above the plane \(z = 0\) and below the plane \(z = 6 - y\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using spherical coordinates, find the mass of the ball \(x^2 + y^2 + z^2 \le 4\) whose density is \(\delta = \sqrt{x^2 + y^2 + z^2}\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find the centre of mass of the plate bounded by \(y = x^2\) and \(y = 1\), with density \(\delta = y\).</div><span class="marks">5 marks</span></li>
+    </ol>
+    <div class="locked">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      <span>Solutions will be released here after the submission deadline.</span>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-1/"><small>← Previous</small>Module 1 · Functions of Several Variables</a>
+    <a class="next" href="../module-3/"><small>Next →</small>Module 3 · Vector Calculus</a>
+  </nav>
+</section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1023 · Module 2 · Multiple Integrals</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
