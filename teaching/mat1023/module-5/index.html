@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 5 · Laplace Transforms · MAT1023</title>
+  <meta name="description" content="Interactive lesson: Laplace transforms of simple functions, properties, inverse transforms and partial fractions, convolution, initial and final value theorems, solving ODEs and transfer functions, with live graphs, worked examples and exercises.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1023/module-5/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%84%92%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1023</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 5</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">05</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title"><em>Laplace</em> Transforms</h1>
+        <p class="lesson-sub">
+          A machine that turns calculus into algebra. Derivatives become multiplication by \(s\),
+          initial conditions are built in, and a differential equation becomes a fraction to split
+          and look up. Engineers then use the same fractions, as transfer functions, to describe
+          whole systems.
+        </p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip">Outcome CO5</span>
+          <span class="chip">MATLAB lab 10</span>
+          <span class="chip">5 live graphs</span>
+        </div>
+        <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §6.1–6.6 and the table in §6.9. The initial and final value theorems are not in Kreyszig's ch. 6; read them in <b>Grewal, Higher Engineering Mathematics</b> (Laplace transforms chapter). Section numbers refer to Kreyszig's 10th edition. Topics appear in syllabus order.</p>
+        <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- 5.1 -->
+<section class="lesson" id="s1" data-toc="Definition and simple functions" data-num="5.1">
+  <div class="lesson-head"><span class="lesson-num">5.1</span><h2>Definition and transforms of simple functions</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 Laplace Transform. Linearity. First Shifting Theorem</span><span class="ref"><b>Kreyszig</b> §6.9 Table of Laplace Transforms</span></div>
+  <div class="prose">
+    <div class="box"><span class="box-label">Definition</span>
+      \[ F(s) = \mathcal{L}\{f(t)\} = \int_0^\infty e^{-st}f(t)\,dt , \]
+      <p>defined for those \(s\) where the integral converges. The original \(f\) is recovered by the <strong>inverse transform</strong> \(f = \mathcal{L}^{-1}\{F\}\).</p>
+    </div>
+    <p>The factor \(e^{-st}\) is a weight that dies out quickly; \(F(s)\) is the area under \(e^{-st}f(t)\). It exists whenever \(f\) is piecewise continuous and grows no faster than some \(Me^{kt}\) (then for \(s &gt; k\)).</p>
+    <div style="overflow-x:auto">
+    <table class="mini">
+      <tr><th>\(f(t)\)</th><th>\(F(s)\)</th><th>\(f(t)\)</th><th>\(F(s)\)</th></tr>
+      <tr><td>\(1\)</td><td>\(\dfrac1s\)</td><td>\(\cos\omega t\)</td><td>\(\dfrac{s}{s^2+\omega^2}\)</td></tr>
+      <tr><td>\(t^n\ (n = 0, 1, \dots)\)</td><td>\(\dfrac{n!}{s^{n+1}}\)</td><td>\(\sin\omega t\)</td><td>\(\dfrac{\omega}{s^2+\omega^2}\)</td></tr>
+      <tr><td>\(e^{at}\)</td><td>\(\dfrac{1}{s-a}\)</td><td>\(\cosh at\)</td><td>\(\dfrac{s}{s^2-a^2}\)</td></tr>
+      <tr><td>\(e^{at}\cos\omega t\)</td><td>\(\dfrac{s-a}{(s-a)^2+\omega^2}\)</td><td>\(\sinh at\)</td><td>\(\dfrac{a}{s^2-a^2}\)</td></tr>
+      <tr><td>\(e^{at}\sin\omega t\)</td><td>\(\dfrac{\omega}{(s-a)^2+\omega^2}\)</td><td>\(e^{at}t^n\)</td><td>\(\dfrac{n!}{(s-a)^{n+1}}\)</td></tr>
+    </table>
+    </div>
+    <p><strong>Linearity:</strong> \(\mathcal{L}\{af + bg\} = aF + bG\), so a table plus linearity already handles a lot.</p>
+  </div>
+
+  <div class="widget" id="w-lt">
+    <div class="widget-head">
+      <span class="widget-title">The transform is an area</span>
+      <span class="widget-hint">Change s and the function</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="ltTime" aria-label="f(t), the weight e to the minus st, and their product with the area shaded"></canvas></div>
+        <div><canvas id="ltS" aria-label="F(s) as a function of s"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="ltF">
+            <button aria-pressed="false" data-value="one">1</button>
+            <button aria-pressed="false" data-value="t">t</button>
+            <button aria-pressed="false" data-value="exp">eᵗ</button>
+            <button aria-pressed="true" data-value="sin">sin 2t</button>
+            <button aria-pressed="false" data-value="cos">cos 2t</button>
+          </div>
+          <div id="ltTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <label class="slider"><span>\(s\) <b id="ltSOut">1</b></span><input type="range" id="ltSv" min="0.05" max="4" step="0.01" value="1"></label>
+        <div class="readouts">
+          <div class="ro"><span>shaded area (numerical)</span><b id="ltNum">—</b></div>
+          <div class="ro hl"><span>formula \(F(s)\)</span><b id="ltExact">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.1</span><span class="worked-title">From the definition</span></div>
+    <div class="problem"><p>Show that \(\mathcal{L}\{e^{at}\} = \dfrac{1}{s-a}\) for \(s &gt; a\), and deduce \(\mathcal{L}\{\cosh at\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^\infty e^{-st}e^{at}dt = \int_0^\infty e^{-(s-a)t}dt = \Big[\frac{-e^{-(s-a)t}}{s-a}\Big]_0^\infty\).</p></li>
+      <li><p>For \(s &gt; a\) the exponential vanishes at \(\infty\), leaving \(\dfrac{1}{s-a}\). (For \(s \le a\) the integral diverges.)</p></li>
+      <li class="answer"><p>\(\cosh at = \tfrac12(e^{at} + e^{-at})\), so by linearity \(\mathcal{L}\{\cosh at\} = \tfrac12\Big(\dfrac{1}{s-a} + \dfrac{1}{s+a}\Big) = \dfrac{s}{s^2-a^2}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.2</span><span class="worked-title">Table plus linearity</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{3t^2 - 2e^{-4t} + 5\sin 3t\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\mathcal{L}\{t^2\} = \dfrac{2}{s^3}\), \(\mathcal{L}\{e^{-4t}\} = \dfrac{1}{s+4}\), \(\mathcal{L}\{\sin 3t\} = \dfrac{3}{s^2+9}\).</p></li>
+      <li class="answer"><p>\(\dfrac{6}{s^3} - \dfrac{2}{s+4} + \dfrac{15}{s^2+9}\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.1</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{\cosh 2t + t^3\}\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(\dfrac{s}{s^2-4} + \dfrac{6}{s^4}\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.2</span></div>
+    <div class="problem"><p>From the definition, find \(\mathcal{L}\{f\}\) for \(f(t) = 1\) on \(0 &lt; t &lt; 2\) and \(f(t) = 0\) for \(t &gt; 2\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(\displaystyle\int_0^2 e^{-st}dt = \frac{1 - e^{-2s}}{s}\).</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.1</b><span>Probs. 1–16</span><em>Laplace transforms</em></li>
+    <li><b>Kreyszig §6.1</b><span>Probs. 17–24</span><em>some theory</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.2 -->
+<section class="lesson" id="s2" data-toc="Properties of the transform" data-num="5.2">
+  <div class="lesson-head"><span class="lesson-num">5.2</span><h2>Properties of Laplace transforms</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 (s-shifting)</span><span class="ref"><b>Kreyszig</b> §6.2 Transforms of Derivatives and Integrals</span><span class="ref"><b>Kreyszig</b> §6.6 Differentiation and Integration of Transforms</span></div>
+  <div class="prose">
+    <div class="box"><span class="box-label">The main properties</span>
+      <div style="overflow-x:auto">
+      <table class="mini">
+        <tr><th>Property</th><th>Time domain</th><th>s-domain</th></tr>
+        <tr><td>First shifting (s-shift)</td><td>\(e^{at}f(t)\)</td><td>\(F(s - a)\)</td></tr>
+        <tr><td>Derivative</td><td>\(f'(t)\)</td><td>\(sF(s) - f(0)\)</td></tr>
+        <tr><td>Second derivative</td><td>\(f''(t)\)</td><td>\(s^2F(s) - sf(0) - f'(0)\)</td></tr>
+        <tr><td>Integral</td><td>\(\int_0^t f(\tau)\,d\tau\)</td><td>\(F(s)/s\)</td></tr>
+        <tr><td>Multiplication by \(t\)</td><td>\(t\,f(t)\)</td><td>\(-F'(s)\)</td></tr>
+        <tr><td>Division by \(t\)</td><td>\(f(t)/t\)</td><td>\(\int_s^\infty F(\sigma)\,d\sigma\)</td></tr>
+      </table>
+      </div>
+    </div>
+    <p>The derivative rule is the reason Laplace transforms solve ODEs: differentiation becomes multiplication by \(s\), and the initial values appear automatically.</p>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.3</span><span class="worked-title">First shifting</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{e^{-2t}\cos 3t\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\mathcal{L}\{\cos 3t\} = \dfrac{s}{s^2+9}\). Multiplying by \(e^{-2t}\) replaces \(s\) by \(s + 2\).</p></li>
+      <li class="answer"><p>\(\dfrac{s+2}{(s+2)^2+9}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.4</span><span class="worked-title">Multiplication by \(t\)</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{t\sin 2t\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(F(s) = \mathcal{L}\{\sin 2t\} = \dfrac{2}{s^2+4}\).</p></li>
+      <li class="answer"><p>\(\mathcal{L}\{t\sin 2t\} = -\dfrac{d}{ds}\dfrac{2}{s^2+4} = \dfrac{4s}{(s^2+4)^2}\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.3</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{t^2e^{3t}\}\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(\mathcal{L}\{t^2\} = 2/s^3\); shift \(s \to s - 3\): \(\dfrac{2}{(s-3)^3}\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.4</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}\{e^{t}\sin^2t\}\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>\(\sin^2t = \tfrac12(1 - \cos 2t)\); transform, then shift.</div></details>
+    <ol class="steps"><li class="answer"><p>\(\mathcal{L}\{\sin^2t\} = \dfrac{1}{2s} - \dfrac{s}{2(s^2+4)}\), so the answer is \(\dfrac{1}{2(s-1)} - \dfrac{s-1}{2\big((s-1)^2+4\big)}\).</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.2</b><span>Probs. 16–21</span><em>obtaining transforms</em></li>
+    <li><b>Kreyszig §6.6</b><span>Probs. 2–11</span><em>transforms by differentiation</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.3 -->
+<section class="lesson" id="s3" data-toc="Inverse transforms, partial fractions" data-num="5.3">
+  <div class="lesson-head"><span class="lesson-num">5.3</span><h2>Inverse transforms and partial fractions</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 (inverse transforms)</span><span class="ref"><b>Kreyszig</b> §6.4 Partial Fractions</span></div>
+  <div class="prose">
+    <p>Inverting means recognising table entries. Most \(F(s)\) in practice are rational functions \(P(s)/Q(s)\); <strong>partial fractions</strong> split them into table-sized pieces:</p>
+    <div style="overflow-x:auto">
+    <table class="mini">
+      <tr><th>Factor of \(Q(s)\)</th><th>Partial fraction</th><th>Inverse</th></tr>
+      <tr><td>\(s - a\) (simple)</td><td>\(\dfrac{A}{s-a}\)</td><td>\(Ae^{at}\)</td></tr>
+      <tr><td>\((s - a)^2\) (repeated)</td><td>\(\dfrac{A}{s-a} + \dfrac{B}{(s-a)^2}\)</td><td>\((A + Bt)e^{at}\)</td></tr>
+      <tr><td>\((s - \alpha)^2 + \beta^2\) (complex)</td><td>\(\dfrac{C(s-\alpha) + D\beta}{(s-\alpha)^2 + \beta^2}\)</td><td>\(e^{\alpha t}(C\cos\beta t + D\sin\beta t)\)</td></tr>
+    </table>
+    </div>
+    <p>The <strong>poles</strong> of \(F(s)\) (roots of \(Q\)) therefore dictate the time behaviour: their real parts give growth or decay, their imaginary parts give frequency.</p>
+  </div>
+
+  <h3><span class="kind">Method</span> Inverting a rational function</h3>
+  <ol class="method">
+    <li><div>Factor the denominator; for an irreducible quadratic, complete the square.</div></li>
+    <li><div>Write the partial-fraction form and find the constants (cover-up for simple poles, or compare coefficients).</div></li>
+    <li><div>Invert term by term with the table and the s-shift.</div></li>
+  </ol>
+
+  <div class="widget" id="w-poles">
+    <div class="widget-head">
+      <span class="widget-title">Poles in the s-plane decide the time function</span>
+      <span class="widget-hint">Drag the gold pole</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="poPlane" aria-label="Pole positions in the s-plane"></canvas></div>
+        <div><canvas id="poTime" aria-label="The corresponding time function"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div class="readouts">
+          <div id="poF" class="no-math" style="overflow-x:auto"></div>
+          <div id="poFt" class="no-math" style="overflow-x:auto"></div>
+        </div>
+        <div class="verdict" id="poVerdict"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">Simple poles</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{5s + 7}{s^2 + 2s - 3}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(s^2 + 2s - 3 = (s - 1)(s + 3)\); write \(\dfrac{A}{s-1} + \dfrac{B}{s+3}\).</p></li>
+      <li><p>Cover-up: \(A = \dfrac{5 + 7}{1 + 3} = 3\), \(B = \dfrac{-15 + 7}{-3 - 1} = 2\).</p></li>
+      <li class="answer"><p>\(3e^{t} + 2e^{-3t}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.6</span><span class="worked-title">Completing the square</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{s + 3}{s^2 + 4s + 13}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(s^2 + 4s + 13 = (s + 2)^2 + 9\), and \(s + 3 = (s + 2) + \tfrac13\cdot 3\).</p></li>
+      <li class="answer"><p>\(e^{-2t}\big(\cos 3t + \tfrac13\sin 3t\big)\). The poles \(-2 \pm 3i\) give decay rate 2 and frequency 3; drag the pole in the graph to \((-2, 3)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.7</span><span class="worked-title">A repeated factor</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{1}{s^2(s+1)}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\dfrac{1}{s^2(s+1)} = \dfrac{A}{s} + \dfrac{B}{s^2} + \dfrac{C}{s+1}\), so \(1 = As(s+1) + B(s+1) + Cs^2\).</p></li>
+      <li><p>\(s = 0\): \(B = 1\). \(s = -1\): \(C = 1\). Coefficient of \(s^2\): \(A + C = 0\), so \(A = -1\).</p></li>
+      <li class="answer"><p>\(-1 + t + e^{-t}\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.5</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{5}{(s-1)(s+4)}\Big\}\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(\dfrac{1}{s-1} - \dfrac{1}{s+4}\), so \(e^{t} - e^{-4t}\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.6</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{2s - 1}{s^2 + 2s + 5}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\((s+1)^2 + 4\); numerator \(2(s + 1) - 3\).</p></li>
+      <li class="answer"><p>\(e^{-t}\big(2\cos 2t - \tfrac32\sin 2t\big)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.1</b><span>Probs. 25–32</span><em>inverse Laplace transforms</em></li>
+    <li><b>Kreyszig §6.2</b><span>Probs. 23–29</span><em>inverse transforms</em></li>
+    <li><b>Kreyszig §6.6</b><span>Probs. 14–20</span><em>inverse transforms</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.4 -->
+<section class="lesson" id="s4" data-toc="Convolution theorem" data-num="5.4">
+  <div class="lesson-head"><span class="lesson-num">5.4</span><h2>Convolution theorem</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.5 Convolution. Integral Equations</span></div>
+  <div class="prose">
+    <div class="box"><span class="box-label">Convolution theorem</span>
+      \[ (f * g)(t) = \int_0^t f(\tau)\,g(t - \tau)\,d\tau, \qquad \mathcal{L}\{f * g\} = F(s)\,G(s). \]
+    </div>
+    <p>So a <em>product</em> of transforms comes from a <em>convolution</em> of time functions. That gives a second way to invert \(F(s)G(s)\), with no partial fractions needed, and it lets us solve <strong>integral equations</strong>.</p>
+    <p>Picture it as: flip \(g\), slide it to position \(t\), multiply by \(f\), and take the area. The graph does exactly this.</p>
+  </div>
+
+  <div class="widget" id="w-conv">
+    <div class="widget-head">
+      <span class="widget-title">Convolution: flip, slide, multiply, integrate</span>
+      <button class="step-btn" id="cvPlay">Slide t from 0</button>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="cvSlide" aria-label="f of tau, g of t minus tau and their product"></canvas></div>
+        <div><canvas id="cvResult" aria-label="The convolution as a function of t"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="cvPreset">
+            <button aria-pressed="false" data-value="oneSin">1 ∗ sin t</button>
+            <button aria-pressed="true" data-value="exps">e⁻ᵗ ∗ e⁻²ᵗ</button>
+            <button aria-pressed="false" data-value="ramp">t ∗ e⁻ᵗ</button>
+          </div>
+          <div id="cvTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <label class="slider"><span>\(t\) <b id="cvTOut">0</b></span><input type="range" id="cvT" min="0" max="100" value="45"></label>
+        <div class="readouts">
+          <div class="ro"><span>shaded area</span><b id="cvArea">—</b></div>
+          <div class="ro hl"><span>formula \((f*g)(t)\)</span><b id="cvExact">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.8</span><span class="worked-title">Inverting a product</span></div>
+    <div class="problem"><p>Use convolution to find \(\mathcal{L}^{-1}\Big\{\dfrac{1}{s(s^2+1)}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\dfrac{1}{s}\cdot\dfrac{1}{s^2+1} = \mathcal{L}\{1\}\cdot\mathcal{L}\{\sin t\}\).</p></li>
+      <li class="answer"><p>\(1 * \sin t = \displaystyle\int_0^t\sin\tau\,d\tau = 1 - \cos t\). (The first preset in the graph.)</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.9</span><span class="worked-title">Computing a convolution, two ways</span></div>
+    <div class="problem"><p>Find \(e^{t} * e^{2t}\) directly, and check with the convolution theorem.</p></div>
+    <ol class="steps">
+      <li><p>\(\displaystyle\int_0^t e^{\tau}e^{2(t-\tau)}d\tau = e^{2t}\int_0^te^{-\tau}d\tau = e^{2t}(1 - e^{-t}) = e^{2t} - e^{t}\).</p></li>
+      <li class="answer"><p>Check: \(\dfrac{1}{(s-1)(s-2)} = \dfrac{1}{s-2} - \dfrac{1}{s-1}\), which inverts to \(e^{2t} - e^{t}\). ✓</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.7</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{1}{s^2(s^2+4)}\Big\}\), by convolution or by partial fractions.</p></div>
+    <ol class="steps"><li class="answer"><p>\(\dfrac{1}{s^2(s^2+4)} = \tfrac14\Big(\dfrac{1}{s^2} - \dfrac{1}{s^2+4}\Big)\), so \(\dfrac t4 - \dfrac{\sin 2t}{8}\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.8</span></div>
+    <div class="problem"><p>Solve the integral equation \(y(t) = \sin t + \displaystyle\int_0^t y(\tau)\,d\tau\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>The integral is \(1 * y\), whose transform is \(Y/s\).</div></details>
+    <ol class="steps">
+      <li><p>\(Y = \dfrac{1}{s^2+1} + \dfrac{Y}{s}\), so \(Y = \dfrac{s}{(s-1)(s^2+1)} = \dfrac{1/2}{s-1} + \dfrac{-\tfrac12s + \tfrac12}{s^2+1}\).</p></li>
+      <li class="answer"><p>\(y = \tfrac12e^{t} - \tfrac12\cos t + \tfrac12\sin t\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.5</b><span>Probs. 1–7</span><em>convolutions by integration</em></li>
+    <li><b>Kreyszig §6.5</b><span>Probs. 8–14</span><em>integral equations</em></li>
+    <li><b>Kreyszig §6.5</b><span>Probs. 17–26</span><em>inverse transforms by convolution</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.5 -->
+<section class="lesson" id="s5" data-toc="Initial and final value theorems" data-num="5.5">
+  <div class="lesson-head"><span class="lesson-num">5.5</span><h2>Initial and final value theorems</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> Laplace transforms chapter: initial and final value theorems</span></div>
+  <div class="prose">
+    <p>Often we want only the start or the end of \(f(t)\), not the whole function. Both can be read straight from \(F(s)\):</p>
+    <div class="box"><span class="box-label">The two theorems</span>
+      \[ \lim_{t\to 0^+} f(t) = \lim_{s\to\infty} sF(s), \qquad \lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s). \]
+      <p>The <strong>final value theorem</strong> needs a condition: all poles of \(sF(s)\) must lie in the open left half-plane. Otherwise \(f(t)\) has no limit (it oscillates or grows) and the formula gives a meaningless number.</p>
+    </div>
+  </div>
+
+  <div class="widget" id="w-ivt">
+    <div class="widget-head">
+      <span class="widget-title">Reading the start and the end from F(s)</span>
+      <span class="widget-hint">Try each example</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="ivtTime" aria-label="f(t)"></canvas></div>
+        <div><canvas id="ivtS" aria-label="s F(s) against log s"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="ivtPreset">
+            <button aria-pressed="true" data-value="a">Ex. 5.10</button>
+            <button aria-pressed="false" data-value="b">E 5.10</button>
+            <button aria-pressed="false" data-value="c">E 5.9</button>
+            <button aria-pressed="false" data-value="d">Growing</button>
+          </div>
+          <div id="ivtTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>\(sF(s)\), \(s \to \infty\)</span><b id="ivtInf">—</b></div>
+          <div class="ro"><span>\(f(0^+)\)</span><b id="ivtF0">—</b></div>
+          <div class="ro"><span>\(sF(s)\), \(s \to 0\)</span><b id="ivtZero">—</b></div>
+          <div class="ro"><span>\(f(t)\) as \(t \to \infty\)</span><b id="ivtFinf">—</b></div>
+        </div>
+        <div class="verdict" id="ivtVerdict"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.10</span><span class="worked-title">Both theorems, then a check</span></div>
+    <div class="problem"><p>For \(F(s) = \dfrac{2s + 3}{s(s+1)(s+3)}\), find \(f(0^+)\) and \(\lim_{t\to\infty}f(t)\) without inverting, then verify.</p></div>
+    <ol class="steps">
+      <li><p>\(sF(s) = \dfrac{2s+3}{(s+1)(s+3)}\). As \(s \to \infty\) this tends to \(0\), so \(f(0^+) = 0\).</p></li>
+      <li><p>Poles of \(sF\): \(-1, -3\), both in the left half-plane, so the final value theorem applies: \(sF(0) = 3/3 = 1\).</p></li>
+      <li class="answer"><p>Check: partial fractions give \(f = 1 - \tfrac12e^{-t} - \tfrac12e^{-3t}\), so \(f(0) = 0\) and \(f(\infty) = 1\). ✓</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.11</span><span class="worked-title">When the final value theorem fails</span></div>
+    <div class="problem"><p>For \(F(s) = \dfrac{1}{s^2+4}\), what does \(\lim_{s\to0}sF(s)\) give, and is it \(\lim_{t\to\infty}f(t)\)?</p></div>
+    <ol class="steps">
+      <li><p>\(sF(s) \to 0\) as \(s \to 0\).</p></li>
+      <li class="answer"><p>But \(f = \tfrac12\sin 2t\) oscillates forever and has no limit. The poles \(\pm 2i\) lie on the imaginary axis, so the theorem's condition fails and the "0" means nothing.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.9</span></div>
+    <div class="problem"><p>For \(F(s) = \dfrac{3s^2 + 2}{s(s^2+1)}\), find \(f(0^+)\). Does the final value theorem apply?</p></div>
+    <ol class="steps">
+      <li><p>\(sF = \dfrac{3s^2+2}{s^2+1} \to 3\) as \(s \to \infty\): \(f(0^+) = 3\).</p></li>
+      <li class="answer"><p>No: \(sF\) has poles at \(\pm i\). Indeed \(f = 2 + \cos t\) oscillates.</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.10</span></div>
+    <div class="problem"><p>Find the final value of \(f\) if \(F(s) = \dfrac{10}{s(s^2 + 3s + 2)}\).</p></div>
+    <ol class="steps"><li class="answer"><p>Poles of \(sF\): \(-1, -2\), so the theorem applies: \(\lim_{s\to0}sF = 10/2 = 5\).</p></li></ol>
+  </div>
+</section>
+
+<!-- 5.6 -->
+<section class="lesson" id="s6" data-toc="Solving differential equations" data-num="5.6">
+  <div class="lesson-head"><span class="lesson-num">5.6</span><h2>Solution of differential equations</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2 Transforms of Derivatives and Integrals. ODEs</span></div>
+  <div class="prose">
+    <p>Transform the whole initial value problem. The derivative rule turns \(y''\) and \(y'\) into polynomials in \(s\) times \(Y\), with the initial values already included:</p>
+    \[ \mathcal{L}\{y'\} = sY - y(0), \qquad \mathcal{L}\{y''\} = s^2Y - sy(0) - y'(0). \]
+  </div>
+
+  <h3><span class="kind">Method</span> Laplace transform method</h3>
+  <ol class="method">
+    <li><div><strong>Transform</strong> the ODE, inserting the initial values.</div></li>
+    <li><div><strong>Solve</strong> the resulting algebraic equation for \(Y(s)\).</div></li>
+    <li><div><strong>Invert</strong>: partial fractions and the table give \(y(t)\). No separate \(y_h\), \(y_p\) or constant-fitting is needed.</div></li>
+  </ol>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.12</span><span class="worked-title">A second-order IVP</span></div>
+    <div class="problem"><p>Solve \(y'' + 4y' + 3y = e^{-2t},\ y(0) = 1,\ y'(0) = 0\).</p></div>
+    <ol class="steps">
+      <li><p>\((s^2Y - s) + 4(sY - 1) + 3Y = \dfrac{1}{s+2}\), so \((s+1)(s+3)\,Y = s + 4 + \dfrac{1}{s+2}\).</p></li>
+      <li><p>\(Y = \dfrac{s+4}{(s+1)(s+3)} + \dfrac{1}{(s+1)(s+2)(s+3)} = \Big(\dfrac{3/2}{s+1} - \dfrac{1/2}{s+3}\Big) + \Big(\dfrac{1/2}{s+1} - \dfrac{1}{s+2} + \dfrac{1/2}{s+3}\Big)\).</p></li>
+      <li><p>Collect: \(Y = \dfrac{2}{s+1} - \dfrac{1}{s+2}\). (The \(s + 3\) terms cancel.)</p></li>
+      <li class="answer"><p>\(y = 2e^{-t} - e^{-2t}\). Check: \(y(0) = 1\), \(y'(0) = -2 + 2 = 0\). ✓</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.13</span><span class="worked-title">Switching on a circuit</span></div>
+    <div class="problem"><p>An RL circuit with \(L = 2\) H and \(R = 10\ \Omega\) is switched onto a constant \(E_0 = 20\) V at \(t = 0\), with \(i(0) = 0\). Find \(i(t)\).</p></div>
+    <ol class="steps">
+      <li><p>\(2i' + 10i = 20\) transforms to \(2sI + 10I = \dfrac{20}{s}\), so \(I = \dfrac{10}{s(s+5)} = \dfrac{2}{s} - \dfrac{2}{s+5}\).</p></li>
+      <li class="answer"><p>\(i(t) = 2\big(1 - e^{-5t}\big)\) A: the current rises to \(E_0/R = 2\) A with time constant \(L/R = 0.2\) s.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.11</span></div>
+    <div class="problem"><p>Solve \(y' + 3y = 6,\ y(0) = 1\) by Laplace transform.</p></div>
+    <ol class="steps">
+      <li><p>\((s + 3)Y - 1 = \dfrac6s\), so \(Y = \dfrac{1}{s+3} + \dfrac{6}{s(s+3)} = \dfrac2s - \dfrac{1}{s+3}\).</p></li>
+      <li class="answer"><p>\(y = 2 - e^{-3t}\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.12</span></div>
+    <div class="problem"><p>Solve \(y'' + 9y = 0,\ y(0) = 2,\ y'(0) = 3\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(Y = \dfrac{2s + 3}{s^2 + 9}\), so \(y = 2\cos 3t + \sin 3t\).</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.2</b><span>Probs. 1–11</span><em>initial value problems</em></li>
+    <li><b>Kreyszig §6.2</b><span>Probs. 12–15</span><em>shifted data problems</em></li>
+    <li><b>Kreyszig §6.3</b><span>Probs. 28–40</span><em>models of electric circuits</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.7 -->
+<section class="lesson" id="s7" data-toc="Transfer functions" data-num="5.7">
+  <div class="lesson-head"><span class="lesson-num">5.7</span><h2>The transfer function</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2 (transfer function)</span><span class="ref"><b>Kreyszig</b> §6.5 (response as a convolution)</span></div>
+  <div class="prose">
+    <p>For a system \(y'' + ay' + by = r(t)\) starting from rest (\(y(0) = y'(0) = 0\)), transforming gives \((s^2 + as + b)Y = R\). So</p>
+    <div class="box"><span class="box-label">Transfer function</span>
+      \[ G(s) = \frac{Y(s)}{R(s)} = \frac{1}{s^2 + as + b}, \qquad Y(s) = G(s)\,R(s), \qquad y = g * r . \]
+      <p>\(g(t) = \mathcal{L}^{-1}\{G\}\) is the <strong>impulse response</strong>. The system is stable when all poles of \(G\) lie in the left half-plane. The step response settles at \(G(0)\) (final value theorem).</p>
+    </div>
+    <p>One function \(G(s)\) describes the system for <em>every</em> input. Systems in series multiply: \(G_{\text{total}} = G_1G_2\). This is the language of control engineering.</p>
+  </div>
+
+  <div class="widget" id="w-tf">
+    <div class="widget-head">
+      <span class="widget-title">Poles of G(s) and the response</span>
+      <span class="widget-hint">Change damping ratio ζ and natural frequency ω</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="tfPlane" aria-label="Poles of the transfer function"></canvas></div>
+        <div><canvas id="tfTime" aria-label="Response of the system"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="tfInput">
+            <button aria-pressed="true" data-value="step">Step</button>
+            <button aria-pressed="false" data-value="impulse">Impulse</button>
+            <button aria-pressed="false" data-value="sine">sin t</button>
+          </div>
+          <div id="tfTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <div>
+          <label class="slider"><span>damping ratio \(\zeta\) <b id="tfZOut">0.3</b></span><input type="range" id="tfZ" min="0" max="2" step="0.01" value="0.3"></label>
+          <label class="slider" style="margin-top:12px"><span>natural frequency \(\omega\) <b id="tfWOut">2</b></span><input type="range" id="tfW" min="0.5" max="4" step="0.05" value="2"></label>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>poles</span><b id="tfPoles">—</b></div>
+          <div class="ro hl"><span>step overshoot</span><b id="tfOver">—</b></div>
+          <div class="ro"><span>type</span><b id="tfKind" style="font-size:12px">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.14</span><span class="worked-title">Transfer function, impulse and step response</span></div>
+    <div class="problem"><p>For \(y'' + 5y' + 4y = r(t)\), find \(G(s)\), the impulse response and the response to a unit step.</p></div>
+    <ol class="steps">
+      <li><p>\(G(s) = \dfrac{1}{s^2 + 5s + 4} = \dfrac{1}{(s+1)(s+4)} = \tfrac13\Big(\dfrac{1}{s+1} - \dfrac{1}{s+4}\Big)\): \(g(t) = \tfrac13\big(e^{-t} - e^{-4t}\big)\).</p></li>
+      <li><p>Step: \(Y = \dfrac{G(s)}{s} = \dfrac{1/4}{s} - \dfrac{1/3}{s+1} + \dfrac{1/12}{s+4}\).</p></li>
+      <li class="answer"><p>\(y = \tfrac14 - \tfrac13e^{-t} + \tfrac1{12}e^{-4t}\). It settles at \(\tfrac14 = G(0)\), as the final value theorem predicts.</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Why control engineers think in G(s)</span>
+    <p>A car's cruise control, a quadcopter's altitude hold and a thermostat are all designed with transfer functions. The engineer places the closed-loop poles: farther left means faster settling, and closer to the real axis means less overshoot. In the graph, \(\zeta \approx 0.7\) gives a quick rise with only about 5% overshoot, which is a common design target.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.13</span></div>
+    <div class="problem"><p>Find the transfer function and impulse response of \(y'' + 2y' + 5y = r(t)\). Is the system stable?</p></div>
+    <ol class="steps"><li class="answer"><p>\(G = \dfrac{1}{(s+1)^2 + 4}\), \(g = \tfrac12e^{-t}\sin 2t\). The poles \(-1 \pm 2i\) are in the left half-plane, so it is stable.</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.14</span></div>
+    <div class="problem"><p>To what value does the unit-step response of \(G(s) = \dfrac{6}{s^2 + 5s + 6}\) settle?</p></div>
+    <ol class="steps"><li class="answer"><p>Poles \(-2, -3\) (stable), so it settles at \(G(0) = 1\).</p></li></ol>
+  </div>
+</section>
+
+<!-- Lab -->
+<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
+  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
+  <div class="prose"><p>Lab 10 accompanies this module: solving linear ODEs with the Laplace transform.</p></div>
+  <h3><span class="kind">Lab 10</span> Solving linear ODEs using the Laplace transform</h3>
+<pre class="code"><code>syms t s Y
+laplace(3*t^2 - 2*exp(-4*t) + 5*sin(3*t))     % Example 5.2
+ilaplace((5*s + 7)/(s^2 + 2*s - 3))           % Example 5.5: 3*exp(t) + 2*exp(-3*t)
+partfrac(1/(s^2*(s + 1)), s)                  % Example 5.7
+
+% Example 5.12: transform, solve for Y, invert
+eqn = (s^2*Y - s) + 4*(s*Y - 1) + 3*Y == 1/(s + 2);
+Ysol = solve(eqn, Y);
+ilaplace(Ysol)                                % 2*exp(-t) - exp(-2*t)
+
+% Example 5.14: transfer function (Control System Toolbox)
+G = tf(1, [1 5 4]);
+step(G), hold on, impulse(G)                  % settles at G(0) = 1/4</code></pre>
+</section>
+
+<!-- Assignment -->
+<section class="lesson" id="assignment" data-toc="Assignment 5" data-num="A5">
+  <div class="lesson-head"><span class="lesson-num">A5</span><h2>Assignment 5</h2></div>
+  <div class="assignment">
+    <p class="prose" style="margin:0">Answer all questions. Show the transforms you use and every partial-fraction step. Write your solutions by hand and submit them in class.</p>
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: to be announced</span>
+      <span class="chip">30 marks</span>
+      <span class="chip">Counts toward Assignments / Quizzes (30%)</span>
+    </div>
+    <ol class="assign-list">
+      <li><div>Find \(\mathcal{L}\{t\,e^{-2t}\sin 3t\}\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find \(\mathcal{L}^{-1}\Big\{\dfrac{s^2 + 2s + 3}{(s^2 + 2s + 2)(s^2 + 2s + 5)}\Big\}\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using the convolution theorem, find \(\mathcal{L}^{-1}\Big\{\dfrac{s}{(s^2 + 1)(s^2 + 4)}\Big\}\).</div><span class="marks">5 marks</span></li>
+      <li><div>Verify the initial and final value theorems for \(f(t) = 1 + e^{-t}(\sin t + \cos t)\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using the Laplace transform, solve \(y'' + 2y' + 5y = e^{-t}\sin t\), \(y(0) = 0\), \(y'(0) = 1\).</div><span class="marks">5 marks</span></li>
+      <li><div>For \(y'' + 5y' + 6y = r(t)\), find the transfer function, the impulse response and the unit-step response, and state the final value.</div><span class="marks">5 marks</span></li>
+    </ol>
+    <div class="locked">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      <span>Solutions will be released here after the submission deadline.</span>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-4/"><small>← Previous</small>Module 4 · Second-Order ODEs</a>
+    <a class="next" href="../module-6/"><small>Next →</small>Module 6 · Fourier Series</a>
+  </nav>
+</section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1023 · Module 5 · Laplace Transforms</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

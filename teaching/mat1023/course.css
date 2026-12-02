@@ -932,3 +932,8 @@ table.guide tbody th { font-weight: 400; color: var(--cream); }
 table.guide tbody th .mono { color: var(--gold); font-size: 12px; margin-right: 6px; }
 table.guide td { font-family: var(--font-mono); font-size: 13px; color: var(--text); }
 table.guide .muted { color: var(--faint); }
+
+/* Let the hours-budget bar shrink on narrow screens (grid/flex min-content) */
+.budget-row { grid-template-columns: 120px minmax(0, 1fr); }
+.budget-bar { min-width: 0; }
+@media (max-width: 640px) { .budget-row { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 6 · Fourier Series · MAT1023</title>
+  <meta name="description" content="Interactive lesson: periodic functions, Fourier series and Euler formulas, even and odd functions, functions of any period, half-range series, and Parseval's identity for the energy of a signal, with live graphs, worked examples and exercises.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1023/module-6/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%BF%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1023</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 6</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">06</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Introduction to <em>Fourier</em> Series</h1>
+        <p class="lesson-sub">
+          Any reasonable periodic signal, even one with corners and jumps, is a sum of sines and
+          cosines. We find the recipe (the Euler formulas), take shortcuts using symmetry, handle
+          signals defined on half an interval, and measure how the energy of a signal is shared among its harmonics.
+        </p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">5 lecture hours</span>
+          <span class="chip">Outcome CO6</span>
+          <span class="chip">4 live graphs</span>
+        </div>
+        <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §11.1, §11.2 and §11.4. We use Kreyszig's form \(f = a_0 + \sum(a_n\cos nx + b_n\sin nx)\) with \(a_0\) the mean value; Grewal writes \(\tfrac{a_0}{2}\) instead, so his \(a_0\) is twice ours. Section numbers refer to Kreyszig's 10th edition. Topics appear in syllabus order.</p>
+        <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- 6.1 -->
+<section class="lesson" id="s1" data-toc="Fourier series and Euler formulas" data-num="6.1">
+  <div class="lesson-head"><span class="lesson-num">6.1</span><h2>Periodic functions, Fourier series and Euler's formulas</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.1 Fourier Series</span></div>
+  <div class="prose">
+    <p>A function is <strong>periodic</strong> with period \(p\) if \(f(x + p) = f(x)\) for all \(x\). The building blocks \(1, \cos nx, \sin nx\) all have period \(2\pi\), and they are <strong>orthogonal</strong> on \((-\pi, \pi)\): the integral of the product of any two different ones is zero. That is what lets us pick out each coefficient separately.</p>
+    <div class="box"><span class="box-label">Fourier series and Euler's formulas (period \(2\pi\))</span>
+      \[ f(x) = a_0 + \sum_{n=1}^{\infty}\big(a_n\cos nx + b_n\sin nx\big), \]
+      \[ a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f\,dx, \qquad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f\cos nx\,dx, \qquad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f\sin nx\,dx . \]
+    </div>
+    <div class="box box--note"><span class="box-label">Convergence (Dirichlet conditions)</span>
+      <p>If \(f\) is piecewise continuous with one-sided derivatives, the series converges to \(f(x)\) where \(f\) is continuous, and to the <strong>average</strong> \(\tfrac12\big(f(x^-) + f(x^+)\big)\) at a jump. Near a jump the partial sums overshoot by about 9%, however many terms you take: the <strong>Gibbs phenomenon</strong>.</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Computing a Fourier series</h3>
+  <ol class="method">
+    <li><div>Write \(f\) on one period \((-\pi, \pi)\), splitting the integrals where \(f\) changes formula.</div></li>
+    <li><div>Check symmetry first (§6.2): it can save half the work.</div></li>
+    <li><div>Compute \(a_0, a_n, b_n\), integrating by parts; simplify using \(\cos n\pi = (-1)^n\) and \(\sin n\pi = 0\).</div></li>
+    <li><div>Write the series, and use the convergence theorem at a convenient point to obtain number series.</div></li>
+  </ol>
+
+  <div class="widget" id="w-fs">
+    <div class="widget-head">
+      <span class="widget-title">Building a Fourier series term by term</span>
+      <span class="widget-hint">Choose a signal · add harmonics</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="fsPlot" aria-label="Function and Fourier partial sum"></canvas></div>
+        <div><canvas id="fsBars" aria-label="Fourier coefficients as bars"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="fsPreset">
+            <button aria-pressed="true" data-value="halfsaw">Ex. 6.1</button>
+            <button aria-pressed="false" data-value="cosh">Ex. 6.2</button>
+            <button aria-pressed="false" data-value="cube">E 6.1</button>
+            <button aria-pressed="false" data-value="square">Square</button>
+            <button aria-pressed="false" data-value="saw">Sawtooth</button>
+          </div>
+          <div id="fsTex" class="no-math" style="margin-top:12px;overflow-x:auto;font-size:14px"></div>
+          <label class="slider" style="margin-top:12px"><span>harmonics \(N\) <b id="fsNOut">5</b></span><input type="range" id="fsN" min="0" max="60" value="5"></label>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>\(a_0\)</span><b id="fsA0">—</b></div>
+          <div class="ro"><span>\(a_1\)</span><b id="fsA1">—</b></div>
+          <div class="ro"><span>\(b_1\)</span><b id="fsB1">—</b></div>
+          <div class="ro"><span>\(a_2\)</span><b id="fsA2">—</b></div>
+          <div class="ro"><span>\(b_2\)</span><b id="fsB2">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.1</span><span class="worked-title">A half sawtooth, and a famous sum</span></div>
+    <div class="problem"><p>Find the Fourier series of \(f(x) = 0\) for \(-\pi &lt; x &lt; 0\), \(f(x) = x\) for \(0 &lt; x &lt; \pi\), period \(2\pi\). Deduce \(\displaystyle\sum_{n\ \text{odd}}\frac{1}{n^2} = \frac{\pi^2}{8}\).</p></div>
+    <ol class="steps">
+      <li><p>\(a_0 = \dfrac{1}{2\pi}\displaystyle\int_0^\pi x\,dx = \dfrac{\pi}{4}\).</p></li>
+      <li><p>\(a_n = \dfrac1\pi\displaystyle\int_0^\pi x\cos nx\,dx = \dfrac1\pi\Big[\frac{x\sin nx}{n} + \frac{\cos nx}{n^2}\Big]_0^\pi = \dfrac{(-1)^n - 1}{\pi n^2}\), i.e. \(-\dfrac{2}{\pi n^2}\) for odd \(n\) and \(0\) for even \(n\).</p></li>
+      <li><p>\(b_n = \dfrac1\pi\displaystyle\int_0^\pi x\sin nx\,dx = \dfrac1\pi\Big[-\frac{x\cos nx}{n} + \frac{\sin nx}{n^2}\Big]_0^\pi = \dfrac{(-1)^{n+1}}{n}\).</p></li>
+      <li><p>\(f(x) = \dfrac\pi4 - \dfrac2\pi\Big(\cos x + \dfrac{\cos 3x}{9} + \dots\Big) + \Big(\sin x - \dfrac{\sin 2x}{2} + \dots\Big)\).</p></li>
+      <li class="answer"><p>At \(x = 0\), \(f\) is continuous with \(f(0) = 0\): \(0 = \dfrac\pi4 - \dfrac2\pi\sum_{\text{odd}}\dfrac1{n^2}\), so \(\sum_{\text{odd}}\dfrac{1}{n^2} = \dfrac{\pi^2}{8}\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.1</span></div>
+    <div class="problem"><p>Find the Fourier series of \(f(x) = x^3\) on \((-\pi, \pi)\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>\(x^3\) is odd, so only \(b_n\) survive. Integrate \(x^3\sin nx\) by parts three times.</div></details>
+    <ol class="steps">
+      <li><p>\(a_0 = a_n = 0\) (odd function). \(\displaystyle\int_0^\pi x^3\sin nx\,dx = (-1)^{n+1}\Big(\frac{\pi^3}{n} - \frac{6\pi}{n^3}\Big)\).</p></li>
+      <li class="answer"><p>\(b_n = \dfrac2\pi\displaystyle\int_0^\pi x^3\sin nx\,dx = 2(-1)^{n+1}\Big(\dfrac{\pi^2}{n} - \dfrac{6}{n^3}\Big)\), so \(x^3 = \sum b_n\sin nx\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.2</span></div>
+    <div class="problem"><p>To what value does the series of Example 6.1 converge at \(x = \pi\)?</p></div>
+    <ol class="steps"><li class="answer"><p>At \(x = \pi\), \(f\) jumps from \(\pi\) (left) to \(0\) (right, by periodicity), so the series converges to the average \(\pi/2\).</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §11.1</b><span>Probs. 1–5</span><em>period, fundamental period</em></li>
+    <li><b>Kreyszig §11.1</b><span>Probs. 6–10</span><em>graphs of 2π-periodic functions</em></li>
+    <li><b>Kreyszig §11.1</b><span>Probs. 12–21</span><em>Fourier series</em></li>
+  </ul></div>
+</section>
+
+<!-- 6.2 -->
+<section class="lesson" id="s2" data-toc="Even and odd functions" data-num="6.2">
+  <div class="lesson-head"><span class="lesson-num">6.2</span><h2>Fourier series of even and odd functions</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.2 Arbitrary Period. Even and Odd Functions</span></div>
+  <div class="prose">
+    <p>\(f\) is <strong>even</strong> if \(f(-x) = f(x)\) (mirror-symmetric, like \(\cos\)), and <strong>odd</strong> if \(f(-x) = -f(x)\) (point-symmetric, like \(\sin\)). On a symmetric interval an odd integrand integrates to zero, which removes half the coefficients:</p>
+    <div class="box"><span class="box-label">Cosine and sine series</span>
+      <ul>
+        <li><strong>Even \(f\):</strong> \(b_n = 0\); \(\ a_0 = \dfrac1\pi\displaystyle\int_0^\pi f\,dx\), \(\ a_n = \dfrac2\pi\displaystyle\int_0^\pi f\cos nx\,dx\). This is a <strong>Fourier cosine series</strong>.</li>
+        <li><strong>Odd \(f\):</strong> \(a_0 = a_n = 0\); \(\ b_n = \dfrac2\pi\displaystyle\int_0^\pi f\sin nx\,dx\). This is a <strong>Fourier sine series</strong>.</li>
+      </ul>
+    </div>
+    <p>Every function splits as \(f = f_e + f_o\) with \(f_e(x) = \tfrac12\big(f(x) + f(-x)\big)\) and \(f_o(x) = \tfrac12\big(f(x) - f(-x)\big)\). The cosine terms of \(f\) come from \(f_e\), the sine terms from \(f_o\).</p>
+  </div>
+
+  <div class="widget" id="w-evenodd">
+    <div class="widget-head">
+      <span class="widget-title">Every function = even part + odd part</span>
+      <span class="widget-hint">Choose a function</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="eoPlot" aria-label="A function with its even and odd parts"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="eoPreset">
+          <button aria-pressed="true" data-value="exp">e^(x/2)</button>
+          <button aria-pressed="false" data-value="poly">(x+1)²/3</button>
+          <button aria-pressed="false" data-value="mix">x³/10 + cos x</button>
+        </div>
+        <div class="readouts">
+          <div id="eoF" class="no-math" style="overflow-x:auto"></div>
+          <div id="eoE" class="no-math texbox is-on" style="overflow-x:auto"></div>
+          <div id="eoO" class="no-math texbox" style="overflow-x:auto"></div>
+        </div>
+        <p class="side-note">The even part is mirror-symmetric about the vertical axis; the odd part is symmetric through the origin. Their sum (white) is the original function.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.2</span><span class="worked-title">An even function: a cosine series</span></div>
+    <div class="problem"><p>Find the Fourier series of \(f(x) = \cos\dfrac x2\) on \((-\pi, \pi)\), period \(2\pi\).</p></div>
+    <ol class="steps">
+      <li><p>\(f\) is even, so \(b_n = 0\). \(a_0 = \dfrac1\pi\displaystyle\int_0^\pi\cos\frac x2\,dx = \dfrac1\pi\Big[2\sin\frac x2\Big]_0^\pi = \dfrac2\pi\).</p></li>
+      <li><p>\(a_n = \dfrac2\pi\displaystyle\int_0^\pi\cos\frac x2\cos nx\,dx = \dfrac1\pi\int_0^\pi\Big[\cos\big(n + \tfrac12\big)x + \cos\big(n - \tfrac12\big)x\Big]dx\).</p></li>
+      <li><p>\(= \dfrac1\pi\Big[\dfrac{\sin(n+\frac12)\pi}{n + \frac12} + \dfrac{\sin(n-\frac12)\pi}{n - \frac12}\Big] = \dfrac{(-1)^n}{\pi}\Big[\dfrac{1}{n+\frac12} - \dfrac{1}{n-\frac12}\Big] = \dfrac{4(-1)^{n+1}}{\pi(4n^2 - 1)}\).</p></li>
+      <li class="answer"><p>\(\cos\dfrac x2 = \dfrac2\pi + \dfrac4\pi\Big(\dfrac{\cos x}{3} - \dfrac{\cos 2x}{15} + \dfrac{\cos 3x}{35} - \cdots\Big)\). It converges everywhere, with no jumps (the periodic extension is continuous).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.3</span></div>
+    <div class="problem"><p>Classify as even, odd or neither: \(x\sin x\), \(\ x^2 + \sin x\), \(\ \dfrac{x}{1 + x^2}\), \(\ e^{-x^2}\cos 3x\).</p></div>
+    <ol class="steps"><li class="answer"><p>Even; neither; odd; even. (A product of two odd functions is even.)</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.4</span></div>
+    <div class="problem"><p>Split \(f(x) = e^{x/2}\) into even and odd parts. Which part produces the \(a_n\), and which the \(b_n\)?</p></div>
+    <ol class="steps"><li class="answer"><p>\(f_e = \cosh\tfrac x2\) gives the \(a_n\) (cosine terms); \(f_o = \sinh\tfrac x2\) gives the \(b_n\) (sine terms). Compare the first preset in the graph.</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §11.2</b><span>Probs. 1–7</span><em>even and odd functions</em></li>
+  </ul></div>
+</section>
+
+<!-- 6.3 -->
+<section class="lesson" id="s3" data-toc="Functions of any period 2L" data-num="6.3">
+  <div class="lesson-head"><span class="lesson-num">6.3</span><h2>Fourier series of any period \(p = 2L\)</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.2 Arbitrary Period</span></div>
+  <div class="prose">
+    <p>Real signals rarely have period \(2\pi\). Rescaling \(x\) gives the general form for period \(2L\):</p>
+    <div class="box"><span class="box-label">Period \(2L\)</span>
+      \[ f(x) = a_0 + \sum_{n=1}^{\infty}\Big(a_n\cos\frac{n\pi x}{L} + b_n\sin\frac{n\pi x}{L}\Big), \]
+      \[ a_0 = \frac{1}{2L}\int_{-L}^{L} f\,dx, \qquad a_n = \frac1L\int_{-L}^{L} f\cos\frac{n\pi x}{L}\,dx, \qquad b_n = \frac1L\int_{-L}^{L} f\sin\frac{n\pi x}{L}\,dx . \]
+    </div>
+    <p>Any interval of length \(2L\) can be used for the integrals, for example \((0, 2L)\).</p>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.3</span><span class="worked-title">A triangular wave of period 2</span></div>
+    <div class="problem"><p>Find the Fourier series of \(f(x) = 1 - |x|\) on \((-1, 1)\), period \(2\) (\(L = 1\)).</p></div>
+    <ol class="steps">
+      <li><p>Even, so \(b_n = 0\). \(a_0 = \displaystyle\int_0^1(1 - x)\,dx = \dfrac12\).</p></li>
+      <li><p>\(a_n = 2\displaystyle\int_0^1(1 - x)\cos n\pi x\,dx = 2\Big[\frac{(1 - x)\sin n\pi x}{n\pi} - \frac{\cos n\pi x}{n^2\pi^2}\Big]_0^1 = \dfrac{2\big(1 - (-1)^n\big)}{n^2\pi^2}\).</p></li>
+      <li class="answer"><p>\(1 - |x| = \dfrac12 + \dfrac{4}{\pi^2}\Big(\cos\pi x + \dfrac{\cos 3\pi x}{9} + \dfrac{\cos 5\pi x}{25} + \cdots\Big)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · What a half-wave rectifier delivers</span>
+    <p>A half-wave rectifier passes the positive half of \(\sin t\) and blocks the rest: \(f(t) = \sin t\) on \((0, \pi)\) and \(0\) on \((\pi, 2\pi)\). Its Fourier series is</p>
+    \[ f(t) = \frac1\pi + \frac12\sin t - \frac2\pi\Big(\frac{\cos 2t}{1\cdot3} + \frac{\cos 4t}{3\cdot5} + \frac{\cos 6t}{5\cdot7} + \cdots\Big). \]
+    <p>The constant \(1/\pi \approx 0.32\) is the DC output, the term a power supply keeps. The remaining harmonics are the "ripple" that a filter capacitor must smooth out; the largest is at twice the mains frequency.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.5</span></div>
+    <div class="problem"><p>Find the Fourier series of \(f(x) = x\) on \((-1, 1)\), period \(2\).</p></div>
+    <ol class="steps"><li class="answer"><p>Odd: \(b_n = 2\displaystyle\int_0^1x\sin n\pi x\,dx = \dfrac{2(-1)^{n+1}}{n\pi}\), so \(x = \dfrac2\pi\Big(\sin\pi x - \dfrac{\sin 2\pi x}{2} + \cdots\Big)\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.6</span></div>
+    <div class="problem"><p>Find the Fourier series of the sawtooth \(f(t) = t\) on \((0, 2)\), extended with period \(2\).</p></div>
+    <details class="hint"><summary>Hint</summary><div>Use the interval \((0, 2)\) directly with \(L = 1\).</div></details>
+    <ol class="steps">
+      <li><p>\(a_0 = \tfrac12\displaystyle\int_0^2t\,dt = 1\); \(a_n = \displaystyle\int_0^2t\cos n\pi t\,dt = 0\); \(b_n = \displaystyle\int_0^2t\sin n\pi t\,dt = -\dfrac{2}{n\pi}\).</p></li>
+      <li class="answer"><p>\(f(t) = 1 - \dfrac2\pi\displaystyle\sum_{n=1}^\infty\frac{\sin n\pi t}{n}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §11.2</b><span>Probs. 8–17</span><em>Fourier series for period p = 2L</em></li>
+  </ul></div>
+</section>
+
+<!-- 6.4 -->
+<section class="lesson" id="s4" data-toc="Half-range series" data-num="6.4">
+  <div class="lesson-head"><span class="lesson-num">6.4</span><h2>Half-range Fourier series</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.2 Half-Range Expansions</span></div>
+  <div class="prose">
+    <p>Often \(f\) is given only on \((0, L)\): the shape of a plucked string, or the temperature along a rod. We may <em>choose</em> how to extend it to \((-L, 0)\):</p>
+    <div class="box"><span class="box-label">Two half-range expansions</span>
+      <ul>
+        <li><strong>Even extension → half-range cosine series:</strong> \(a_0 = \dfrac1L\displaystyle\int_0^Lf\,dx\), \(\ a_n = \dfrac2L\displaystyle\int_0^Lf\cos\frac{n\pi x}{L}\,dx\).</li>
+        <li><strong>Odd extension → half-range sine series:</strong> \(b_n = \dfrac2L\displaystyle\int_0^Lf\sin\frac{n\pi x}{L}\,dx\).</li>
+      </ul>
+      <p>Both represent \(f\) on \((0, L)\); they differ outside it. The sine series is natural when \(f(0) = f(L) = 0\) (a string fixed at both ends, as in the wave equation).</p>
+    </div>
+  </div>
+
+  <div class="widget" id="w-half">
+    <div class="widget-head">
+      <span class="widget-title">One function, two extensions</span>
+      <span class="widget-hint">Switch extension · add terms</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="hrPlot" aria-label="A function on 0 to pi, its extension and the half-range series"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="hrPreset">
+          <button aria-pressed="true" data-value="para">x(π − x)</button>
+          <button aria-pressed="false" data-value="ramp">x</button>
+          <button aria-pressed="false" data-value="one">1</button>
+        </div>
+        <div class="seg" id="hrExt">
+          <button aria-pressed="false" data-value="even">Even → cosine</button>
+          <button aria-pressed="true" data-value="odd">Odd → sine</button>
+        </div>
+        <div id="hrTex" class="no-math"></div>
+        <label class="slider"><span>terms \(N\) <b id="hrNOut">3</b></span><input type="range" id="hrN" min="0" max="40" value="3"></label>
+        <div class="ro" style="display:block"><span style="font-size:12px;color:var(--faint)">first coefficients</span><div id="hrCoefs" class="mono" style="font-size:13px;color:var(--cream);margin-top:6px"></div></div>
+        <p class="side-note">For \(x(\pi - x)\) the sine series converges extremely fast (\(b_n \sim 1/n^3\)), because the odd extension is smooth. A jump in the extension (try \(f = 1\) with the odd extension) slows convergence and brings back the Gibbs overshoot.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.4</span><span class="worked-title">Half-range sine series of a parabola</span></div>
+    <div class="problem"><p>Find the half-range sine series of \(f(x) = x(\pi - x)\) on \((0, \pi)\).</p></div>
+    <ol class="steps">
+      <li><p>\(b_n = \dfrac2\pi\displaystyle\int_0^\pi x(\pi - x)\sin nx\,dx\). Integrating by parts twice, \(\displaystyle\int_0^\pi x(\pi - x)\sin nx\,dx = \frac{2\big(1 - (-1)^n\big)}{n^3}\).</p></li>
+      <li><p>So \(b_n = \dfrac{8}{\pi n^3}\) for odd \(n\), and \(0\) for even \(n\).</p></li>
+      <li class="answer"><p>\(x(\pi - x) = \dfrac8\pi\Big(\sin x + \dfrac{\sin 3x}{27} + \dfrac{\sin 5x}{125} + \cdots\Big)\), \(0 \le x \le \pi\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.5</span><span class="worked-title">The same function as a cosine series</span></div>
+    <div class="problem"><p>Find the half-range cosine series of \(f(x) = x(\pi - x)\) on \((0, \pi)\).</p></div>
+    <ol class="steps">
+      <li><p>\(a_0 = \dfrac1\pi\displaystyle\int_0^\pi(\pi x - x^2)\,dx = \dfrac1\pi\Big(\frac{\pi^3}{2} - \frac{\pi^3}{3}\Big) = \dfrac{\pi^2}{6}\).</p></li>
+      <li><p>\(\displaystyle\int_0^\pi x(\pi - x)\cos nx\,dx = -\frac{\pi\big(1 + (-1)^n\big)}{n^2}\), so \(a_n = -\dfrac{2\big(1 + (-1)^n\big)}{n^2}\): \(-\dfrac{4}{n^2}\) for even \(n\), \(0\) for odd \(n\).</p></li>
+      <li class="answer"><p>\(x(\pi - x) = \dfrac{\pi^2}{6} - \Big(\cos 2x + \dfrac{\cos 4x}{4} + \dfrac{\cos 6x}{9} + \cdots\Big)\). (With \(\cos 2kx\) terms, \(a_{2k} = -4/(2k)^2 = -1/k^2\).)</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.7</span></div>
+    <div class="problem"><p>Find the half-range sine series of \(f(x) = 1\) on \((0, \pi)\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(b_n = \dfrac2\pi\displaystyle\int_0^\pi\sin nx\,dx = \dfrac{2\big(1 - (-1)^n\big)}{n\pi}\): \(\ 1 = \dfrac4\pi\Big(\sin x + \dfrac{\sin 3x}{3} + \cdots\Big)\) on \((0, \pi)\).</p></li></ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.8</span></div>
+    <div class="problem"><p>Find the half-range cosine series of \(f(x) = x\) on \((0, 2)\).</p></div>
+    <ol class="steps">
+      <li><p>\(L = 2\): \(a_0 = \tfrac12\displaystyle\int_0^2x\,dx = 1\); \(a_n = \displaystyle\int_0^2x\cos\frac{n\pi x}{2}\,dx = \frac{4\big((-1)^n - 1\big)}{n^2\pi^2}\).</p></li>
+      <li class="answer"><p>\(x = 1 - \dfrac{8}{\pi^2}\Big(\cos\dfrac{\pi x}{2} + \dfrac{1}{9}\cos\dfrac{3\pi x}{2} + \cdots\Big)\), \(0 \le x \le 2\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §11.2</b><span>Probs. 23–29</span><em>half-range expansions</em></li>
+  </ul></div>
+</section>
+
+<!-- 6.5 -->
+<section class="lesson" id="s5" data-toc="Parseval's identity, energy" data-num="6.5">
+  <div class="lesson-head"><span class="lesson-num">6.5</span><h2>Parseval's identity and the energy of a signal</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.4 Approximation by Trigonometric Polynomials</span></div>
+  <div class="prose">
+    <p>The <strong>mean-square value</strong> (average power, or "energy per period") of a periodic signal is \(\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi} f^2\,dx\). By orthogonality it splits harmonic by harmonic:</p>
+    <div class="box"><span class="box-label">Parseval's identity (Kreyszig's form)</span>
+      \[ 2a_0^2 + \sum_{n=1}^{\infty}\big(a_n^2 + b_n^2\big) = \frac1\pi\int_{-\pi}^{\pi} f(x)^2\,dx . \]
+      <p>Equivalently, mean square \(= a_0^2 + \tfrac12\sum(a_n^2 + b_n^2)\): the DC part contributes \(a_0^2\), and the \(n\)-th harmonic contributes \(\tfrac12(a_n^2 + b_n^2)\). (In Grewal's \(a_0/2\) convention the first term reads \(a_0^2/2\).)</p>
+    </div>
+    <p>Two uses: it measures how much of a signal's energy the first few harmonics carry, and it turns known series into sums of numbers.</p>
+  </div>
+
+  <div class="widget" id="w-energy">
+    <div class="widget-head">
+      <span class="widget-title">Where the energy of a signal lives</span>
+      <span class="widget-hint">Choose a signal · keep N harmonics</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="enPlot" aria-label="Energy per harmonic as bars with cumulative line"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="enPreset">
+          <button aria-pressed="true" data-value="square">Square</button>
+          <button aria-pressed="false" data-value="saw">Sawtooth</button>
+          <button aria-pressed="false" data-value="halfsaw">Ex. 6.1</button>
+          <button aria-pressed="false" data-value="cosh">cos(x/2)</button>
+        </div>
+        <div id="enTex" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>keep harmonics \(n \le N\) <b id="enNOut">3</b></span><input type="range" id="enN" min="0" max="20" value="3"></label>
+        <div class="readouts">
+          <div class="ro"><span>mean square \(\frac{1}{2\pi}\int f^2\)</span><b id="enTotal">—</b></div>
+          <div class="ro"><span>sum over 200 harmonics</span><b id="enSum">—</b></div>
+          <div class="ro hl"><span>energy kept</span><b id="enCap">—</b></div>
+          <div class="ro"><span>harmonics for 99%</span><b id="enNeed">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.6</span><span class="worked-title">The Basel sum from Parseval</span></div>
+    <div class="problem"><p>Use Parseval's identity for \(f(x) = x\) on \((-\pi, \pi)\) to show \(\displaystyle\sum_{n=1}^\infty\frac{1}{n^2} = \frac{\pi^2}{6}\).</p></div>
+    <ol class="steps">
+      <li><p>\(f\) is odd with \(b_n = \dfrac{2(-1)^{n+1}}{n}\), \(a_0 = a_n = 0\).</p></li>
+      <li><p>Parseval: \(\displaystyle\sum\frac{4}{n^2} = \frac1\pi\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^2}{3}\).</p></li>
+      <li class="answer"><p>\(\displaystyle\sum_{n=1}^\infty\frac1{n^2} = \frac{\pi^2}{6}\).</p></li>
+    </ol>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 6.7</span><span class="worked-title">How many harmonics carry a square wave?</span></div>
+    <div class="problem"><p>For the square wave \(f = \pm1\) (\(b_n = \tfrac{4}{n\pi}\), \(n\) odd), what fraction of the energy do the harmonics \(n = 1, 3, 5\) carry?</p></div>
+    <ol class="steps">
+      <li><p>Mean square \(= \dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi}1\,dx = 1\).</p></li>
+      <li><p>Kept: \(\tfrac12\Big(\dfrac{16}{\pi^2}\Big)\Big(1 + \dfrac19 + \dfrac1{25}\Big) = \dfrac{8}{\pi^2}(1.1511) \approx 0.933\).</p></li>
+      <li class="answer"><p>About 93.3% of the energy is in the first three nonzero harmonics. (Set \(N = 5\) on the square wave in the graph.)</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Why compression works</span>
+    <p>Most of the energy of smooth signals sits in the first few harmonics: compare how fast the bars fall for \(\cos(x/2)\) with the square wave. Audio and image compression (MP3, JPEG) keep the few coefficients that carry most of the energy and discard the rest. Parseval's identity says exactly how much signal energy, and so how much error, you discard.</p>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.9</span></div>
+    <div class="problem"><p>Apply Parseval's identity to the series of \(\cos\dfrac x2\) (Example 6.2) to evaluate \(\displaystyle\sum_{n=1}^\infty\frac{1}{(4n^2 - 1)^2}\).</p></div>
+    <ol class="steps">
+      <li><p>\(\dfrac1\pi\displaystyle\int_{-\pi}^{\pi}\cos^2\frac x2\,dx = 1\). With \(a_0 = \dfrac2\pi\) and \(a_n^2 = \dfrac{16}{\pi^2(4n^2-1)^2}\): \(\ \dfrac{8}{\pi^2} + \dfrac{16}{\pi^2}\displaystyle\sum\frac{1}{(4n^2-1)^2} = 1\).</p></li>
+      <li class="answer"><p>\(\displaystyle\sum_{n=1}^\infty\frac{1}{(4n^2-1)^2} = \frac{\pi^2 - 8}{16} \approx 0.1169\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 6.10</span></div>
+    <div class="problem"><p>What fraction of the energy of the sawtooth \(f(x) = x\) on \((-\pi, \pi)\) lies in its fundamental (\(n = 1\))?</p></div>
+    <ol class="steps"><li class="answer"><p>Mean square \(\pi^2/3\); fundamental \(\tfrac12b_1^2 = \tfrac12\cdot 4 = 2\). Fraction \(\dfrac{2}{\pi^2/3} = \dfrac{6}{\pi^2} \approx 60.8\%\).</p></li></ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §11.4</b><span>Probs. 2–5</span><em>minimum square error</em></li>
+    <li><b>Kreyszig §11.4</b><span>Probs. 11–15</span><em>Parseval's identity</em></li>
+  </ul></div>
+</section>
+
+<!-- Assignment -->
+<section class="lesson" id="assignment" data-toc="Assignment 6" data-num="A6">
+  <div class="lesson-head"><span class="lesson-num">A6</span><h2>Assignment 6</h2></div>
+  <div class="assignment">
+    <p class="prose" style="margin:0">Answer all questions. State the convention you use for \(a_0\), and sketch each function with its periodic extension. Write your solutions by hand and submit them in class.</p>
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: to be announced</span>
+      <span class="chip">30 marks</span>
+      <span class="chip">Counts toward Assignments / Quizzes (30%)</span>
+    </div>
+    <ol class="assign-list">
+      <li><div>Find the Fourier series of \(f(x) = x^2 - x\) on \((-\pi, \pi)\), and deduce the value of \(\sum_{n=1}^\infty (-1)^{n+1}/n^2\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find the Fourier series of \(f(x) = -1\) for \(-\pi &lt; x &lt; 0\) and \(f(x) = 2\) for \(0 &lt; x &lt; \pi\). To what value does it converge at \(x = 0\)?</div><span class="marks">5 marks</span></li>
+      <li><div>Find the Fourier series of \(f(x) = x\sin x\) on \((-\pi, \pi)\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find the Fourier series of \(f(x) = e^{-x}\) on \((0, 2)\), extended with period \(2\).</div><span class="marks">5 marks</span></li>
+      <li><div>Find the half-range sine series of \(f(x) = \pi - x\) on \((0, \pi)\).</div><span class="marks">5 marks</span></li>
+      <li><div>Using the half-range sine series of \(x(\pi - x)\) (Example 6.4) and Parseval's identity, show that \(\displaystyle\sum_{n\ \text{odd}}\frac{1}{n^6} = \frac{\pi^6}{960}\).</div><span class="marks">5 marks</span></li>
+    </ol>
+    <div class="locked">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      <span>Solutions will be released here after the submission deadline.</span>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-5/"><small>← Previous</small>Module 5 · Laplace Transforms</a>
+    <a class="next" href="../"><small>Back to →</small>MAT1023 course hub</a>
+  </nav>
+</section>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1023 · Module 6 · Fourier Series</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
