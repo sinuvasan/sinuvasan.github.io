@@ -59,7 +59,6 @@
         <div class="lesson-facts">
           <span class="chip chip--gold">8 lecture hours</span>
           <span class="chip">Outcome CO1</span>
-          <span class="chip">MATLAB labs 1–4</span>
           <span class="chip">8 live graphs</span>
         </div>
         <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) ch. 14 and §15.8, and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §9.6, §10.3 and §12.1. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
@@ -371,7 +370,7 @@
 
   <div class="application">
     <span class="box-label">Application · Measuring g with a pendulum</span>
-    <p>From \(T = 2\pi\sqrt{l/g}\) we get \(g = 4\pi^2 l / T^2\), so \(\dfrac{dg}{g} = \dfrac{dl}{l} - 2\dfrac{dT}{T}\). With a \(1\%\) error in length and a \(0.5\%\) error in timing, the worst case is \(1\% + 2(0.5\%) = 2\%\). <strong>Lesson for the lab:</strong> time many oscillations, because the period error counts twice.</p>
+    <p>From \(T = 2\pi\sqrt{l/g}\) we get \(g = 4\pi^2 l / T^2\), so \(\dfrac{dg}{g} = \dfrac{dl}{l} - 2\dfrac{dT}{T}\). With a \(1\%\) error in length and a \(0.5\%\) error in timing, the worst case is \(1\% + 2(0.5\%) = 2\%\). <strong>Practical lesson:</strong> time many oscillations, because the period error counts twice.</p>
   </div>
 
   <h3><span class="kind">Exercises</span></h3>
@@ -940,47 +939,6 @@
     <span class="box-label">Textbook practice</span>
     <ul><li><b>Kreyszig §12.1</b><span>Probs. 2–13</span><em>verify solutions of the wave, heat and Laplace equations</em></li><li><b>Kreyszig §12.1</b><span>Probs. 16–23</span><em>PDEs solvable like ODEs</em></li><li><b>Thomas §14.3</b><span>Ex. 91–97</span><em>solutions of the wave equation</em></li></ul>
   </div>
-</section>
-
-<!-- =====================================================================
-     Lab
-     ===================================================================== -->
-<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
-  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
-  <div class="prose"><p>Labs 1–4 accompany this module. Starter scripts with the Symbolic Math Toolbox:</p></div>
-
-  <h3><span class="kind">Lab 1</span> Symbolic partial derivatives</h3>
-<pre class="code"><code>syms x y
-f   = x^3*y^2 + sin(x*y);
-fx  = diff(f, x)
-fy  = diff(f, y)
-simplify(diff(fx, y) - diff(fy, x))   % 0, so f_xy = f_yx (Example 1.3)</code></pre>
-
-  <h3><span class="kind">Lab 2</span> Surfaces and level curves</h3>
-<pre class="code"><code>[X, Y] = meshgrid(-2:0.05:2);
-Z = X.^2 - Y.^2;                      % the saddle
-surf(X, Y, Z), shading interp, hold on
-contour3(X, Y, Z, 15, 'k')
-figure, contour(X, Y, Z, 20), axis equal, colorbar</code></pre>
-
-  <h3><span class="kind">Lab 3</span> Maxima and minima</h3>
-<pre class="code"><code>syms x y
-f = x^3 + y^3 - 3*x - 12*y + 20;      % Example 1.11
-S = solve([diff(f,x) == 0, diff(f,y) == 0], [x y]);
-H = hessian(f, [x y]);
-for k = 1:numel(S.x)
-    Hk = subs(H, [x y], [S.x(k) S.y(k)]);
-    fprintf('(%s, %s): D = %s, fxx = %s, f = %s\n', ...
-        string(S.x(k)), string(S.y(k)), string(det(Hk)), ...
-        string(Hk(1,1)), string(subs(f, [x y], [S.x(k) S.y(k)])));
-end</code></pre>
-
-  <h3><span class="kind">Lab 4</span> Lagrange multipliers</h3>
-<pre class="code"><code>syms x y lam
-f = x*y;  g = x^2/4 + y^2 - 1;        % Example 1.13
-eqs = [gradient(f, [x y]) == lam*gradient(g, [x y]); g == 0];
-S = solve(eqs, [x y lam]);
-[S.x S.y subs(f, [x y], [S.x S.y])]</code></pre>
 </section>
 
 <!-- =====================================================================

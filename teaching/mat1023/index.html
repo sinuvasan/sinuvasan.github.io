@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MAT1023 · Multivariable Calculus &amp; Differential Equations</title>
-  <meta name="description" content="Course hub for MAT1023 Mathematics – I: functions of several variables, multiple integrals, vector calculus, second-order ODEs, Laplace transforms and Fourier series. Lecture notes, problem sets, MATLAB lab and interactive demos.">
+  <meta name="description" content="Course hub for MAT1023 Mathematics – I: functions of several variables, multiple integrals, vector calculus, second-order ODEs, Laplace transforms and Fourier series. Interactive lessons, worked examples, exercises and assignments.">
   <meta name="theme-color" content="#070a14">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="MAT1023 · Multivariable Calculus & Differential Equations">
-  <meta property="og:description" content="Six modules, 45 lecture hours and 30 lab hours of engineering mathematics, with notes, problem sets and interactive demos.">
+  <meta property="og:description" content="Six modules and 45 lecture hours of engineering mathematics, with interactive lessons, worked examples, exercises and assignments.">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
 
@@ -94,7 +94,7 @@
             Explore the modules
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
           </a>
-          <a class="btn" href="MAT1023-syllabus-v1.0.docx" download>
+          <a class="btn" href="MAT1023-syllabus-v1.0-theory.docx" download>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>
             Syllabus (.docx)
           </a>
@@ -102,9 +102,8 @@
 
         <dl class="hero-stats">
           <div><dt>Credits</dt><dd>4</dd></div>
-          <div><dt>Theory · Practical</dt><dd>3 · 2</dd></div>
+          <div><dt>Course type</dt><dd>Theory</dd></div>
           <div><dt>Lecture hours</dt><dd>45</dd></div>
-          <div><dt>Lab hours</dt><dd>30</dd></div>
           <div><dt>Prerequisite</dt><dd class="mono">MAT1022</dd></div>
         </dl>
       </div>
@@ -122,7 +121,6 @@
           <li><a href="#overview">Overview</a></li>
           <li><a href="#modules">Modules</a></li>
           <li><a href="#explore">Explore</a></li>
-          <li><a href="#lab">Lab</a></li>
           <li><a href="#assessment">Assessment</a></li>
           <li><a href="#books">Books</a></li>
         </ul>
@@ -169,16 +167,12 @@
         <!-- Hours budget -->
         <div class="budget card reveal">
           <div class="budget-head">
-            <h3 class="sub-title">Where the 75 hours go</h3>
-            <p class="sub-lede">45 lecture hours across six modules, plus 30 hours of MATLAB lab.</p>
+            <h3 class="sub-title">Where the 45 hours go</h3>
+            <p class="sub-lede">45 lecture hours across six modules.</p>
           </div>
           <div class="budget-row">
             <span class="budget-label">Lectures <b>45 h</b></span>
             <div class="budget-bar" id="budgetLectures" role="img"></div>
-          </div>
-          <div class="budget-row">
-            <span class="budget-label">Lab <b>30 h</b></span>
-            <div class="budget-bar" id="budgetLab" role="img"></div>
           </div>
         </div>
       </div>
@@ -192,7 +186,7 @@
             <span class="eyebrow">Syllabus</span>
             <h2 class="section-title" id="modulesTitle">Six modules, <em>one</em> story</h2>
             <p class="section-lede">
-              Open a module to see its topics, its key results, the lab experiments that go
+              Open a module to see its topics, its key results, the interactive lesson that goes
               with it and its materials. New materials appear here as they are published.
             </p>
           </div>
@@ -214,7 +208,7 @@
           <span class="eyebrow">Explore</span>
           <h2 class="section-title" id="exploreTitle">Play with the <em>mathematics</em></h2>
           <p class="section-lede">
-            Two interactive labs from the second half of the course. Move the sliders and watch the theory respond.
+            Two interactive demos from the second half of the course. Move the sliders and watch the theory respond.
           </p>
         </div>
 
@@ -288,23 +282,6 @@
       </div>
     </section>
 
-    <!-- ===================== Lab ===================== -->
-    <section class="section" id="lab" aria-labelledby="labTitle">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Laboratory · MATLAB</span>
-            <h2 class="section-title" id="labTitle">Ten <em>experiments</em>, thirty hours</h2>
-            <p class="section-lede">
-              Symbolic and numerical computation alongside the lectures: plot, optimise,
-              integrate, visualise fields and solve ODEs.
-            </p>
-          </div>
-        </div>
-        <ol class="lab-list" id="labList"></ol>
-      </div>
-    </section>
-
     <!-- ===================== Assessment ===================== -->
     <section class="section" id="assessment" aria-labelledby="assessTitle">
       <div class="container">
@@ -318,11 +295,6 @@
             <h3 class="sub-title">Theory</h3>
             <p class="sub-lede">Continuous assessment: quizzes, CATs, FAT and assignments.</p>
             <div class="donut-wrap" id="donutTheory"></div>
-          </div>
-          <div class="card assess-card reveal" style="--d:.08s">
-            <h3 class="sub-title">Lab</h3>
-            <p class="sub-lede">Internal evaluation across experiments, plus a final lab exam.</p>
-            <div class="donut-wrap" id="donutLab"></div>
           </div>
         </div>
 

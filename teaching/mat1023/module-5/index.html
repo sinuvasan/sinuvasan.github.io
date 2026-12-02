@@ -60,7 +60,6 @@
         <div class="lesson-facts">
           <span class="chip chip--gold">8 lecture hours</span>
           <span class="chip">Outcome CO5</span>
-          <span class="chip">MATLAB lab 10</span>
           <span class="chip">5 live graphs</span>
         </div>
         <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §6.1–6.6 and the table in §6.9. The initial and final value theorems are not in Kreyszig's ch. 6; read them in <b>Grewal, Higher Engineering Mathematics</b> (Laplace transforms chapter). Section numbers refer to Kreyszig's 10th edition. Topics appear in syllabus order.</p>
@@ -611,26 +610,6 @@
     <div class="problem"><p>To what value does the unit-step response of \(G(s) = \dfrac{6}{s^2 + 5s + 6}\) settle?</p></div>
     <ol class="steps"><li class="answer"><p>Poles \(-2, -3\) (stable), so it settles at \(G(0) = 1\).</p></li></ol>
   </div>
-</section>
-
-<!-- Lab -->
-<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
-  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
-  <div class="prose"><p>Lab 10 accompanies this module: solving linear ODEs with the Laplace transform.</p></div>
-  <h3><span class="kind">Lab 10</span> Solving linear ODEs using the Laplace transform</h3>
-<pre class="code"><code>syms t s Y
-laplace(3*t^2 - 2*exp(-4*t) + 5*sin(3*t))     % Example 5.2
-ilaplace((5*s + 7)/(s^2 + 2*s - 3))           % Example 5.5: 3*exp(t) + 2*exp(-3*t)
-partfrac(1/(s^2*(s + 1)), s)                  % Example 5.7
-
-% Example 5.12: transform, solve for Y, invert
-eqn = (s^2*Y - s) + 4*(s*Y - 1) + 3*Y == 1/(s + 2);
-Ysol = solve(eqn, Y);
-ilaplace(Ysol)                                % 2*exp(-t) - exp(-2*t)
-
-% Example 5.14: transfer function (Control System Toolbox)
-G = tf(1, [1 5 4]);
-step(G), hold on, impulse(G)                  % settles at G(0) = 1/4</code></pre>
 </section>
 
 <!-- Assignment -->

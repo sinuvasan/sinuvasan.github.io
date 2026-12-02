@@ -58,7 +58,6 @@
         <div class="lesson-facts">
           <span class="chip chip--gold">8 lecture hours</span>
           <span class="chip">Outcome CO2</span>
-          <span class="chip">MATLAB labs 5–6</span>
           <span class="chip">6 live graphs</span>
         </div>
         <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) §15.1–15.8 and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §10.3 and §10.7. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
@@ -783,39 +782,6 @@
     <li><b>Kreyszig §10.3</b><span>Probs. 9–20</span><em>volume, center of gravity, moments of inertia</em></li>
     <li><b>Kreyszig §10.7</b><span>Probs. 19–23</span><em>moments of inertia of solids</em></li>
   </ul></div>
-</section>
-
-<!-- =====================================================================
-     Lab
-     ===================================================================== -->
-<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
-  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
-  <div class="prose"><p>Labs 5–6 accompany this module: numerical integration with <code>integral2</code>/<code>integral3</code>, and exact answers with the Symbolic Math Toolbox.</p></div>
-
-  <h3><span class="kind">Lab 5</span> Volume under a surface by double integrals</h3>
-<pre class="code"><code>f = @(x,y) 4 - x.^2 - y.^2;
-fsurf(f, [-2 2 -2 2]), hold on                 % see the solid first
-
-% numeric: over the disc x^2 + y^2 &lt;= 4 (variable y-limits)
-ytop = @(x)  sqrt(4 - x.^2);
-ybot = @(x) -sqrt(4 - x.^2);
-V = integral2(f, -2, 2, ybot, ytop)            % 25.1327 = 8*pi (Example 2.11)
-
-% exact, symbolic (Example 2.3)
-syms x y
-int(int(x*y, y, x^3, x), x, 0, 1)              % 1/16</code></pre>
-
-  <h3><span class="kind">Lab 6</span> Evaluating triple integrals</h3>
-<pre class="code"><code>syms x y z rho phi th
-% Example 2.10: tetrahedron 2x + y + z &lt;= 2
-int(int(int(y, z, 0, 2-2*x-y), y, 0, 2-2*x), x, 0, 1)        % 1/3
-
-% Example 2.12 in spherical coordinates (note the Jacobian)
-int(int(int(rho^2*sin(phi), rho, 0, 2), phi, 0, pi/4), th, 0, 2*pi)
-
-% numeric check with integral3 (E 2.9)
-g = @(x,y,z) x + y + z;
-integral3(g, 0,1, 0,1, 0,1)                                   % 1.5</code></pre>
 </section>
 
 <!-- =====================================================================

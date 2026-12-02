@@ -58,7 +58,6 @@
         <div class="lesson-facts">
           <span class="chip chip--gold">8 lecture hours</span>
           <span class="chip">Outcome CO3</span>
-          <span class="chip">MATLAB labs 7–8</span>
           <span class="chip">7 live graphs</span>
         </div>
         <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §9.4, §9.7–9.9 and §10.1–10.9, with <b>Thomas' Calculus</b> (14th ed.) §14.5 and §16.1–16.8 for extra practice. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
@@ -945,41 +944,6 @@
     <li><b>Kreyszig §10.9</b><span>Probs. 13–20</span><em>evaluating line integrals by Stokes' theorem</em></li>
     <li><b>Thomas §16.7</b><span>Ex. 1–12</span><em>curl; circulation by Stokes' theorem</em></li>
   </ul></div>
-</section>
-
-<!-- =====================================================================
-     Lab
-     ===================================================================== -->
-<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
-  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
-  <div class="prose"><p>Labs 7–8 accompany this module.</p></div>
-
-  <h3><span class="kind">Lab 7</span> Demonstration of gradient, divergence and curl</h3>
-<pre class="code"><code>syms x y z
-f = x^2*y + y*z^3;
-gradient(f, [x y z])                 % Example 3.3: [2xy; x^2+z^3; 3yz^2]
-
-F = [x^2*y, y*z, x*z^2];
-divergence(F, [x y z])               % 2xy + z + 2xz      (Example 3.5)
-curl(F, [x y z])                     % [-y; -z^2; -x^2]
-
-% see the fields
-[X, Y] = meshgrid(-2:0.25:2);
-quiver(X, Y, -Y, X), axis equal      % rotation: div 0, curl 2
-hold on
-streamslice(X, Y, -0.5*X - Y, X - 0.5*Y)   % the "drain" field</code></pre>
-
-  <h3><span class="kind">Lab 8</span> Evaluating line integrals of vector fields</h3>
-<pre class="code"><code>syms t real
-r  = [cos(t), sin(t), t];            % one turn of a helix
-Fr = [r(2), r(1)*r(3), 1];           % F = (y, xz, 1) evaluated on r(t)
-W  = int(sum(Fr .* diff(r, t)), t, 0, 2*pi)   % pi + pi^2   (Example 3.8)
-
-% path dependence (Example 3.7): two paths from (1,0) to (0,1)
-r1 = [cos(t), sin(t)];   F1 = [-r1(2), r1(1)];
-int(sum(F1 .* diff(r1, t)), t, 0, pi/2)       % pi/2
-r2 = [1 - t, t];         F2 = [-r2(2), r2(1)];
-int(sum(F2 .* diff(r2, t)), t, 0, 1)          % 1</code></pre>
 </section>
 
 <!-- =====================================================================

@@ -45,7 +45,6 @@ const COURSE = {
         { name: "Lagrange multiplier condition", tex: String.raw`\nabla f = \lambda\,\nabla g, \qquad g(x,y) = 0` },
         { name: "Jacobian", tex: String.raw`J = \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} u_x & u_y \\ v_x & v_y \end{vmatrix}` },
       ],
-      lab: [1, 2, 3, 4],
     },
     {
       n: 2,
@@ -70,7 +69,6 @@ const COURSE = {
         { name: "Polar area element", tex: String.raw`dx\,dy = r\,dr\,d\theta` },
         { name: "Spherical volume element", tex: String.raw`dV = \rho^{2}\sin\phi\;d\rho\,d\phi\,d\theta` },
       ],
-      lab: [5, 6],
     },
     {
       n: 3,
@@ -97,7 +95,6 @@ const COURSE = {
         { name: "Gauss divergence theorem", tex: String.raw`\iiint_V \nabla\!\cdot\mathbf{F}\,dV = \iint_{S} \mathbf{F}\cdot\mathbf{n}\,dS` },
         { name: "Stokes' theorem", tex: String.raw`\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot\mathbf{n}\,dS` },
       ],
-      lab: [7, 8],
     },
     {
       n: 4,
@@ -122,7 +119,6 @@ const COURSE = {
         { name: "Variation of parameters", tex: String.raw`y_p = -y_1\!\int\!\frac{y_2\,r}{W}\,dx + y_2\!\int\!\frac{y_1\,r}{W}\,dx` },
         { name: "Cauchy–Euler equation", tex: String.raw`x^{2}y'' + a\,x\,y' + b\,y = 0 \;\Rightarrow\; y = x^{m}` },
       ],
-      lab: [9],
       demo: "spring",
     },
     {
@@ -148,7 +144,6 @@ const COURSE = {
         { name: "Definition", tex: String.raw`\mathcal{L}\{f\}(s) = \int_0^\infty e^{-st} f(t)\,dt` },
         { name: "Convolution theorem", tex: String.raw`\mathcal{L}\{f * g\} = F(s)\,G(s)` },
       ],
-      lab: [10],
     },
     {
       n: 6,
@@ -172,33 +167,16 @@ const COURSE = {
         { name: "Fourier series (Kreyszig's form)", tex: String.raw`f(x) = a_0 + \sum_{n=1}^{\infty}\big(a_n\cos nx + b_n \sin nx\big)` },
         { name: "Parseval's identity", tex: String.raw`2a_0^{2} + \sum_{n=1}^{\infty}\big(a_n^{2} + b_n^{2}\big) = \frac{1}{\pi}\int_{-\pi}^{\pi} f^{2}\,dx` },
       ],
-      lab: [],
       demo: "fourier",
     },
   ],
 
-  lab: [
-    { n: 1, title: "Introduction to calculus through MATLAB: symbolic computation", hours: 4, module: 1 },
-    { n: 2, title: "Plotting and visualising curves and surfaces", hours: 2, module: 1 },
-    { n: 3, title: "Maxima and minima of functions of several variables", hours: 4, module: 1 },
-    { n: 4, title: "Lagrange multiplier optimisation", hours: 2, module: 1 },
-    { n: 5, title: "Volume under a surface by double integrals", hours: 3, module: 2 },
-    { n: 6, title: "Evaluating triple integrals", hours: 3, module: 2 },
-    { n: 7, title: "Demonstrating gradient, divergence and curl", hours: 4, module: 3 },
-    { n: 8, title: "Evaluating line integrals of vector fields", hours: 2, module: 3 },
-    { n: 9, title: "Solving linear ordinary differential equations", hours: 3, module: 4 },
-    { n: 10, title: "Solving linear ODEs with the Laplace transform", hours: 3, module: 5 },
-  ],
 
   assessment: {
     theory: [
       { label: "Assignments / Quizzes", value: 30 },
       { label: "CAT – 1", value: 15 },
       { label: "CAT – 2", value: 15 },
-      { label: "Final Assessment Test", value: 40 },
-    ],
-    lab: [
-      { label: "Internal evaluation", value: 60 },
       { label: "Final Assessment Test", value: 40 },
     ],
   },
@@ -350,15 +328,6 @@ const COURSE = {
       <div class="budget-seg${i >= 3 ? " is-dark" : ""}" style="flex:${m.hours};--seg:${GOLDS[i]}" title="Module ${m.n} · ${m.title} · ${m.hours} h">
         <span>M${m.n} · ${m.hours}h</span>
       </div>`).join("");
-
-    const byMod = {};
-    COURSE.lab.forEach((e) => { byMod[e.module] = (byMod[e.module] || 0) + e.hours; });
-    const lab = $("#budgetLab");
-    lab.setAttribute("aria-label", Object.entries(byMod).map(([m, h]) => `Module ${m} experiments: ${h} hours`).join(", "));
-    lab.innerHTML = Object.entries(byMod).map(([m, h]) => `
-      <div class="budget-seg${m - 1 >= 3 ? " is-dark" : ""}" style="flex:${h};--seg:${GOLDS[m - 1]}" title="Experiments for Module ${m} · ${h} h">
-        <span>M${m} · ${h}h</span>
-      </div>`).join("");
   }
 
   /* ---------------- Modules ---------------- */
@@ -395,7 +364,6 @@ const COURSE = {
     const list = $("#moduleList");
     list.innerHTML = COURSE.modules.map((m) => {
       const co = COURSE.outcomes.find((o) => o.module === m.n);
-      const labs = m.lab.map((n) => COURSE.lab.find((e) => e.n === n));
       return `
       <article class="module reveal" id="module-${m.n}" data-module="${m.n}">
         <button class="module-head" aria-expanded="false" aria-controls="module-body-${m.n}">
@@ -434,9 +402,8 @@ const COURSE = {
                 <p class="block-label">Lesson</p>
                 ${lessonBlock(m)}
 
-                ${labs.length || m.demo ? `<p class="block-label" style="margin-top:26px">Practice</p>
-                <div class="lab-links">
-                  ${labs.map((e) => `<a href="#lab-${e.n}" data-flash="lab-${e.n}">Lab ${e.n} · ${e.hours}h</a>`).join("")}
+                ${m.demo ? `<p class="block-label" style="margin-top:26px">Practice</p>
+                <div class="practice-links">
                   ${m.demo ? `<a href="#explore" data-demo="${m.demo}">Interactive demo ↗</a>` : ""}
                 </div>` : ""}
 
@@ -628,21 +595,6 @@ const COURSE = {
       }
       ctx.stroke();
     }
-  }
-
-  /* ---------------- Lab ---------------- */
-  function renderLab() {
-    $("#labList").innerHTML = COURSE.lab.map((e) => `
-      <li class="lab-item reveal" id="lab-${e.n}">
-        <span class="lab-n">${String(e.n).padStart(2, "0")}</span>
-        <div>
-          <div class="lab-title">${e.title}</div>
-          <div class="lab-mod">Module ${e.module} · ${COURSE.modules[e.module - 1].title}</div>
-        </div>
-        <div class="lab-hours" aria-label="${e.hours} hours">
-          ${"<i></i>".repeat(e.hours)}<b>${e.hours}h</b>
-        </div>
-      </li>`).join("");
   }
 
   /* ---------------- Assessment ---------------- */
@@ -1138,9 +1090,7 @@ const COURSE = {
     renderBudget();
     renderModules();
     renderProgress();
-    renderLab();
     donut($("#donutTheory"), COURSE.assessment.theory, "THEORY");
-    donut($("#donutLab"), COURSE.assessment.lab, "LAB");
     renderMatrix();
     renderBooks();
     renderReadingGuide();

@@ -539,15 +539,15 @@ a.res:hover { color: var(--cream); border-color: var(--gold); background: var(--
 .res.is-soon { opacity: 0.55; }
 .res.is-soon .res-icon { color: var(--faint); background: rgba(255,255,255,0.03); }
 
-.lab-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.lab-links a {
+.practice-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-links a {
   font-size: 13px;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px dashed var(--line-strong);
   color: var(--muted);
 }
-.lab-links a:hover { color: var(--gold); border-style: solid; }
+.practice-links a:hover { color: var(--gold); border-style: solid; }
 
 .module-co {
   margin-top: 14px;
@@ -698,64 +698,12 @@ input[type="range"]::-moz-range-thumb {
   .demo-controls { padding: 18px 16px 22px; }
 }
 
-/* ---------- Lab list ---------- */
-
-.lab-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  counter-reset: lab;
-}
-.lab-item {
-  display: grid;
-  grid-template-columns: 46px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(17,24,48,0.4);
-  transition: border-color 0.25s, background 0.25s;
-  scroll-margin-top: calc(var(--nav-h) + 80px);
-}
-.lab-item:hover, .lab-item.is-flash { border-color: var(--line-strong); background: rgba(24,33,61,0.6); }
-.lab-item.is-flash { box-shadow: 0 0 0 1px var(--gold) inset; }
-.lab-n {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--gold);
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--line-strong);
-  display: grid;
-  place-items: center;
-}
-.lab-title { font-size: 15px; color: var(--text); line-height: 1.4; }
-.lab-mod { font-family: var(--font-mono); font-size: 11px; color: var(--faint); margin-top: 3px; }
-.lab-hours {
-  display: flex;
-  gap: 3px;
-  align-items: center;
-}
-.lab-hours i {
-  width: 6px;
-  height: 18px;
-  border-radius: 2px;
-  background: var(--gold-mid);
-  opacity: 0.85;
-}
-.lab-hours b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--muted); margin-left: 8px; }
-@media (max-width: 800px) { .lab-list { grid-template-columns: 1fr; } }
-
 /* ---------- Assessment ---------- */
 
 .assess-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
   gap: 16px;
   margin-top: 40px;
 }

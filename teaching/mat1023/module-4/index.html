@@ -59,7 +59,6 @@
         <div class="lesson-facts">
           <span class="chip chip--gold">8 lecture hours</span>
           <span class="chip">Outcome CO4</span>
-          <span class="chip">MATLAB lab 9</span>
           <span class="chip">5 live graphs</span>
         </div>
         <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) ch. 2, §2.1–2.10. (Thomas' Calculus 14th ed. does not cover second-order ODEs in the printed text.) Section numbers refer to Kreyszig's 10th edition; newer editions may number them differently. Topics appear in syllabus order.</p>
@@ -737,32 +736,6 @@
     <li><b>Kreyszig §2.9</b><span>Probs. 7–18</span><em>general RLC circuits</em></li>
     <li><b>Kreyszig Ch. 2 Review</b><span>Probs. 7–30</span><em>mixed practice for the whole module</em></li>
   </ul></div>
-</section>
-
-<!-- =====================================================================
-     Lab
-     ===================================================================== -->
-<section class="lesson" id="lab" data-toc="In the MATLAB lab" data-num="Lab">
-  <div class="lesson-head"><span class="lesson-num">Lab</span><h2>In the MATLAB lab</h2></div>
-  <div class="prose"><p>Lab 9 accompanies this module: exact solutions with <code>dsolve</code>, numerical ones with <code>ode45</code>.</p></div>
-
-  <h3><span class="kind">Lab 9</span> Solving linear ordinary differential equations</h3>
-<pre class="code"><code>syms y(x)
-Dy = diff(y, x);
-
-% Example 4.1: homogeneous IVP
-dsolve(diff(y,x,2) + 2*Dy - 8*y == 0, [y(0) == 1, Dy(0) == 8])   % 2*exp(2*x) - exp(-4*x)
-
-% Example 4.5: undetermined coefficients
-dsolve(diff(y,x,2) + 5*Dy + 6*y == 6*x^2 + 16*x + 13)          % ... + x^2 + x + 1
-
-% Example 4.9: Cauchy-Euler
-dsolve(x^2*diff(y,x,2) - 2*x*Dy - 4*y == 0)                     % C1*x^4 + C2/x
-
-% Example 4.13: resonance, solved numerically and compared with t/4*sin(2t)
-f = @(t, u) [u(2); cos(2*t) - 4*u(1)];       % u = [y; y']
-[t, u] = ode45(f, [0 40], [0; 0]);
-plot(t, u(:,1), t, t/4 .* sin(2*t), '--'), legend('ode45', 'exact')</code></pre>
 </section>
 
 <!-- =====================================================================
