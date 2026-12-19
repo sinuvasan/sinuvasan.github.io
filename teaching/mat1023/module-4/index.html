@@ -57,11 +57,12 @@
           the particular part by two methods, and then use the solutions to understand damping and resonance.
         </p>
         <div class="lesson-facts">
-          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip chip--gold">8 classes · 6 teaching + revision + problem solving</span>
+          <span class="chip">For Biotechnology students</span>
           <span class="chip">Outcome CO4</span>
           <span class="chip">5 live graphs</span>
         </div>
-        <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) ch. 2, §2.1–2.10. (Thomas' Calculus 14th ed. does not cover second-order ODEs in the printed text.) Section numbers refer to Kreyszig's 10th edition; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <p class="follows">Follows the course study material and <b>Kreyszig, Advanced Engineering Mathematics</b> (ch. 2), with <b>B.S. Grewal, Higher Engineering Mathematics</b> (ch. 13 and 14). Example and application numbers match the classroom slides.</p>
         <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
       </div>
     </section>
@@ -79,11 +80,35 @@
         <article>
 
 <!-- =====================================================================
-     4.1  Homogeneous linear ODEs
+     Teaching plan
      ===================================================================== -->
-<section class="lesson" id="s1" data-toc="Homogeneous linear ODEs" data-num="4.1">
-  <div class="lesson-head"><span class="lesson-num">4.1</span><h2>Second-order linear ODEs: the structure of solutions</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.1 Homogeneous Linear ODEs of Second Order</span><span class="ref"><b>Kreyszig</b> §2.6 Existence and Uniqueness. Wronskian</span></div>
+<section class="lesson" id="plan" data-toc="Teaching plan" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Class-by-class teaching plan</h2></div>
+  <div class="prose"><p>The syllabus gives Module 4 eight hours, taught as eight one-hour classes: six classes of new material, one revision class and one problem-solving class. Class 1 lays the foundation; the two methods for non-homogeneous equations each need a full class; Cauchy–Euler equations reduce to the constant-coefficient case; the last two teaching classes apply everything to vibrating systems and circuits. You can always check an answer: substitute it back into the equation and the initial conditions.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Class</th><th>Topic and what is covered</th><th>Textbook</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#s1">4.1 Second order linear equations</a><br><a href="#s2">4.2 Homogeneous equations with constant coefficients</a><small>Linear ODEs, superposition, Wronskian, basis and general solution, initial value problems, \(y = y_h + y_p\); the characteristic equation and its three cases.</small></td><td class="books">Kreyszig §2.1, §2.2, §2.6<br>Grewal §13.1–13.4, §13.10</td></tr>
+        <tr><td>2</td><td><a href="#s3">4.3 Method of undetermined coefficients</a><small>Trial solutions for polynomial, exponential and sine/cosine right-hand sides; the modification and sum rules.</small></td><td class="books">Kreyszig §2.7<br>Grewal §13.8</td></tr>
+        <tr><td>3</td><td><a href="#s4">4.4 Method of variation of parameters</a><small>Derivation of the formula with the Wronskian; right-hand sides such as \(\sec x,\ \tan x,\ e^x/x,\ \ln x\).</small></td><td class="books">Kreyszig §2.10<br>Grewal §13.8</td></tr>
+        <tr><td>4</td><td><a href="#s5">4.5 Cauchy–Euler equations</a><small>\(x^2y'' + axy' + by = r(x)\); the trial \(y = x^m\) and the substitution \(x = e^z\); three cases.</small></td><td class="books">Kreyszig §2.5<br>Grewal §13.9</td></tr>
+        <tr><td>5</td><td><a href="#s6">4.6 Mass–spring systems</a><small>Free undamped, damped (over, critical, under) and forced oscillations; resonance and beats.</small></td><td class="books">Kreyszig §2.4, §2.8<br>Grewal §14.4</td></tr>
+        <tr><td>6</td><td><a href="#s7">4.7 LCR circuits</a><small>Kirchhoff's law, charge and current equations, discharge of a capacitor, AC circuits, impedance, resonance; the electro-mechanical analogy.</small></td><td class="books">Kreyszig §2.9<br>Grewal §14.5–14.6</td></tr>
+        <tr class="review"><td>7</td><td><small><b>Revision.</b> Concept map, formula sheet, method-selection guide, common mistakes, quick checks.</small></td><td class="books">–</td></tr>
+        <tr class="review"><td>8</td><td><small><b>Problem solving.</b> Ten mixed problems covering the whole module.</small></td><td class="books">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--muted)">Example and application numbers (for example, Application 4.2.3) match the classroom slides and the printed study material, so you can find the full solution of any problem shown in class.</p>
+</section>
+
+<!-- =====================================================================
+     4.1  Second order linear equations
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Second order linear equations" data-num="4.1">
+  <div class="lesson-head"><span class="lesson-num">4.1</span><h2>Second order linear equations: the structure of solutions</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.1, §2.6</span><span class="ref"><b>Grewal</b> §13.1–13.4</span></div>
   <div class="prose">
     <p>A second-order <strong>linear</strong> ODE has the form</p>
     \[ y'' + p(x)\,y' + q(x)\,y = r(x). \]
@@ -154,6 +179,31 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.1.1 · Pharmacokinetics</span>
+    <span class="app-title">A two-step drug model</span>
+    <p>A tablet releases \(G(t)\) mg of drug in the gut; it is absorbed into the blood and then eliminated: \(G' = -k_aG,\ B' = k_aG - k_eB\), with \(k_a = 1\ \text{h}^{-1}\), \(k_e = 0.2\ \text{h}^{-1}\). Show that the amount \(B(t)\) in the blood satisfies \(B'' + 1.2B' + 0.2B = 0\), and verify that \(e^{-0.2t}\) and \(e^{-t}\) form a basis of solutions.</p>
+    <ol class="steps">
+      <li><p><strong>Differentiate the blood equation.</strong> \(B'' = k_aG' - k_eB' = -k_a(k_aG) - k_eB'\).</p></li>
+      <li><p><strong>Eliminate \(G\).</strong> From \(B' = k_aG - k_eB\): \(k_aG = B' + k_eB\). So \(B'' = -k_a(B' + k_eB) - k_eB'\), i.e. \(B'' + (k_a + k_e)B' + k_ak_eB = 0\), which is \(B'' + 1.2B' + 0.2B = 0\).</p></li>
+      <li><p><strong>Basis.</strong> \((0.04 - 0.24 + 0.2)e^{-0.2t} = 0\) and \((1 - 1.2 + 0.2)e^{-t} = 0\); \(W = e^{-0.2t}(-e^{-t}) - e^{-t}(-0.2e^{-0.2t}) = -0.8e^{-1.2t} \ne 0\).</p></li>
+      <li class="answer"><p>\(B'' + 1.2B' + 0.2B = 0\); \(\{e^{-0.2t}, e^{-t}\}\) is a basis, so \(B = c_1e^{-0.2t} + c_2e^{-t}\).</p><p class="app-meaning"><b>What does the result mean?</b> Two first order steps in a chain give one second order equation. The two basis functions decay at the absorption rate (1) and the elimination rate (0.2). The actual drug curve is found in Application 4.2.1.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.1.4 · Neurophysiology</span>
+    <span class="app-title">Return of a membrane potential to rest</span>
+    <p>A small deviation \(v(t)\) (mV) of a membrane potential from rest obeys \(v'' + 3v' + 2v = 0\), with basis \(e^{-t}, e^{-2t}\) (\(t\) in ms). (a) If \(v(0) = 0\) and \(v'(0) = 0\), what is \(v(t)\)? (b) Solve with \(v(0) = 5\) mV, \(v'(0) = 0\).</p>
+    <ol class="steps">
+      <li><p><strong>(a)</strong> \(c_1 + c_2 = 0\) and \(-c_1 - 2c_2 = 0\) give \(c_1 = c_2 = 0\), so \(v \equiv 0\).</p></li>
+      <li><p><strong>(b)</strong> \(c_1 + c_2 = 5\) and \(-c_1 - 2c_2 = 0\): \(c_1 = -2c_2\), so \(-c_2 = 5\), \(c_2 = -5,\ c_1 = 10\).</p></li>
+      <li class="answer"><p>(a) \(v(t) = 0\) for all \(t\); (b) \(v = 10e^{-t} - 5e^{-2t}\) mV.</p><p class="app-meaning"><b>What does the result mean?</b> (a) is the uniqueness theorem in action: a membrane that starts at rest with no stimulus stays at rest. In (b) the potential returns to rest without oscillating.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.1</span></div>
@@ -184,7 +234,7 @@
      ===================================================================== -->
 <section class="lesson" id="s2" data-toc="Constant coefficients" data-num="4.2">
   <div class="lesson-head"><span class="lesson-num">4.2</span><h2>Homogeneous equations with constant coefficients</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.2 Homogeneous Linear ODEs with Constant Coefficients</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.2</span><span class="ref"><b>Grewal</b> §13.4, §13.10</span></div>
   <div class="prose">
     <p>For \(y'' + ay' + by = 0\) with constants \(a, b\), try \(y = e^{\lambda x}\). Every term then carries the factor \(e^{\lambda x}\), which leaves the <strong>characteristic equation</strong></p>
     \[ \lambda^2 + a\lambda + b = 0, \qquad \lambda = \frac{-a \pm\sqrt{a^2 - 4b}}{2}. \]
@@ -261,6 +311,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.2.1 · Pharmacokinetics</span>
+    <span class="app-title">Peak drug level after an oral dose</span>
+    <p>For the model of Application 4.1.1, \(B'' + 1.2B' + 0.2B = 0\). A tablet puts 100 mg in the gut at \(t = 0\), so \(B(0) = 0\) and \(B'(0) = k_aG(0) = 100\) mg/h. Find \(B(t)\), the time of the peak and the peak amount.</p>
+    <ol class="steps">
+      <li><p><strong>Roots.</strong> \(m^2 + 1.2m + 0.2 = (m + 0.2)(m + 1) = 0\): \(m = -0.2, -1\). So \(B = c_1e^{-0.2t} + c_2e^{-t}\).</p></li>
+      <li><p><strong>Constants.</strong> \(c_1 + c_2 = 0\) and \(-0.2c_1 - c_2 = 100\); adding, \(0.8c_1 = 100\): \(c_1 = 125,\ c_2 = -125\).</p></li>
+      <li><p><strong>Peak.</strong> \(B' = -25e^{-0.2t} + 125e^{-t} = 0 \Rightarrow e^{-0.8t} = \tfrac15 \Rightarrow t = \dfrac{\ln 5}{0.8} \approx 2.01\) h. Then \(B \approx 125(0.669 - 0.134) \approx 66.9\) mg.</p></li>
+      <li class="answer"><p>\(B(t) = 125\big(e^{-0.2t} - e^{-t}\big)\) mg; the peak of \(\approx 66.9\) mg occurs at \(t \approx 2.0\) h.</p><p class="app-meaning"><b>What does the result mean?</b> This “rise then fall” (Bateman) curve is the standard shape of drug levels after an oral dose. The peak time \(\ln(k_a/k_e)/(k_a - k_e)\) depends only on the two rates, not on the dose.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.2.3 · Physiology</span>
+    <span class="app-title">Glucose oscillations after a glucose load</span>
+    <p>In a linearised glucose–insulin model the excess blood glucose \(g(t)\) (mmol/L) obeys \(g'' + g' + 9.25g = 0\) (\(t\) in h), with \(g(0) = 3,\ g'(0) = 0\). Find \(g(t)\), the period of the oscillation, and the factor by which the amplitude shrinks in one period.</p>
+    <ol class="steps">
+      <li><p><strong>Roots.</strong> \(m^2 + m + 9.25 = 0\): \(m = \dfrac{-1 \pm \sqrt{1 - 37}}{2} = -0.5 \pm 3i\).</p></li>
+      <li><p><strong>Solution and constants.</strong> \(g = e^{-0.5t}(c_1\cos 3t + c_2\sin 3t)\); \(g(0) = c_1 = 3\); \(g'(0) = -0.5c_1 + 3c_2 = 0\), so \(c_2 = 0.5\).</p></li>
+      <li><p><strong>Period and decay.</strong> Period \(= 2\pi/3 \approx 2.09\) h; amplitude factor per period \(e^{-0.5\cdot 2\pi/3} = e^{-\pi/3} \approx 0.35\).</p></li>
+      <li class="answer"><p>\(g = e^{-0.5t}(3\cos 3t + 0.5\sin 3t)\) mmol/L; period \(\approx 2.1\) h; the amplitude falls to about 35% each period.</p><p class="app-meaning"><b>What does the result mean?</b> Glucose overshoots below baseline before settling, because insulin acts with a delay. Clinicians use the size and period of such oscillations in the glucose tolerance test to assess insulin sensitivity.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.3</span></div>
@@ -290,7 +366,7 @@
      ===================================================================== -->
 <section class="lesson" id="s3" data-toc="Undetermined coefficients" data-num="4.3">
   <div class="lesson-head"><span class="lesson-num">4.3</span><h2>Nonhomogeneous equations: the method of undetermined coefficients</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.7 Nonhomogeneous ODEs</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.7</span><span class="ref"><b>Grewal</b> §13.8</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Structure of the general solution</span>
       \[ y = y_h + y_p , \]
@@ -375,6 +451,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.3.1 · Pharmacokinetics</span>
+    <span class="app-title">An oral dose followed by a constant infusion</span>
+    <p>In the two-step drug model a constant input of 4 mg/h is added: \(B'' + 1.2B' + 0.2B = 4\), with \(B(0) = 0\) and \(B'(0) = 104\) mg/h (100 from the tablet plus 4 from the infusion). Find \(B(t)\), the long-term level and \(B(5)\).</p>
+    <ol class="steps">
+      <li><p><strong>Parts.</strong> \(y_h = c_1e^{-0.2t} + c_2e^{-t}\); trial \(B_p = K\): \(0.2K = 4\), \(K = 20\).</p></li>
+      <li><p><strong>Constants.</strong> \(c_1 + c_2 + 20 = 0\) and \(-0.2c_1 - c_2 = 104\); adding, \(0.8c_1 + 20 = 104\): \(c_1 = 105,\ c_2 = -125\).</p></li>
+      <li><p><strong>Values.</strong> \(B \to 20\) mg as \(t \to \infty\); \(B(5) = 20 + 105e^{-1} - 125e^{-5} \approx 20 + 38.6 - 0.8 \approx 57.8\) mg.</p></li>
+      <li class="answer"><p>\(B(t) = 20 + 105e^{-0.2t} - 125e^{-t}\) mg; long-term level 20 mg; \(B(5) \approx 57.8\) mg.</p><p class="app-meaning"><b>What does the result mean?</b> The steady level is (input rate)/(elimination rate) \(= 4/0.2 = 20\) mg; the tablet adds a transient bump on top of it.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.3.3 · Chronobiology</span>
+    <span class="app-title">Circadian forcing of a hormone level</span>
+    <p>The deviation \(h(t)\) of a hormone level from its mean obeys \(h'' + 2h' + 2h = 10\cos t\), with time scaled so that one day is \(2\pi\). Find the steady periodic response, its amplitude, and how many hours it lags behind the forcing.</p>
+    <ol class="steps">
+      <li><p><strong>Trial.</strong> \(h_p = K\cos t + M\sin t\) (\(\pm i\) are not roots of \(m^2 + 2m + 2\), whose roots are \(-1 \pm i\)).</p></li>
+      <li><p><strong>Collect.</strong> \(\cos t\): \(K + 2M = 10\); \(\sin t\): \(M - 2K = 0\). So \(M = 2K\), \(5K = 10\): \(K = 2,\ M = 4\).</p></li>
+      <li><p><strong>Amplitude and phase.</strong> \(h_p = 2\cos t + 4\sin t = \sqrt{20}\cos(t - \delta)\) with \(\tan\delta = 2\), \(\delta \approx 1.107\) rad. Lag \(= \dfrac{1.107}{2\pi} \times 24 \approx 4.2\) h.</p></li>
+      <li class="answer"><p>\(h_p = 2\cos t + 4\sin t\); amplitude \(\sqrt{20} \approx 4.47\); the peak comes about 4.2 h after the forcing peak.</p><p class="app-meaning"><b>What does the result mean?</b> A daily rhythm in the input (light, feeding) produces a daily rhythm in the hormone, delayed by the system's own dynamics. This is how the timing of hormone peaks such as cortisol and melatonin arises.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.5</span></div>
@@ -405,7 +507,7 @@
      ===================================================================== -->
 <section class="lesson" id="s4" data-toc="Variation of parameters" data-num="4.4">
   <div class="lesson-head"><span class="lesson-num">4.4</span><h2>The method of variation of parameters</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.10 Solution by Variation of Parameters</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.10</span><span class="ref"><b>Grewal</b> §13.8</span></div>
   <div class="prose">
     <p>Undetermined coefficients only works for special right-hand sides. For \(r(x) = \tan x,\ \ln x,\ 1/x,\ \dots\) we need a general method. Replace the constants in \(y_h = c_1y_1 + c_2y_2\) by functions, \(y_p = u_1y_1 + u_2y_2\), and choose \(u_1, u_2\) to make it work. The result:</p>
     <div class="box"><span class="box-label">Variation of parameters</span>
@@ -446,6 +548,34 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.4.1 · Biosensors</span>
+    <span class="app-title">A fading stimulus on a damped sensor</span>
+    <p>A critically damped sensor obeys \(y'' + 2y' + y = r(t)\). It receives the stimulus \(r(t) = \dfrac{e^{-t}}{1 + t}\) (\(t \ge 0\)), which fades more slowly than the sensor's own modes. Find a particular response.</p>
+    <ol class="steps">
+      <li><p><strong>Basis.</strong> \(y_1 = e^{-t},\ y_2 = te^{-t},\ W = e^{-2t}\); \(r/W = \dfrac{e^t}{1 + t}\).</p></li>
+      <li><p><strong>Integrals.</strong> \(\displaystyle\int te^{-t}\frac{e^t}{1 + t}\,dt = \int\frac{t}{1 + t}\,dt = t - \ln(1 + t)\); \(\displaystyle\int e^{-t}\frac{e^t}{1 + t}\,dt = \ln(1 + t)\).</p></li>
+      <li><p><strong>Combine.</strong> \(y_p = -e^{-t}\big(t - \ln(1 + t)\big) + te^{-t}\ln(1 + t) = e^{-t}\big[(1 + t)\ln(1 + t) - t\big]\).</p></li>
+      <li class="answer"><p>\(y_p = e^{-t}\big[(1 + t)\ln(1 + t) - t\big]\).</p><p class="app-meaning"><b>What does the result mean?</b> A logarithm appears that undetermined coefficients could never produce. Because the input fades only slightly more slowly than the sensor's own modes, the response lingers: \((1 + t)\ln(1 + t)\) grows, slowing the decay of the output.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.4.2 · Pharmacokinetics</span>
+    <span class="app-title">A slow-release capsule</span>
+    <p>A slow-release capsule releases drug at the rate \(R(t) = 8e^{-0.2t}\) mg/h, so \(B'' + 1.2B' + 0.2B = 8e^{-0.2t}\) with \(B(0) = 0,\ B'(0) = 0\). Use variation of parameters to find \(B(t)\), then the time and size of the peak.</p>
+    <ol class="steps">
+      <li><p><strong>Basis.</strong> \(y_1 = e^{-0.2t},\ y_2 = e^{-t},\ W = -0.8e^{-1.2t}\).</p></li>
+      <li><p><strong>Integrals.</strong> \(\displaystyle\int\frac{e^{-t}\cdot 8e^{-0.2t}}{-0.8e^{-1.2t}}\,dt = \int(-10)\,dt = -10t\); \(\displaystyle\int\frac{e^{-0.2t}\cdot 8e^{-0.2t}}{-0.8e^{-1.2t}}\,dt = \int -10e^{0.8t}\,dt = -12.5e^{0.8t}\).</p></li>
+      <li><p><strong>Particular solution.</strong> \(y_p = -e^{-0.2t}(-10t) + e^{-t}(-12.5e^{0.8t}) = 10te^{-0.2t} - 12.5e^{-0.2t}\); the second term is already in \(y_h\), so keep \(10te^{-0.2t}\).</p></li>
+      <li><p><strong>Initial conditions.</strong> \(B = c_1e^{-0.2t} + c_2e^{-t} + 10te^{-0.2t}\): \(c_1 + c_2 = 0\), \(-0.2c_1 - c_2 + 10 = 0\), so \(c_1 = -12.5,\ c_2 = 12.5\).</p></li>
+      <li><p><strong>Peak.</strong> Solving \(B'(t) = 0\) numerically: \(t \approx 6.2\) h, \(B \approx 14.3\) mg.</p></li>
+      <li class="answer"><p>\(B(t) = 10te^{-0.2t} - 12.5e^{-0.2t} + 12.5e^{-t}\) mg; peak \(\approx 14.3\) mg at \(t \approx 6.2\) h.</p><p class="app-meaning"><b>What does the result mean?</b> The release rate decays at the same rate as elimination (0.2), which produces the factor \(t\) (compare the modification rule). Compared with a tablet (peak at 2 h, Application 4.2.1), the slow-release form gives a later, flatter peak, which is its purpose.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.7</span></div>
@@ -474,7 +604,7 @@
      ===================================================================== -->
 <section class="lesson" id="s5" data-toc="Cauchy–Euler equations" data-num="4.5">
   <div class="lesson-head"><span class="lesson-num">4.5</span><h2>Cauchy–Euler equations</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.5 Euler–Cauchy Equations</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.5</span><span class="ref"><b>Grewal</b> §13.9</span></div>
   <div class="prose">
     <p>A <strong>Cauchy–Euler</strong> (equidimensional) equation has variable coefficients of a special kind: each derivative is multiplied by the matching power of \(x\):</p>
     \[ x^2y'' + a\,x\,y' + b\,y = 0 \qquad (x &gt; 0). \]
@@ -549,6 +679,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.5.1 · Physiology</span>
+    <span class="app-title">Oxygen around a capillary</span>
+    <p>Around a capillary of radius 5 µm the oxygen tension \(c(r)\) in a thin tissue layer with negligible consumption satisfies \(r^2c'' + rc' = 0\). If \(c = 100\) mmHg at \(r = 5\) µm and \(c = 20\) mmHg at \(r = 50\) µm, find \(c(r)\) and \(c(20)\).</p>
+    <ol class="steps">
+      <li><p><strong>Auxiliary equation.</strong> \(m(m - 1) + m = m^2 = 0\): a double root 0, so \(c = A + B\ln r\).</p></li>
+      <li><p><strong>Boundary values.</strong> \(A + B\ln 5 = 100,\ A + B\ln 50 = 20\). Subtracting: \(B\ln 10 = -80\), \(B \approx -34.74\); then \(A \approx 155.9\).</p></li>
+      <li><p><strong>Value.</strong> \(c(20) = 155.9 - 34.74\ln 20 \approx 51.8\) mmHg.</p></li>
+      <li class="answer"><p>\(c(r) \approx 155.9 - 34.74\ln r\) mmHg; \(c(20) \approx 51.8\) mmHg.</p><p class="app-meaning"><b>What does the result mean?</b> In a cylindrical geometry the concentration falls like \(\ln r\): steeply near the capillary and slowly further out. This is the Krogh cylinder model without consumption.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.5.2 · Microbiology</span>
+    <span class="app-title">Diffusion-limited uptake by a spherical cell</span>
+    <p>A bacterium of radius \(a = 1\) µm absorbs every nutrient molecule that reaches it. At steady state \(r^2c'' + 2rc' = 0\) with \(c(a) = 0\) and \(c \to c_\infty\) as \(r \to \infty\). Find \(c(r)\) and the uptake rate \(J = 4\pi a^2Dc'(a)\) for \(c_\infty = 1\ \mu\text{M}\) and \(D = 10^{-9}\ \text{m}^2/\text{s}\).</p>
+    <ol class="steps">
+      <li><p><strong>Auxiliary equation.</strong> \(m(m - 1) + 2m = m^2 + m = 0\): \(m = 0, -1\), so \(c = A + \dfrac{B}{r}\).</p></li>
+      <li><p><strong>Conditions.</strong> \(r \to \infty\): \(A = c_\infty\); \(c(a) = 0\): \(B = -c_\infty a\). So \(c = c_\infty\left(1 - \dfrac{a}{r}\right)\).</p></li>
+      <li><p><strong>Uptake.</strong> \(c'(a) = c_\infty/a\), so \(J = 4\pi aDc_\infty = 4\pi(10^{-6})(10^{-9})(10^{-3}) \approx 1.26 \times 10^{-17}\) mol/s (1 µM \(= 10^{-3}\ \text{mol/m}^3\)).</p></li>
+      <li class="answer"><p>\(c = c_\infty(1 - a/r)\); \(J = 4\pi Dac_\infty \approx 1.3 \times 10^{-17}\) mol/s, about \(7.6 \times 10^6\) molecules per second.</p><p class="app-meaning"><b>What does the result mean?</b> The uptake is proportional to the radius \(a\), not to the surface area. This classic result of Berg and Purcell sets the maximum rate at which a cell can collect nutrients by diffusion.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.9</span></div>
@@ -577,7 +733,7 @@
      ===================================================================== -->
 <section class="lesson" id="s6" data-toc="Mass–spring systems" data-num="4.6">
   <div class="lesson-head"><span class="lesson-num">4.6</span><h2>Application: mass–spring systems</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.4 Modeling of Free Oscillations</span><span class="ref"><b>Kreyszig</b> §2.8 Forced Oscillations. Resonance</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.4, §2.8</span><span class="ref"><b>Grewal</b> §14.4</span></div>
   <div class="prose">
     <p>A mass \(m\) on a spring of stiffness \(k\), with a damper of constant \(c\) and an external force \(F(t)\), obeys Newton's second law:</p>
     \[ m\,y'' + c\,y' + k\,y = F(t). \]
@@ -653,6 +809,32 @@
     <p>Every structure has natural frequencies: a washing machine on its mounts, a pedestrian bridge, an engine on its bracket. Engineers either keep the forcing frequency well away from \(\omega_0\) (stiffer or heavier parts move \(\omega_0 = \sqrt{k/m}\)), or add damping \(c\), which caps the peak of \(A(\omega)\). In the graph, slide \(c\) upward and watch the resonance peak flatten. That is what shock absorbers and tuned dampers in tall buildings do.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.6.1 · Cell mechanics</span>
+    <span class="app-title">Resonance frequency of an AFM cantilever</span>
+    <p>An atomic force microscope cantilever used to probe cells has spring constant \(k = 0.1\) N/m and effective mass \(m = 10^{-11}\) kg. Find its natural frequency in kHz, and the force it exerts when bent by 20 nm.</p>
+    <ol class="steps">
+      <li><p><strong>Frequency.</strong> \(\omega_0 = \sqrt{k/m} = \sqrt{10^{10}} = 10^5\) rad/s; \(f_0 = 10^5/2\pi \approx 15.9\) kHz.</p></li>
+      <li><p><strong>Force</strong> (Hooke's law): \(F = ky = 0.1 \times 20 \times 10^{-9} = 2 \times 10^{-9}\) N.</p></li>
+      <li class="answer"><p>\(f_0 \approx 15.9\) kHz; the force is 2 nN.</p><p class="app-meaning"><b>What does the result mean?</b> The cantilever is a spring: measuring its bending gives the force on the cell, in nanonewtons. Its high natural frequency lets it follow the cell surface quickly; in liquid it is heavily damped, which lowers and broadens the resonance.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.6.3 · Microscopy</span>
+    <span class="app-title">An anti-vibration table for live-cell imaging</span>
+    <p>A 200 kg microscope table rests on mounts with \(k = 2 \times 10^5\) N/m and \(c = 4000\) N·s/m, so \(y'' + 20y' + 1000y = 0\). It is knocked to \(y(0) = 1\) mm, \(y'(0) = 0\). Find \(y(t)\), the damping ratio, and the time for the amplitude to fall below 1%.</p>
+    <ol class="steps">
+      <li><p><strong>Roots.</strong> \(\lambda^2 + 20\lambda + 1000 = 0\): \(\lambda = -10 \pm 30i\) (under-damped).</p></li>
+      <li><p><strong>Solution.</strong> \(y = e^{-10t}(A\cos 30t + B\sin 30t)\): \(A = 1\); \(-10A + 30B = 0\), \(B = \tfrac13\).</p></li>
+      <li><p><strong>Damping ratio.</strong> \(\zeta = \dfrac{c}{2\sqrt{mk}} = \dfrac{4000}{2\sqrt{4 \times 10^7}} \approx 0.32\).</p></li>
+      <li><p><strong>Decay.</strong> \(e^{-10t} = 0.01 \Rightarrow t = \dfrac{\ln 100}{10} \approx 0.46\) s.</p></li>
+      <li class="answer"><p>\(y = e^{-10t}\left(\cos 30t + \tfrac13\sin 30t\right)\) mm; \(\zeta \approx 0.32\); vibrations fall below 1% within about 0.46 s.</p><p class="app-meaning"><b>What does the result mean?</b> The table rings at about \(30/2\pi \approx 4.8\) Hz for less than half a second. High-resolution imaging of living cells needs such damping, because even micrometre vibrations blur the image.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 4.11</span></div>
@@ -682,7 +864,7 @@
      ===================================================================== -->
 <section class="lesson" id="s7" data-toc="LCR circuits" data-num="4.7">
   <div class="lesson-head"><span class="lesson-num">4.7</span><h2>Application: LCR circuits</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.9 Modeling: Electric Circuits</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.9</span><span class="ref"><b>Grewal</b> §14.5–14.6</span></div>
   <div class="prose">
     <p>In a series circuit with inductance \(L\), resistance \(R\), capacitance \(C\) and applied voltage \(E(t)\), Kirchhoff's voltage law for the charge \(q(t)\) on the capacitor gives</p>
     \[ L\,q'' + R\,q' + \frac{1}{C}\,q = E(t), \qquad I = q'. \]
@@ -713,6 +895,33 @@
   <div class="application">
     <span class="box-label">Application · Tuning a radio</span>
     <p>A radio's tuning circuit is an LCR circuit that responds strongly only near its resonant frequency \(f_0 = \dfrac{1}{2\pi\sqrt{LC}}\). To receive a 1 MHz station with \(L = 100\ \mu\)H, set \(C = \dfrac{1}{(2\pi f_0)^2L} \approx 2.5\times10^{-10}\) F \(= 253\) pF. Turning the tuning knob changes \(C\), sliding the resonance peak from one station to the next. A small \(R\) gives a sharp peak, and so good selectivity.</p>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.7.1 · Medical devices</span>
+    <span class="app-title">The discharge of a defibrillator</span>
+    <p>A defibrillator stores energy in a 32 µF capacitor charged to 5000 V and discharges it through a 50 mH inductor and the patient's chest (\(R = 50\ \Omega\)). Find the stored energy, classify the discharge, and find \(I(t)\) and the peak current.</p>
+    <ol class="steps">
+      <li><p><strong>Energy.</strong> \(\tfrac12CV_0^2 = \tfrac12(32 \times 10^{-6})(5000)^2 = 400\) J.</p></li>
+      <li><p><strong>Type.</strong> \(R^2 = 2500 \lt 4L/C = 6250\): under-damped. \(\alpha = R/2L = 500\ \text{s}^{-1}\), \(\omega^* = \sqrt{1/(LC) - \alpha^2} = \sqrt{625\,000 - 250\,000} \approx 612\) rad/s.</p></li>
+      <li><p><strong>Current.</strong> With \(Q = e^{-\alpha t}\left(Q_0\cos\omega^*t + \dfrac{\alpha Q_0}{\omega^*}\sin\omega^*t\right)\), differentiating gives \(I = -\dfrac{V_0}{L\omega^*}e^{-\alpha t}\sin\omega^*t\), of size \(\dfrac{V_0}{L\omega^*} \approx 163\) A times \(e^{-500t}\sin 612t\).</p></li>
+      <li><p><strong>Peak.</strong> \(\dfrac{d}{dt}\big(e^{-\alpha t}\sin\omega^*t\big) = 0\) when \(\tan\omega^*t = \omega^*/\alpha\): \(t \approx 1.45\) ms, where \(|I| \approx 61\) A.</p></li>
+      <li class="answer"><p>400 J stored; under-damped; \(|I| = 163\,e^{-500t}\sin(612t)\) A, with a peak of about 61 A at about 1.4 ms.</p><p class="app-meaning"><b>What does the result mean?</b> The inductor shapes the pulse into a smooth hump a few milliseconds long (the classic damped-sine waveform) instead of a dangerous sudden spike. Tens of amperes for a few milliseconds is what is needed to reset the heart rhythm.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 4.7.4 · Biosensors</span>
+    <span class="app-title">Detecting cell attachment by resonance</span>
+    <p>A resonant impedance biosensor has \(L = 10\) mH and electrode capacitance \(C = 100\) nF. When cells attach, the capacitance drops by 5%. Find the resonance frequency before and after attachment, and the shift.</p>
+    <ol class="steps">
+      <li><p><strong>Before.</strong> \(f_0 = \dfrac{1}{2\pi\sqrt{LC}} = \dfrac{1}{2\pi\sqrt{10^{-9}}} \approx 5033\) Hz.</p></li>
+      <li><p><strong>After.</strong> \(f_0' = f_0/\sqrt{0.95} \approx 5164\) Hz.</p></li>
+      <li><p><strong>Shift.</strong> About \(+131\) Hz (+2.6%).</p></li>
+      <li class="answer"><p>\(f_0 \approx 5.03\) kHz before and \(\approx 5.16\) kHz after: a shift of about 131 Hz.</p><p class="app-meaning"><b>What does the result mean?</b> Since \(f_0 \propto 1/\sqrt C\), a 5% change in capacitance shifts the resonance by about 2.5%, an easily measured signal. Such sensors monitor cell growth, adhesion and death in real time without labels.</p></li>
+    </ol>
   </div>
 
   <h3><span class="kind">Exercises</span></h3>

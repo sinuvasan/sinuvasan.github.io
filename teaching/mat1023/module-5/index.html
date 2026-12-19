@@ -58,11 +58,12 @@
           whole systems.
         </p>
         <div class="lesson-facts">
-          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip chip--gold">8 classes · 6 teaching + revision + problem solving</span>
+          <span class="chip">For Biotechnology students</span>
           <span class="chip">Outcome CO5</span>
           <span class="chip">5 live graphs</span>
         </div>
-        <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §6.1–6.6 and the table in §6.9. The initial and final value theorems are not in Kreyszig's ch. 6; read them in <b>Grewal, Higher Engineering Mathematics</b> (Laplace transforms chapter). Section numbers refer to Kreyszig's 10th edition. Topics appear in syllabus order.</p>
+        <p class="follows">Follows the course study material and <b>Kreyszig, Advanced Engineering Mathematics</b> (ch. 6), with <b>B.S. Grewal, Higher Engineering Mathematics</b> (ch. 21). Example and application numbers match the classroom slides.</p>
         <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
       </div>
     </section>
@@ -79,10 +80,34 @@
 
         <article>
 
+<!-- =====================================================================
+     Teaching plan
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Teaching plan" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Class-by-class teaching plan</h2></div>
+  <div class="prose"><p>The syllabus gives Module 5 eight hours, taught as eight one-hour classes: six classes of new material, one revision class and one problem-solving class. The first four classes build the toolkit one piece at a time; convolution and the initial and final value theorems share Class 5; Class 6 uses everything to solve differential equations and introduces the transfer function. Keep the table of transforms (§5.1) next to you all the time.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Class</th><th>Topic and what is covered</th><th>Textbook</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#s1">5.1 Definition and transforms of simple functions</a><small>Improper integrals; definition of \(\mathcal L\); existence (piecewise continuity, exponential order); linearity; transforms of \(1, t^n, e^{at}\), sin, cos, sinh, cosh; the table.</small></td><td class="books">Kreyszig §6.1<br>Grewal §21.1–21.3</td></tr>
+        <tr><td>2</td><td><a href="#s2">5.2 Properties of Laplace transforms</a><small>First shifting, change of scale, multiplication by \(t\), division by \(t\), transforms of derivatives and integrals, the unit step function and second shifting.</small></td><td class="books">Kreyszig §6.1–6.3, §6.6<br>Grewal §21.4, §21.7–21.10, §21.17</td></tr>
+        <tr><td>3</td><td><a href="#s3">5.3 Inverse Laplace transforms</a><small>Definition and uniqueness; the table read backwards; linearity; completing the square; division by \(s\); the delay factor \(e^{-as}\).</small></td><td class="books">Kreyszig §6.1–6.3<br>Grewal §21.12–21.13</td></tr>
+        <tr><td>4</td><td><a href="#s3pf">5.4 Partial fraction method</a><small>Proper rational functions; distinct linear, repeated linear and quadratic factors; the cover-up rule; poles and the shape of the solution.</small></td><td class="books">Kreyszig §6.4<br>Grewal §21.12</td></tr>
+        <tr><td>5</td><td><a href="#s4">5.5 Convolution theorem</a><br><a href="#s5">5.6 Initial and final value theorems</a><small>Convolution integral and theorem; inverse transforms and integral equations. Values of \(f\) at \(t \to 0^+\) and \(t \to \infty\) read directly from \(F(s)\).</small></td><td class="books">Kreyszig §6.5, §6.2<br>Grewal §21.14, §21.7</td></tr>
+        <tr><td>6</td><td><a href="#s6">5.7 Solution of differential equations</a><br><a href="#s7">5.8 Concept of transfer function</a><small>Subsidiary equation; first and second order initial value problems; switched inputs; systems of equations. Transfer function, impulse response, poles and stability.</small></td><td class="books">Kreyszig §6.2, §6.3, §6.7<br>Grewal §21.15–21.16</td></tr>
+        <tr class="review"><td>7</td><td><small><b>Revision.</b> Concept map, formula sheet, method-selection guide, common mistakes, quick checks.</small></td><td class="books">–</td></tr>
+        <tr class="review"><td>8</td><td><small><b>Problem solving.</b> Ten mixed problems covering the whole module.</small></td><td class="books">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--muted)">Example and application numbers (for example, Application 5.2.3) match the classroom slides and the printed study material, so you can find the full solution of any problem shown in class.</p>
+</section>
+
 <!-- 5.1 -->
 <section class="lesson" id="s1" data-toc="Definition and simple functions" data-num="5.1">
   <div class="lesson-head"><span class="lesson-num">5.1</span><h2>Definition and transforms of simple functions</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 Laplace Transform. Linearity. First Shifting Theorem</span><span class="ref"><b>Kreyszig</b> §6.9 Table of Laplace Transforms</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1</span><span class="ref"><b>Grewal</b> §21.1–21.3</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Definition</span>
       \[ F(s) = \mathcal{L}\{f(t)\} = \int_0^\infty e^{-st}f(t)\,dt , \]
@@ -151,6 +176,30 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.1.2 · Pharmacokinetics</span>
+    <span class="app-title">Elimination of a drug after an injection</span>
+    <p>After an intravenous injection the plasma concentration of a drug is \(C(t) = 20e^{-0.25t}\) mg/L (\(t\) in hours). Find \(\mathcal L\{C\}\) and use it to find the area under the curve, \(\text{AUC} = \int_0^\infty C(t)\,dt\).</p>
+    <ol class="steps">
+      <li><p><strong>Transform.</strong> \(\mathcal L\{C\} = \dfrac{20}{s + 0.25}\) (\(s \gt -0.25\)).</p></li>
+      <li><p><strong>AUC from \(F(0)\).</strong> Since \(\int_0^\infty C\,dt = \int_0^\infty e^{-0\cdot t}C\,dt = F(0)\): \(\text{AUC} = \dfrac{20}{0.25} = 80\).</p></li>
+      <li class="answer"><p>\(\mathcal L\{C\} = \dfrac{20}{s + 0.25}\); AUC \(= 80\) mg·h/L.</p><p class="app-meaning"><b>What does the result mean?</b> The AUC measures the body's total exposure to the drug and is used to compare doses and formulations. Here it equals \(C_0/k = 20/0.25\): slower elimination (smaller \(k\)) means larger exposure from the same dose.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.1.5 · Bioprocess engineering</span>
+    <span class="app-title">A glucose feed that runs for a fixed time</span>
+    <p>Glucose is pumped into a fermenter at 5 g/h for the first 4 hours, then the pump stops: \(f(t) = 5\) for \(0 \le t \lt 4\), \(f(t) = 0\) for \(t \ge 4\). Find \(\mathcal L\{f\}\) from the definition, and recover the total amount fed from it.</p>
+    <ol class="steps">
+      <li><p><strong>Definition.</strong> \(F(s) = \displaystyle\int_0^4 5e^{-st}\,dt = 5\left[\frac{e^{-st}}{-s}\right]_0^4 = \frac{5(1 - e^{-4s})}{s}\).</p></li>
+      <li><p><strong>Total fed.</strong> Total \(= \int_0^\infty f\,dt = F(0)\), but \(F(0)\) is “0/0”. For small \(s\), \(e^{-4s} \approx 1 - 4s\), so \(F(s) \approx \dfrac{5\cdot 4s}{s} = 20\).</p></li>
+      <li class="answer"><p>\(F(s) = \dfrac{5(1 - e^{-4s})}{s}\); total glucose fed \(= \lim_{s\to 0}F(s) = 20\) g.</p><p class="app-meaning"><b>What does the result mean?</b> The check is easy: 5 g/h for 4 h is 20 g. The factor \(1 - e^{-4s}\) records that the feed is switched off at \(t = 4\); switched inputs are where Laplace transforms are most useful (§5.2 and §5.7).</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 5.1</span></div>
@@ -172,7 +221,7 @@
 <!-- 5.2 -->
 <section class="lesson" id="s2" data-toc="Properties of the transform" data-num="5.2">
   <div class="lesson-head"><span class="lesson-num">5.2</span><h2>Properties of Laplace transforms</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 (s-shifting)</span><span class="ref"><b>Kreyszig</b> §6.2 Transforms of Derivatives and Integrals</span><span class="ref"><b>Kreyszig</b> §6.6 Differentiation and Integration of Transforms</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1–6.3, §6.6</span><span class="ref"><b>Grewal</b> §21.4, §21.7–21.10, §21.17</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">The main properties</span>
       <div style="overflow-x:auto">
@@ -208,6 +257,31 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.2.3 · Pharmacokinetics</span>
+    <span class="app-title">Mean residence time of a drug</span>
+    <p>For the two-phase curve \(C(t) = 12e^{-2t} + 3e^{-0.2t}\) (AUC \(= 21\) mg·h/L), the mean residence time is \(\text{MRT} = \dfrac{\int_0^\infty tC(t)\,dt}{\int_0^\infty C(t)\,dt}\). Use the multiplication-by-\(t\) property to find it.</p>
+    <ol class="steps">
+      <li><p><strong>Numerator as a transform.</strong> \(\int_0^\infty tC(t)\,dt = \mathcal L\{tC(t)\}\) at \(s = 0\), which is \(-F'(0)\).</p></li>
+      <li><p><strong>Differentiate.</strong> \(F(s) = \dfrac{12}{s + 2} + \dfrac{3}{s + 0.2}\), \(F'(s) = -\dfrac{12}{(s + 2)^2} - \dfrac{3}{(s + 0.2)^2}\), so \(-F'(0) = 3 + 75 = 78\).</p></li>
+      <li><p><strong>Divide.</strong> \(\text{MRT} = 78/21 \approx 3.71\) h.</p></li>
+      <li class="answer"><p>\(\text{MRT} = -F'(0)/F(0) = 78/21 \approx 3.7\) h.</p><p class="app-meaning"><b>What does the result mean?</b> On average a drug molecule stays in the plasma for about 3.7 hours. The formula \(\text{MRT} = -F'(0)/F(0)\) is used in non-compartmental analysis in the pharmaceutical industry; for a single phase \(C_0e^{-kt}\) it gives \(1/k\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.2.5 · Pharmacokinetics</span>
+    <span class="app-title">A second dose after eight hours</span>
+    <p>A patient receives an IV dose giving \(20e^{-0.25t}\) mg/L, and an identical dose at \(t = 8\) h: \(C(t) = 20e^{-0.25t} + 20e^{-0.25(t-8)}u(t - 8)\). Find \(\mathcal L\{C\}\), and the concentration just before and just after the second dose and at \(t = 12\) h.</p>
+    <ol class="steps">
+      <li><p><strong>Second shifting.</strong> The second term is \(f(t - 8)u(t - 8)\) with \(F(s) = \dfrac{20}{s + 0.25}\), so \(\mathcal L\{C\} = \dfrac{20(1 + e^{-8s})}{s + 0.25}\).</p></li>
+      <li><p><strong>Values.</strong> Just before \(t = 8\): \(20e^{-2} \approx 2.71\). Just after: \(2.71 + 20 = 22.71\). At \(t = 12\): \(20e^{-3} + 20e^{-1} \approx 1.00 + 7.36 = 8.35\) mg/L.</p></li>
+      <li class="answer"><p>\(\mathcal L\{C\} = \dfrac{20(1 + e^{-8s})}{s + 0.25}\); \(C(8^-) \approx 2.7,\ C(8^+) \approx 22.7,\ C(12) \approx 8.4\) mg/L.</p><p class="app-meaning"><b>What does the result mean?</b> The factor \(1 + e^{-8s}\) says “one dose now and one 8 hours later”. Many doses give \(1 + e^{-8s} + e^{-16s} + \cdots\), which is how regular dosing regimens are analysed.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 5.3</span></div>
@@ -228,11 +302,83 @@
 </section>
 
 <!-- 5.3 -->
-<section class="lesson" id="s3" data-toc="Inverse transforms, partial fractions" data-num="5.3">
-  <div class="lesson-head"><span class="lesson-num">5.3</span><h2>Inverse transforms and partial fractions</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1 (inverse transforms)</span><span class="ref"><b>Kreyszig</b> §6.4 Partial Fractions</span></div>
+<section class="lesson" id="s3" data-toc="Inverse Laplace transforms" data-num="5.3">
+  <div class="lesson-head"><span class="lesson-num">5.3</span><h2>Inverse Laplace transforms</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.1–6.3</span><span class="ref"><b>Grewal</b> §21.12–21.13</span></div>
   <div class="prose">
-    <p>Inverting means recognising table entries. Most \(F(s)\) in practice are rational functions \(P(s)/Q(s)\); <strong>partial fractions</strong> split them into table-sized pieces:</p>
+    <p>A Laplace answer first appears as a function of \(s\); the <strong>inverse transform</strong> takes it back to time. If \(\mathcal L\{f(t)\} = F(s)\), then \(f(t) = \mathcal L^{-1}\{F(s)\}\). By Lerch's theorem two continuous functions with the same transform are equal, so the inverse is essentially unique, and \(\mathcal L^{-1}\) is linear: \(\mathcal L^{-1}\{aF + bG\} = af + bg\).</p>
+    <div class="box"><span class="box-label">Reading the table backwards: adjust the constants</span>
+      \[ \mathcal L^{-1}\Big\{\frac{1}{s^{n+1}}\Big\} = \frac{t^n}{n!},\qquad \mathcal L^{-1}\Big\{\frac{1}{s^2 + b^2}\Big\} = \frac1b\sin bt,\qquad \mathcal L^{-1}\Big\{\frac{s - a}{(s - a)^2 + b^2}\Big\} = e^{at}\cos bt. \]
+      <p>Take a coefficient of \(s\) out first: \(\dfrac{1}{2s - 3} = \dfrac12\cdot\dfrac{1}{s - \frac32}\).</p>
+    </div>
+    <div class="box"><span class="box-label">Quadratic denominators: complete the square</span>
+      <p>If \(s^2 + bs + c\) does not factorise, write it as \((s + p)^2 + q^2\), put the numerator in terms of \(s + p\), and use the first shifting theorem backwards:</p>
+      \[ \mathcal L^{-1}\Big\{\frac{A(s + p) + C}{(s + p)^2 + q^2}\Big\} = e^{-pt}\Big(A\cos qt + \frac Cq\sin qt\Big). \]
+    </div>
+    <div class="box box--note"><span class="box-label">Division by \(s\) and the delay factor</span>
+      <p>\(\mathcal L^{-1}\{F(s)/s\} = \int_0^t f(u)\,du\): a factor \(1/s\) means “integrate the inverse of the rest”. And \(\mathcal L^{-1}\{e^{-as}F(s)\} = f(t - a)\,u(t - a)\): remove \(e^{-as}\), invert, then replace \(t\) by \(t - a\) and switch on at \(t = a\).</p>
+    </div>
+    <p>If the denominator factorises into several pieces, use partial fractions (§5.4) or convolution (§5.5).</p>
+  </div>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">Completing the square</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{s + 3}{s^2 + 4s + 13}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\(s^2 + 4s + 13 = (s + 2)^2 + 9\), and \(s + 3 = (s + 2) + \tfrac13\cdot 3\).</p></li>
+      <li class="answer"><p>\(e^{-2t}\big(\cos 3t + \tfrac13\sin 3t\big)\). The poles \(-2 \pm 3i\) give decay rate 2 and frequency 3; drag the pole in the graph of §5.4 to \((-2, 3)\).</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.3.1 · Pharmacokinetics</span>
+    <span class="app-title">Recovering a drug curve from its transform</span>
+    <p>A pharmacokinetic analysis gives \(\hat C(s) = \dfrac{40}{s + 3} + \dfrac{10}{s + 0.1}\) (\(t\) in hours, mg/L). Find \(C(t)\), the concentration at \(t = 1\) h and the half-life of the slow phase.</p>
+    <ol class="steps">
+      <li><p><strong>Invert term by term.</strong> \(C(t) = 40e^{-3t} + 10e^{-0.1t}\).</p></li>
+      <li><p><strong>At 1 h.</strong> \(C(1) = 40e^{-3} + 10e^{-0.1} \approx 1.99 + 9.05 = 11.04\) mg/L.</p></li>
+      <li><p><strong>Slow-phase half-life.</strong> \(e^{-0.1t_{1/2}} = \tfrac12 \Rightarrow t_{1/2} = \dfrac{\ln 2}{0.1} \approx 6.9\) h.</p></li>
+      <li class="answer"><p>\(C(t) = 40e^{-3t} + 10e^{-0.1t}\) mg/L; \(C(1) \approx 11.0\) mg/L; slow-phase half-life \(\approx 6.9\) h.</p><p class="app-meaning"><b>What does the result mean?</b> Each term \(\dfrac{A}{s + k}\) is one exponential phase \(Ae^{-kt}\). After one hour the fast phase has almost gone (2 of the 11 mg/L); from then on the slow phase sets the dosing interval.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.3.5 · Physiology</span>
+    <span class="app-title">A tracer that arrives after a delay</span>
+    <p>A tracer is injected into a vein and a detector downstream records a signal with transform \(Y(s) = \dfrac{5e^{-2s}}{s + 0.8}\) (\(t\) in minutes). Find \(y(t)\), the signal at \(t = 1\) and \(t = 3\) min, and the transit time.</p>
+    <ol class="steps">
+      <li><p><strong>Remove the delay.</strong> \(\mathcal L^{-1}\Big\{\dfrac{5}{s + 0.8}\Big\} = 5e^{-0.8t}\).</p></li>
+      <li><p><strong>Restore it</strong> (\(a = 2\)): \(y(t) = 5e^{-0.8(t-2)}u(t - 2)\).</p></li>
+      <li><p><strong>Values.</strong> \(y(1) = 0\) (the step is still off); \(y(3) = 5e^{-0.8} \approx 2.25\).</p></li>
+      <li class="answer"><p>\(y(t) = 5e^{-0.8(t-2)}u(t - 2)\); \(y(1) = 0,\ y(3) \approx 2.25\); transit time 2 min.</p><p class="app-meaning"><b>What does the result mean?</b> The factor \(e^{-2s}\) is a pure delay: the tracer needs 2 minutes to reach the detector, after which the signal decays as it is washed out. Transit times like this are used to estimate blood flow.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.5</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{2s - 1}{s^2 + 2s + 5}\Big\}\).</p></div>
+    <ol class="steps">
+      <li><p>\((s+1)^2 + 4\); numerator \(2(s + 1) - 3\).</p></li>
+      <li class="answer"><p>\(e^{-t}\big(2\cos 2t - \tfrac32\sin 2t\big)\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §6.1</b><span>Probs. 25–32</span><em>inverse Laplace transforms</em></li>
+    <li><b>Kreyszig §6.2</b><span>Probs. 23–29</span><em>inverse transforms</em></li>
+    <li><b>Kreyszig §6.6</b><span>Probs. 14–20</span><em>inverse transforms</em></li>
+  </ul></div>
+</section>
+
+<!-- 5.4 -->
+<section class="lesson" id="s3pf" data-toc="Partial fraction method" data-num="5.4">
+  <div class="lesson-head"><span class="lesson-num">5.4</span><h2>The partial fraction method</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.4</span><span class="ref"><b>Grewal</b> §21.12</span></div>
+  <div class="prose">
+    <p>Most transforms met in practice, especially those from differential equations, are rational functions \(P(s)/Q(s)\) that are not in the table. <strong>Partial fractions</strong> split them into table-sized pieces (make \(F\) proper first: degree of \(P\) less than degree of \(Q\)):</p>
     <div style="overflow-x:auto">
     <table class="mini">
       <tr><th>Factor of \(Q(s)\)</th><th>Partial fraction</th><th>Inverse</th></tr>
@@ -272,21 +418,12 @@
   </div>
 
   <div class="worked" data-steps>
-    <div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">Simple poles</span></div>
+    <div class="worked-top"><span class="tag">Example 5.6</span><span class="worked-title">Simple poles</span></div>
     <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{5s + 7}{s^2 + 2s - 3}\Big\}\).</p></div>
     <ol class="steps">
       <li><p>\(s^2 + 2s - 3 = (s - 1)(s + 3)\); write \(\dfrac{A}{s-1} + \dfrac{B}{s+3}\).</p></li>
       <li><p>Cover-up: \(A = \dfrac{5 + 7}{1 + 3} = 3\), \(B = \dfrac{-15 + 7}{-3 - 1} = 2\).</p></li>
       <li class="answer"><p>\(3e^{t} + 2e^{-3t}\).</p></li>
-    </ol>
-  </div>
-
-  <div class="worked" data-steps>
-    <div class="worked-top"><span class="tag">Example 5.6</span><span class="worked-title">Completing the square</span></div>
-    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{s + 3}{s^2 + 4s + 13}\Big\}\).</p></div>
-    <ol class="steps">
-      <li><p>\(s^2 + 4s + 13 = (s + 2)^2 + 9\), and \(s + 3 = (s + 2) + \tfrac13\cdot 3\).</p></li>
-      <li class="answer"><p>\(e^{-2t}\big(\cos 3t + \tfrac13\sin 3t\big)\). The poles \(-2 \pm 3i\) give decay rate 2 and frequency 3; drag the pole in the graph to \((-2, 3)\).</p></li>
     </ol>
   </div>
 
@@ -300,32 +437,45 @@
     </ol>
   </div>
 
-  <h3><span class="kind">Exercises</span></h3>
-  <div class="exercise" data-steps>
-    <div class="worked-top"><span class="tag">E 5.5</span></div>
-    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{5}{(s-1)(s+4)}\Big\}\).</p></div>
-    <ol class="steps"><li class="answer"><p>\(\dfrac{1}{s-1} - \dfrac{1}{s+4}\), so \(e^{t} - e^{-4t}\).</p></li></ol>
-  </div>
-  <div class="exercise" data-steps>
-    <div class="worked-top"><span class="tag">E 5.6</span></div>
-    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{2s - 1}{s^2 + 2s + 5}\Big\}\).</p></div>
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.4.1 · Pharmacokinetics</span>
+    <span class="app-title">The two-step drug model revisited</span>
+    <p>For a 100 mg oral dose with absorption rate \(k_a = 1\ \text{h}^{-1}\) and elimination rate \(k = 0.2\ \text{h}^{-1}\), the amount in the blood has transform \(B(s) = \dfrac{100}{(s + 1)(s + 0.2)}\). Find \(B(t)\) and the time and size of the peak.</p>
     <ol class="steps">
-      <li><p>\((s+1)^2 + 4\); numerator \(2(s + 1) - 3\).</p></li>
-      <li class="answer"><p>\(e^{-t}\big(2\cos 2t - \tfrac32\sin 2t\big)\).</p></li>
+      <li><p><strong>Cover-up.</strong> \(\dfrac{100}{(s + 1)(s + 0.2)} = \dfrac{A}{s + 1} + \dfrac{C}{s + 0.2}\), \(A = \dfrac{100}{-1 + 0.2} = -125\), \(C = \dfrac{100}{-0.2 + 1} = 125\).</p></li>
+      <li><p><strong>Invert.</strong> \(B(t) = 125\big(e^{-0.2t} - e^{-t}\big)\).</p></li>
+      <li><p><strong>Peak.</strong> \(B'(t) = 125(-0.2e^{-0.2t} + e^{-t}) = 0 \Rightarrow e^{0.8t} = 5 \Rightarrow t = \dfrac{\ln 5}{0.8} \approx 2.01\) h; \(B \approx 66.9\) mg.</p></li>
+      <li class="answer"><p>\(B(t) = 125\big(e^{-0.2t} - e^{-t}\big)\) mg; peak \(\approx 66.9\) mg at \(t \approx 2.0\) h.</p><p class="app-meaning"><b>What does the result mean?</b> This is exactly the result of Application 4.2.1, found in Module 4 by solving a second order equation. Here no characteristic equation and no separate step for the constants were needed: the initial conditions were already built into \(B(s)\).</p></li>
     </ol>
   </div>
 
-  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
-    <li><b>Kreyszig §6.1</b><span>Probs. 25–32</span><em>inverse Laplace transforms</em></li>
-    <li><b>Kreyszig §6.2</b><span>Probs. 23–29</span><em>inverse transforms</em></li>
-    <li><b>Kreyszig §6.6</b><span>Probs. 14–20</span><em>inverse transforms</em></li>
-  </ul></div>
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.4.2 · Biochemistry</span>
+    <span class="app-title">Product of two consecutive reactions</span>
+    <p>In the consecutive reactions \(A \xrightarrow{k_1} B \xrightarrow{k_2} P\) with \([A](0) = 10\) mM, \(k_1 = 0.5\), \(k_2 = 0.2\ \text{min}^{-1}\) and no B or P at the start, the product has transform \(\hat P(s) = \dfrac{k_1k_2[A]_0}{s(s + k_1)(s + k_2)} = \dfrac{1}{s(s + 0.5)(s + 0.2)}\). Find \([P](t)\), its value at \(t = 5\) min and its final value.</p>
+    <ol class="steps">
+      <li><p><strong>Cover-up at three simple poles.</strong> \(A = \dfrac{1}{(0.5)(0.2)} = 10\), \(B = \dfrac{1}{(-0.5)(-0.3)} = \dfrac{20}{3}\), \(C = \dfrac{1}{(-0.2)(0.3)} = -\dfrac{50}{3}\).</p></li>
+      <li><p><strong>Invert.</strong> \([P](t) = 10 + \dfrac{20}{3}e^{-0.5t} - \dfrac{50}{3}e^{-0.2t}\).</p></li>
+      <li><p><strong>Values.</strong> \([P](5) = 10 + 6.67e^{-2.5} - 16.67e^{-1} \approx 10 + 0.55 - 6.13 = 4.42\) mM; as \(t \to \infty\), \([P] \to 10\) mM.</p></li>
+      <li class="answer"><p>\([P](t) = 10 + \tfrac{20}{3}e^{-0.5t} - \tfrac{50}{3}e^{-0.2t}\) mM; \([P](5) \approx 4.4\) mM; final value 10 mM.</p><p class="app-meaning"><b>What does the result mean?</b> All of A is eventually converted (10 mM). At the start \([P](0) = 0\) and P rises slowly (a lag) because B must build up first; the slower step (\(k_2 = 0.2\)) controls how fast P forms.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 5.6</span></div>
+    <div class="problem"><p>Find \(\mathcal{L}^{-1}\Big\{\dfrac{5}{(s-1)(s+4)}\Big\}\).</p></div>
+    <ol class="steps"><li class="answer"><p>\(\dfrac{1}{s-1} - \dfrac{1}{s+4}\), so \(e^{t} - e^{-4t}\).</p></li></ol>
+  </div>
+
 </section>
 
-<!-- 5.4 -->
-<section class="lesson" id="s4" data-toc="Convolution theorem" data-num="5.4">
-  <div class="lesson-head"><span class="lesson-num">5.4</span><h2>Convolution theorem</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.5 Convolution. Integral Equations</span></div>
+<!-- 5.5 -->
+<section class="lesson" id="s4" data-toc="Convolution theorem" data-num="5.5">
+  <div class="lesson-head"><span class="lesson-num">5.5</span><h2>Convolution theorem</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.5</span><span class="ref"><b>Grewal</b> §21.14</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Convolution theorem</span>
       \[ (f * g)(t) = \int_0^t f(\tau)\,g(t - \tau)\,d\tau, \qquad \mathcal{L}\{f * g\} = F(s)\,G(s). \]
@@ -380,6 +530,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.5.1 · Pharmacokinetics</span>
+    <span class="app-title">Drug level under a constant infusion</span>
+    <p>For a drug with volume of distribution \(V = 20\) L and elimination rate \(k = 0.25\ \text{h}^{-1}\), a unit dose gives \(h(t) = \tfrac{1}{20}e^{-0.25t}\) mg/L. The drug is infused at \(r = 50\) mg/h from \(t = 0\). Use the convolution \(C = r * h\) to find \(C(t)\), the steady level and the time to reach 90% of it.</p>
+    <ol class="steps">
+      <li><p><strong>Convolution.</strong> \(C(t) = \displaystyle\int_0^t 50\cdot\frac{1}{20}e^{-0.25(t-\tau)}\,d\tau = 2.5e^{-0.25t}\left[\frac{e^{0.25\tau}}{0.25}\right]_0^t = 10\big(1 - e^{-0.25t}\big)\).</p></li>
+      <li><p><strong>Steady level.</strong> As \(t \to \infty\), \(C \to 10\) mg/L.</p></li>
+      <li><p><strong>90%.</strong> \(e^{-0.25t} = 0.1 \Rightarrow t = \dfrac{\ln 10}{0.25} \approx 9.2\) h.</p></li>
+      <li class="answer"><p>\(C(t) = 10(1 - e^{-0.25t})\) mg/L; steady level 10 mg/L; 90% reached after about 9.2 h.</p><p class="app-meaning"><b>What does the result mean?</b> The steady level is \(\dfrac{r}{Vk} = \dfrac{50}{20 \times 0.25}\); the product \(Vk\) is the clearance. The time to steady state depends only on \(k\) (about 3.3 half-lives for 90%), not on the infusion rate, which is why a loading dose is sometimes given.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.5.4 · Molecular biology</span>
+    <span class="app-title">Protein made from a decaying message</span>
+    <p>After a pulse of transcription the mRNA level is \(m(t) = 10e^{-0.5t}\) (hundreds of molecules, \(t\) in hours). Protein is made at rate \(2m\) and degraded at rate \(0.5P\), with \(P(0) = 0\): \(P' + 0.5P = 2m(t)\). Show that \(P = (2m) * e^{-0.5t}\) and find \(P(t)\) and its peak.</p>
+    <ol class="steps">
+      <li><p><strong>Transform the equation.</strong> \(sP(s) + 0.5P(s) = 2M(s)\), so \(P(s) = 2M(s)\cdot\dfrac{1}{s + 0.5}\), a product: \(P = (2m) * e^{-0.5t}\).</p></li>
+      <li><p><strong>Convolution.</strong> \(P(t) = \displaystyle\int_0^t 20e^{-0.5\tau}e^{-0.5(t-\tau)}\,d\tau = 20e^{-0.5t}\int_0^t 1\,d\tau = 20te^{-0.5t}\).</p></li>
+      <li><p><strong>Peak.</strong> \(P' = 20(1 - 0.5t)e^{-0.5t} = 0\) at \(t = 2\) h; \(P(2) = 40e^{-1} \approx 14.7\).</p></li>
+      <li class="answer"><p>\(P(t) = 20te^{-0.5t}\); peak \(\approx 14.7\) (about 1470 molecules) at \(t = 2\) h.</p><p class="app-meaning"><b>What does the result mean?</b> Because mRNA and protein decay at the same rate, the convolution gives \(e^{at} * e^{at} = te^{at}\) (a double pole). The protein peaks later than the mRNA (which is largest at \(t = 0\)): gene expression has a built-in delay.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 5.7</span></div>
@@ -403,10 +579,10 @@
   </ul></div>
 </section>
 
-<!-- 5.5 -->
-<section class="lesson" id="s5" data-toc="Initial and final value theorems" data-num="5.5">
-  <div class="lesson-head"><span class="lesson-num">5.5</span><h2>Initial and final value theorems</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> Laplace transforms chapter: initial and final value theorems</span></div>
+<!-- 5.6 -->
+<section class="lesson" id="s5" data-toc="Initial and final value theorems" data-num="5.6">
+  <div class="lesson-head"><span class="lesson-num">5.6</span><h2>Initial and final value theorems</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §21.7 Initial and final value theorems</span><span class="ref"><b>Kreyszig</b> §6.2</span></div>
   <div class="prose">
     <p>Often we want only the start or the end of \(f(t)\), not the whole function. Both can be read straight from \(F(s)\):</p>
     <div class="box"><span class="box-label">The two theorems</span>
@@ -465,6 +641,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.6.1 · Pharmacokinetics</span>
+    <span class="app-title">The steady-state concentration of an infusion</span>
+    <p>For a constant infusion \(R_0\) into a one-compartment model, \(C(s) = \dfrac{R_0/V}{s(s + k)}\). With \(R_0 = 50\) mg/h, \(V = 20\) L, \(k = 0.25\ \text{h}^{-1}\), find the initial and steady-state concentrations without inverting, and give a general formula.</p>
+    <ol class="steps">
+      <li><p><strong>Form \(sC\).</strong> \(sC = \dfrac{2.5}{s + 0.25}\); its only pole is \(-0.25\), so the final value theorem applies.</p></li>
+      <li><p><strong>Limits.</strong> \(s \to \infty\): \(sC \to 0\). \(s \to 0\): \(sC \to \dfrac{2.5}{0.25} = 10\).</p></li>
+      <li><p><strong>General formula.</strong> \(\lim_{s\to 0} s\dfrac{R_0/V}{s(s + k)} = \dfrac{R_0}{Vk}\).</p></li>
+      <li class="answer"><p>\(C(0^+) = 0\), \(C_{ss} = 10\) mg/L; in general \(C_{ss} = \dfrac{R_0}{Vk} = \dfrac{R_0}{\text{clearance}}\).</p><p class="app-meaning"><b>What does the result mean?</b> This agrees with Application 5.5.1 but needed no integral. The formula \(C_{ss} = R_0/\text{CL}\) is used every day in hospitals to set infusion rates: to double the steady level, double the rate.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.6.4 · Bioprocess monitoring</span>
+    <span class="app-title">Does the oxygen probe read the true value?</span>
+    <p>A dissolved-oxygen probe is moved from an oxygen-free liquid into a fully saturated culture at \(t = 0\). Its reading (% saturation, \(t\) in seconds) has transform \(Y(s) = \dfrac{2500}{s(s^2 + 6s + 25)}\). Find the final reading, the initial reading and the initial slope.</p>
+    <ol class="steps">
+      <li><p><strong>Poles of \(sY\).</strong> \(s^2 + 6s + 25 = 0 \Rightarrow s = -3 \pm 4i\): in the left half-plane, so the final value theorem applies.</p></li>
+      <li><p><strong>Final value.</strong> \(sY = \dfrac{2500}{s^2 + 6s + 25} \to \dfrac{2500}{25} = 100\%\) as \(s \to 0\).</p></li>
+      <li><p><strong>Initial value and slope.</strong> \(sY \to 0\), and \(s^2Y = \dfrac{2500s}{s^2 + 6s + 25} \to 0\) as \(s \to \infty\).</p></li>
+      <li class="answer"><p>Final reading 100% (the true value); initial reading 0; initial slope 0.</p><p class="app-meaning"><b>What does the result mean?</b> The probe eventually reads correctly, but it starts with zero slope and, because of the complex poles, oscillates slightly before settling. Readings taken in the first second would underestimate the oxygen level.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 5.9</span></div>
@@ -481,10 +683,10 @@
   </div>
 </section>
 
-<!-- 5.6 -->
-<section class="lesson" id="s6" data-toc="Solving differential equations" data-num="5.6">
-  <div class="lesson-head"><span class="lesson-num">5.6</span><h2>Solution of differential equations</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2 Transforms of Derivatives and Integrals. ODEs</span></div>
+<!-- 5.7 -->
+<section class="lesson" id="s6" data-toc="Solution of differential equations" data-num="5.7">
+  <div class="lesson-head"><span class="lesson-num">5.7</span><h2>Solution of differential equations</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2, §6.3, §6.7</span><span class="ref"><b>Grewal</b> §21.15–21.16</span></div>
   <div class="prose">
     <p>Transform the whole initial value problem. The derivative rule turns \(y''\) and \(y'\) into polynomials in \(s\) times \(Y\), with the initial values already included:</p>
     \[ \mathcal{L}\{y'\} = sY - y(0), \qquad \mathcal{L}\{y''\} = s^2Y - sy(0) - y'(0). \]
@@ -517,6 +719,34 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.7.1 · Pharmacokinetics</span>
+    <span class="app-title">An infusion that is stopped after eight hours</span>
+    <p>A drug is infused for 8 hours and then stopped: \(C' + 0.25C = 2.5\,[1 - u(t - 8)]\), \(C(0) = 0\) (mg/L, hours). Find \(C(t)\), the level when the infusion stops, and the level 4 hours later.</p>
+    <ol class="steps">
+      <li><p><strong>Transform.</strong> \((s + 0.25)C(s) = 2.5\cdot\dfrac{1 - e^{-8s}}{s}\), so \(C(s) = (1 - e^{-8s})\dfrac{2.5}{s(s + 0.25)}\).</p></li>
+      <li><p><strong>Partial fractions.</strong> \(\dfrac{2.5}{s(s + 0.25)} = \dfrac{10}{s} - \dfrac{10}{s + 0.25} \to 10(1 - e^{-0.25t})\).</p></li>
+      <li><p><strong>Restore the delay.</strong> \(C(t) = 10(1 - e^{-0.25t}) - 10\big(1 - e^{-0.25(t-8)}\big)u(t - 8)\).</p></li>
+      <li><p><strong>Values.</strong> \(C(8) = 10(1 - e^{-2}) \approx 8.65\) mg/L. For \(t \ge 8\), \(C = 8.65e^{-0.25(t-8)}\), so \(C(12) = 8.65e^{-1} \approx 3.18\) mg/L.</p></li>
+      <li class="answer"><p>\(C(t) = 10(1 - e^{-0.25t}) - 10(1 - e^{-0.25(t-8)})u(t - 8)\); \(C(8) \approx 8.65\) mg/L, \(C(12) \approx 3.18\) mg/L.</p><p class="app-meaning"><b>What does the result mean?</b> One formula covers both phases; the unit step switches the second term on at \(t = 8\). Without Laplace transforms we would solve two separate problems and match them at \(t = 8\).</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.7.5 · Physiology</span>
+    <span class="app-title">Glucose after a meal</span>
+    <p>The glucose deviation \(g(t)\) (mmol/L, hours) after a meal whose absorbed glucose decays as \(10e^{-t}\) obeys \(g'' + 2g' + 5g = 10e^{-t}\), \(g(0) = 0,\ g'(0) = 0\). Find \(g(t)\), the time of the peak and its height.</p>
+    <ol class="steps">
+      <li><p><strong>Transform.</strong> \((s^2 + 2s + 5)G = \dfrac{10}{s + 1}\), so \(G = \dfrac{10}{(s + 1)\big[(s + 1)^2 + 4\big]}\).</p></li>
+      <li><p><strong>Shift</strong> \(u = s + 1\): \(\dfrac{10}{u(u^2 + 4)} = \dfrac{10}{4}\left(\dfrac1u - \dfrac{u}{u^2 + 4}\right)\).</p></li>
+      <li><p><strong>Invert.</strong> \(g(t) = 2.5e^{-t}(1 - \cos 2t) = 5e^{-t}\sin^2 t\).</p></li>
+      <li><p><strong>Peak.</strong> \(g' = 5e^{-t}(2\sin t\cos t - \sin^2 t) = 0 \Rightarrow \tan t = 2 \Rightarrow t \approx 1.11\) h; \(g \approx 5e^{-1.11}(0.8) \approx 1.32\) mmol/L.</p></li>
+      <li class="answer"><p>\(g(t) = 5e^{-t}\sin^2 t\) mmol/L; peak \(\approx 1.3\) mmol/L at \(t \approx 1.1\) h.</p><p class="app-meaning"><b>What does the result mean?</b> Glucose rises after the meal, peaks after about an hour and returns to normal (\(g = 0\) at \(t = \pi \approx 3.1\) h) without falling below it. A diabetic patient has weaker regulation (smaller coefficients), giving a higher and later peak.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 5.11</span></div>
@@ -539,10 +769,10 @@
   </ul></div>
 </section>
 
-<!-- 5.7 -->
-<section class="lesson" id="s7" data-toc="Transfer functions" data-num="5.7">
-  <div class="lesson-head"><span class="lesson-num">5.7</span><h2>The transfer function</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2 (transfer function)</span><span class="ref"><b>Kreyszig</b> §6.5 (response as a convolution)</span></div>
+<!-- 5.8 -->
+<section class="lesson" id="s7" data-toc="Concept of transfer function" data-num="5.8">
+  <div class="lesson-head"><span class="lesson-num">5.8</span><h2>The transfer function</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.2, §6.7</span><span class="ref"><b>Grewal</b> §21.16</span></div>
   <div class="prose">
     <p>For a system \(y'' + ay' + by = r(t)\) starting from rest (\(y(0) = y'(0) = 0\)), transforming gives \((s^2 + as + b)Y = R\). So</p>
     <div class="box"><span class="box-label">Transfer function</span>
@@ -597,6 +827,33 @@
   <div class="application">
     <span class="box-label">Application · Why control engineers think in G(s)</span>
     <p>A car's cruise control, a quadcopter's altitude hold and a thermostat are all designed with transfer functions. The engineer places the closed-loop poles: farther left means faster settling, and closer to the real axis means less overshoot. In the graph, \(\zeta \approx 0.7\) gives a quick rise with only about 5% overshoot, which is a common design target.</p>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.8.1 · Pharmacokinetics</span>
+    <span class="app-title">The patient as a system</span>
+    <p>In a one-compartment model the infusion rate \(r(t)\) (mg/h) and plasma concentration \(C(t)\) (mg/L) satisfy \(VC' + VkC = r\), with \(V = 20\) L and \(k = 0.25\ \text{h}^{-1}\). Find the transfer function, the impulse response, the steady-state gain, and the steady level for an infusion of 50 mg/h.</p>
+    <ol class="steps">
+      <li><p><strong>Transfer function.</strong> \(V(s + k)C(s) = R(s) \Rightarrow H(s) = \dfrac{1}{V(s + k)} = \dfrac{0.05}{s + 0.25}\).</p></li>
+      <li><p><strong>Impulse response.</strong> \(h(t) = 0.05e^{-0.25t}\): the concentration after a 1 mg injection.</p></li>
+      <li><p><strong>Gain and steady level.</strong> \(H(0) = 0.05/0.25 = 0.2\) (mg/L per mg/h); for 50 mg/h: \(0.2 \times 50 = 10\) mg/L.</p></li>
+      <li class="answer"><p>\(H(s) = \dfrac{0.05}{s + 0.25}\); \(h(t) = 0.05e^{-0.25t}\); gain 0.2 mg/L per mg/h; steady level 10 mg/L.</p><p class="app-meaning"><b>What does the result mean?</b> Once \(H\) is known, any dosing schedule can be analysed with \(C(s) = H(s)R(s)\): injections, infusions, patches. The gain \(0.2 = 1/(Vk)\) is 1/clearance, in agreement with Applications 5.5.1 and 5.6.1.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 5.8.3 · Medical devices</span>
+    <span class="app-title">Ringing of a blood pressure catheter</span>
+    <p>A fluid-filled catheter that measures blood pressure behaves as the second order system \(H(s) = \dfrac{2500}{s^2 + 20s + 2500}\) (\(t\) in seconds). Find \(\omega_n\), \(\zeta\), the poles, the overshoot of its step response and the time of the first peak, \(\pi/(\omega_n\sqrt{1 - \zeta^2})\).</p>
+    <ol class="steps">
+      <li><p><strong>Standard form.</strong> \(\omega_n^2 = 2500 \Rightarrow \omega_n = 50\) rad/s; \(2\zeta\omega_n = 20 \Rightarrow \zeta = 0.2\).</p></li>
+      <li><p><strong>Poles.</strong> \(-\zeta\omega_n \pm i\omega_n\sqrt{1 - \zeta^2} = -10 \pm 50\sqrt{0.96}\,i \approx -10 \pm 49i\).</p></li>
+      <li><p><strong>Overshoot.</strong> \(e^{-\pi(0.2)/\sqrt{0.96}} = e^{-0.641} \approx 0.53\), i.e. 53%.</p></li>
+      <li><p><strong>Peak time.</strong> \(\pi/49 \approx 0.064\) s.</p></li>
+      <li class="answer"><p>\(\omega_n = 50\) rad/s, \(\zeta = 0.2\), poles \(\approx -10 \pm 49i\); overshoot \(\approx 53\%\) at \(t \approx 0.064\) s.</p><p class="app-meaning"><b>What does the result mean?</b> A sudden change of pressure is shown with a 53% overshoot and ringing at about 8 Hz, so systolic pressure is overestimated. Clinicians remove air bubbles or add damping devices to bring \(\zeta\) towards about 0.6–0.7.</p></li>
+    </ol>
   </div>
 
   <h3><span class="kind">Exercises</span></h3>

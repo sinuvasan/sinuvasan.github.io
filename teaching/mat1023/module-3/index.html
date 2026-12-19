@@ -56,11 +56,12 @@
           that connect what happens inside a region to what happens on its boundary.
         </p>
         <div class="lesson-facts">
-          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip chip--gold">8 classes · 6 teaching + revision + problem solving</span>
+          <span class="chip">For Biotechnology students</span>
           <span class="chip">Outcome CO3</span>
           <span class="chip">7 live graphs</span>
         </div>
-        <p class="follows">Follows <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §9.4, §9.7–9.9 and §10.1–10.9, with <b>Thomas' Calculus</b> (14th ed.) §14.5 and §16.1–16.8 for extra practice. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <p class="follows">Follows the course study material and <b>B.S. Grewal, Higher Engineering Mathematics</b> (ch. 8), with <b>Kreyszig, Advanced Engineering Mathematics</b> (ch. 9 and 10). <b>Thomas' Calculus</b> (ch. 13, 14 and 16) is the reference text. Example and application numbers match the classroom slides.</p>
         <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
       </div>
     </section>
@@ -78,11 +79,35 @@
         <article>
 
 <!-- =====================================================================
+     Teaching plan
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Teaching plan" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Class-by-class teaching plan</h2></div>
+  <div class="prose"><p>The syllabus gives Module 3 eight hours, taught as eight one-hour classes: six classes of new material, one revision class and one problem-solving class. The first ideas (vector functions, gradient, divergence, curl, potentials) are direct uses of partial derivatives, so two of them share a class. Line integrals, Green's theorem and surface integrals are new and harder, so each gets a full class; Gauss and Stokes come last, when all the integrals they connect are known.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Class</th><th>Topic and what is covered</th><th>Textbook</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#s1">3.1 Scalar and vector valued functions</a><br><a href="#s2">3.2 Gradient and directional derivative</a><small>Scalar and vector fields; vector functions \(\mathbf r(t)\), velocity, acceleration and tangent; the operator \(\nabla\), gradient, normal to a surface, directional derivative, greatest rate of change.</small></td><td class="books">Grewal §8.1–8.5<br>Kreyszig §9.4, §9.7</td></tr>
+        <tr><td>2</td><td><a href="#s3">3.3 Divergence and curl</a><br><a href="#s5">3.4 Conservative fields and scalar potentials</a><small>\(\nabla\cdot\mathbf F\) and \(\nabla\times\mathbf F\) and their meaning; solenoidal and irrotational fields; the test \(\nabla\times\mathbf F = \mathbf 0\) and finding a potential \(\varphi\) with \(\mathbf F = \nabla\varphi\).</small></td><td class="books">Grewal §8.6–8.7, §8.18<br>Kreyszig §9.8–9.9</td></tr>
+        <tr><td>3</td><td><a href="#s4">3.5 Line integrals</a><small>Parametrised curves; \(\int_C\mathbf F\cdot d\mathbf r\), work and circulation; integrals along broken paths; path independence for conservative fields.</small></td><td class="books">Grewal §8.11<br>Kreyszig §10.1–10.2</td></tr>
+        <tr><td>4</td><td><a href="#s6">3.6 Green's theorem in the plane</a><small>Statement and proof outline; verification; evaluating line integrals; area by a line integral; flux form.</small></td><td class="books">Grewal §8.13<br>Kreyszig §10.4</td></tr>
+        <tr><td>5</td><td><a href="#s7">3.7 Surface and volume integrals</a><small>Unit normals, \(dS\) by projection and on spheres and cylinders; flux \(\iint_S\mathbf F\cdot\mathbf n\,dS\); volume integrals of scalar and vector functions.</small></td><td class="books">Grewal §8.12, §8.15<br>Kreyszig §10.5–10.6</td></tr>
+        <tr><td>6</td><td><a href="#s8">3.8 Gauss divergence theorem and Stokes' theorem</a><small>Statements, meaning and verification; evaluating flux and line integrals with the theorems.</small></td><td class="books">Grewal §8.14, §8.16<br>Kreyszig §10.7, §10.9</td></tr>
+        <tr class="review"><td>7</td><td><small><b>Revision.</b> Concept map, formula sheet, which theorem to use, common mistakes, quick checks.</small></td><td class="books">–</td></tr>
+        <tr class="review"><td>8</td><td><small><b>Problem solving.</b> Ten mixed problems covering the whole module.</small></td><td class="books">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--muted)">Example and application numbers (for example, Application 3.2.3) match the classroom slides and the printed study material, so you can find the full solution of any problem shown in class.</p>
+</section>
+
+<!-- =====================================================================
      3.1  Scalar and vector fields
      ===================================================================== -->
 <section class="lesson" id="s1" data-toc="Scalar and vector functions" data-num="3.1">
   <div class="lesson-head"><span class="lesson-num">3.1</span><h2>Scalar and vector valued functions</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §9.4 Vector and Scalar Functions and Their Fields</span><span class="ref"><b>Thomas</b> §16.2 Vector Fields</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.1–8.3 Vector functions</span><span class="ref"><b>Kreyszig</b> §9.4 Vector calculus: derivatives</span></div>
   <div class="prose">
     <p>A <strong>scalar field</strong> attaches a number to each point: temperature \(T(x,y,z)\), pressure, potential. A <strong>vector field</strong> attaches a vector: the velocity of a fluid, a force, an electric field:</p>
     \[ \mathbf F(x,y,z) = F_1\,\mathbf i + F_2\,\mathbf j + F_3\,\mathbf k = (F_1,\ F_2,\ F_3). \]
@@ -146,6 +171,34 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.1.2 · Microbiology</span>
+    <span class="app-title">Helical swimming of a bacterium</span>
+    <p>A bacterium swims along the helix \(\mathbf r(t) = 2\cos(\pi t)\,\mathbf i + 2\sin(\pi t)\,\mathbf j + 5t\,\mathbf k\) (µm, \(t\) in s). Find its velocity and speed, the distance it swims in 10 s, and its forward progress in that time.</p>
+    <ol class="steps">
+      <li><p><strong>Velocity.</strong> \(\mathbf v = -2\pi\sin(\pi t)\,\mathbf i + 2\pi\cos(\pi t)\,\mathbf j + 5\,\mathbf k\).</p></li>
+      <li><p><strong>Speed.</strong> \(|\mathbf v| = \sqrt{4\pi^2(\sin^2 + \cos^2) + 25} = \sqrt{4\pi^2 + 25} \approx 8.03\ \mu\text{m/s}\), constant.</p></li>
+      <li><p><strong>Distance in 10 s.</strong> \(s = \int_0^{10}|\mathbf v|\,dt = 10 \times 8.03 \approx 80.3\ \mu\text{m}\).</p></li>
+      <li><p><strong>Forward progress.</strong> \(z(10) - z(0) = 50\ \mu\text{m}\); efficiency \(50/80.3 \approx 0.62\).</p></li>
+      <li class="answer"><p>Speed \(\approx 8.03\ \mu\text{m/s}\); distance swum \(\approx 80.3\ \mu\text{m}\); forward progress 50 µm (about 62% of the path).</p><p class="app-meaning"><b>What does the result mean?</b> Helical swimming spends part of the effort going round, but it lets the cell sample its surroundings in all directions and correct its course, which helps when it is searching for food.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.1.5 · Bioprocess engineering</span>
+    <span class="app-title">Relative centrifugal force of a centrifuge</span>
+    <p>A sample tube in a centrifuge rotor moves on a circle of radius \(R = 0.1\) m at 3000 rpm: \(\mathbf r(t) = R\cos\omega t\,\mathbf i + R\sin\omega t\,\mathbf j\). Find the acceleration, show that it points to the centre with size \(R\omega^2\), and express it as a multiple of \(g = 9.81\ \text{m/s}^2\) (the relative centrifugal force, RCF).</p>
+    <ol class="steps">
+      <li><p><strong>Angular speed.</strong> \(\omega = 3000 \times \dfrac{2\pi}{60} = 100\pi \approx 314.2\ \text{rad/s}\).</p></li>
+      <li><p><strong>Differentiate twice.</strong> \(\mathbf v = -R\omega\sin\omega t\,\mathbf i + R\omega\cos\omega t\,\mathbf j\), \(\mathbf a = -R\omega^2\cos\omega t\,\mathbf i - R\omega^2\sin\omega t\,\mathbf j = -\omega^2\mathbf r\).</p></li>
+      <li><p><strong>Direction and size.</strong> \(\mathbf a = -\omega^2\mathbf r\) points from the tube to the centre; \(|\mathbf a| = \omega^2R = 0.1 \times 314.2^2 \approx 9870\ \text{m/s}^2\).</p></li>
+      <li><p><strong>RCF.</strong> \(9870/9.81 \approx 1006\), about \(1000\,g\).</p></li>
+      <li class="answer"><p>\(\mathbf a = -\omega^2\mathbf r\) (towards the centre), \(|\mathbf a| = R\omega^2 \approx 9.87 \times 10^3\ \text{m/s}^2\), RCF \(\approx 1006\,g\).</p><p class="app-meaning"><b>What does the result mean?</b> In the rotating tube the sample feels an outward “force” of about 1000 g, which drives cells and organelles to the bottom. Protocols state RCF rather than rpm because \(\text{RCF} = R\omega^2/g\) also depends on the rotor radius.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.1</span></div>
@@ -177,7 +230,7 @@
      ===================================================================== -->
 <section class="lesson" id="s2" data-toc="Gradient and directional derivative" data-num="3.2">
   <div class="lesson-head"><span class="lesson-num">3.2</span><h2>Gradient and directional derivative</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §9.7 Gradient of a Scalar Field. Directional Derivative</span><span class="ref"><b>Thomas</b> §14.5 Directional Derivatives and Gradient Vectors</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.4–8.5 Gradient, directional derivative</span><span class="ref"><b>Kreyszig</b> §9.7</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Definitions</span>
       <p>The <strong>gradient</strong> of a scalar field \(f\) is the vector field \(\nabla f = \operatorname{grad} f = \big(f_x,\ f_y,\ f_z\big)\).</p>
@@ -254,6 +307,32 @@
     <p>Heat flows from hot to cold along the direction of steepest decrease of temperature, \(-\nabla T\) (Fourier's law: heat flux \(= -k\nabla T\)). For a plate with \(T = 100 - x^2 - 2y^2\) at \((1,1)\): \(-\nabla T = (2x, 4y) = (2, 4)\). Heat flows in the direction \(\tfrac{1}{\sqrt5}(1, 2)\), perpendicular to the isotherm through the point.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.2.1 · Microbiology</span>
+    <span class="app-title">Which way does a chemotactic bacterium swim?</span>
+    <p>An attractant has concentration \(c(x,y,z) = 100 - x^2 - 2y^2 - 3z^2\) µM (lengths in µm). A bacterium at \((1,1,1)\) swims in the direction in which \(c\) increases fastest. Find this direction and the rate of increase in that direction.</p>
+    <ol class="steps">
+      <li><p><strong>Gradient.</strong> \(\nabla c = -2x\,\mathbf i - 4y\,\mathbf j - 6z\,\mathbf k\); at \((1,1,1)\): \(-2\mathbf i - 4\mathbf j - 6\mathbf k\).</p></li>
+      <li><p><strong>Direction.</strong> Unit vector \(\dfrac{-2\mathbf i - 4\mathbf j - 6\mathbf k}{\sqrt{56}} = -\dfrac{\mathbf i + 2\mathbf j + 3\mathbf k}{\sqrt{14}}\).</p></li>
+      <li><p><strong>Rate.</strong> \(|\nabla c| = \sqrt{4 + 16 + 36} = \sqrt{56} \approx 7.48\ \mu\text{M per }\mu\text{m}\).</p></li>
+      <li class="answer"><p>Direction \(-(\mathbf i + 2\mathbf j + 3\mathbf k)/\sqrt{14}\); rate \(\approx 7.48\ \mu\text{M}/\mu\text{m}\).</p><p class="app-meaning"><b>What does the result mean?</b> The maximum of \(c\) is at the origin, but the bacterium does not head straight for it: it follows the gradient, which leans towards the \(z\)-direction, where \(c\) changes fastest. Chemotaxis is “climbing the gradient”.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.2.2 · Tissue engineering</span>
+    <span class="app-title">Oxygen gradient in a tumour spheroid</span>
+    <p>Oxygen enters a tumour spheroid from the medium and is used up by the cells, so it is lowest at the centre. A model is \(p(x,y,z) = 40 + 2(x^2 + y^2 + z^2)\) mmHg, with lengths in units of 100 µm and the centre at the origin. At \(P(1,2,2)\) find the rate of change of \(p\) (a) towards the centre and (b) in the direction \(\mathbf j - \mathbf k\). Explain the second answer.</p>
+    <ol class="steps">
+      <li><p><strong>Gradient.</strong> \(\nabla p = 4x\,\mathbf i + 4y\,\mathbf j + 4z\,\mathbf k\); at \(P\): \(4\mathbf i + 8\mathbf j + 8\mathbf k\).</p></li>
+      <li><p><strong>Towards the centre.</strong> Direction \(\overrightarrow{PO} = -\mathbf i - 2\mathbf j - 2\mathbf k\), length 3: \(D = \dfrac{-4 - 16 - 16}{3} = -12\) mmHg per 100 µm.</p></li>
+      <li><p><strong>Direction \(\mathbf j - \mathbf k\)</strong> (length \(\sqrt2\)): \(D = \dfrac{8 - 8}{\sqrt2} = 0\).</p></li>
+      <li class="answer"><p>(a) \(-12\) mmHg per 100 µm towards the centre; (b) 0 in the direction \(\mathbf j - \mathbf k\).</p><p class="app-meaning"><b>What does the result mean?</b> Moving inwards the oxygen level falls by about 12 mmHg every 100 µm; deep inside, cells become hypoxic, which is why large spheroids develop a necrotic core. The direction \(\mathbf j - \mathbf k\) is tangent to the level surface \(x^2 + y^2 + z^2 = 9\), so \(p\) does not change along it: the gradient is perpendicular to level surfaces.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.3</span></div>
@@ -285,7 +364,7 @@
      ===================================================================== -->
 <section class="lesson" id="s3" data-toc="Divergence and curl" data-num="3.3">
   <div class="lesson-head"><span class="lesson-num">3.3</span><h2>Divergence and curl</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §9.8 Divergence of a Vector Field</span><span class="ref"><b>Kreyszig</b> §9.9 Curl of a Vector Field</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.6–8.7 Divergence and curl</span><span class="ref"><b>Kreyszig</b> §9.8–9.9</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Definitions</span>
       <p>For \(\mathbf F = (F_1, F_2, F_3)\), with \(\nabla = \big(\tfrac{\partial}{\partial x}, \tfrac{\partial}{\partial y}, \tfrac{\partial}{\partial z}\big)\):</p>
@@ -351,6 +430,31 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.3.1 · Microfluidics</span>
+    <span class="app-title">Is a microchannel flow incompressible?</span>
+    <p>Near the corner of a microfluidic chip the culture medium has velocity \(\mathbf v = (x^2 - y^2)\,\mathbf i - 2xy\,\mathbf j\) (mm/s). Find \(\nabla\cdot\mathbf v\) and \(\nabla\times\mathbf v\) and interpret them.</p>
+    <ol class="steps">
+      <li><p><strong>Divergence.</strong> \(\nabla\cdot\mathbf v = 2x + (-2x) + 0 = 0\).</p></li>
+      <li><p><strong>Curl.</strong> Only the \(\mathbf k\)-component can be non-zero: \(\dfrac{\partial v_2}{\partial x} - \dfrac{\partial v_1}{\partial y} = -2y - (-2y) = 0\). So \(\nabla\times\mathbf v = \mathbf 0\).</p></li>
+      <li class="answer"><p>\(\nabla\cdot\mathbf v = 0\) and \(\nabla\times\mathbf v = \mathbf 0\).</p><p class="app-meaning"><b>What does the result mean?</b> Zero divergence: the medium is not compressed anywhere, as expected for water-based liquids. Zero curl: the flow has no local spin, so cells carried by it are deformed but not rotated. Engineers call this an ideal (potential) flow.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.3.3 · Cardiovascular biology</span>
+    <span class="app-title">Shear flow near the wall of a blood vessel</span>
+    <p>Close to a vessel wall the blood velocity is approximately \(\mathbf v = \gamma y\,\mathbf i\) (simple shear), where \(y\) is the distance from the wall and \(\gamma = 100\ \text{s}^{-1}\) is the shear rate. Find \(\nabla\cdot\mathbf v\), \(\nabla\times\mathbf v\) and the rate at which a small cell near the wall spins.</p>
+    <ol class="steps">
+      <li><p><strong>Divergence.</strong> \(\partial(\gamma y)/\partial x = 0\), so \(\nabla\cdot\mathbf v = 0\).</p></li>
+      <li><p><strong>Curl.</strong> \(\mathbf k\)-component: \(0 - \gamma = -\gamma\); the others are 0. So \(\nabla\times\mathbf v = -\gamma\,\mathbf k = -100\,\mathbf k\ \text{s}^{-1}\).</p></li>
+      <li><p><strong>Spin rate.</strong> A small sphere spins at half the vorticity: \(\tfrac12\gamma = 50\) rad/s, clockwise (the \(-\mathbf k\) direction).</p></li>
+      <li class="answer"><p>\(\nabla\cdot\mathbf v = 0\), \(\nabla\times\mathbf v = -100\,\mathbf k\ \text{s}^{-1}\); a small cell spins at about 50 rad/s (about 8 turns per second).</p><p class="app-meaning"><b>What does the result mean?</b> Blood moves in straight lines, yet it has vorticity, because the layers slide over each other. Leukocytes rolling along vessel walls are driven by exactly this shear.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.5</span></div>
@@ -379,11 +483,101 @@
 </section>
 
 <!-- =====================================================================
-     3.4  Line integrals
+     3.4  Conservative fields and potentials
      ===================================================================== -->
-<section class="lesson" id="s4" data-toc="Line integrals" data-num="3.4">
-  <div class="lesson-head"><span class="lesson-num">3.4</span><h2>Line integrals</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.1 Line Integrals</span><span class="ref"><b>Thomas</b> §16.1–16.2 Line Integrals; Work, Circulation, Flux</span></div>
+<section class="lesson" id="s5" data-toc="Conservative fields and potentials" data-num="3.4">
+  <div class="lesson-head"><span class="lesson-num">3.4</span><h2>Conservative fields and scalar potentials</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.7, §8.18 Irrotational fields, potentials</span><span class="ref"><b>Kreyszig</b> §10.2</span></div>
+  <div class="prose">
+    <p>A vector field is <strong>conservative</strong> in a region if \(\mathbf F = \nabla\varphi\) for some scalar function \(\varphi\), that is \(F_1 = \varphi_x,\ F_2 = \varphi_y,\ F_3 = \varphi_z\). The function \(\varphi\) is a <strong>scalar potential</strong> of \(\mathbf F\); it is unique up to an additive constant. (Physicists often write \(\mathbf F = -\nabla U\) with \(U\) the potential energy.)</p>
+    <p>Conservative fields matter because, as we prove in §3.5, the work they do between two points depends only on the end points: \(\displaystyle\int_A^B\mathbf F\cdot d\mathbf r = \varphi(B) - \varphi(A)\).</p>
+    <div class="box"><span class="box-label">Test for a conservative field</span>
+      <p><strong>Necessary:</strong> if \(\mathbf F = \nabla\varphi\) then \(\operatorname{curl}\mathbf F = \operatorname{curl}\nabla\varphi = \mathbf 0\) (§3.3). <strong>Sufficient</strong> in a region without holes (all of space, a ball, a box).</p>
+      <p>In a region without holes: \(\mathbf F\) is conservative \(\iff \operatorname{curl}\mathbf F = \mathbf 0\) (\(\mathbf F\) is <em>irrotational</em>). In the plane: \(\mathbf F = F_1\mathbf i + F_2\mathbf j\) is conservative \(\iff \partial F_2/\partial x = \partial F_1/\partial y\).</p>
+    </div>
+  </div>
+
+  <h3><span class="kind">Method</span> Finding a potential</h3>
+  <ol class="method">
+    <li><div>Check \(\operatorname{curl}\mathbf F = \mathbf 0\). If not, no potential exists.</div></li>
+    <li><div>Integrate \(F_1\) with respect to \(x\): \(\varphi = \int F_1\,dx + g(y,z)\).</div></li>
+    <li><div>Differentiate with respect to \(y\), compare with \(F_2\) to find \(g\) (up to a function of \(z\)); repeat with \(z\).</div></li>
+    <li><div>Check that \(\nabla\varphi = \mathbf F\). Then the work from \(A\) to \(B\) is \(\varphi(B) - \varphi(A)\).</div></li>
+  </ol>
+
+  <div class="worked" data-steps>
+    <div class="worked-top"><span class="tag">Example 3.7</span><span class="worked-title">Find the potential, then the work</span></div>
+    <div class="problem"><p>Show that \(\mathbf F = (2xy + z^2,\ x^2,\ 2xz)\) is conservative, find a potential, and compute the work from \((0,0,0)\) to \((1,2,3)\).</p></div>
+    <ol class="steps">
+      <li><p>\(\operatorname{curl}\mathbf F = (0 - 0,\ 2z - 2z,\ 2x - 2x) = \mathbf 0\), so \(\mathbf F\) is conservative.</p></li>
+      <li><p>\(\varphi = \int(2xy + z^2)\,dx = x^2y + xz^2 + g(y,z)\).</p></li>
+      <li><p>\(\varphi_y = x^2 + g_y = x^2 \Rightarrow g_y = 0\); \(\ \varphi_z = 2xz + g_z = 2xz \Rightarrow g_z = 0\). So \(g\) is a constant.</p></li>
+      <li class="answer"><p>\(\varphi = x^2y + xz^2\); work \(= \varphi(1,2,3) - \varphi(0,0,0) = 2 + 9 = 11\), along any path.</p></li>
+    </ol>
+  </div>
+
+  <div class="application">
+    <span class="box-label">Application · Gravity does the same work on every route</span>
+    <p>Near the Earth's surface \(\mathbf F = (0, 0, -mg) = \nabla(-mgz)\). So the work done by gravity on any path from height \(z_A\) to \(z_B\) is \(-mg(z_B - z_A)\): a winding mountain road and a cable car do the same work. That is why <em>potential energy</em> \(mgz\) makes sense: a potential exists only because the field is conservative.</p>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.4.2 · Biochemistry</span>
+    <span class="app-title">Concentration from a measured flux</span>
+    <p>The measured diffusion flux in a gel is \(\mathbf J = 2xz\,\mathbf i + 2yz\,\mathbf j + (x^2 + y^2)\,\mathbf k\). Show that \(\mathbf J\) is a gradient field and find \(\varphi\) with \(\mathbf J = \nabla\varphi\). Since \(\mathbf J = -D\nabla c\), what is the concentration \(c\)?</p>
+    <ol class="steps">
+      <li><p><strong>Curl.</strong> \(\mathbf i\): \(2y - 2y = 0\); \(\mathbf j\): \(-(2x - 2x) = 0\); \(\mathbf k\): \(0 - 0 = 0\). So \(\nabla\times\mathbf J = \mathbf 0\).</p></li>
+      <li><p><strong>Potential.</strong> \(\varphi = \int 2xz\,dx = x^2z + g(y,z)\); \(\varphi_y = g_y = 2yz \Rightarrow g = y^2z + h(z)\); \(\varphi_z = x^2 + y^2 + h'(z) = x^2 + y^2 \Rightarrow h = C\). So \(\varphi = (x^2 + y^2)z\).</p></li>
+      <li><p><strong>Concentration.</strong> \(-D\nabla c = \nabla\varphi \Rightarrow c = c_0 - \dfrac{\varphi}{D}\).</p></li>
+      <li class="answer"><p>\(\varphi = (x^2 + y^2)z\); \(c = c_0 - \dfrac{(x^2 + y^2)z}{D}\) for some constant \(c_0\).</p><p class="app-meaning"><b>What does the result mean?</b> A diffusion flux is always a gradient field, so its curl must be zero; a measured flux with non-zero curl would signal another transport process (for example, flow of the medium). The potential gives the concentration up to a constant.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.4.3 · Bioprocess engineering</span>
+    <span class="app-title">The centrifugal potential in a rotor</span>
+    <p>In a frame rotating with the rotor, a sample feels the centrifugal field (force per unit mass) \(\mathbf F = \omega^2(x\,\mathbf i + y\,\mathbf j)\). Show that it is conservative, find its potential, and find the potential difference between radii 5 cm and 10 cm at \(\omega = 1000\) rad/s.</p>
+    <ol class="steps">
+      <li><p><strong>Test.</strong> \(\partial F_2/\partial x = 0 = \partial F_1/\partial y\): conservative.</p></li>
+      <li><p><strong>Potential.</strong> \(\varphi = \int\omega^2x\,dx = \tfrac12\omega^2x^2 + g(y)\), \(g'(y) = \omega^2y \Rightarrow \varphi = \tfrac12\omega^2(x^2 + y^2) = \tfrac12\omega^2r^2\).</p></li>
+      <li><p><strong>Difference.</strong> \(\tfrac12(10^6)(0.1^2 - 0.05^2) = \tfrac12 \times 10^6 \times 0.0075 = 3750\) J/kg.</p></li>
+      <li class="answer"><p>\(\varphi = \tfrac12\omega^2r^2\); the difference is 3750 J/kg.</p><p class="app-meaning"><b>What does the result mean?</b> Equipotentials are circles (cylinders) around the axis. The potential difference is the energy per kilogram released when material moves outwards; it drives sedimentation towards the bottom of the tube.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Exercises</span></h3>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 3.7</span></div>
+    <div class="problem"><p>Is \(\mathbf F = (y\cos x,\ \sin x + 2y)\) conservative? If so, find a potential.</p></div>
+    <ol class="steps">
+      <li><p>\(\dfrac{\partial F_1}{\partial y} = \cos x = \dfrac{\partial F_2}{\partial x}\): yes, on the whole plane.</p></li>
+      <li class="answer"><p>\(\varphi = y\sin x + y^2\).</p></li>
+    </ol>
+  </div>
+  <div class="exercise" data-steps>
+    <div class="worked-top"><span class="tag">E 3.8</span></div>
+    <div class="problem"><p>Evaluate \(\displaystyle\int_C (2x + y)\,dx + (x + 3y^2)\,dy\) along any path from \((0,0)\) to \((2,1)\).</p></div>
+    <ol class="steps">
+      <li><p>\(\partial F_1/\partial y = 1 = \partial F_2/\partial x\); a potential is \(\varphi = x^2 + xy + y^3\).</p></li>
+      <li class="answer"><p>\(\varphi(2,1) - \varphi(0,0) = 4 + 2 + 1 = 7\).</p></li>
+    </ol>
+  </div>
+
+  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
+    <li><b>Kreyszig §10.2</b><span>Probs. 3–9</span><em>path-independent integrals</em></li>
+    <li><b>Kreyszig §10.2</b><span>Probs. 13–19</span><em>path independence?</em></li>
+    <li><b>Thomas §16.3</b><span>Ex. 1–17</span><em>testing fields; finding potentials; exact forms</em></li>
+  </ul></div>
+</section>
+
+<!-- =====================================================================
+     3.5  Line integrals
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Line integrals" data-num="3.5">
+  <div class="lesson-head"><span class="lesson-num">3.5</span><h2>Line integrals</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.11 Line integrals</span><span class="ref"><b>Kreyszig</b> §10.1–10.2</span></div>
   <div class="prose">
     <p>A line integral adds up a quantity along a curve \(C:\ \mathbf r(t),\ a \le t \le b\). There are two kinds:</p>
     <div class="box"><span class="box-label">Definitions</span>
@@ -404,17 +598,17 @@
   </ol>
 
   <div class="worked" data-steps>
-    <div class="worked-top"><span class="tag">Example 3.7</span><span class="worked-title">Same endpoints, different work</span></div>
+    <div class="worked-top"><span class="tag">Example 3.8</span><span class="worked-title">Same endpoints, different work</span></div>
     <div class="problem"><p>Find the work done by \(\mathbf F = (-y,\ x)\) from \((1,0)\) to \((0,1)\) along (a) the quarter circle \(x^2 + y^2 = 1\), and (b) the straight segment.</p></div>
     <ol class="steps">
       <li><p>(a) \(\mathbf r = (\cos t, \sin t),\ 0 \le t \le \tfrac\pi2\): \(\mathbf F\cdot\mathbf r' = (-\sin t)(-\sin t) + \cos t\cos t = 1\), so the work is \(\tfrac\pi2\).</p></li>
       <li><p>(b) \(\mathbf r = (1 - t,\ t),\ 0 \le t \le 1\): \(\mathbf F = (-t,\ 1 - t)\), \(\mathbf r' = (-1, 1)\), and \(\mathbf F\cdot\mathbf r' = t + 1 - t = 1\), so the work is \(1\).</p></li>
-      <li class="answer"><p>\(\tfrac\pi2 \ne 1\): for this field the work <em>depends on the path</em>. Section 3.5 explains when it doesn't.</p></li>
+      <li class="answer"><p>\(\tfrac\pi2 \ne 1\): for this field the work <em>depends on the path</em>. The path-independence part below explains when it doesn't.</p></li>
     </ol>
   </div>
 
   <div class="worked" data-steps>
-    <div class="worked-top"><span class="tag">Example 3.8</span><span class="worked-title">Work along a helix</span></div>
+    <div class="worked-top"><span class="tag">Example 3.9</span><span class="worked-title">Work along a helix</span></div>
     <div class="problem"><p>Evaluate \(\displaystyle\int_C \mathbf F\cdot d\mathbf r\) for \(\mathbf F = (y,\ xz,\ 1)\) along one turn of the helix \(\mathbf r(t) = (\cos t,\ \sin t,\ t),\ 0 \le t \le 2\pi\).</p></div>
     <ol class="steps">
       <li><p>\(\mathbf F(\mathbf r(t)) = (\sin t,\ t\cos t,\ 1)\), \(\mathbf r'(t) = (-\sin t,\ \cos t,\ 1)\).</p></li>
@@ -424,40 +618,9 @@
     </ol>
   </div>
 
-  <h3><span class="kind">Exercises</span></h3>
-  <div class="exercise" data-steps>
-    <div class="worked-top"><span class="tag">E 3.7</span></div>
-    <div class="problem"><p>A wire lies along the semicircle \(x^2 + y^2 = 1,\ y \ge 0\), with density \(\delta = y\). Find its mass \(\int_C \delta\,ds\).</p></div>
-    <ol class="steps">
-      <li><p>\(\mathbf r = (\cos t, \sin t),\ 0 \le t \le \pi\), \(|\mathbf r'| = 1\).</p></li>
-      <li class="answer"><p>\(\displaystyle\int_0^\pi \sin t\,dt = 2\).</p></li>
-    </ol>
-  </div>
-  <div class="exercise" data-steps>
-    <div class="worked-top"><span class="tag">E 3.8</span></div>
-    <div class="problem"><p>Find the work done by \(\mathbf F = (x + y,\ x - y)\) along the parabola \(y = x^2\) from \((0,0)\) to \((1,1)\).</p></div>
-    <ol class="steps">
-      <li><p>\(\mathbf r = (t, t^2)\), \(\mathbf r' = (1, 2t)\): \(\mathbf F\cdot\mathbf r' = (t + t^2) + 2t(t - t^2) = t + 3t^2 - 2t^3\).</p></li>
-      <li class="answer"><p>\(\displaystyle\int_0^1(t + 3t^2 - 2t^3)\,dt = \tfrac12 + 1 - \tfrac12 = 1\). (Section 3.5 gets this without any parametrization.)</p></li>
-    </ol>
-  </div>
-
-  <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
-    <li><b>Kreyszig §10.1</b><span>Probs. 2–11</span><em>line integrals; work</em></li>
-    <li><b>Thomas §16.1</b><span>Ex. 9–18</span><em>line integrals of scalar functions</em></li>
-    <li><b>Thomas §16.2</b><span>Ex. 7–22</span><em>line integrals of vector fields; work</em></li>
-    <li><b>Thomas §16.2</b><span>Ex. 31–34</span><em>circulation and flux</em></li>
-  </ul></div>
-</section>
-
-<!-- =====================================================================
-     3.5  Conservative fields
-     ===================================================================== -->
-<section class="lesson" id="s5" data-toc="Conservative fields and potentials" data-num="3.5">
-  <div class="lesson-head"><span class="lesson-num">3.5</span><h2>Conservative fields and scalar potentials</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.2 Path Independence of Line Integrals</span><span class="ref"><b>Thomas</b> §16.3 Path Independence, Conservative Fields, and Potential Functions</span></div>
+  <h3 class="part-head" id="s4-path"><span class="kind">Path independence</span> Conservative fields</h3>
   <div class="prose">
-    <p>A field is <strong>conservative</strong> if \(\mathbf F = \nabla\varphi\) for some scalar function \(\varphi\), its <strong>(scalar) potential</strong>. Then the line integral is as easy as a one-variable integral:</p>
+    <p>For a conservative field \(\mathbf F = \nabla\varphi\) (§3.4) the line integral is as easy as a one-variable integral:</p>
     <div class="box"><span class="box-label">Fundamental theorem for line integrals</span>
       \[ \int_C \nabla\varphi\cdot d\mathbf r = \varphi(B) - \varphi(A) \quad\text{for every path } C \text{ from } A \text{ to } B. \]
     </div>
@@ -468,17 +631,9 @@
         <li>\(\oint_C\mathbf F\cdot d\mathbf r = 0\) around every closed curve;</li>
         <li>\(\operatorname{curl}\mathbf F = \mathbf 0\). In the plane: \(\partial F_2/\partial x = \partial F_1/\partial y\).</li>
       </ol>
-      <p>Condition 4 is the practical test. "Simply connected" (no holes) matters: see Example 3.10.</p>
+      <p>Condition 4 is the practical test of §3.4. "Simply connected" (no holes) matters: see the next example.</p>
     </div>
   </div>
-
-  <h3><span class="kind">Method</span> Finding a potential</h3>
-  <ol class="method">
-    <li><div>Check \(\operatorname{curl}\mathbf F = \mathbf 0\). If not, no potential exists.</div></li>
-    <li><div>Integrate \(F_1\) with respect to \(x\): \(\varphi = \int F_1\,dx + g(y,z)\).</div></li>
-    <li><div>Differentiate with respect to \(y\), compare with \(F_2\) to find \(g\) (up to a function of \(z\)); repeat with \(z\).</div></li>
-    <li><div>Check that \(\nabla\varphi = \mathbf F\). Then the work from \(A\) to \(B\) is \(\varphi(B) - \varphi(A)\).</div></li>
-  </ol>
 
   <div class="widget" id="w-work">
     <div class="widget-head">
@@ -507,17 +662,6 @@
   </div>
 
   <div class="worked" data-steps>
-    <div class="worked-top"><span class="tag">Example 3.9</span><span class="worked-title">Find the potential, then the work</span></div>
-    <div class="problem"><p>Show that \(\mathbf F = (2xy + z^2,\ x^2,\ 2xz)\) is conservative, find a potential, and compute the work from \((0,0,0)\) to \((1,2,3)\).</p></div>
-    <ol class="steps">
-      <li><p>\(\operatorname{curl}\mathbf F = (0 - 0,\ 2z - 2z,\ 2x - 2x) = \mathbf 0\), so \(\mathbf F\) is conservative.</p></li>
-      <li><p>\(\varphi = \int(2xy + z^2)\,dx = x^2y + xz^2 + g(y,z)\).</p></li>
-      <li><p>\(\varphi_y = x^2 + g_y = x^2 \Rightarrow g_y = 0\); \(\ \varphi_z = 2xz + g_z = 2xz \Rightarrow g_z = 0\). So \(g\) is a constant.</p></li>
-      <li class="answer"><p>\(\varphi = x^2y + xz^2\); work \(= \varphi(1,2,3) - \varphi(0,0,0) = 2 + 9 = 11\), along any path.</p></li>
-    </ol>
-  </div>
-
-  <div class="worked" data-steps>
     <div class="worked-top"><span class="tag">Example 3.10</span><span class="worked-title">Why "no holes" matters</span></div>
     <div class="problem"><p>For \(\mathbf F = \dfrac{(-y,\ x)}{x^2 + y^2}\) (the <em>Vortex</em> in §3.1), show that \(\partial F_2/\partial x = \partial F_1/\partial y\) away from the origin, yet \(\oint\mathbf F\cdot d\mathbf r \ne 0\) around the unit circle.</p></div>
     <ol class="steps">
@@ -527,33 +671,56 @@
     </ol>
   </div>
 
-  <div class="application">
-    <span class="box-label">Application · Gravity does the same work on every route</span>
-    <p>Near the Earth's surface \(\mathbf F = (0, 0, -mg) = \nabla(-mgz)\). So the work done by gravity on any path from height \(z_A\) to \(z_B\) is \(-mg(z_B - z_A)\): a winding mountain road and a cable car do the same work. That is why <em>potential energy</em> \(mgz\) makes sense: a potential exists only because the field is conservative.</p>
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.5.1 · Cell biology / molecular motors</span>
+    <span class="app-title">Work done by a motor protein</span>
+    <p>A kinesin motor carries a vesicle along a straight microtubule from \((0,0)\) to \((80,60)\) nm against the load force \(\mathbf F = 2\,\mathbf i + (1 + 0.1x)\,\mathbf j\) pN. Find the work \(W = \int_C\mathbf F\cdot d\mathbf r\). If one ATP molecule supplies at most about 80 pN·nm of useful work, how many ATP molecules are needed at least?</p>
+    <ol class="steps">
+      <li><p><strong>Parametrise.</strong> \(x = 80t,\ y = 60t,\ 0 \le t \le 1\); \(dx = 80\,dt,\ dy = 60\,dt\).</p></li>
+      <li><p><strong>Integrand.</strong> \(F_1\,dx + F_2\,dy = 2(80)\,dt + (1 + 8t)(60)\,dt = (220 + 480t)\,dt\).</p></li>
+      <li><p><strong>Integrate.</strong> \(W = \int_0^1(220 + 480t)\,dt = 220 + 240 = 460\) pN·nm.</p></li>
+      <li><p><strong>ATP.</strong> \(460/80 = 5.75\), so at least 6 ATP molecules.</p></li>
+      <li class="answer"><p>\(W = 460\) pN·nm \(= 4.6 \times 10^{-19}\) J; at least 6 ATP molecules.</p><p class="app-meaning"><b>What does the result mean?</b> Kinesin takes 8 nm steps and uses one ATP per step; a 100 nm trip takes about 12 steps, so it has energy in reserve against this load. A larger load would stall the motor.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.5.2 · Mycology</span>
+    <span class="app-title">Mass of a curved fungal hypha</span>
+    <p>A fungal hypha grows along the quarter circle \(\mathbf r(t) = 10\cos t\,\mathbf i + 10\sin t\,\mathbf j,\ 0 \le t \le \pi/2\) (µm). Its linear density increases with height: \(\lambda = 2 + 0.1y\) pg/µm. Find the mass of the hypha.</p>
+    <ol class="steps">
+      <li><p><strong>Arc-length element.</strong> \(\mathbf r' = -10\sin t\,\mathbf i + 10\cos t\,\mathbf j\), \(|\mathbf r'| = 10\), so \(ds = 10\,dt\).</p></li>
+      <li><p><strong>Density on the curve.</strong> \(\lambda = 2 + 0.1(10\sin t) = 2 + \sin t\).</p></li>
+      <li><p><strong>Integrate.</strong> \(M = \displaystyle\int_0^{\pi/2}(2 + \sin t)\,10\,dt = 10\big[2t - \cos t\big]_0^{\pi/2} = 10(\pi + 1) \approx 41.4\) pg.</p></li>
+      <li class="answer"><p>\(M = 10(\pi + 1) \approx 41.4\) pg.</p><p class="app-meaning"><b>What does the result mean?</b> The hypha is \(5\pi \approx 15.7\ \mu\text{m}\) long, so its average linear density is \(41.4/15.7 \approx 2.64\) pg/µm, between the values 2 at the base and 3 at the top.</p></li>
+    </ol>
   </div>
 
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.9</span></div>
-    <div class="problem"><p>Is \(\mathbf F = (y\cos x,\ \sin x + 2y)\) conservative? If so, find a potential.</p></div>
+    <div class="problem"><p>A wire lies along the semicircle \(x^2 + y^2 = 1,\ y \ge 0\), with density \(\delta = y\). Find its mass \(\int_C \delta\,ds\).</p></div>
     <ol class="steps">
-      <li><p>\(\dfrac{\partial F_1}{\partial y} = \cos x = \dfrac{\partial F_2}{\partial x}\): yes, on the whole plane.</p></li>
-      <li class="answer"><p>\(\varphi = y\sin x + y^2\).</p></li>
+      <li><p>\(\mathbf r = (\cos t, \sin t),\ 0 \le t \le \pi\), \(|\mathbf r'| = 1\).</p></li>
+      <li class="answer"><p>\(\displaystyle\int_0^\pi \sin t\,dt = 2\).</p></li>
     </ol>
   </div>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.10</span></div>
-    <div class="problem"><p>Evaluate \(\displaystyle\int_C (2x + y)\,dx + (x + 3y^2)\,dy\) along any path from \((0,0)\) to \((2,1)\).</p></div>
+    <div class="problem"><p>Find the work done by \(\mathbf F = (x + y,\ x - y)\) along the parabola \(y = x^2\) from \((0,0)\) to \((1,1)\).</p></div>
     <ol class="steps">
-      <li><p>\(\partial F_1/\partial y = 1 = \partial F_2/\partial x\); a potential is \(\varphi = x^2 + xy + y^3\).</p></li>
-      <li class="answer"><p>\(\varphi(2,1) - \varphi(0,0) = 4 + 2 + 1 = 7\).</p></li>
+      <li><p>\(\mathbf r = (t, t^2)\), \(\mathbf r' = (1, 2t)\): \(\mathbf F\cdot\mathbf r' = (t + t^2) + 2t(t - t^2) = t + 3t^2 - 2t^3\).</p></li>
+      <li class="answer"><p>\(\displaystyle\int_0^1(t + 3t^2 - 2t^3)\,dt = \tfrac12 + 1 - \tfrac12 = 1\). (The potential method of §3.4 gets this without any parametrization.)</p></li>
     </ol>
   </div>
 
   <div class="book-practice"><span class="box-label">Textbook practice</span><ul>
-    <li><b>Kreyszig §10.2</b><span>Probs. 3–9</span><em>path-independent integrals</em></li>
-    <li><b>Kreyszig §10.2</b><span>Probs. 13–19</span><em>path independence?</em></li>
-    <li><b>Thomas §16.3</b><span>Ex. 1–17</span><em>testing fields; finding potentials; exact forms</em></li>
+    <li><b>Kreyszig §10.1</b><span>Probs. 2–11</span><em>line integrals; work</em></li>
+    <li><b>Thomas §16.1</b><span>Ex. 9–18</span><em>line integrals of scalar functions</em></li>
+    <li><b>Thomas §16.2</b><span>Ex. 7–22</span><em>line integrals of vector fields; work</em></li>
+    <li><b>Thomas §16.2</b><span>Ex. 31–34</span><em>circulation and flux</em></li>
   </ul></div>
 </section>
 
@@ -562,7 +729,7 @@
      ===================================================================== -->
 <section class="lesson" id="s6" data-toc="Green's theorem" data-num="3.6">
   <div class="lesson-head"><span class="lesson-num">3.6</span><h2>Green's theorem in the plane</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.4 Green's Theorem in the Plane</span><span class="ref"><b>Thomas</b> §16.4 Green's Theorem in the Plane</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.13 Green's theorem</span><span class="ref"><b>Kreyszig</b> §10.4</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Green's theorem</span>
       <p>Let \(R\) be a bounded region whose boundary \(C\) is traversed <strong>counterclockwise</strong> (the region on the left). If \(P, Q\) have continuous first partials on and inside \(C\):</p>
@@ -636,6 +803,30 @@
     <p>A planimeter is a mechanical instrument that measures the area of any shape on a map or drawing: you trace the boundary with a pointer, and a wheel records \(\oint(x\,dy - y\,dx)\)-type increments. It is Green's theorem built in brass, still used for areas on maps and indicator diagrams of engines.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.6.1 · Cell imaging</span>
+    <span class="app-title">Area of a lobed cell from its outline</span>
+    <p>Image-analysis software traces a cell outline as \(x = r(t)\cos t,\ y = r(t)\sin t\) with \(r(t) = 5 + \cos 3t\) (µm), \(0 \le t \le 2\pi\). Use \(A = \tfrac12\oint_C(x\,dy - y\,dx)\) to find the cell area.</p>
+    <ol class="steps">
+      <li><p><strong>Simplify \(x\,dy - y\,dx\).</strong> With \(x = r\cos t,\ y = r\sin t\): \(dx = (r'\cos t - r\sin t)\,dt\), \(dy = (r'\sin t + r\cos t)\,dt\), and the \(rr'\) terms cancel, leaving \(x\,dy - y\,dx = r^2\,dt\).</p></li>
+      <li><p><strong>Area.</strong> \(A = \tfrac12\displaystyle\int_0^{2\pi}(5 + \cos 3t)^2\,dt = \tfrac12\int_0^{2\pi}\big(25 + 10\cos 3t + \cos^2 3t\big)\,dt = \tfrac12(50\pi + 0 + \pi) = \frac{51\pi}{2}\).</p></li>
+      <li class="answer"><p>\(A = \dfrac{51\pi}{2} \approx 80.1\ \mu\text{m}^2\).</p><p class="app-meaning"><b>What does the result mean?</b> Green's theorem reduces to the polar area formula \(\tfrac12\int r^2\,d\theta\) of Module 2. The lobes add only about 2% to the area of the circle of radius 5 (\(25\pi \approx 78.5\ \mu\text{m}^2\)).</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.6.5 · Cardiovascular physiology</span>
+    <span class="app-title">Work done by the heart in one beat</span>
+    <p>In one heartbeat the left ventricle follows a closed loop in the pressure–volume plane. Model it as the ellipse \(V = 85 + 35\cos t\) mL, \(P = 60 + 50\sin t\) mmHg. The work done in one beat equals the area enclosed by the loop. Find it in mL·mmHg and in joules (1 mL·mmHg \(= 1.333 \times 10^{-4}\) J).</p>
+    <ol class="steps">
+      <li><p><strong>Area by Green.</strong> With \(V\) as “\(x\)” and \(P\) as “\(y\)”, \(A = \tfrac12\oint(V\,dP - P\,dV)\). The loop is an ellipse with semi-axes 35 and 50; its centre does not affect the area, and the area of an ellipse is \(\pi ab\): \(A = \pi(35)(50) = 1750\pi \approx 5498\) mL·mmHg.</p></li>
+      <li><p><strong>Convert.</strong> \(5498 \times 1.333 \times 10^{-4} \approx 0.73\) J.</p></li>
+      <li class="answer"><p>Stroke work \(= 1750\pi \approx 5.5 \times 10^3\) mL·mmHg \(\approx 0.73\) J per beat.</p><p class="app-meaning"><b>What does the result mean?</b> Work \(= \oint P\,dV\), and by Green's theorem \(|\oint P\,dV|\) is the enclosed area (the real loop runs clockwise, which only changes the sign). At 70 beats per minute this is about 0.85 W of mechanical power.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.11</span></div>
@@ -667,7 +858,7 @@
      ===================================================================== -->
 <section class="lesson" id="s7" data-toc="Surface and volume integrals" data-num="3.7">
   <div class="lesson-head"><span class="lesson-num">3.7</span><h2>Surface and volume integrals</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.5 Surfaces for Surface Integrals</span><span class="ref"><b>Kreyszig</b> §10.6 Surface Integrals</span><span class="ref"><b>Thomas</b> §16.5–16.6</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.12 Surface integrals, §8.15 Volume integrals</span><span class="ref"><b>Kreyszig</b> §10.5–10.6</span></div>
   <div class="prose">
     <p>A surface \(S\) is described by a parametrization \(\mathbf r(u,v)\). The vectors \(\mathbf r_u, \mathbf r_v\) are tangent to it, and \(\mathbf N = \mathbf r_u\times\mathbf r_v\) is a normal with \(|\mathbf N|\,du\,dv = dS\), the area of a small patch.</p>
     <div class="box"><span class="box-label">Surface integrals</span>
@@ -714,6 +905,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.7.1 · Tissue engineering</span>
+    <span class="app-title">Oxygen uptake of a spheroid</span>
+    <p>Around a spheroid of radius \(R = 0.5\) mm the oxygen flux points inwards with size \(j_0(R/r)^2\), \(j_0 = 0.02\ \text{nmol mm}^{-2}\text{s}^{-1}\): \(\mathbf J = -j_0\dfrac{R^2}{r^2}\dfrac{\mathbf r}{r}\). Find the flux through the sphere \(r = 1\) mm and show that it is the same for every sphere around the spheroid.</p>
+    <ol class="steps">
+      <li><p><strong>Normal component.</strong> \(\mathbf n = \mathbf r/r\), so \(\mathbf J\cdot\mathbf n = -j_0R^2/r^2\), constant on the sphere.</p></li>
+      <li><p><strong>Integrate.</strong> Flux \(= -\dfrac{j_0R^2}{r^2} \times 4\pi r^2 = -4\pi j_0R^2\), independent of \(r\).</p></li>
+      <li><p><strong>Numbers.</strong> \(-4\pi(0.02)(0.25) \approx -0.0628\) nmol/s.</p></li>
+      <li class="answer"><p>Flux \(= -4\pi j_0R^2 \approx -0.0628\) nmol/s through every sphere \(r \ge R\): the spheroid takes up 0.0628 nmol of O₂ per second.</p><p class="app-meaning"><b>What does the result mean?</b> The minus sign means a net inward flow. Because the medium itself consumes nothing, whatever crosses a large sphere also crosses a small one: the \(1/r^2\) decay of the flux exactly balances the \(r^2\) growth of the area.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.7.2 · Downstream processing</span>
+    <span class="app-title">Flow rate through a membrane filter</span>
+    <p>Medium flows through a square filter \(-1 \le x \le 1,\ -1 \le y \le 1\) (mm) in the plane \(z = 0\) with velocity \(\mathbf v = 2(1 - x^2)(1 - y^2)\,\mathbf k\) mm/s. Find the volumetric flow rate \(Q = \iint_S\mathbf v\cdot\mathbf k\,dS\) and the mean velocity.</p>
+    <ol class="steps">
+      <li><p><strong>Flat surface.</strong> \(\mathbf n = \mathbf k\), \(dS = dx\,dy\), \(\mathbf v\cdot\mathbf k = 2(1 - x^2)(1 - y^2)\).</p></li>
+      <li><p><strong>Separate.</strong> \(Q = 2\left(\displaystyle\int_{-1}^1(1 - x^2)\,dx\right)\left(\int_{-1}^1(1 - y^2)\,dy\right) = 2\cdot\frac43\cdot\frac43 = \frac{32}{9} \approx 3.56\ \text{mm}^3/\text{s}\).</p></li>
+      <li><p><strong>Mean velocity.</strong> \(\bar v = \dfrac{32/9}{4} = \dfrac89 \approx 0.89\) mm/s.</p></li>
+      <li class="answer"><p>\(Q = \tfrac{32}{9} \approx 3.56\ \text{mm}^3/\text{s} \approx 12.8\) mL/h; mean velocity \(\approx 0.89\) mm/s.</p><p class="app-meaning"><b>What does the result mean?</b> The flow is fastest at the centre (2 mm/s) and zero at the edges, so the mean is less than half the maximum. A flow rate is the flux of the velocity field.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.13</span></div>
@@ -741,11 +958,11 @@
 </section>
 
 <!-- =====================================================================
-     3.8  Gauss divergence theorem
+     3.8  Gauss and Stokes theorems
      ===================================================================== -->
-<section class="lesson" id="s8" data-toc="Gauss divergence theorem" data-num="3.8">
-  <div class="lesson-head"><span class="lesson-num">3.8</span><h2>Gauss divergence theorem</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.7 Triple Integrals. Divergence Theorem of Gauss</span><span class="ref"><b>Thomas</b> §16.8 The Divergence Theorem</span></div>
+<section class="lesson" id="s8" data-toc="Gauss and Stokes theorems" data-num="3.8">
+  <div class="lesson-head"><span class="lesson-num">3.8</span><h2>Gauss divergence theorem and Stokes' theorem</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §8.14 Gauss, §8.16 Stokes</span><span class="ref"><b>Kreyszig</b> §10.7, §10.9</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Divergence theorem</span>
       <p>Let \(V\) be a solid bounded by a closed surface \(S\) with outward unit normal \(\mathbf n\), and \(\mathbf F\) continuously differentiable. Then</p>
@@ -821,6 +1038,33 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.8.1 · Bioprocess engineering</span>
+    <span class="app-title">CO₂ release from a fermenter</span>
+    <p>In a cylindrical fermenter of radius 0.5 m and height 2 m the CO₂ flux is \(\mathbf J = 0.1x\,\mathbf i + 0.1y\,\mathbf j + 0.05z\,\mathbf k\ \text{mol m}^{-2}\text{h}^{-1}\). Use the divergence theorem to find the total rate at which CO₂ leaves through the walls, top and bottom.</p>
+    <ol class="steps">
+      <li><p><strong>Divergence.</strong> \(\nabla\cdot\mathbf J = 0.1 + 0.1 + 0.05 = 0.25\ \text{mol m}^{-3}\text{h}^{-1}\) (constant).</p></li>
+      <li><p><strong>Volume.</strong> \(V = \pi(0.5)^2(2) = 0.5\pi \approx 1.571\ \text{m}^3\).</p></li>
+      <li><p><strong>Gauss.</strong> Outflow \(= 0.25 \times 0.5\pi = 0.125\pi \approx 0.393\) mol/h.</p></li>
+      <li class="answer"><p>CO₂ leaves at \(\approx 0.39\) mol/h (about 17 g/h).</p><p class="app-meaning"><b>What does the result mean?</b> The constant divergence is the CO₂ production rate of the yeast per cubic metre. Gauss's theorem says that, at steady state, everything produced inside must leave through the boundary.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 3.8.3 · Cardiovascular biology</span>
+    <span class="app-title">Vorticity in blood flow through a vessel</span>
+    <p>Blood flows along a straight vessel (the \(z\)-axis) with the Poiseuille profile \(\mathbf v = w_0\left(1 - \dfrac{x^2 + y^2}{R^2}\right)\mathbf k\), \(w_0 = 10\) mm/s. Use Stokes' theorem to find the circulation around the rectangle in the plane \(y = 0\) with corners \((0,0,0), (0,0,L), (R,0,L), (R,0,0)\), traversed in that order, with \(L = 5\) mm.</p>
+    <ol class="steps">
+      <li><p><strong>Curl.</strong> \(\nabla\times\mathbf v = \dfrac{\partial v_3}{\partial y}\,\mathbf i - \dfrac{\partial v_3}{\partial x}\,\mathbf j = -\dfrac{2w_0y}{R^2}\,\mathbf i + \dfrac{2w_0x}{R^2}\,\mathbf j\).</p></li>
+      <li><p><strong>Normal.</strong> The path goes up the \(z\)-axis and then in the \(+x\) direction: \(\mathbf n = \mathbf k\times\mathbf i = \mathbf j\) (right-hand rule).</p></li>
+      <li><p><strong>Stokes.</strong> \(\displaystyle\iint_S(\nabla\times\mathbf v)\cdot\mathbf j\,dS = \int_0^L\!\!\int_0^R\frac{2w_0x}{R^2}\,dx\,dz = \frac{2w_0}{R^2}\cdot\frac{R^2}{2}\cdot L = w_0L\).</p></li>
+      <li><p><strong>Numbers.</strong> \(w_0L = 10 \times 5 = 50\ \text{mm}^2/\text{s}\).</p></li>
+      <li class="answer"><p>Circulation \(= w_0L = 50\ \text{mm}^2/\text{s}\), independent of the vessel radius.</p><p class="app-meaning"><b>What does the result mean?</b> Check directly: only the side along the axis contributes (\(v = w_0\) there, length \(L\)); the wall side has \(v = 0\) and the other two sides are perpendicular to the flow. The vorticity \(2w_0x/R^2\) is largest at the wall, where the shear stress on the endothelial cells is greatest.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 3.15</span></div>
@@ -843,14 +1087,8 @@
     <li><b>Thomas §16.8</b><span>Ex. 1–8</span><em>calculating divergence</em></li>
     <li><b>Thomas §16.8</b><span>Ex. 9–20</span><em>outward flux by the divergence theorem</em></li>
   </ul></div>
-</section>
 
-<!-- =====================================================================
-     3.9  Stokes' theorem
-     ===================================================================== -->
-<section class="lesson" id="s9" data-toc="Stokes' theorem" data-num="3.9">
-  <div class="lesson-head"><span class="lesson-num">3.9</span><h2>Stokes' theorem</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §10.9 Stokes's Theorem</span><span class="ref"><b>Thomas</b> §16.7 Stokes' Theorem</span></div>
+  <h3 class="part-head" id="s9"><span class="kind">Part 2</span> Stokes' theorem</h3>
   <div class="prose">
     <div class="box"><span class="box-label">Stokes' theorem</span>
       <p>Let \(S\) be an oriented surface with unit normal \(\mathbf n\), bounded by a closed curve \(C\) traversed so that, walking along \(C\) with your head along \(\mathbf n\), the surface is on your left (the <strong>right-hand rule</strong>). Then</p>

@@ -3,8 +3,8 @@
    W1 Fourier series builder (partial sums + coefficient bars) ·
    W2 even and odd parts · W3 half-range expansions ·
    W4 Parseval: where the energy of a signal lives
-   Convention (Kreyszig): f(x) = a0 + Σ (an cos nx + bn sin nx),
-   a0 = (1/2π)∫f, an = (1/π)∫f cos nx, bn = (1/π)∫f sin nx over (−π, π).
+   Convention (Grewal, as in the study material): f(x) = a0/2 + Σ (an cos nx + bn sin nx),
+   a0 = (1/π)∫f,  (internally c.a[0] holds the mean value a0/2), an = (1/π)∫f cos nx, bn = (1/π)∫f sin nx over (−π, π).
    ========================================================================== */
 
 (function () {
@@ -81,8 +81,8 @@
   K.widget($("#w-fs"), (root) => {
     const cf = $("#fsPlot", root), cb = $("#fsBars", root), sN = $("#fsN", root);
     const P = {
-      halfsaw: { f: (x) => (x > 0 ? x : 0), breaks: [0], y: [-1, 4], t: "a_0 = \\tfrac{\\pi}{4},\\ a_n = \\tfrac{(-1)^n - 1}{\\pi n^2},\\ b_n = \\tfrac{(-1)^{n+1}}{n}" },
-      cosh: { f: (x) => Math.cos(x / 2), breaks: [], y: [-0.4, 1.3], t: "a_0 = \\tfrac{2}{\\pi},\\ a_n = \\tfrac{4(-1)^{n+1}}{\\pi(4n^2-1)},\\ b_n = 0" },
+      halfsaw: { f: (x) => (x > 0 ? x : 0), breaks: [0], y: [-1, 4], t: "a_0 = \\tfrac{\\pi}{2},\\ a_n = \\tfrac{(-1)^n - 1}{\\pi n^2},\\ b_n = \\tfrac{(-1)^{n+1}}{n}" },
+      cosh: { f: (x) => Math.cos(x / 2), breaks: [], y: [-0.4, 1.3], t: "a_0 = \\tfrac{4}{\\pi},\\ a_n = \\tfrac{4(-1)^{n+1}}{\\pi(4n^2-1)},\\ b_n = 0" },
       cube: { f: (x) => x ** 3, breaks: [], y: [-36, 36], t: "a_n = 0,\\ b_n = 2(-1)^{n+1}\\big(\\tfrac{\\pi^2}{n} - \\tfrac{6}{n^3}\\big)" },
       square: { f: (x) => (x > 0 ? 1 : -1), breaks: [0], y: [-1.6, 1.6], t: "a_n = 0,\\ b_n = \\tfrac{4}{n\\pi}\\ (n \\text{ odd}),\\ 0\\ (n \\text{ even})" },
       saw: { f: (x) => x, breaks: [], y: [-4.2, 4.2], t: "a_n = 0,\\ b_n = \\tfrac{2(-1)^{n+1}}{n}" },
@@ -107,9 +107,9 @@
         const v = K.view(w, h, [-0.6, shown + 0.6], [-m * 1.15, m * 1.15], { pad: { l: 40, r: 12, t: 30, b: 26 } });
         K.axes(ctx, v, { xLabel: "n", stepX: shown > 10 ? 2 : 1 });
         bars(ctx, v, c, shown);
-        K.label(ctx, "gold: aₙ (a₀ at n = 0) · blue: bₙ", v.l + 6, v.t - 12, { font: "11px Inter", color: "#a9a394", bg: false });
+        K.label(ctx, "gold: aₙ (a₀/2 at n = 0) · blue: bₙ", v.l + 6, v.t - 12, { font: "11px Inter", color: "#a9a394", bg: false });
       }
-      $("#fsA0", root).textContent = fmt(c.a[0], 4);
+      $("#fsA0", root).textContent = fmt(2 * c.a[0], 4);
       $("#fsA1", root).textContent = fmt(c.a[1], 4);
       $("#fsB1", root).textContent = fmt(c.b[1], 4);
       $("#fsA2", root).textContent = fmt(c.a[2], 4);

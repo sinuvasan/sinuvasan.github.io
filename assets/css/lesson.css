@@ -740,3 +740,36 @@ main { overflow-x: clip; }
 .texbox.is-on { border-color: var(--gold); background: var(--gold-glow); }
 .texbox.is-on small { color: var(--gold); }
 .prose code { font-family: var(--font-mono); font-size: .9em; color: var(--gold-strong); background: rgba(255,255,255,.04); padding: 1px 6px; border-radius: 6px; }
+
+/* ---------- Biotechnology applications (from the study material) ---------- */
+
+.application .app-title {
+  display: block;
+  margin: 6px 0 10px;
+  font-family: var(--font-display, inherit);
+  font-size: 18px;
+  color: var(--cream);
+}
+.application .app-meaning {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.application .app-meaning b { color: var(--gold); font-weight: 500; }
+.application--bio .box-label::before { content: "🧬 "; }
+
+/* ---------- Teaching plan ---------- */
+
+.plan-scroll { max-width: 860px; overflow-x: auto; margin: 6px 0 18px; }
+table.plan { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+table.plan th, table.plan td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.plan th { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+table.plan td:first-child { font-family: var(--font-mono); color: var(--gold); white-space: nowrap; }
+table.plan td a { color: var(--cream); text-decoration: none; border-bottom: 1px dotted var(--gold-dim); }
+table.plan td a:hover { color: var(--gold); }
+table.plan td small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+table.plan td.books { color: var(--muted); font-size: 13px; white-space: nowrap; }
+table.plan tr.review td { color: var(--muted); }
+.part-head { margin-top: 56px !important; padding-top: 28px; border-top: 1px solid var(--line); }

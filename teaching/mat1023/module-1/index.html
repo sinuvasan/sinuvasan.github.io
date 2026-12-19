@@ -57,11 +57,12 @@
           look at partial differential equations.
         </p>
         <div class="lesson-facts">
-          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip chip--gold">8 classes · 6 teaching + revision + problem solving</span>
+          <span class="chip">For Biotechnology students</span>
           <span class="chip">Outcome CO1</span>
           <span class="chip">8 live graphs</span>
         </div>
-        <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) ch. 14 and §15.8, and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §9.6, §10.3 and §12.1. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <p class="follows">Follows the course study material and <b>B.S. Grewal, Higher Engineering Mathematics</b> (ch. 5 and ch. 17), with <b>Kreyszig, Advanced Engineering Mathematics</b> (ch. 12) for PDEs. <b>Thomas' Calculus</b> (ch. 14) is the reference text. Example and application numbers match the classroom slides.</p>
         <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
       </div>
     </section>
@@ -79,11 +80,35 @@
         <article>
 
 <!-- =====================================================================
+     Teaching plan
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Teaching plan" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Class-by-class teaching plan</h2></div>
+  <div class="prose"><p>The syllabus gives Module 1 eight hours, taught as eight one-hour classes: six classes of new material, one revision class and one problem-solving class. Topics that need more new ideas get a full class; two short topics share a class.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Class</th><th>Topic and what is covered</th><th>Textbook</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#s1">1.1 Functions of two variables</a><br><a href="#s2">1.2 Partial derivatives</a><small>Domain, range, graphs, level curves, the idea of limit and continuity; first-order partial derivatives, geometric meaning, higher-order and mixed partials.</small></td><td class="books">Grewal §5.1–5.3<br>Thomas §14.1–14.3</td></tr>
+        <tr><td>2</td><td><a href="#s3">1.3 Total differential</a><small>Increment versus differential, linear approximation, absolute, relative and percentage errors, total derivative (chain rule), implicit differentiation.</small></td><td class="books">Grewal §5.5, §5.10<br>Thomas §14.4, §14.6</td></tr>
+        <tr><td>3</td><td><a href="#s4">1.4 Jacobians and their properties</a><small>Definition (2×2 and 3×3), area-scaling meaning, \(JJ' = 1\), chain rule for Jacobians, functional dependence.</small></td><td class="books">Grewal §5.7<br>Thomas §15.8</td></tr>
+        <tr><td>4</td><td><a href="#s5">1.5 Taylor's expansion for two variables</a><small>Derivation from the one-variable series, expansion about \((a,b)\), Maclaurin form, linear and quadratic approximations.</small></td><td class="books">Grewal §5.9<br>Thomas §14.9</td></tr>
+        <tr><td>5</td><td><a href="#s6">1.6 Maxima and minima</a><small>Stationary points, the \(rt - s^2\) test (derived from Taylor's expansion), saddle points, working rule.</small></td><td class="books">Grewal §5.11<br>Thomas §14.7</td></tr>
+        <tr><td>6</td><td><a href="#s7">1.7 Constrained maxima and minima (Lagrange)</a><br><a href="#s8">1.8 Simple partial differential equations</a><small>Lagrange function, geometric idea, two and three variables; PDE terminology, standard PDEs, verifying solutions, superposition, solving by direct integration.</small></td><td class="books">Grewal §5.12, §17.1–17.4<br>Kreyszig §12.1</td></tr>
+        <tr class="review"><td>7</td><td><small><b>Revision.</b> Concept map, formula sheet, method-selection guide, common mistakes, quick conceptual checks.</small></td><td class="books">–</td></tr>
+        <tr class="review"><td>8</td><td><small><b>Problem solving.</b> Ten mixed problems covering the whole module.</small></td><td class="books">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--muted)">Example and application numbers (for example, Application 1.2.3) match the classroom slides and the printed study material, so you can find the full solution of any problem shown in class.</p>
+</section>
+
+<!-- =====================================================================
      1.1  Functions of two variables
      ===================================================================== -->
 <section class="lesson" id="s1" data-toc="Functions of two variables" data-num="1.1">
   <div class="lesson-head"><span class="lesson-num">1.1</span><h2>Functions of two variables</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.1 Functions of Several Variables</span><span class="ref"><b>Thomas</b> §14.2 Limits and Continuity</span><span class="ref"><b>Kreyszig</b> §9.6 Calculus Review</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.1–5.3 Functions of two variables</span><span class="ref"><b>Thomas</b> §14.1–14.2 (reference)</span></div>
 
   <div class="prose">
     <p>The temperature on a metal plate depends on <em>where</em> you measure it; the volume of a cylinder depends on its radius <em>and</em> its height. A <strong>function of two variables</strong> assigns one real number to each point of a region in the plane:</p>
@@ -157,6 +182,32 @@
     <p>Choose <em>Hot plate</em> in the graph above. The level curves of \(T(x,y)\) are <strong>isotherms</strong>, curves of equal temperature. Heat flows across them from hot to cold, fastest where they are packed closely. Engineers read thermal images and pressure maps exactly this way.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.1.1 · Human physiology</span>
+    <span class="app-title">Body mass index (BMI)</span>
+    <p>The body mass index is \(B(W,H) = \dfrac{W}{H^2}\), with weight \(W\) in kg and height \(H\) in m. WHO classes: underweight \(B \lt 18.5\), normal \(18.5 \le B \lt 25\), overweight \(25 \le B \lt 30\), obese \(B \ge 30\). (a) State the domain of \(B\) for real people. (b) Compute and classify \(B(70, 1.75)\) and \(B(90, 1.70)\).</p>
+    <ol class="steps">
+      <li><p><strong>Domain.</strong> Mathematically we need only \(H \ne 0\). Physically weight and height are positive, so \(D = \{(W,H) : W \gt 0,\ H \gt 0\}\).</p></li>
+      <li><p><strong>First person.</strong> \(H^2 = 1.75^2 = 3.0625\), so \(B(70, 1.75) = \dfrac{70}{3.0625} \approx 22.86\ \text{kg/m}^2\): normal.</p></li>
+      <li><p><strong>Second person.</strong> \(H^2 = 1.70^2 = 2.89\), so \(B(90, 1.70) = \dfrac{90}{2.89} \approx 31.14\ \text{kg/m}^2\): obese.</p></li>
+      <li class="answer"><p>(a) \(W \gt 0,\ H \gt 0\). (b) \(B(70, 1.75) \approx 22.86\) (normal); \(B(90, 1.70) \approx 31.14\) (obese).</p><p class="app-meaning"><b>What does the result mean?</b> One number combines two measurements. Because \(H\) is squared in the denominator, height has a strong effect: the same 90 kg gives \(B \approx 24.9\) (normal) for a person 1.90 m tall.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.1.3 · Biochemistry</span>
+    <span class="app-title">Enzyme rate with a competitive inhibitor</span>
+    <p>With a competitive inhibitor the initial rate is \(v(S,I) = \dfrac{V_{\max} S}{K_m\left(1 + \frac{I}{K_i}\right) + S}\), with \(V_{\max} = 100\ \mu\text{mol/min}\), \(K_m = 2\) mM, \(K_i = 1\) mM (\(S, I\) in mM). (a) Give the domain. (b) Compute \(v(2,0),\ v(2,1),\ v(10,0),\ v(10,1)\) and interpret.</p>
+    <ol class="steps">
+      <li><p><strong>Substitute the constants.</strong> \(v(S,I) = \dfrac{100S}{2(1 + I) + S}\).</p></li>
+      <li><p><strong>Domain.</strong> Concentrations cannot be negative: \(S \ge 0,\ I \ge 0\). Then the denominator is at least 2, so it is never zero.</p></li>
+      <li><p><strong>Evaluate.</strong> \(v(2,0) = \dfrac{200}{4} = 50\), \(v(2,1) = \dfrac{200}{6} \approx 33.33\), \(v(10,0) = \dfrac{1000}{12} \approx 83.33\), \(v(10,1) = \dfrac{1000}{14} \approx 71.43\ \mu\text{mol/min}\).</p></li>
+      <li class="answer"><p>Domain \(S \ge 0,\ I \ge 0\); \(v(2,0) = 50,\ v(2,1) \approx 33.3,\ v(10,0) \approx 83.3,\ v(10,1) \approx 71.4\ \mu\text{mol/min}\).</p><p class="app-meaning"><b>What does the result mean?</b> At low substrate (\(S = 2\)) the inhibitor cuts the rate by one third; at high substrate (\(S = 10\)) by only about 14%. That is the signature of competitive inhibition: enough substrate out-competes the inhibitor. A one-variable formula could never show this interaction.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.1</span></div>
@@ -187,7 +238,7 @@
      ===================================================================== -->
 <section class="lesson" id="s2" data-toc="Partial derivatives" data-num="1.2">
   <div class="lesson-head"><span class="lesson-num">1.2</span><h2>Partial derivatives</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.3 Partial Derivatives</span><span class="ref"><b>Thomas</b> §14.4 The Chain Rule</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.1–5.3 Partial derivatives</span><span class="ref"><b>Thomas</b> §14.3–14.4 (reference)</span></div>
 
   <div class="prose">
     <p>Freeze every variable except one, and you are back to ordinary calculus. The derivative you get is a <strong>partial derivative</strong>.</p>
@@ -266,6 +317,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.2.3 · Cardiovascular physiology</span>
+    <span class="app-title">Blood flow and Poiseuille's law</span>
+    <p>The volume flow rate of blood through a vessel of radius \(r\) and length \(L\) under a pressure difference \(P\) is \(Q = \dfrac{\pi P r^4}{8\eta L}\) (\(\eta\) = viscosity). Find \(Q_r\) and \(Q_P\), and show that \(\dfrac{r}{Q}Q_r = 4\) and \(\dfrac{P}{Q}Q_P = 1\). What does this say about how the body controls blood flow?</p>
+    <ol class="steps">
+      <li><p><strong>With \(P\) constant:</strong> \(Q_r = \dfrac{\pi P}{8\eta L}\cdot 4r^3 = \dfrac{4\pi P r^3}{8\eta L} = \dfrac{4Q}{r}\).</p></li>
+      <li><p><strong>With \(r\) constant:</strong> \(Q_P = \dfrac{\pi r^4}{8\eta L} = \dfrac{Q}{P}\).</p></li>
+      <li><p><strong>Ratios.</strong> \(\dfrac{r}{Q}Q_r = 4\) and \(\dfrac{P}{Q}Q_P = 1\).</p></li>
+      <li class="answer"><p>\(Q_r = 4Q/r,\ Q_P = Q/P\); relative sensitivities 4 and 1.</p><p class="app-meaning"><b>What does the result mean?</b> A 1% wider vessel carries about 4% more blood, while 1% more pressure gives only 1% more flow. That is why the body regulates flow mainly by vasodilation and vasoconstriction, and why a small plaque narrowing greatly reduces supply.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.2.4 · Biochemistry</span>
+    <span class="app-title">Sensitivity of the Michaelis–Menten rate</span>
+    <p>The Michaelis–Menten rate is \(v(S, V_{\max}) = \dfrac{V_{\max}S}{K_m + S}\) with \(K_m = 2\) mM. Find \(\partial v/\partial S\) and \(\partial v/\partial V_{\max}\), and evaluate both at \(V_{\max} = 100\) for \(S = 2\) and \(S = 20\) mM.</p>
+    <ol class="steps">
+      <li><p><strong>Quotient rule (\(V_{\max}\) constant):</strong> \(v_S = V_{\max}\dfrac{(2 + S) - S}{(2 + S)^2} = \dfrac{V_{\max}K_m}{(K_m + S)^2}\).</p></li>
+      <li><p><strong>\(S\) constant:</strong> \(V_{\max}\) is only a multiplier, so \(v_{V_{\max}} = \dfrac{S}{K_m + S}\).</p></li>
+      <li><p><strong>Evaluate.</strong> \(S = 2\): \(v_S = \dfrac{200}{16} = 12.5,\ v_{V_{\max}} = 0.5\). \(S = 20\): \(v_S = \dfrac{200}{484} \approx 0.413,\ v_{V_{\max}} = \dfrac{20}{22} \approx 0.909\).</p></li>
+      <li class="answer"><p>At \(S = 2\): 12.5 and 0.5; at \(S = 20\): 0.413 and 0.909.</p><p class="app-meaning"><b>What does the result mean?</b> At low substrate the rate responds strongly to extra substrate. At high substrate the enzyme is saturated: more substrate hardly helps, but more enzyme (\(V_{\max}\)) is fully effective. In a bioreactor this tells the engineer which input is worth increasing.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.3</span></div>
@@ -298,7 +375,7 @@
      ===================================================================== -->
 <section class="lesson" id="s3" data-toc="Total differential" data-num="1.3">
   <div class="lesson-head"><span class="lesson-num">1.3</span><h2>Total differential</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.6 Tangent Planes and Differentials</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.5 Total derivative, §5.10 Errors and approximations</span><span class="ref"><b>Thomas</b> §14.4, §14.6 (reference)</span></div>
 
   <div class="prose">
     <p>If \(x\) changes by \(dx\) <em>and</em> \(y\) changes by \(dy\), how much does \(z = f(x,y)\) change? Add the effect of each change, one partial derivative at a time:</p>
@@ -373,6 +450,33 @@
     <p>From \(T = 2\pi\sqrt{l/g}\) we get \(g = 4\pi^2 l / T^2\), so \(\dfrac{dg}{g} = \dfrac{dl}{l} - 2\dfrac{dT}{T}\). With a \(1\%\) error in length and a \(0.5\%\) error in timing, the worst case is \(1\% + 2(0.5\%) = 2\%\). <strong>Practical lesson:</strong> time many oscillations, because the period error counts twice.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.3.1 · Clinical pharmacology</span>
+    <span class="app-title">Error in body surface area and drug dose</span>
+    <p>Many anticancer doses are prescribed per m² of body surface area. The DuBois formula is \(A = 0.007184\,W^{0.425}H^{0.725}\) (\(W\) in kg, \(H\) in cm, \(A\) in m²). If weight has an error of up to 2% and height up to 1%, find the maximum percentage error in \(A\) (and in the dose). Compute \(A\) for \(W = 70\) kg, \(H = 170\) cm.</p>
+    <ol class="steps">
+      <li><p><strong>Take logarithms.</strong> \(\ln A = \ln k + 0.425\ln W + 0.725\ln H\).</p></li>
+      <li><p><strong>Take differentials.</strong> \(\dfrac{\delta A}{A} = 0.425\dfrac{\delta W}{W} + 0.725\dfrac{\delta H}{H}\).</p></li>
+      <li><p><strong>Worst case</strong> (errors of the same sign): \(0.425(2\%) + 0.725(1\%) = 0.850\% + 0.725\% = 1.575\%\).</p></li>
+      <li><p><strong>Value.</strong> \(A = 0.007184 \times 70^{0.425} \times 170^{0.725} \approx 0.007184 \times 6.08 \times 41.4 \approx 1.81\ \text{m}^2\).</p></li>
+      <li class="answer"><p>Maximum error in BSA (and in a BSA-based dose) \(\approx 1.6\%\); \(A(70, 170) \approx 1.81\ \text{m}^2\).</p><p class="app-meaning"><b>What does the result mean?</b> Height is measured more accurately, yet it contributes almost as much error as weight because its power (0.725) is larger. For a dose of 75 mg/m² the uncertainty is about ±2 mg, which is clinically acceptable.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.3.2 · Cardiovascular physiology</span>
+    <span class="app-title">Narrowing of an artery</span>
+    <p>By Poiseuille's law blood flow is \(Q = kPr^4\). Plaque reduces the radius of an artery by 5% while the heart raises the pressure difference by 3%. Estimate the percentage change in flow with differentials and compare with the exact value.</p>
+    <ol class="steps">
+      <li><p><strong>Logarithmic differentiation.</strong> \(\ln Q = \ln k + \ln P + 4\ln r \Rightarrow \dfrac{\delta Q}{Q} = \dfrac{\delta P}{P} + 4\dfrac{\delta r}{r}\).</p></li>
+      <li><p><strong>Substitute.</strong> \(\dfrac{\delta Q}{Q} \approx 3\% + 4(-5\%) = -17\%\).</p></li>
+      <li><p><strong>Exact.</strong> \(\dfrac{Q_{\text{new}}}{Q_{\text{old}}} = (1.03)(0.95)^4 = 1.03 \times 0.8145 \approx 0.8389\), a decrease of 16.1%.</p></li>
+      <li class="answer"><p>Flow falls by about 17% (differential estimate); the exact fall is about 16.1%.</p><p class="app-meaning"><b>What does the result mean?</b> A 3% rise in pressure cannot make up for a 5% narrowing, because the radius enters with the fourth power. The estimate is slightly pessimistic since 5% is not very small, but it gives the right picture without a calculator.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.5</span></div>
@@ -403,7 +507,7 @@
      ===================================================================== -->
 <section class="lesson" id="s4" data-toc="Jacobian and its properties" data-num="1.4">
   <div class="lesson-head"><span class="lesson-num">1.4</span><h2>Jacobian and its properties</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.8 Substitutions in Multiple Integrals</span><span class="ref"><b>Kreyszig</b> §10.3 Change of Variables. Jacobian</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.7 Jacobians</span><span class="ref"><b>Thomas</b> §15.8 (reference)</span></div>
 
   <div class="prose">
     <p>When we change variables, for example from Cartesian \((x,y)\) to polar \((r,\theta)\), small regions get stretched. The <strong>Jacobian</strong> measures that local stretching factor.</p>
@@ -479,6 +583,33 @@
     <p>The area-scaling property is what makes Module 2 work: \(\iint f\,dx\,dy = \iint f\,r\,dr\,d\theta\) in polar coordinates, and \(dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta\) in spherical ones. You have just seen the factor \(r\) appear in the graph above.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.4.2 · Microbiology</span>
+    <span class="app-title">Why outer rings of a Petri dish hold more colonies</span>
+    <p>Colonies are counted on a Petri dish of radius 45 mm in rings of width 5 mm. Using the polar Jacobian, find the areas of the rings \(5 \le r \le 10\) mm and \(40 \le r \le 45\) mm, and explain why counts per ring must be converted to densities.</p>
+    <ol class="steps">
+      <li><p><strong>Ring area with the Jacobian.</strong> \(dA = r\,dr\,d\theta\). For a thin ring of mean radius \(\bar r\) and width \(\Delta r\), \(\theta\) runs over \(2\pi\), so \(A \approx 2\pi\bar r\,\Delta r\).</p></li>
+      <li><p><strong>Inner ring.</strong> \(\bar r = 7.5,\ \Delta r = 5\): \(A = 2\pi(7.5)(5) = 75\pi \approx 235.6\ \text{mm}^2\) (exactly \(\pi(10^2 - 5^2) = 75\pi\)).</p></li>
+      <li><p><strong>Outer ring.</strong> \(\bar r = 42.5\): \(A = 2\pi(42.5)(5) = 425\pi \approx 1335.2\ \text{mm}^2\) (exactly \(\pi(45^2 - 40^2)\)).</p></li>
+      <li class="answer"><p>Inner ring \(\approx 235.6\ \text{mm}^2\), outer ring \(\approx 1335.2\ \text{mm}^2\): about 5.7 times larger.</p><p class="app-meaning"><b>What does the result mean?</b> Even with a perfectly uniform spread of bacteria, the outer ring would show about 5.7 times as many colonies. In disc-diffusion antibiotic tests and radial growth studies, counts must be divided by ring area (that is, by the Jacobian \(r\)) before comparing distances from the centre.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.4.3 · Ecology</span>
+    <span class="app-title">Jacobian of a predator–prey model</span>
+    <p>In the Lotka–Volterra model, prey \(x\) and predators \(y\) change at rates \(f = ax - bxy\) and \(g = -cy + dxy\). (a) Find \(\dfrac{\partial(f,g)}{\partial(x,y)}\). (b) Evaluate it at the coexistence equilibrium \(\left(\frac{c}{d}, \frac{a}{b}\right)\). (c) Take \(a = 1,\ b = 0.1,\ c = 1.5,\ d = 0.075\).</p>
+    <ol class="steps">
+      <li><p><strong>Partial derivatives.</strong> \(f_x = a - by,\ f_y = -bx,\ g_x = dy,\ g_y = -c + dx\).</p></li>
+      <li><p><strong>Jacobian.</strong> \(J = (a - by)(dx - c) - (-bx)(dy) = (a - by)(dx - c) + bdxy\).</p></li>
+      <li><p><strong>At the equilibrium</strong> \(x = c/d,\ y = a/b\): \(a - by = 0\) and \(dx - c = 0\), so \(J = bd\cdot\frac{c}{d}\cdot\frac{a}{b} = ac\).</p></li>
+      <li><p><strong>Numbers.</strong> Equilibrium \((c/d, a/b) = (20, 10)\); \(J = ac = 1.5\).</p></li>
+      <li class="answer"><p>\(J = (a - by)(dx - c) + bdxy\); at equilibrium \(J = ac \gt 0\); with the data, equilibrium \((20, 10)\) and \(J = 1.5\).</p><p class="app-meaning"><b>What does the result mean?</b> The matrix of partial derivatives of the growth rates describes how the populations respond to a small disturbance. Here its determinant is positive while its diagonal entries are zero: the signature of populations that cycle around the equilibrium.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.7</span></div>
@@ -511,7 +642,7 @@
      ===================================================================== -->
 <section class="lesson" id="s5" data-toc="Taylor's expansion" data-num="1.5">
   <div class="lesson-head"><span class="lesson-num">1.5</span><h2>Taylor's expansion in two variables</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.9 Taylor's Formula for Two Variables</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.9 Taylor's theorem for two variables</span><span class="ref"><b>Thomas</b> §14.9 (reference)</span></div>
 
   <div class="prose">
     <p>Near a point \((a,b)\), a smooth function looks like a polynomial: first a plane (the total differential), then a quadratic surface, and so on. With \(h = x - a,\ k = y - b\):</p>
@@ -583,6 +714,34 @@
     <p>Engineers routinely replace a nonlinear model by its first-order Taylor polynomial near an operating point (small-signal analysis of circuits, linearised control of robots and aircraft). The second-order terms carry the <em>curvature</em>, and in the next section that is exactly what tells a maximum from a minimum.</p>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.5.1 · Developmental biology / pharmacology</span>
+    <span class="app-title">Shape of a concentration peak</span>
+    <p>A morphogen released from a point on a tissue sheet has concentration \(C(x,y) = 10\,e^{-(x^2+y^2)/8}\ \mu\text{g/mL}\) (\(x, y\) in mm). Find the second-order Maclaurin approximation of \(C\) and use it to estimate \(C(0.5, 0.5)\). Compare with the exact value.</p>
+    <ol class="steps">
+      <li><p><strong>First derivatives.</strong> With \(g = (x^2 + y^2)/8\): \(C_x = 10e^{-g}\left(-\frac{x}{4}\right),\ C_y = 10e^{-g}\left(-\frac{y}{4}\right)\); both are 0 at the origin.</p></li>
+      <li><p><strong>Second derivatives at \((0,0)\).</strong> \(C_{xx} = 10e^{-g}\left(\frac{x^2}{16} - \frac14\right) \to -2.5\); likewise \(C_{yy} = -2.5\); \(C_{xy} = 10e^{-g}\frac{xy}{16} \to 0\).</p></li>
+      <li><p><strong>Quadratic approximation.</strong> \(C \approx 10 + \tfrac12\left[-2.5x^2 - 2.5y^2\right] = 10 - 1.25(x^2 + y^2)\).</p></li>
+      <li><p><strong>Estimate.</strong> \(C(0.5, 0.5) \approx 10 - 1.25(0.5) = 9.375\); exact \(10e^{-0.0625} \approx 9.394\).</p></li>
+      <li class="answer"><p>\(C \approx 10 - 1.25(x^2 + y^2)\); \(C(0.5, 0.5) \approx 9.375\) (exact 9.394 µg/mL).</p><p class="app-meaning"><b>What does the result mean?</b> Near its peak every smooth bell-shaped profile looks like an upside-down paraboloid. The coefficient 1.25 measures how sharply the concentration falls off; cells read positional information from exactly this curvature.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.5.5 · Bioprocess engineering</span>
+    <span class="app-title">Why response-surface models are quadratic</span>
+    <p>The relative activity (%) of an enzyme is \(A(T,p) = 100\exp\left[-\left(\dfrac{(T-37)^2}{50} + \dfrac{(p-7)^2}{0.5}\right)\right]\) (\(T\) in °C, \(p\) = pH). Find the second-order Taylor approximation about the optimum \((37, 7)\) and estimate \(A(39, 7.2)\).</p>
+    <ol class="steps">
+      <li><p><strong>First derivatives.</strong> \(A_T = -100e^{-g}\dfrac{2(T-37)}{50}\), \(A_p = -100e^{-g}\dfrac{2(p-7)}{0.5}\); both vanish at \((37, 7)\), an optimum.</p></li>
+      <li><p><strong>Second derivatives at \((37,7)\)</strong>, where \(e^{-g} = 1\): \(A_{TT} = -100\cdot\frac{2}{50} = -4,\ A_{pp} = -100\cdot\frac{2}{0.5} = -400,\ A_{Tp} = 0\).</p></li>
+      <li><p><strong>Quadratic model.</strong> \(A \approx 100 + \tfrac12\left[-4(T-37)^2 - 400(p-7)^2\right] = 100 - 2(T-37)^2 - 200(p-7)^2\).</p></li>
+      <li><p><strong>Estimate.</strong> \(A(39, 7.2) \approx 100 - 2(4) - 200(0.04) = 84\%\); exact \(100e^{-0.16} \approx 85.2\%\).</p></li>
+      <li class="answer"><p>\(A \approx 100 - 2(T-37)^2 - 200(p-7)^2\); \(A(39, 7.2) \approx 84\%\) (exact 85.2%).</p><p class="app-meaning"><b>What does the result mean?</b> At an optimum the linear terms vanish, so the first useful approximation is quadratic. That is the basis of response-surface methodology, where fermentation media and culture conditions are optimised by fitting a second-degree polynomial. The large coefficient of \((p-7)^2\) shows the enzyme is far more sensitive to pH than to temperature.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.9</span></div>
@@ -617,7 +776,7 @@
      ===================================================================== -->
 <section class="lesson" id="s6" data-toc="Maxima and minima" data-num="1.6">
   <div class="lesson-head"><span class="lesson-num">1.6</span><h2>Maxima and minima</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.7 Extreme Values and Saddle Points</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.11 Maxima and minima</span><span class="ref"><b>Thomas</b> §14.7 (reference)</span></div>
 
   <div class="prose">
     <p>At the top of a smooth hill the ground is level in <em>every</em> direction, so both partial derivatives vanish. Points where \(f_x = f_y = 0\) are called <strong>stationary</strong> (critical) points. They can be maxima, minima or <strong>saddle points</strong> (up in one direction, down in another).</p>
@@ -699,6 +858,35 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.6.1 · Enzyme technology</span>
+    <span class="app-title">Optimum temperature and pH of a lipase</span>
+    <p>A response-surface experiment gives the relative activity (%) of an industrial lipase as \(A(T,p) = -0.1T^2 - 5p^2 + 0.2Tp + 5.6T + 63p - 228.5\) (\(T\) in °C, \(p\) = pH). Find the optimum conditions and the maximum activity.</p>
+    <ol class="steps">
+      <li><p><strong>Stationary point.</strong> \(A_T = -0.2T + 0.2p + 5.6 = 0\) (i), \(A_p = -10p + 0.2T + 63 = 0\) (ii). From (i) \(T = p + 28\); in (ii): \(-9.8p + 68.6 = 0 \Rightarrow p = 7,\ T = 35\).</p></li>
+      <li><p><strong>Second derivatives.</strong> \(r = A_{TT} = -0.2,\ s = A_{Tp} = 0.2,\ t = A_{pp} = -10\).</p></li>
+      <li><p><strong>Classify.</strong> \(rt - s^2 = 2 - 0.04 = 1.96 \gt 0\) and \(r \lt 0\): a maximum.</p></li>
+      <li><p><strong>Maximum activity.</strong> \(A(35, 7) = -122.5 - 245 + 49 + 196 + 441 - 228.5 = 90\).</p></li>
+      <li class="answer"><p>Optimum at \(T = 35\)°C, pH 7; maximum relative activity 90%.</p><p class="app-meaning"><b>What does the result mean?</b> The cross term \(0.2Tp\) means the best pH depends slightly on temperature, so optimising one factor at a time could miss the true optimum. That is why bioprocess engineers vary factors together and locate the optimum with partial derivatives.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.6.4 · Microbiology / data analysis</span>
+    <span class="app-title">Least-squares estimate of a growth rate</span>
+    <p>During exponential growth \(\ln N = a + bt\), where \(b\) is the specific growth rate. A culture gave \(t = 0, 1, 2, 3, 4\) h and \(y = \ln N = 2.0,\ 2.6,\ 3.1,\ 3.7,\ 4.1\). Find \(a, b\) minimising \(E(a,b) = \sum(y_i - a - bt_i)^2\), check it is a minimum, and find the doubling time.</p>
+    <ol class="steps">
+      <li><p><strong>Normal equations.</strong> \(E_a = 0 \Rightarrow \sum y_i = na + b\sum t_i\); \(E_b = 0 \Rightarrow \sum t_iy_i = a\sum t_i + b\sum t_i^2\).</p></li>
+      <li><p><strong>Sums.</strong> \(n = 5,\ \sum t_i = 10,\ \sum t_i^2 = 30,\ \sum y_i = 15.5,\ \sum t_iy_i = 36.3\).</p></li>
+      <li><p><strong>Solve.</strong> \(5a + 10b = 15.5,\ 10a + 30b = 36.3 \Rightarrow 10b = 5.3,\ b = 0.53,\ a = 2.04\).</p></li>
+      <li><p><strong>Minimum?</strong> \(r = 2n = 10,\ s = 2\sum t_i = 20,\ t = 2\sum t_i^2 = 60\); \(rt - s^2 = 200 \gt 0,\ r \gt 0\): a minimum.</p></li>
+      <li><p><strong>Doubling time.</strong> \(t_d = \dfrac{\ln 2}{b} = \dfrac{0.693}{0.53} \approx 1.31\) h.</p></li>
+      <li class="answer"><p>\(\ln N = 2.04 + 0.53t\); growth rate \(0.53\ \text{h}^{-1}\); doubling time \(\approx 1.31\) h (about 78 minutes).</p><p class="app-meaning"><b>What does the result mean?</b> Every “line of best fit” in a spreadsheet is found exactly this way: by minimising a function of two variables, the intercept and the slope.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.11</span></div>
@@ -734,7 +922,7 @@
      ===================================================================== -->
 <section class="lesson" id="s7" data-toc="Lagrange multipliers" data-num="1.7">
   <div class="lesson-head"><span class="lesson-num">1.7</span><h2>Constrained maxima and minima: Lagrange's method</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §14.8 Lagrange Multipliers</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §5.12 Lagrange's method of undetermined multipliers</span><span class="ref"><b>Thomas</b> §14.8 (reference)</span></div>
 
   <div class="prose">
     <p>Often we can't move freely: we must stay on a curve or surface \(g = 0\) (a fixed budget, volume or material). At the best point, moving along the constraint cannot increase \(f\) to first order. Geometrically, the level curve of \(f\) <strong>touches</strong> the constraint curve, so their normals line up:</p>
@@ -808,6 +996,34 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.7.1 · Bioprocess engineering</span>
+    <span class="app-title">Least material for a cylindrical bioreactor</span>
+    <p>A closed cylindrical bioreactor must hold \(V = 1\ \text{m}^3\). Find the radius \(r\) and height \(h\) that minimise its surface area \(S = 2\pi r^2 + 2\pi rh\) (steel to buy, surface to clean and sterilise).</p>
+    <ol class="steps">
+      <li><p><strong>Lagrange function.</strong> \(F = 2\pi r^2 + 2\pi rh + \lambda(\pi r^2h - 1)\).</p></li>
+      <li><p><strong>Equations.</strong> \(F_r = 4\pi r + 2\pi h + 2\lambda\pi rh = 0\) (i), \(F_h = 2\pi r + \lambda\pi r^2 = 0\) (ii).</p></li>
+      <li><p><strong>Solve.</strong> From (ii) \(\lambda = -2/r\). In (i): \(4\pi r + 2\pi h - 4\pi h = 0 \Rightarrow h = 2r\).</p></li>
+      <li><p><strong>Use the volume.</strong> \(\pi r^2(2r) = 1 \Rightarrow r^3 = \dfrac{1}{2\pi},\ r \approx 0.542\) m, \(h \approx 1.084\) m; \(S = 6\pi r^2 \approx 5.54\ \text{m}^2\).</p></li>
+      <li class="answer"><p>\(h = 2r\) (height = diameter): \(r \approx 0.54\) m, \(h \approx 1.08\) m, minimum area \(\approx 5.54\ \text{m}^2\).</p><p class="app-meaning"><b>What does the result mean?</b> The cheapest shape has height equal to diameter. Real stirred-tank fermenters are usually taller (height/diameter about 2–3) because a taller liquid column improves oxygen transfer; the mathematics shows the material cost of that choice.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.7.4 · Population genetics</span>
+    <span class="app-title">Maximum heterozygosity at a three-allele locus</span>
+    <p>The ABO blood-group locus has three alleles with frequencies \(p, q, r\), \(p + q + r = 1\). Under Hardy–Weinberg equilibrium the proportion of heterozygotes is \(H = 1 - (p^2 + q^2 + r^2)\). Find the frequencies that maximise \(H\), and the maximum.</p>
+    <ol class="steps">
+      <li><p><strong>Lagrange function.</strong> \(F = 1 - p^2 - q^2 - r^2 + \lambda(p + q + r - 1)\).</p></li>
+      <li><p><strong>Equations.</strong> \(-2p + \lambda = 0,\ -2q + \lambda = 0,\ -2r + \lambda = 0 \Rightarrow p = q = r = \lambda/2\).</p></li>
+      <li><p><strong>Constraint.</strong> \(3\lambda/2 = 1 \Rightarrow \lambda = 2/3\), so \(p = q = r = 1/3\).</p></li>
+      <li><p><strong>Maximum.</strong> \(H = 1 - 3\cdot\frac19 = \frac23 \approx 0.667\). (For comparison, \(p = 0.2,\ q = 0.15,\ r = 0.65\) gives \(H \approx 0.515\).)</p></li>
+      <li class="answer"><p>\(H\) is greatest when all three alleles are equally common: \(p = q = r = \frac13,\ H_{\max} = \frac23\).</p><p class="app-meaning"><b>What does the result mean?</b> Genetic variability at a locus is highest when no allele dominates. Geneticists use \(H\) to measure diversity in conservation and crop breeding; \(1 - \frac1k\) (here \(k = 3\)) is the theoretical ceiling.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 1.13</span></div>
@@ -838,7 +1054,7 @@
      ===================================================================== -->
 <section class="lesson" id="s8" data-toc="Simple PDEs and their solutions" data-num="1.8">
   <div class="lesson-head"><span class="lesson-num">1.8</span><h2>Introduction to simple partial differential equations</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §12.1 Basic Concepts of PDEs</span><span class="ref"><b>Thomas</b> §14.3 (Laplace and wave equations)</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §17.1–17.4 Partial differential equations</span><span class="ref"><b>Kreyszig</b> §12.1 Basic concepts of PDEs</span></div>
 
   <div class="prose">
     <p>A <strong>partial differential equation</strong> (PDE) relates an unknown function of several variables to its partial derivatives. Its <strong>order</strong> is that of the highest derivative; it is <strong>linear</strong> if the unknown and its derivatives appear only to the first power and are not multiplied together.</p>
@@ -908,6 +1124,35 @@
   <div class="application">
     <span class="box-label">Application · A pollutant in a river</span>
     <p>A pollutant released into a river flowing at speed \(c\) (ignoring diffusion) has concentration \(u(x,t)\) satisfying \(u_t + c\,u_x = 0\). The spill simply drifts downstream: a town \(d\) km away sees it \(d/c\) hours later, with the same peak concentration. Add diffusion and you get the heat equation, which comes up later in your studies.</p>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.8.1 · Pharmaceutics</span>
+    <span class="app-title">Drug washing out of a tissue slab</span>
+    <p>A tissue slab 2 mm thick sits in a large drug-free bath, so the concentration is zero at both faces. It is \(C(x,t) = 10\,e^{-D\pi^2t/4}\sin\dfrac{\pi x}{2}\) (µg/mL), \(0 \le x \le 2\) mm, with \(D = 0.4\ \text{mm}^2/\text{h}\). (a) Verify that \(C_t = DC_{xx}\) and the boundary conditions hold. (b) Find the concentration at the centre after 1 h and 2 h, and the time for it to halve.</p>
+    <ol class="steps">
+      <li><p><strong>Time derivative.</strong> With \(k = D\pi^2/4 \approx 0.987\ \text{h}^{-1}\): \(C_t = -kC = -\dfrac{D\pi^2}{4}C\).</p></li>
+      <li><p><strong>Space derivatives.</strong> \(C_{xx} = -\dfrac{\pi^2}{4}C\), so \(DC_{xx} = -\dfrac{D\pi^2}{4}C = C_t\) ✓.</p></li>
+      <li><p><strong>Boundary conditions.</strong> \(C(0,t) = 10e^{-kt}\sin 0 = 0\) and \(C(2,t) = 10e^{-kt}\sin\pi = 0\) ✓.</p></li>
+      <li><p><strong>Centre \(x = 1\).</strong> \(C(1,t) = 10e^{-0.987t}\): \(C(1,1) \approx 3.73,\ C(1,2) \approx 1.39\ \mu\text{g/mL}\).</p></li>
+      <li><p><strong>Half-life.</strong> \(e^{-0.987t} = \frac12 \Rightarrow t = \dfrac{\ln 2}{0.987} \approx 0.70\) h.</p></li>
+      <li class="answer"><p>\(C\) satisfies the PDE and vanishes at both faces; centre: 3.73 µg/mL (1 h), 1.39 µg/mL (2 h); half-life \(\approx 0.70\) h (42 min).</p><p class="app-meaning"><b>What does the result mean?</b> The decay rate \(D\pi^2/4\) grows with \(D\) and falls with the square of the thickness: a slab twice as thick keeps the drug four times as long. This square law governs drug release from tablets, gels and implants.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 1.8.3 · Cardiovascular physiology</span>
+    <span class="app-title">A dye bolus carried by blood flow</span>
+    <p>Indicator dye is injected into a vessel where blood flows at speed \(v\); diffusion is negligible, so \(c_t + vc_x = 0\). (a) Show that \(c = f(x - vt)\) is a solution for any differentiable \(f\). (b) If \(c(x,0) = e^{-x^2}\) and \(v = 20\) cm/s, find \(c(x,t)\) and the position of the peak at \(t = 0.5\) s.</p>
+    <ol class="steps">
+      <li><p><strong>Chain rule</strong> with \(s = x - vt\): \(c_t = f'(s)(-v),\ c_x = f'(s)\).</p></li>
+      <li><p><strong>Substitute.</strong> \(c_t + vc_x = -vf'(s) + vf'(s) = 0\) ✓.</p></li>
+      <li><p><strong>Initial condition.</strong> At \(t = 0\), \(f(x) = e^{-x^2}\), so \(c(x,t) = e^{-(x - 20t)^2}\).</p></li>
+      <li><p><strong>Peak.</strong> The maximum is where \(x - 20t = 0\); at \(t = 0.5\) s it is at \(x = 10\) cm.</p></li>
+      <li class="answer"><p>\(c(x,t) = e^{-(x-20t)^2}\); the peak moves at 20 cm/s and is at 10 cm after 0.5 s.</p><p class="app-meaning"><b>What does the result mean?</b> The profile is carried along without changing shape. Timing the arrival of the dye peak downstream is the basis of the indicator-dilution method for measuring cardiac output and blood-flow speed.</p></li>
+    </ol>
   </div>
 
   <h3><span class="kind">Exercises</span></h3>

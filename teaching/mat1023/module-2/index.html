@@ -56,11 +56,12 @@
           that make the integral simple.
         </p>
         <div class="lesson-facts">
-          <span class="chip chip--gold">8 lecture hours</span>
+          <span class="chip chip--gold">8 classes · 6 teaching + revision + problem solving</span>
+          <span class="chip">For Biotechnology students</span>
           <span class="chip">Outcome CO2</span>
           <span class="chip">6 live graphs</span>
         </div>
-        <p class="follows">Follows <b>Thomas' Calculus</b> (14th ed.) §15.1–15.8 and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed.) §10.3 and §10.7. Section numbers refer to these editions; newer editions may number them differently. Topics appear in syllabus order.</p>
+        <p class="follows">Follows the course study material and <b>B.S. Grewal, Higher Engineering Mathematics</b> (ch. 7), with <b>Kreyszig, Advanced Engineering Mathematics</b> (§10.3, §10.7). <b>Thomas' Calculus</b> (ch. 15) is the reference text. Example and application numbers match the classroom slides.</p>
         <div class="draft-note"><b>Draft</b> · prepared for instructor review before release to students</div>
       </div>
     </section>
@@ -78,11 +79,35 @@
         <article>
 
 <!-- =====================================================================
-     2.1  Double integrals over rectangles
+     Teaching plan
      ===================================================================== -->
-<section class="lesson" id="s1" data-toc="Double integrals over rectangles" data-num="2.1">
-  <div class="lesson-head"><span class="lesson-num">2.1</span><h2>Double integrals over rectangles</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.1 Double and Iterated Integrals over Rectangles</span><span class="ref"><b>Kreyszig</b> §10.3 Calculus Review: Double Integrals</span></div>
+<section class="lesson" id="plan" data-toc="Teaching plan" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Class-by-class teaching plan</h2></div>
+  <div class="prose"><p>The syllabus gives Module 2 eight hours, taught as eight one-hour classes: six classes of new material, one revision class and one problem-solving class. Each teaching class takes one syllabus topic. The most important skill in this module is drawing the region: every solution starts with a sketch.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Class</th><th>Topic and what is covered</th><th>Textbook</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="#s1">2.1 Evaluation of double integrals</a><small>Double integral as a limit of sums and as a volume; iterated integrals and Fubini's theorem; regions of type I and type II; average value.</small></td><td class="books">Grewal §7.1<br>Thomas §15.1–15.2</td></tr>
+        <tr><td>2</td><td><a href="#s3">2.2 Change of order of integration</a><small>Reading a region from the limits; vertical and horizontal strips; splitting a region; integrals that become possible only after the change.</small></td><td class="books">Grewal §7.2<br>Thomas §15.2</td></tr>
+        <tr><td>3</td><td><a href="#s4">2.3 Cartesian ↔ polar coordinates</a><small>Area element \(r\,dr\,d\theta\) (the Jacobian of Module 1); circles, sectors, annuli and curves \(r = f(\theta)\); the Gaussian integral.</small></td><td class="books">Grewal §7.3, §7.7<br>Thomas §15.4</td></tr>
+        <tr><td>4</td><td><a href="#s5">2.4 Evaluation of triple integrals</a><small>Triple integral as a limit of sums; iterated triple integrals; limits from the projection onto a coordinate plane.</small></td><td class="books">Grewal §7.5<br>Thomas §15.5</td></tr>
+        <tr><td>5</td><td><a href="#s6">2.5 Cylindrical and spherical coordinates</a><small>Volume elements \(r\,dr\,d\theta\,dz\) and \(r^2\sin\theta\,dr\,d\theta\,d\phi\); cylinders, cones, spheres and paraboloids.</small></td><td class="books">Grewal §7.7<br>Thomas §15.7–15.8</td></tr>
+        <tr><td>6</td><td><a href="#s7">2.6 Applications: area, volume, mass</a><small>Area by double integrals (Cartesian and polar); volume by double and triple integrals; mass of a lamina and of a solid with variable density.</small></td><td class="books">Grewal §7.4, §7.6, §7.9<br>Kreyszig §10.3</td></tr>
+        <tr class="review"><td>7</td><td><small><b>Revision.</b> Concept map, formula sheet, choosing coordinates and order, common mistakes, quick checks.</small></td><td class="books">–</td></tr>
+        <tr class="review"><td>8</td><td><small><b>Problem solving.</b> Ten mixed problems covering the whole module.</small></td><td class="books">–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose" style="font-size:14px;color:var(--muted)">Example and application numbers (for example, Application 2.2.3) match the classroom slides and the printed study material, so you can find the full solution of any problem shown in class.</p>
+</section>
+
+<!-- =====================================================================
+     2.1  Evaluation of double integrals
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Evaluation of double integrals" data-num="2.1">
+  <div class="lesson-head"><span class="lesson-num">2.1</span><h2>Evaluation of double integrals</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.1 Double integrals</span><span class="ref"><b>Thomas</b> §15.1–15.2 (reference)</span><span class="ref"><b>Kreyszig</b> §10.3</span></div>
   <div class="prose">
     <p>A single integral adds up \(f(x)\,dx\) along an interval. A <strong>double integral</strong> adds up \(f(x,y)\,dA\) over a region in the plane. If \(f \ge 0\), it is the <strong>volume</strong> of the solid between the surface \(z = f(x,y)\) and the region.</p>
     <div class="box"><span class="box-label">Definition</span>
@@ -164,6 +189,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.1.1 · Cell culture</span>
+    <span class="app-title">Counting cells on a culture plate</span>
+    <p>On a culture surface \(0 \le x \le 10\) mm, \(0 \le y \le 20\) mm the cells settled unevenly, with density \(\rho(x,y) = 100(1 + 0.1x + 0.05y)\) cells/mm². Find the total number of cells and the average density.</p>
+    <ol class="steps">
+      <li><p><strong>Inner integral</strong> (\(x\) constant): \(\displaystyle\int_0^{20}(1 + 0.1x + 0.05y)\,dy = \big[y + 0.1xy + 0.025y^2\big]_0^{20} = 30 + 2x\).</p></li>
+      <li><p><strong>Outer integral.</strong> \(\displaystyle\int_0^{10}(30 + 2x)\,dx = 300 + 100 = 400\), so \(N = 100 \times 400 = 40\,000\) cells.</p></li>
+      <li><p><strong>Average.</strong> Area \(= 10 \times 20 = 200\ \text{mm}^2\), so \(\bar\rho = 40\,000/200 = 200\) cells/mm².</p></li>
+      <li class="answer"><p>About 40 000 cells; average density 200 cells/mm².</p><p class="app-meaning"><b>What does the result mean?</b> Counting chambers and image analysis sample small areas; integrating the fitted density gives the total. The average is the density at the centre of the plate \((5, 10)\), because \(\rho\) is linear.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.1.3 · Pharmaceutics</span>
+    <span class="app-title">Drug delivery from a triangular skin patch</span>
+    <p>A transdermal patch occupies the triangle with vertices \((0,0), (4,0), (0,4)\) (cm). The drug flux through the skin is \(J(x,y) = 2 + 0.5x\ \mu\text{g cm}^{-2}\text{h}^{-1}\). Find the total delivery rate.</p>
+    <ol class="steps">
+      <li><p><strong>Limits</strong> (vertical strip): \(0 \le x \le 4,\ 0 \le y \le 4 - x\).</p></li>
+      <li><p><strong>Inner integral.</strong> \(\displaystyle\int_0^{4-x}(2 + 0.5x)\,dy = (2 + 0.5x)(4 - x) = 8 - 0.5x^2\).</p></li>
+      <li><p><strong>Outer integral.</strong> \(\displaystyle\int_0^4(8 - 0.5x^2)\,dx = 32 - \frac{32}{3} = \frac{64}{3} \approx 21.3\).</p></li>
+      <li class="answer"><p>Total delivery rate \(\approx 21.3\ \mu\text{g/h}\).</p><p class="app-meaning"><b>What does the result mean?</b> Over 24 hours the patch delivers about 512 µg. Designers adjust the patch shape and loading so that this integral equals the prescribed daily dose.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 2.1</span></div>
@@ -188,14 +239,8 @@
     <li><b>Thomas §15.1</b><span>Ex. 17–24</span><em>double integrals over rectangles</em></li>
     <li><b>Kreyszig §10.3</b><span>Probs. 2–8</span><em>double integrals</em></li>
   </ul></div>
-</section>
 
-<!-- =====================================================================
-     2.2  General regions
-     ===================================================================== -->
-<section class="lesson" id="s2" data-toc="Double integrals over general regions" data-num="2.2">
-  <div class="lesson-head"><span class="lesson-num">2.2</span><h2>Double integrals over general regions</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.2 Double Integrals over General Regions</span></div>
+  <h3 class="part-head" id="s2"><span class="kind">Part 2</span> Over general regions</h3>
   <div class="prose">
     <p>Most regions are not rectangles. We describe them by the curves that bound them, and the inner limits become <em>functions</em> of the outer variable.</p>
     <div class="box"><span class="box-label">Two ways to describe a region</span>
@@ -295,11 +340,11 @@
 </section>
 
 <!-- =====================================================================
-     2.3  Change of order
+     2.2  Change of order
      ===================================================================== -->
-<section class="lesson" id="s3" data-toc="Change of order of integration" data-num="2.3">
-  <div class="lesson-head"><span class="lesson-num">2.3</span><h2>Change of order of integration</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.2 Reversing the Order of Integration</span></div>
+<section class="lesson" id="s3" data-toc="Change of order of integration" data-num="2.2">
+  <div class="lesson-head"><span class="lesson-num">2.2</span><h2>Change of order of integration</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.2 Change of order of integration</span><span class="ref"><b>Thomas</b> §15.2 (reference)</span></div>
   <div class="prose">
     <p>Sometimes the inner integral has <strong>no elementary antiderivative</strong> (\(\int \cos(y^3)\,dy\), \(\int e^{y^2}dy\), …) or the region needs several pieces. Describing the <em>same region</em> with strips in the other direction can make the problem easy.</p>
     <div class="box box--note"><span class="box-label">Key idea</span>
@@ -312,7 +357,7 @@
     <li><div>Read the region off the given limits as inequalities, e.g. \(0 \le x \le 4,\ \sqrt{x} \le y \le 2\).</div></li>
     <li><div>Sketch it, marking each boundary curve and the corner points.</div></li>
     <li><div>Describe it with strips in the other direction: solve each boundary curve for the new inner variable.</div></li>
-    <li><div>Evaluate the new iterated integral. Use the region explorer in §2.2 to check your limits.</div></li>
+    <li><div>Evaluate the new iterated integral. Use the region explorer in §2.1 to check your limits.</div></li>
   </ol>
 
   <div class="worked" data-steps>
@@ -335,6 +380,34 @@
       <li><p>A horizontal strip at height \(y\) runs from \(x = y\) to \(x = 2 - y\), for \(0 \le y \le 1\).</p></li>
       <li><p>\(\displaystyle\int_0^1\!\!\int_{y}^{2-y} x\,dx\,dy = \int_0^1 \frac{(2-y)^2 - y^2}{2}\,dy = \int_0^1 (2 - 2y)\,dy\).</p></li>
       <li class="answer"><p>\(= 1\). (Check: the original two integrals give \(\tfrac13 + \tfrac23\).)</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.2.3 · Molecular biology / biostatistics</span>
+    <span class="app-title">Mean lifetime equals the area under the survival curve</span>
+    <p>An mRNA molecule survives a random time \(T\) (min) with density \(f(s) = \lambda e^{-\lambda s}\), \(\lambda = 0.2\ \text{min}^{-1}\). Its survival curve is \(S(t) = P(T \gt t) = \int_t^\infty f(s)\,ds\). Show by changing the order of integration that \(\int_0^\infty S(t)\,dt = \int_0^\infty s f(s)\,ds\) (the mean lifetime), and compute it.</p>
+    <ol class="steps">
+      <li><p><strong>As a double integral.</strong> \(\displaystyle\int_0^\infty S(t)\,dt = \int_0^\infty\!\!\int_t^\infty f(s)\,ds\,dt\); the region is \(0 \le t \le s \lt \infty\).</p></li>
+      <li><p><strong>Change the order.</strong> For fixed \(s\), \(t\) runs from 0 to \(s\): \(\displaystyle\int_0^\infty\!\!\int_0^s f(s)\,dt\,ds = \int_0^\infty s f(s)\,ds\).</p></li>
+      <li><p><strong>Compute</strong> (by parts): \(\displaystyle\int_0^\infty s\lambda e^{-\lambda s}\,ds = \big[-se^{-\lambda s}\big]_0^\infty + \int_0^\infty e^{-\lambda s}\,ds = \frac1\lambda = 5\) min.</p></li>
+      <li><p><strong>Check directly.</strong> \(S(t) = e^{-\lambda t}\), so \(\int_0^\infty e^{-\lambda t}\,dt = 1/\lambda = 5\) ✓.</p></li>
+      <li class="answer"><p>Mean lifetime \(= \int_0^\infty S(t)\,dt = 1/\lambda = 5\) minutes.</p><p class="app-meaning"><b>What does the result mean?</b> The mean survival time of patients, the mean residence time of a drug and the mean lifetime of a molecule can all be read as the area under a survival (or decay) curve, even when no formula for \(f\) is known.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.2.5 · Pharmacokinetics</span>
+    <span class="app-title">Drug exposure during a constant infusion</span>
+    <p>A drug is infused at \(R_0 = 10\) mg/h from \(t = 0\) and eliminated with rate constant \(k = 0.5\ \text{h}^{-1}\). The amount in the body is \(A(t) = \int_0^t R_0e^{-k(t-s)}\,ds\) (a small dose given at time \(s\) decays for time \(t - s\)). Evaluate the exposure \(\int_0^T A(t)\,dt\) over \(T = 4\) h by changing the order of integration, and interpret the new order.</p>
+    <ol class="steps">
+      <li><p><strong>Region.</strong> \(0 \le s \le t \le T\), a triangle in the \((s,t)\)-plane.</p></li>
+      <li><p><strong>Change the order.</strong> For a fixed dosing time \(s\), \(t\) runs from \(s\) to \(T\): \(E = \displaystyle\int_0^T R_0\int_s^T e^{-k(t-s)}\,dt\,ds = \int_0^T R_0\frac{1 - e^{-k(T-s)}}{k}\,ds\).</p></li>
+      <li><p><strong>Integrate.</strong> \(E = \dfrac{R_0}{k}\left[T - \dfrac{1 - e^{-kT}}{k}\right] = 20\left[4 - 2(1 - e^{-2})\right] = 20(2 + 2e^{-2}) \approx 45.4\) mg·h.</p></li>
+      <li><p><strong>Check</strong> (original order): \(A(t) = \dfrac{R_0}{k}(1 - e^{-kt})\) and \(\displaystyle\int_0^4 20(1 - e^{-0.5t})\,dt\) gives the same value ✓.</p></li>
+      <li class="answer"><p>Exposure over 4 hours \(\approx 45.4\) mg·h.</p><p class="app-meaning"><b>What does the result mean?</b> The new order reads the exposure dose by dose: the drug given at time \(s\) contributes \(R_0(1 - e^{-k(T-s)})/k\). This view works for any infusion schedule \(R(s)\), and it is how pharmacokinetic software adds up repeated doses.</p></li>
     </ol>
   </div>
 
@@ -365,11 +438,11 @@
 </section>
 
 <!-- =====================================================================
-     2.4  Polar
+     2.3  Polar
      ===================================================================== -->
-<section class="lesson" id="s4" data-toc="Double integrals in polar coordinates" data-num="2.4">
-  <div class="lesson-head"><span class="lesson-num">2.4</span><h2>Change of variables: Cartesian ↔ polar</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.4 Double Integrals in Polar Form</span><span class="ref"><b>Kreyszig</b> §10.3 Change of Variables. Jacobian</span></div>
+<section class="lesson" id="s4" data-toc="Cartesian and polar coordinates" data-num="2.3">
+  <div class="lesson-head"><span class="lesson-num">2.3</span><h2>Change of variables: Cartesian ↔ polar</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.3, §7.7 Change of variables (polar)</span><span class="ref"><b>Thomas</b> §15.4 (reference)</span><span class="ref"><b>Kreyszig</b> §10.3</span></div>
   <div class="prose">
     <p>Discs, rings, sectors and cardioids are awkward in \(x, y\) but simple in polar coordinates \(x = r\cos\theta,\ y = r\sin\theta\). In Module 1 (§1.4) we found the Jacobian of this map is \(r\). That factor is exactly how much a small polar cell is stretched:</p>
     <div class="box"><span class="box-label">Polar form</span>
@@ -444,6 +517,32 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.3.2 · Cardiovascular physiology</span>
+    <span class="app-title">Blood flow rate through an artery</span>
+    <p>In laminar (Poiseuille) flow through a vessel of radius \(R\), the speed at distance \(r\) from the axis is \(v(r) = v_{\max}(1 - r^2/R^2)\). For \(R = 2\) mm and \(v_{\max} = 400\) mm/s, find the flow rate \(Q = \iint v\,dA\) and the mean speed.</p>
+    <ol class="steps">
+      <li><p><strong>Polar form.</strong> \(Q = \displaystyle\int_0^{2\pi}\!\!\int_0^R v_{\max}\left(1 - \frac{r^2}{R^2}\right)r\,dr\,d\theta = 2\pi v_{\max}\left[\frac{r^2}{2} - \frac{r^4}{4R^2}\right]_0^R = \frac{\pi R^2v_{\max}}{2}\).</p></li>
+      <li><p><strong>Numbers.</strong> \(Q = \dfrac{\pi(4)(400)}{2} = 800\pi \approx 2513\ \text{mm}^3/\text{s} \approx 2.5\) mL/s.</p></li>
+      <li><p><strong>Mean speed.</strong> \(\bar v = \dfrac{Q}{\pi R^2} = \dfrac{v_{\max}}{2} = 200\) mm/s.</p></li>
+      <li class="answer"><p>\(Q = \tfrac12\pi R^2v_{\max} \approx 2.5\) mL/s; the mean speed is half the centre-line speed, 200 mm/s.</p><p class="app-meaning"><b>What does the result mean?</b> Doppler ultrasound measures the peak (centre-line) speed; clinicians halve it to get the mean speed for laminar flow. The factor \(\tfrac12\) comes straight from the polar integral.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.3.3 · Clinical microbiology</span>
+    <span class="app-title">Antibiotic around a susceptibility disc</span>
+    <p>In a disc-diffusion test the antibiotic concentration around a disc of radius 3 mm is modelled as \(C(r) = k/r\) with \(k = 60\ \mu\text{g mm/mL}\). Find the average concentration in the ring \(3 \le r \le 12\) mm.</p>
+    <ol class="steps">
+      <li><p><strong>Total.</strong> \(\displaystyle\int_0^{2\pi}\!\!\int_3^{12}\frac{60}{r}\,r\,dr\,d\theta = 2\pi\cdot 60\cdot(12 - 3) = 1080\pi\).</p></li>
+      <li><p><strong>Area.</strong> \(\pi(12^2 - 3^2) = 135\pi\ \text{mm}^2\).</p></li>
+      <li><p><strong>Average.</strong> \(\bar C = \dfrac{1080\pi}{135\pi} = 8\ \mu\text{g/mL}\). (In general \(\bar C = \dfrac{2k}{a + b}\) for the ring \(a \le r \le b\).)</p></li>
+      <li class="answer"><p>Average concentration in the ring \(= 8\ \mu\text{g/mL}\).</p><p class="app-meaning"><b>What does the result mean?</b> The factor \(r\) in \(dA\) cancels the \(1/r\) in \(C\), so the integral is easy. Comparing such averages (and the local value \(C(r)\)) with a bacterium's minimum inhibitory concentration explains the size of the clear inhibition zone.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 2.7</span></div>
@@ -469,11 +568,11 @@
 </section>
 
 <!-- =====================================================================
-     2.5  Triple integrals
+     2.4  Triple integrals
      ===================================================================== -->
-<section class="lesson" id="s5" data-toc="Triple integrals" data-num="2.5">
-  <div class="lesson-head"><span class="lesson-num">2.5</span><h2>Evaluation of triple integrals</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.5 Triple Integrals in Rectangular Coordinates</span><span class="ref"><b>Kreyszig</b> §10.7 Triple Integrals</span></div>
+<section class="lesson" id="s5" data-toc="Evaluation of triple integrals" data-num="2.4">
+  <div class="lesson-head"><span class="lesson-num">2.4</span><h2>Evaluation of triple integrals</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.5 Triple integrals</span><span class="ref"><b>Thomas</b> §15.5 (reference)</span><span class="ref"><b>Kreyszig</b> §10.7</span></div>
   <div class="prose">
     <p>A <strong>triple integral</strong> \(\displaystyle\iiint_D f(x,y,z)\,dV\) adds up \(f\) over a solid \(D\). With \(f = 1\) it gives the volume of \(D\); with \(f\) a density it gives the mass.</p>
     <div class="box"><span class="box-label">Iterated form</span>
@@ -486,7 +585,7 @@
   <h3><span class="kind">Method</span> Setting up a triple integral</h3>
   <ol class="method">
     <li><div>Sketch \(D\). Identify its bottom surface \(z = u_1\) and top surface \(z = u_2\).</div></li>
-    <li><div>Find the shadow \(R\) on the \(xy\)-plane (often where the two surfaces meet), and describe it as in §2.2.</div></li>
+    <li><div>Find the shadow \(R\) on the \(xy\)-plane (often where the two surfaces meet), and describe it as in §2.1.</div></li>
     <li><div>Integrate in \(z\) first, then do the double integral over \(R\). (Other orders work the same way.)</div></li>
   </ol>
 
@@ -540,6 +639,33 @@
     </ol>
   </div>
 
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.4.1 · Bioprocess engineering</span>
+    <span class="app-title">Glucose in an unstirred culture vessel</span>
+    <p>A vessel \(0 \le x \le 10,\ 0 \le y \le 4\) (cm), depth \(0 \le z \le 5\) cm below the surface, is fed with fresh medium at the end \(x = 10\); cells settled at the bottom consume glucose. The glucose concentration is \(C = 0.5 + 0.02x - 0.04z\) mg/cm³. Find the total glucose and the average concentration.</p>
+    <ol class="steps">
+      <li><p><strong>Split into box integrals.</strong> \(V = 10 \times 4 \times 5 = 200\); \(\iiint x\,dV = \frac{10^2}{2}\cdot 4\cdot 5 = 1000\); \(\iiint z\,dV = 10\cdot 4\cdot\frac{5^2}{2} = 500\).</p></li>
+      <li><p><strong>Combine.</strong> \(G = 0.5(200) + 0.02(1000) - 0.04(500) = 100 + 20 - 20 = 100\) mg.</p></li>
+      <li><p><strong>Average.</strong> \(\bar C = 100/200 = 0.5\) mg/cm³.</p></li>
+      <li class="answer"><p>Total glucose 100 mg; average concentration 0.5 mg/cm³ (the value at the centre of the vessel).</p><p class="app-meaning"><b>What does the result mean?</b> Without stirring, cells at the bottom see less glucose than the average suggests (0.3 mg/cm³ near \(x = 0,\ z = 5\)). That is why bioreactors are stirred: mixing makes the local concentration equal to the average.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.4.5 · Systems biology</span>
+    <span class="app-title">Response time of a three-step pathway</span>
+    <p>A signal appears only after three sequential biochemical steps, each taking an independent random time with density \(e^{-t}\) (minutes, mean 1 min). The probability that all three finish within \(t\) minutes is \(P(t) = \iiint_{x+y+z \le t} e^{-(x+y+z)}\,dV\) over \(x, y, z \ge 0\). Find \(P(t)\) and \(P(3)\).</p>
+    <ol class="steps">
+      <li><p><strong>Innermost.</strong> \(\displaystyle\int_0^{t-x-y} e^{-x-y-z}\,dz = e^{-x-y} - e^{-t}\).</p></li>
+      <li><p><strong>Middle.</strong> \(\displaystyle\int_0^{t-x}\big(e^{-x-y} - e^{-t}\big)\,dy = e^{-x} - e^{-t} - (t - x)e^{-t}\).</p></li>
+      <li><p><strong>Outer.</strong> \(\displaystyle\int_0^t\big(e^{-x} - e^{-t} - (t - x)e^{-t}\big)\,dx = 1 - e^{-t} - te^{-t} - \frac{t^2}{2}e^{-t}\).</p></li>
+      <li><p><strong>Value.</strong> \(P(3) = 1 - e^{-3}(1 + 3 + 4.5) = 1 - 8.5e^{-3} \approx 0.577\).</p></li>
+      <li class="answer"><p>\(P(t) = 1 - e^{-t}\left(1 + t + \frac{t^2}{2}\right)\); about a 58% chance that the signal appears within 3 minutes.</p><p class="app-meaning"><b>What does the result mean?</b> A single step with the same total mean (3 min) would finish by 3 min with probability \(1 - e^{-1} \approx 63\%\), but would often be very fast. Multi-step pathways rarely respond instantly; they make the response time more regular, a principle used in T-cell activation and gene-expression timing.</p></li>
+    </ol>
+  </div>
+
   <h3><span class="kind">Exercises</span></h3>
   <div class="exercise" data-steps>
     <div class="worked-top"><span class="tag">E 2.9</span></div>
@@ -566,11 +692,11 @@
 </section>
 
 <!-- =====================================================================
-     2.6  Cylindrical and spherical
+     2.5  Cylindrical and spherical
      ===================================================================== -->
-<section class="lesson" id="s6" data-toc="Cylindrical and spherical coordinates" data-num="2.6">
-  <div class="lesson-head"><span class="lesson-num">2.6</span><h2>Cylindrical and spherical coordinates</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.7 Triple Integrals in Cylindrical and Spherical Coordinates</span><span class="ref"><b>Thomas</b> §15.8 Substitutions in Multiple Integrals</span></div>
+<section class="lesson" id="s6" data-toc="Cylindrical and spherical coordinates" data-num="2.5">
+  <div class="lesson-head"><span class="lesson-num">2.5</span><h2>Cylindrical and spherical coordinates</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.7 Change of variables (cylindrical, spherical)</span><span class="ref"><b>Thomas</b> §15.7–15.8 (reference)</span></div>
   <div class="prose">
     <p>Solids with an axis of symmetry (cylinders, cones, paraboloids) are simple in <strong>cylindrical</strong> coordinates. Balls and cones from the origin are simple in <strong>spherical</strong> coordinates.</p>
     <div class="box"><span class="box-label">Cylindrical \((r, \theta, z)\)</span>
@@ -626,7 +752,7 @@
     <ol class="steps">
       <li><p>The top surface is \(z = 4 - r^2\); it meets \(z = 0\) on the circle \(r = 2\). Limits: \(0 \le z \le 4 - r^2,\ 0 \le r \le 2,\ 0 \le \theta \le 2\pi\).</p></li>
       <li><p>\(V = \displaystyle\int_0^{2\pi}\!\!\int_0^2\!\!\int_0^{4 - r^2} r\,dz\,dr\,d\theta = 2\pi\int_0^2 (4r - r^3)\,dr\).</p></li>
-      <li class="answer"><p>\(V = 2\pi(8 - 4) = 8\pi\). (Compare with the paraboloid in the slicing graph of §2.5.)</p></li>
+      <li class="answer"><p>\(V = 2\pi(8 - 4) = 8\pi\). (Compare with the paraboloid in the slicing graph of §2.4.)</p></li>
     </ol>
   </div>
 
@@ -646,6 +772,33 @@
     <ol class="steps">
       <li><p>\(M = \displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^{R} \delta_0\Big(1 - \frac\rho R\Big)\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 4\pi\delta_0\int_0^R\Big(\rho^2 - \frac{\rho^3}{R}\Big)d\rho\).</p></li>
       <li class="answer"><p>\(M = 4\pi\delta_0\Big(\tfrac{R^3}{3} - \tfrac{R^3}{4}\Big) = \tfrac{\pi\delta_0R^3}{3}\), one quarter of a uniform planet with density \(\delta_0\) throughout.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.5.3 · Cancer biology</span>
+    <span class="app-title">Cells in a tumour spheroid with a proliferating rim</span>
+    <p>In a tumour spheroid of radius \(R = 0.25\) mm the live cells are concentrated near the surface: \(\rho(r) = \rho_0\,r/R\) with \(\rho_0 = 2 \times 10^5\) cells/mm³. Find the number of cells and compare with a uniform density \(\rho_0\).</p>
+    <ol class="steps">
+      <li><p><strong>Spherical form.</strong> \(N = \displaystyle\int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^R \rho_0\frac{r}{R}\,r^2\sin\theta\,dr\,d\theta\,d\phi = 2\pi\cdot 2\cdot\frac{\rho_0}{R}\cdot\frac{R^4}{4} = \pi\rho_0R^3\).</p></li>
+      <li><p><strong>Numbers.</strong> \(N = \pi \times 2 \times 10^5 \times 0.25^3 = 3125\pi \approx 9.8 \times 10^3\) cells.</p></li>
+      <li><p><strong>Uniform density.</strong> \(\tfrac43\pi R^3\rho_0 \approx 1.31 \times 10^4\) cells.</p></li>
+      <li class="answer"><p>About 9800 cells: 75% of the number for a uniform density.</p><p class="app-meaning"><b>What does the result mean?</b> Because the volume of a ball is concentrated near its surface (the factor \(r^2\)), even a density that vanishes at the centre loses only a quarter of the cells. Drug-screening assays on spheroids must account for this structure.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.5.4 · Tissue engineering</span>
+    <span class="app-title">Average oxygen in a spheroid</span>
+    <p>In a spheroid of radius \(R = 200\ \mu\text{m}\) the steady oxygen concentration is \(C(r) = C_0 - k(R^2 - r^2)\) with \(C_0 = 100\ \mu\text{M}\) and \(k = 1/1200\ \mu\text{M}/\mu\text{m}^2\). Find the concentration at the centre and the average concentration.</p>
+    <ol class="steps">
+      <li><p><strong>Centre.</strong> \(C(0) = 100 - \dfrac{200^2}{1200} = 100 - 33.3 = 66.7\ \mu\text{M}\).</p></li>
+      <li><p><strong>Average.</strong> The angles give \(4\pi\) and \(V = \frac43\pi R^3\), so \(\bar C = \dfrac{3}{R^3}\displaystyle\int_0^R C(r)\,r^2\,dr\).</p></li>
+      <li><p><strong>Integrate.</strong> \(\dfrac{3}{R^3}\displaystyle\int_0^R\big[C_0 - kR^2 + kr^2\big]r^2\,dr = C_0 - kR^2 + \frac35kR^2 = C_0 - \frac25kR^2\).</p></li>
+      <li><p><strong>Numbers.</strong> \(\bar C = 100 - \frac25\cdot\frac{40\,000}{1200} = 100 - 13.3 = 86.7\ \mu\text{M}\).</p></li>
+      <li class="answer"><p>Centre 66.7 µM; average 86.7 µM.</p><p class="app-meaning"><b>What does the result mean?</b> The average is much closer to the surface value than to the centre value, again because most of a sphere's volume lies near its surface. A probe measuring the average would miss the hypoxic core.</p></li>
     </ol>
   </div>
 
@@ -675,11 +828,11 @@
 </section>
 
 <!-- =====================================================================
-     2.7  Applications
+     2.6  Applications
      ===================================================================== -->
-<section class="lesson" id="s7" data-toc="Applications: area, mass, volume" data-num="2.7">
-  <div class="lesson-head"><span class="lesson-num">2.7</span><h2>Simple applications: area, mass and volume</h2></div>
-  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Thomas</b> §15.3 Area by Double Integration</span><span class="ref"><b>Thomas</b> §15.6 Applications</span><span class="ref"><b>Kreyszig</b> §10.3 (center of gravity, moments of inertia)</span></div>
+<section class="lesson" id="s7" data-toc="Applications: area, volume, mass" data-num="2.6">
+  <div class="lesson-head"><span class="lesson-num">2.6</span><h2>Simple applications: area, volume and mass</h2></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Grewal</b> §7.4 Area, §7.6 Volume, §7.9 Mass</span><span class="ref"><b>Kreyszig</b> §10.3</span><span class="ref"><b>Thomas</b> §15.3, §15.6 (reference)</span></div>
   <div class="prose">
     <div class="box"><span class="box-label">Formulas</span>
       <ul>
@@ -754,6 +907,30 @@
     <ol class="steps">
       <li><p>\(I_0 = \displaystyle\int_0^{2\pi}\!\!\int_0^a r^2\,\delta\,r\,dr\,d\theta = 2\pi\delta\,\tfrac{a^4}{4}\).</p></li>
       <li class="answer"><p>Since \(M = \delta\pi a^2\), \(I_0 = \tfrac12Ma^2\). Mass far from the axis counts most (the \(r^2\)), so flywheels put their mass in a heavy rim.</p></li>
+    </ol>
+  </div>
+
+  <h3><span class="kind">Biotechnology</span> Applications from the study notes</h3>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.6.1 · Plant physiology</span>
+    <span class="app-title">Leaf area from its outline</span>
+    <p>A scanned leaf blade (cm) lies between the curves \(y = 0.5x(6 - x)\) and \(y = 0.1x(6 - x)\) for \(0 \le x \le 6\). Find the area of the blade.</p>
+    <ol class="steps">
+      <li><p><strong>Vertical strip.</strong> From \(y = 0.1x(6 - x)\) to \(y = 0.5x(6 - x)\): length \(0.4x(6 - x)\).</p></li>
+      <li><p><strong>Integrate.</strong> \(A = \displaystyle\int_0^6 0.4x(6 - x)\,dx = 0.4\left[3x^2 - \frac{x^3}{3}\right]_0^6 = 0.4(108 - 72) = 0.4 \times 36\).</p></li>
+      <li class="answer"><p>Leaf blade area \(= 14.4\ \text{cm}^2\).</p><p class="app-meaning"><b>What does the result mean?</b> Leaf-area meters and image software such as ImageJ do exactly this integral numerically. Leaf area is needed to express photosynthesis or transpiration per unit area and to compute a crop's leaf area index.</p></li>
+    </ol>
+  </div>
+
+  <div class="application application--bio" data-steps>
+    <span class="box-label">Application 2.6.4 · Tissue engineering</span>
+    <span class="app-title">Mass of collagen in a skin graft</span>
+    <p>A circular engineered skin graft of radius 3 cm has collagen surface density \(\rho(r) = 2 + r\) mg/cm² (denser at the edge, where it is sutured). Find the total collagen and the average surface density.</p>
+    <ol class="steps">
+      <li><p><strong>Polar form.</strong> \(M = \displaystyle\int_0^{2\pi}\!\!\int_0^3(2 + r)\,r\,dr\,d\theta = 2\pi\left[r^2 + \frac{r^3}{3}\right]_0^3 = 2\pi(9 + 9) = 36\pi\).</p></li>
+      <li><p><strong>Average.</strong> \(A = 9\pi\), so \(\bar\rho = \dfrac{36\pi}{9\pi} = 4\) mg/cm².</p></li>
+      <li class="answer"><p>Total collagen \(36\pi \approx 113\) mg; average surface density 4 mg/cm².</p><p class="app-meaning"><b>What does the result mean?</b> The average (4) is closer to the edge value (5) than to the centre value (2), because the outer rings have more area. Quality control of grafts reports exactly such totals and averages.</p></li>
     </ol>
   </div>
 

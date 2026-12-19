@@ -28,6 +28,7 @@ const COURSE = {
       thumb: "contour",
       page: "module-1/",
       sections: [
+        ["Plan", "Teaching plan", "plan"],
         ["1.1", "Functions of two variables", "s1"], ["1.2", "Partial derivatives", "s2"],
         ["1.3", "Total differential", "s3"], ["1.4", "Jacobian", "s4"],
         ["1.5", "Taylor's expansion", "s5"], ["1.6", "Maxima & minima", "s6"],
@@ -53,10 +54,11 @@ const COURSE = {
       status: "in-progress",
       page: "module-2/",
       sections: [
-        ["2.1", "Over rectangles", "s1"], ["2.2", "General regions", "s2"],
-        ["2.3", "Change of order", "s3"], ["2.4", "Polar coordinates", "s4"],
-        ["2.5", "Triple integrals", "s5"], ["2.6", "Cylindrical & spherical", "s6"],
-        ["2.7", "Area, mass, volume", "s7"], ["A2", "Assignment 2", "assignment"],
+        ["Plan", "Teaching plan", "plan"],
+        ["2.1", "Evaluating double integrals", "s1"], ["2.2", "Change of order", "s3"],
+        ["2.3", "Cartesian & polar", "s4"], ["2.4", "Triple integrals", "s5"],
+        ["2.5", "Cylindrical & spherical", "s6"], ["2.6", "Applications", "s7"],
+        ["A2", "Assignment 2", "assignment"],
       ],
       counts: { graphs: 6, examples: 14, exercises: 14 },
       thumb: "polar",
@@ -77,11 +79,12 @@ const COURSE = {
       status: "in-progress",
       page: "module-3/",
       sections: [
+        ["Plan", "Teaching plan", "plan"],
         ["3.1", "Scalar & vector fields", "s1"], ["3.2", "Gradient", "s2"],
-        ["3.3", "Divergence & curl", "s3"], ["3.4", "Line integrals", "s4"],
-        ["3.5", "Conservative fields", "s5"], ["3.6", "Green's theorem", "s6"],
-        ["3.7", "Surface integrals", "s7"], ["3.8", "Gauss divergence", "s8"],
-        ["3.9", "Stokes' theorem", "s9"], ["A3", "Assignment 3", "assignment"],
+        ["3.3", "Divergence & curl", "s3"], ["3.4", "Conservative fields", "s5"],
+        ["3.5", "Line integrals", "s4"], ["3.6", "Green's theorem", "s6"],
+        ["3.7", "Surface integrals", "s7"], ["3.8", "Gauss & Stokes", "s8"],
+        ["A3", "Assignment 3", "assignment"],
       ],
       counts: { graphs: 7, examples: 18, exercises: 18 },
       thumb: "field",
@@ -103,7 +106,8 @@ const COURSE = {
       status: "in-progress",
       page: "module-4/",
       sections: [
-        ["4.1", "Structure of solutions", "s1"], ["4.2", "Constant coefficients", "s2"],
+        ["Plan", "Teaching plan", "plan"],
+        ["4.1", "Second order linear ODEs", "s1"], ["4.2", "Constant coefficients", "s2"],
         ["4.3", "Undetermined coefficients", "s3"], ["4.4", "Variation of parameters", "s4"],
         ["4.5", "Cauchy–Euler", "s5"], ["4.6", "Mass–spring systems", "s6"],
         ["4.7", "LCR circuits", "s7"], ["A4", "Assignment 4", "assignment"],
@@ -128,10 +132,12 @@ const COURSE = {
       status: "in-progress",
       page: "module-5/",
       sections: [
+        ["Plan", "Teaching plan", "plan"],
         ["5.1", "Definition & simple functions", "s1"], ["5.2", "Properties", "s2"],
-        ["5.3", "Inverse & partial fractions", "s3"], ["5.4", "Convolution theorem", "s4"],
-        ["5.5", "Initial & final value", "s5"], ["5.6", "Solving ODEs", "s6"],
-        ["5.7", "Transfer functions", "s7"], ["A5", "Assignment 5", "assignment"],
+        ["5.3", "Inverse transforms", "s3"], ["5.4", "Partial fractions", "s3pf"],
+        ["5.5", "Convolution theorem", "s4"], ["5.6", "Initial & final value", "s5"],
+        ["5.7", "Solving ODEs", "s6"], ["5.8", "Transfer function", "s7"],
+        ["A5", "Assignment 5", "assignment"],
       ],
       counts: { graphs: 5, examples: 14, exercises: 14 },
       thumb: "splane",
@@ -152,9 +158,11 @@ const COURSE = {
       status: "in-progress",
       page: "module-6/",
       sections: [
-        ["6.1", "Fourier series & Euler formulas", "s1"], ["6.2", "Even & odd functions", "s2"],
-        ["6.3", "Any period 2L", "s3"], ["6.4", "Half-range series", "s4"],
-        ["6.5", "Parseval & energy", "s5"], ["A6", "Assignment 6", "assignment"],
+        ["Plan", "Teaching plan", "plan"],
+        ["6.1", "Periodic functions", "s0"], ["6.2", "Fourier series & Euler formulas", "s1"],
+        ["6.3", "Any period 2L", "s3"], ["6.4", "Even & odd functions", "s2"],
+        ["6.5", "Half-range series", "s4"], ["6.6", "Parseval & energy", "s5"],
+        ["A6", "Assignment 6", "assignment"],
       ],
       counts: { graphs: 4, examples: 7, exercises: 10 },
       thumb: "fourier",
@@ -164,8 +172,8 @@ const COURSE = {
         "Energy of a signal",
       ],
       keys: [
-        { name: "Fourier series (Kreyszig's form)", tex: String.raw`f(x) = a_0 + \sum_{n=1}^{\infty}\big(a_n\cos nx + b_n \sin nx\big)` },
-        { name: "Parseval's identity", tex: String.raw`2a_0^{2} + \sum_{n=1}^{\infty}\big(a_n^{2} + b_n^{2}\big) = \frac{1}{\pi}\int_{-\pi}^{\pi} f^{2}\,dx` },
+        { name: "Fourier series", tex: String.raw`f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\big(a_n\cos nx + b_n \sin nx\big)` },
+        { name: "Parseval's identity", tex: String.raw`\frac{a_0^{2}}{2} + \sum_{n=1}^{\infty}\big(a_n^{2} + b_n^{2}\big) = \frac{1}{\pi}\int_{-\pi}^{\pi} f^{2}\,dx` },
       ],
       demo: "fourier",
     },
@@ -194,27 +202,28 @@ const COURSE = {
     },
   },
 
-  // Textbook reading per module. Section numbers: Kreyszig 10th ed., Thomas 14th ed.
+  // Textbook reading per module. Grewal: 44th ed.; Kreyszig 10th ed.; Thomas 14th ed.
   reading: {
-    1: [["Thomas", "§14.1–14.9", "functions, limits, partials, differentials, extrema, Lagrange, Taylor"],
-        ["Thomas", "§15.8", "Jacobians"],
-        ["Kreyszig", "§9.6, §12.1", "calculus review; basic concepts of PDEs"]],
-    2: [["Thomas", "§15.1–15.8", "double and triple integrals, polar, cylindrical, spherical"],
-        ["Kreyszig", "§10.3, §10.7", "double integrals review; triple integrals"]],
-    3: [["Kreyszig", "§9.4, §9.7–9.9", "vector fields, gradient, divergence, curl"],
-        ["Kreyszig", "§10.1–10.9", "line and surface integrals; Green, Gauss, Stokes"],
-        ["Thomas", "§14.5, §16.1–16.8", "the same topics, with more worked practice"]],
-    4: [["Kreyszig", "§2.1–2.10", "second-order linear ODEs, mass–spring, Euler–Cauchy, circuits, variation of parameters"]],
-    5: [["Kreyszig", "§6.1–6.6", "transforms, shifting, partial fractions, convolution, transfer function"],
-        ["Kreyszig", "§6.9", "table of Laplace transforms"],
-        ["Grewal", "Laplace chapter", "initial and final value theorems (not in Kreyszig ch. 6)"]],
-    6: [["Kreyszig", "§11.1–11.2", "Fourier series, even/odd functions, half-range expansions"],
-        ["Kreyszig", "§11.4", "Parseval's identity"]],
+    1: [["Grewal", "§5.1–5.12, §17.1–17.4", "partial differentiation, Jacobians, Taylor, extrema, Lagrange; PDEs"],
+        ["Kreyszig", "§12.1", "basic concepts of PDEs"],
+        ["Thomas", "§14.1–14.9, §15.8", "reference: the same topics with more practice"]],
+    2: [["Grewal", "§7.1–7.9", "double and triple integrals, change of order and of variables, applications"],
+        ["Kreyszig", "§10.3, §10.7", "double and triple integrals"],
+        ["Thomas", "§15.1–15.8", "reference: multiple integrals"]],
+    3: [["Grewal", "§8.1–8.18", "vector fields, gradient, divergence, curl; line and surface integrals; Green, Gauss, Stokes"],
+        ["Kreyszig", "§9.4, §9.7–9.9, §10.1–10.9", "the same topics"],
+        ["Thomas", "§13–14, §16.1–16.8", "reference: worked practice"]],
+    4: [["Kreyszig", "§2.1–2.10", "second-order linear ODEs, Euler–Cauchy, variation of parameters, applications"],
+        ["Grewal", "§13.1–13.10, §14.4–14.6", "linear ODEs, Cauchy–Euler, applications"]],
+    5: [["Kreyszig", "§6.1–6.7", "transforms, shifting, partial fractions, convolution, ODEs, systems"],
+        ["Grewal", "§21.1–21.17", "Laplace transforms, including the initial and final value theorems"]],
+    6: [["Kreyszig", "§11.1–11.2, §11.4", "Fourier series, any period, even/odd, half-range, Parseval"],
+        ["Grewal", "§10.1–10.9", "Fourier series (with the a₀/2 form used in this course)"]],
   },
 
   books: [
+    { kind: "Main textbook", title: "Higher Engineering Mathematics", author: "B. S. Grewal", pub: "Khanna Publishers · 44th ed., 2020", spine: "#c9a45c" },
     { kind: "Textbook", title: "Advanced Engineering Mathematics", author: "Erwin Kreyszig", pub: "Wiley India · 11th ed. (Indian adaptation), 2025", spine: "#e3c27a" },
-    { kind: "Textbook", title: "Higher Engineering Mathematics", author: "B. S. Grewal", pub: "Khanna Publishers · 44th ed., 2020", spine: "#c9a45c" },
     { kind: "Reference", title: "Thomas' Calculus", author: "G. B. Thomas, M. D. Weir, J. Hass", pub: "Pearson · 15th ed., 2023", spine: "#8f7340" },
     { kind: "Reference", title: "Advanced Engineering Mathematics", author: "Dennis G. Zill", pub: "Jones & Bartlett · 6th ed., 2018", spine: "#6b5a3a" },
   ],
@@ -653,11 +662,11 @@ const COURSE = {
   function renderReadingGuide() {
     const el = $("#readingGuide");
     if (!el) return;
-    el.innerHTML = `<thead><tr><th>Module</th><th>Kreyszig (10th ed.)</th><th>Thomas (14th ed.)</th></tr></thead><tbody>` +
+    el.innerHTML = `<thead><tr><th>Module</th><th>Grewal (44th ed.)</th><th>Kreyszig (10th ed.)</th><th>Thomas (14th ed.)</th></tr></thead><tbody>` +
       COURSE.modules.map((m) => {
         const r = COURSE.reading[m.n] || [];
         const cell = (book) => r.filter(([b]) => b === book).map(([, sec]) => sec).join(", ") || "<span class=\"muted\">—</span>";
-        return `<tr><th scope="row"><span class="mono">M${m.n}</span> ${m.title}</th><td>${cell("Kreyszig")}</td><td>${cell("Thomas")}</td></tr>`;
+        return `<tr><th scope="row"><span class="mono">M${m.n}</span> ${m.title}</th><td>${cell("Grewal")}</td><td>${cell("Kreyszig")}</td><td>${cell("Thomas")}</td></tr>`;
       }).join("") + `</tbody>`;
   }
 
