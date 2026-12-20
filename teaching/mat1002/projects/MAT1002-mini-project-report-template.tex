@@ -1,0 +1,109 @@
+%% =====================================================================
+%%  MAT1002 Mini-Project Report Template (standalone: compiles on its own,
+%%  e.g. on Overleaf). Replace the text in [square brackets].
+%% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings,xcolor}
+\usepackage[hidelinks]{hyperref}
+\lstset{language=Matlab,basicstyle=\ttfamily\small,keywordstyle=\color{blue},commentstyle=\color{green!50!black},
+  stringstyle=\color{purple},numbers=left,numberstyle=\tiny,frame=single,breaklines=true,columns=fullflexible}
+
+\begin{document}
+
+%% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\centering
+{\large VIT-AP University \par School of [School name] \par}
+\vspace{1.5cm}
+{\Large\bfseries MAT1002 Applications of Differential and Difference Equations\par}
+\vspace{0.6cm}
+{\large Mini-Project Report\par}
+\vspace{1.2cm}
+{\LARGE\bfseries [Project number and title]\par}
+\vspace{1.5cm}
+\begin{tabular}{ll}
+\toprule
+Name & Register number\\ \midrule
+{[Student 1]} & {[25XXX0000]}\\
+{[Student 2]} & {[25XXX0000]}\\
+{[Student 3]} & {[25XXX0000]}\\
+{[Student 4]} & {[25XXX0000]}\\ \bottomrule
+\end{tabular}
+\vfill
+{\large Faculty: [Name] \par Slot: [Slot] \qquad Semester: [Winter/Fall 20XX--XX]\par}
+\end{titlepage}
+
+\begin{abstract}
+[In 100--150 words: the system studied, the model, the methods used, the main result (a number or a conclusion), and what it means.]
+\end{abstract}
+
+\section{Introduction}
+[Describe the engineering situation and why it matters. State the questions the project answers.]
+
+\section{Mathematical model}
+[Derive the governing equation(s) from physical laws. List every assumption and define every symbol with its unit.]
+For example, Newton's law of cooling gives
+\begin{equation}
+  \frac{\mathrm dT}{\mathrm dt}=-\kappa\,(T-T_s),\qquad T(0)=T_0 . \label{eq:model}
+\end{equation}
+
+\section{Analytical solution}
+[Solve the model by the methods of the course. Show the key steps, and check the solution (substitute back, special cases, limits).]
+The solution of \eqref{eq:model} is \(T(t)=T_s+(T_0-T_s)e^{-\kappa t}\).
+
+\section{Computational solution}
+[Explain how you solved the problem in MATLAB (which commands, step sizes, tolerances) and how you checked it against Section 3.
+Put the full code in the Appendix.]
+
+\section{Results and discussion}
+[Present graphs and tables. Every figure needs labelled axes, units, a legend and a caption, and must be discussed in the text.]
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=5.5cm,xlabel={$t$ (min)},ylabel={$T$ ($^\circ$C)},grid=major,legend pos=north east]
+  \addplot[blue,thick,domain=0:60,samples=100]{25+65*exp(-0.04*x)};
+  \addlegendentry{model}
+  \addplot[only marks,mark=*,red] coordinates {(0,90) (5,78.2) (10,68.6) (15,60.7) (20,54.2) (30,44.6)};
+  \addlegendentry{data}
+\end{axis}
+\end{tikzpicture}
+\caption{[Example] Measured temperatures and the fitted cooling curve. (Replace with your own figure, e.g.\ \texttt{\textbackslash includegraphics\{fig1.png\}}.)}
+\end{figure}
+
+[Interpret the results physically. Discuss the limitations of the model and possible improvements.]
+
+\section{Conclusions}
+[Three to five sentences: what was done, the main results, and what they mean.]
+
+\begin{thebibliography}{9}
+\bibitem{kreyszig} E.~Kreyszig, \emph{Advanced Engineering Mathematics}, 10th ed., Wiley, 2011.
+\bibitem{james} G.~James, \emph{Advanced Modern Engineering Mathematics}, 4th ed., Pearson, 2016.
+\bibitem{other} [Other sources, including web pages with the date accessed and any measured data.]
+\end{thebibliography}
+
+\appendix
+\section{MATLAB code}
+\begin{lstlisting}
+% project1_cooling.m  --  fit Newton's law of cooling to data
+t  = [0 5 10 15 20 30];            % time (min)
+T  = [90 78.2 68.6 60.7 54.2 44.6]; % temperature (deg C)
+Ts = 25;                            % room temperature (deg C)
+p  = polyfit(t, log(T - Ts), 1);    % straight-line fit of ln(T - Ts)
+kappa = -p(1)                       % cooling constant (1/min)
+tt = linspace(0, 60, 200);
+plot(t, T, 'ro', tt, Ts + (T(1) - Ts)*exp(-kappa*tt), 'b-')
+xlabel('t (min)'), ylabel('T (deg C)'), legend('data', 'model'), grid on
+\end{lstlisting}
+
+\section*{Declaration}
+[State each member's contribution, and any use of software or AI tools in preparing the code or the text.]
+
+\end{document}

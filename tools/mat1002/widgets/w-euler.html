@@ -1,0 +1,29 @@
+<div class="widget" id="w-euler">
+    <div class="widget-head">
+      <span class="widget-title">Cauchy–Euler in x, constant coefficients in t = ln x</span>
+      <span class="widget-hint">Move a and b</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="euX" aria-label="Basis solutions plotted against x"></canvas></div>
+        <div><canvas id="euT" aria-label="The same solutions plotted against t equals log x"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <label class="slider"><span>\(a\) <b id="euAOut">−2</b></span><input type="range" id="euA" min="-4" max="6" step="0.05" value="-2"></label>
+          <label class="slider" style="margin-top:12px"><span>\(b\) <b id="euBOut">−4</b></span><input type="range" id="euB" min="-6" max="10" step="0.05" value="-4"></label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+            <button class="step-btn" data-ab="-4,6">Ex. 9.1</button>
+            <button class="step-btn" data-ab="2,0.25">Ex. 9.2</button>
+            <button class="step-btn" data-ab="-1,2">Ex. 9.3</button>
+          </div>
+        </div>
+        <div class="readouts">
+          <div id="euEq" class="no-math"></div>
+          <div id="euInd" class="no-math"></div>
+          <div id="euGen" class="no-math" style="overflow-x:auto"></div>
+        </div>
+        <p class="side-note">The right panel shows the same two solutions after \(x = e^t\): ordinary exponentials and sinusoids. The powers \(x^m\) on the left are exponentials in disguise.</p>
+      </div>
+    </div>
+  </div>

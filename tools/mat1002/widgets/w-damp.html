@@ -1,0 +1,29 @@
+<div class="widget" id="w-damp">
+    <div class="widget-head">
+      <span class="widget-title">Over, critical or under: the damping decides the motion</span>
+      <span class="widget-hint">Released from \(y(0) = 1\) at rest; press Play to watch the mass</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A mass on a spring and its displacement over time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg-row" style="display:flex;flex-wrap:wrap;gap:6px">
+          <button class="step-btn" data-mck="1,5,4">Overdamped</button>
+          <button class="step-btn" data-mck="1,4,4">Critical</button>
+          <button class="step-btn" data-mck="1,2,10">Underdamped</button>
+          <button class="step-btn" data-mck="4,40,100">Ex. 11.4</button>
+        </div>
+        <label class="slider"><span>mass \(m\) <b id="dpMOut">1</b></span><input type="range" id="dpM" min="0.5" max="5" step="0.1" value="1"></label>
+        <label class="slider"><span>damping \(c\) <b id="dpCOut">2</b></span><input type="range" id="dpC" min="0" max="45" step="0.05" value="2"></label>
+        <label class="slider"><span>stiffness \(k\) <b id="dpKOut">10</b></span><input type="range" id="dpK" min="1" max="110" step="0.5" value="10"></label>
+        <button class="btn btn-small" id="dpPlay" aria-pressed="false">Play motion</button>
+        <div class="readouts">
+          <div class="ro hl"><span>regime</span><b id="dpKind">—</b></div>
+          <div class="ro"><span>roots of \(m\lambda^2 + c\lambda + k = 0\)</span><b id="dpRoots">—</b></div>
+          <div class="ro"><span>critical damping \(2\sqrt{mk}\)</span><b id="dpCrit">—</b></div>
+          <div class="ro"><span>\(\omega_0 = \sqrt{k/m}\)</span><b id="dpOm0">—</b></div>
+          <div class="ro"><span>quasi-period \(2\pi/\omega^*\)</span><b id="dpPer">—</b></div>
+        </div>
+        <p class="side-note">Faint curves: the same \(m\) and \(k\) with under-, critical and overdamping. Dashed blue: the decaying envelope \(\pm Ce^{-\alpha t}\).</p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 3 · Matrix Methods for Systems of ODEs · MAT1002</title>
+  <meta name="description" content="MAT1002 Module 3: rank, Gauss elimination, eigenvalues and eigenvectors, Cayley–Hamilton theorem, diagonalization, quadratic forms, systems of ODEs, state-space form, eigenvalue and diagonalization methods, normal modes and the Laplace transform for systems, with live graphs, worked examples and practice problems.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1002/module-3/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23e3c27a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../mat1002.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="../study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-module="mat1002-m3">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1002</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 3</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">03</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Matrix Methods for <em>Systems</em> of ODEs</h1>
+        <p class="lesson-sub">Rank and linear systems, eigenvalues and eigenvectors, the Cayley–Hamilton theorem, diagonalization and quadratic forms, then the payoff: systems of differential equations solved by eigenvalues, by diagonalization and by the Laplace transform, with state-space models and the normal modes of vibrating masses and the CO₂ molecule.</p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">12 hours · 11 sessions + problem solving</span>
+          <span class="chip">Outcome CO3</span>
+          <span class="chip">5 live graphs</span>
+          <span class="chip">57 worked examples</span>
+        </div>
+        <p class="follows">Follows the MAT1002 study material (student notes, problem-solving session, formula sheet and study aids) and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed., §§4.1–4.3, 4.6, 6.7, 7.3–7.5, 8.1–8.4; Cayley–Hamilton and index/signature from Grewal, state space from Glyn James). Session, example and practice numbers match the printed notes.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     Plan Module at a glance
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Module at a glance" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Module at a glance: session plan and materials</h2></div>
+
+  <div class="prose"><p>The syllabus gives Module 3 twelve hours: eleven one-hour sessions and one problem-solving session. Sessions 1–7 build the matrix tools: rank and linear systems, eigenvalues, the Cayley–Hamilton theorem, diagonalization and quadratic forms. Sessions 8–11 use them on systems of differential equations: state-space form, the eigenvalue method, diagonalization with normal modes, and the Laplace transform. Phase portraits and complex matrices are not part of this course.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Session</th><th>Topic</th><th>Kreyszig (10th ed.)</th></tr></thead>
+      <tbody><tr><td>1</td><td><a href="#s1">Review: Linear Independence and Rank of a Matrix</a><small>Linear independence; Rank of a matrix.</small></td><td class="books">§7.4 Linear Independence. Rank of a Matrix. Vector Space; §7.3 (row echelon form)</td></tr><tr><td>2</td><td><a href="#s2">Systems of Linear Equations: Gauss Elimination and Consistency</a><small>Linear systems and Gauss elimination; Existence and uniqueness.</small></td><td class="books">§7.3 Linear Systems of Equations. Gauss Elimination; §7.5 Solutions of Linear Systems: Existence, Uniqueness</td></tr><tr><td>3</td><td><a href="#s3">The Matrix Eigenvalue Problem: Eigenvalues and Eigenvectors</a><small>The eigenvalue problem.</small></td><td class="books">§8.1 The Matrix Eigenvalue Problem. Determining Eigenvalues and Eigenvectors</td></tr><tr><td>4</td><td><a href="#s4">Properties of Eigenvalues; the Cayley–Hamilton Theorem</a><small>Properties of eigenvalues; The Cayley–Hamilton theorem.</small></td><td class="books">§8.1 (properties of eigenvalues); Cayley–Hamilton theorem: B.&nbsp;S.&nbsp;Grewal,  (Kreyszig does not treat it)</td></tr><tr><td>5</td><td><a href="#s5">Symmetric, Skew-Symmetric, Orthogonal and Similar Matrices</a><small>Special real matrices; Similar matrices.</small></td><td class="books">§8.3 Symmetric, Skew-Symmetric, and Orthogonal Matrices; §8.4 (similarity of matrices)</td></tr><tr><td>6</td><td><a href="#s6">Diagonalization of a Matrix; Powers of a Matrix</a><small>Eigenbases and diagonalization.</small></td><td class="books">§8.4 Eigenbases. Diagonalization. Quadratic Forms</td></tr><tr><td>7</td><td><a href="#s7">Quadratic Forms: Canonical Form, Nature, Rank, Index and Signature</a><small>Quadratic forms and their matrices; Reduction to canonical form.</small></td><td class="books">§8.4 Quadratic Forms. Transformation to Principal Axes; index and signature: Grewal, </td></tr><tr><td>8</td><td><a href="#s8">Systems of ODEs: Models, Reduction of an \(n\)th-Order ODE, State-Space Form</a><small>Linear systems of ODEs; Building models; Reduction of order and state space.</small></td><td class="books">§4.1 Systems of ODEs as Models in Engineering Applications; §4.2 Basic Theory of Systems of ODEs. Wronskian; state-space form: Glyn James, </td></tr><tr><td>9</td><td><a href="#s9">Direct (Eigenvalue) Method for \(\mathbf y'=A\mathbf y\)</a><small>The method.</small></td><td class="books">§4.3 Constant-Coefficient Systems (phase portraits and critical points are not part of this course)</td></tr><tr><td>10</td><td><a href="#s10">Diagonalization Method; Second-Order Systems and Normal Modes</a><small>Diagonalization method for \(\mathbf y'=A\mathbf y+\mathbf g\); Second-order systems \(\mathbf y''=A\mathbf y\).</small></td><td class="books">§4.6 Nonhomogeneous Linear Systems of ODEs (method of diagonalization); §8.2 Some Applications of Eigenvalue Problems</td></tr><tr><td>11</td><td><a href="#s11">Laplace Transform Method for Systems; State-Space Transfer Function</a><small>The method.</small></td><td class="books">§6.7 Systems of ODEs; Module 2 (transforms of derivatives, partial fractions, transfer function)</td></tr><tr class="review"><td>12</td><td><a href="#pss">Problem-solving session</a><small>Mixed exam-level problems from the whole module, with final answers.</small></td><td class="books">–</td></tr></tbody>
+    </table>
+  </div>
+  <h3>Materials on this page</h3>
+  <div class="materials"><a href="#prereq"><span class="m-num">Before you start</span><b>Prerequisite knowledge</b><small>What you need from MAT1001 and school mathematics, with a self-check.</small></a><a href="#s1"><span class="m-num">Sessions</span><b>11 sessions of notes</b><small>Definitions, results, derivations, worked examples (step by step) and practice problems with answers.</small></a><a href="#pss"><span class="m-num">Session 12</span><b>Problem-solving session</b><small>Exam-level problems; check your final answers.</small></a><a href="#formulas"><span class="m-num">Revise</span><b>Formula sheet</b><small>Every formula of the module on cards.</small></a><a href="#quiz"><span class="m-num">Test yourself</span><b>Objective quiz</b><small>20 multiple-choice questions (answers discussed in class).</small></a><a href="#assignment"><span class="m-num">Assess</span><b>Personal assignment</b><small>Type the last four digits of your register number to get your own questions.</small></a><a href="#exam"><span class="m-num">Exam</span><b>Exam preparation</b><small>Choosing the method, common mistakes and a practice set with answers.</small></a><a href="#checklist"><span class="m-num">Track</span><b>Completion checklist</b><small>Tick off what you can do; saved in your browser.</small></a></div>
+
+</section>
+
+
+<!-- =====================================================================
+     Pre Before you start
+     ===================================================================== -->
+<section class="lesson" id="prereq" data-toc="Before you start" data-num="Pre">
+  <div class="lesson-head"><span class="lesson-num">Pre</span><h2>Before you start: prerequisite knowledge</h2></div>
+<p class="prose" style="color:var(--muted)">What you need before matrix methods: matrix algebra, determinants, vectors, polynomials, complex numbers, Modules 1 and 2.</p>
+  <div class="notes">
+<p>Module 3 is mostly careful arithmetic with matrices and determinants, followed by the ODE techniques of Modules 1 and 2.
+Revise the items below and try the self-check at the end.</p>
+<h3>Matrix algebra</h3>
+<div class="box box--result"><span class="box-label">Rules used constantly</span><p>\((AB)C=A(BC)\), but in general \(AB\neq BA\). \((AB)^T=B^TA^T\), \((AB)^{-1}=B^{-1}A^{-1}\), \((A^T)^{-1}=(A^{-1})^T\).<br>
+\(2\times2\) inverse: \(\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\). 
+In general \(A^{-1}=\dfrac{\operatorname{adj}A}{\det A}\) (adjoint = transpose of the cofactor matrix).<br>
+Matrix times vector, column by column: \(A[\mathbf x_1\ \cdots\ \mathbf x_n]=[A\mathbf x_1\ \cdots\ A\mathbf x_n]\).</p></div>
+<h3>Determinants</h3>
+<div class="box box--result"><span class="box-label">Facts</span><p>\(3\times3\): expand along any row or column with signs \(\begin{smallmatrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{smallmatrix}\); choose a row with zeros.<br>
+\(\det(AB)=\det A\det B\), \(\det A^T=\det A\), \(\det A^{-1}=1/\det A\), \(\det(kA)=k^n\det A\).<br>
+Row operations: swapping two rows changes the sign; adding a multiple of a row changes nothing; a zero row or two equal rows give \(0\).<br>
+Triangular matrix: \(\det\) = product of the diagonal entries.</p></div>
+<h3>Vectors</h3>
+<p>Dot product \(\mathbf u\cdot\mathbf v=\mathbf u^T\mathbf v=\sum u_jv_j\); length \(\|\mathbf u\|=\sqrt{\mathbf u\cdot\mathbf u}\); unit vector \(\mathbf u/\|\mathbf u\|\).
+\(\mathbf u\perp\mathbf v\iff\mathbf u\cdot\mathbf v=0\). Cross product (3D):
+\(\mathbf u\times\mathbf v=(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)\), which is orthogonal to both \(\mathbf u\) and \(\mathbf v\).</p>
+<h3>Polynomials</h3>
+<p>To solve a cubic \(\lambda^3+a\lambda^2+b\lambda+c=0\) with integer coefficients, try the integer divisors of \(c\). When \(\lambda=r\) works,
+divide by \(\lambda-r\) (synthetic division) and solve the remaining quadratic. Check: the sum of the roots is \(-a\) and the product is \(-c\).</p>
+<h3>Complex numbers</h3>
+<p>\(e^{i\theta}=\cos\theta+i\sin\theta\), so \(e^{(\alpha+i\beta)t}=e^{\alpha t}(\cos\beta t+i\sin\beta t)\). A real polynomial has its complex roots in
+conjugate pairs \(\alpha\pm i\beta\). For \(z=a+ib\): \(\bar z=a-ib\), \(z\bar z=|z|^2=a^2+b^2\).</p>
+<h3>From Modules 1 and 2</h3>
+<p>First-order linear ODE \(y'=\lambda y+h(t)\): \(y=ce^{\lambda t}+e^{\lambda t}\int e^{-\lambda t}h\,\mathrm{d} t\). Second-order constant-coefficient ODEs and the
+characteristic equation. Laplace transforms: \(\mathcal{L}\{y'\}=sY-y(0)\), \(\mathcal{L}\{y''\}=s^2Y-sy(0)-y'(0)\), the table, partial fractions and the transfer
+function.</p>
+<h3>Self-check</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Try these; answers on the right</span></div><ol class="practice-list"><li><div class="pq"><p>\(\det\begin{bmatrix}2&amp;1&amp;3\\0&amp;1&amp;4\\1&amp;0&amp;2\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(5\)</p></div></details></li><li><div class="pq"><p>\(\begin{bmatrix}3&amp;1\\5&amp;2\end{bmatrix}^{-1}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\begin{bmatrix}2&amp;-1\\-5&amp;3\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Roots of \(\lambda^3-6\lambda^2+11\lambda-6\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(1,2,3\)</p></div></details></li><li><div class="pq"><p>Roots of \(\lambda^3-7\lambda^2+36\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(-2,3,6\)</p></div></details></li><li><div class="pq"><p>Is \((1,2,2)\perp(2,1,-2)\)? Length of \((1,2,2)\)?</p></div><details class="ans"><summary>Answer</summary><div><p>yes; \(3\)</p></div></details></li><li><div class="pq"><p>\((1,1,1)\times(1,-1,0)\)</p></div><details class="ans"><summary>Answer</summary><div><p>\((1,1,-2)\)</p></div></details></li><li><div class="pq"><p>General solution of \(y'=3y+e^t\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(ce^{3t}-\tfrac12e^t\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{L}^{-1}\Big\{\dfrac{1}{(s-1)(s+2)}\Big\}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\tfrac13(e^t-e^{-2t})\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S1 Linear independence; rank
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Linear independence; rank" data-num="S1">
+  <div class="lesson-head"><span class="lesson-num">S1</span><h2>Review: Linear Independence and Rank of a Matrix</h2></div>
+  <div class="session-meta"><span class="chip">Session 1</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §7.4 Linear Independence. Rank of a Matrix. Vector Space; §7.3 (row echelon form)</span></div>
+  <div class="notes">
+<h3>Linear independence</h3>
+<div class="box box--defn"><span class="box-label">Linear combination, independence</span><p>A <strong>linear combination</strong> of the vectors \(\mathbf a_{(1)},\dots,\mathbf a_{(m)}\) is \(c_1\mathbf a_{(1)}+\dots+c_m\mathbf a_{(m)}\) with scalars \(c_j\).
+The vectors are <strong>linearly independent</strong> if
+\[ c_1\mathbf a_{(1)}+c_2\mathbf a_{(2)}+\dots+c_m\mathbf a_{(m)}=\mathbf0 \]
+holds only for \(c_1=\dots=c_m=0\). Otherwise they are <strong>linearly dependent</strong>, and at least one of them can be written as a linear
+combination of the others.</p></div>
+<div class="box box--note"><span class="box-label">Quick facts</span><p>Two vectors are dependent exactly when one is a scalar multiple of the other. A set containing the zero vector is dependent.
+Any \(n+1\) (or more) vectors with \(n\) components are dependent.</p></div>
+<h3>Rank of a matrix</h3>
+<div class="box box--defn"><span class="box-label">Rank</span><p>The <strong>rank</strong> of a matrix \(A\) is the maximum number of linearly independent row vectors of \(A\). It is also the maximum number of linearly
+independent column vectors, so \(\operatorname{rank} A=\operatorname{rank} A^T\), and \(\operatorname{rank} A\le\min(m,n)\) for an \(m\times n\) matrix.</p></div>
+<div class="box box--result"><span class="box-label">How to compute and use the rank</span><ul><li><p>Elementary row operations do not change the rank. Reduce \(A\) to <strong>row echelon form</strong>: the rank is the number of nonzero rows.</p></li><li><p>\(p\) vectors with \(n\) components are linearly independent \(\iff\) the matrix with these vectors as rows has rank \(p\).</p></li><li><p>\(n\) vectors with \(n\) components are independent \(\iff\) the determinant of the matrix they form is nonzero.</p></li><li><p>An \(n\times n\) matrix has rank \(n\) \(\iff\) \(\det A\neq0\).</p></li></ul></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Why does \(\det A\neq0\) mean independence? Put the vectors as the columns of \(A\). Then \(c_1\mathbf a_{(1)}+\dots+c_n\mathbf a_{(n)}=A\mathbf c\).
+Independence means \(A\mathbf c=\mathbf0\) only for \(\mathbf c=\mathbf0\), and this happens exactly when \(A\) is nonsingular, i.e. \(\det A\neq0\).</p></div></details>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Use row operations only (or column operations only) when finding the rank; do not stop before the matrix is in echelon form.</p></li><li><p>A zero row in the echelon form shows dependence; to find the actual relation, keep track of which row operations produced it.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.1</span><span class="worked-title">Finding a relation</span></div><div class="problem"><p>Show that \(\mathbf a=(1,2,3)\), \(\mathbf b=(2,-1,0)\), \(\mathbf c=(3,1,3)\) are linearly dependent and find a relation between them.</p></div><ol class="steps"><li><p>\(\begin{bmatrix}1&amp;2&amp;3\\2&amp;-1&amp;0\\3&amp;1&amp;3\end{bmatrix}\xrightarrow[R_3-3R_1]{R_2-2R_1}\begin{bmatrix}1&amp;2&amp;3\\0&amp;-5&amp;-6\\0&amp;-5&amp;-6\end{bmatrix}\xrightarrow{R_3-R_2}\begin{bmatrix}1&amp;2&amp;3\\0&amp;-5&amp;-6\\0&amp;0&amp;0\end{bmatrix}\).</p></li><li class="answer"><p>The rank is 2, so the vectors are dependent. The zero row is \((R_3-3R_1)-(R_2-2R_1)=R_3-R_2-R_1\), which gives \(\mathbf c-\mathbf b-\mathbf a=\mathbf0\), i.e. \(\mathbf c=\mathbf a+\mathbf b\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.2</span><span class="worked-title">Rank of a \(4\times3\) matrix</span></div><div class="problem"><p>Find the rank of \(A=\begin{bmatrix}1&amp;-1&amp;2\\2&amp;1&amp;1\\3&amp;0&amp;3\\1&amp;2&amp;-1\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(R_2-2R_1,\ R_3-3R_1,\ R_4-R_1\) give the rows \((1,-1,2)\), \((0,3,-3)\), \((0,3,-3)\), \((0,3,-3)\).</p></li><li class="answer"><p>Subtracting row 2 from rows 3 and 4 leaves
+two nonzero rows: \(\operatorname{rank} A=2\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.3</span><span class="worked-title">Independence by determinant</span></div><div class="problem"><p>Are \((1,2,1)\), \((2,1,0)\), \((1,-1,2)\) linearly independent?</p></div><ol class="steps"><li><p>\(\begin{vmatrix}1&amp;2&amp;1\\2&amp;1&amp;0\\1&amp;-1&amp;2\end{vmatrix}=1(2-0)-2(4-0)+1(-2-1)=-9\neq0\).</p></li><li class="answer"><p>The vectors are <strong>independent</strong>.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.4</span><span class="worked-title">Rank of a \(3\times4\) matrix</span></div><div class="problem"><p>Find the rank of \(A=\begin{bmatrix}1&amp;1&amp;1&amp;1\\1&amp;2&amp;3&amp;4\\2&amp;3&amp;5&amp;5\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(R_2-R_1\): \((0,1,2,3)\); \(R_3-2R_1\): \((0,1,3,3)\); then \(R_3-R_2\): \((0,0,1,0)\).</p></li><li class="answer"><p>Three nonzero rows: \(\operatorname{rank} A=3\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.5</span><span class="worked-title">Rank with a parameter</span></div><div class="problem"><p>For which \(k\) is \(\operatorname{rank}\begin{bmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;k\end{bmatrix}=2\)?</p></div><ol class="steps"><li><p>\(\det=1(2k-12)-1(k-3)+1(4-2)=k-7\). For \(k\neq7\) the rank is 3.</p></li><li class="answer"><p>For \(k=7\) the determinant is zero, and the first two rows are independent,
+so the rank is 2 exactly when \(k=7\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Find the rank of \(\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1\)</p></div></details></li><li><div class="pq"><p>Find the rank of \(\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\\1&amp;1&amp;0\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3\)</p></div></details></li><li><div class="pq"><p>Find the rank of \(\begin{bmatrix}2&amp;1&amp;3\\4&amp;2&amp;6\\1&amp;0&amp;1\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2\)</p></div></details></li><li><div class="pq"><p>Are \((1,2,3)\), \((4,5,6)\), \((7,8,9)\) independent?</p></div><details class="ans"><summary>Answer</summary><div><p>no; rank 2</p></div></details></li><li><div class="pq"><p>Find a relation among \(\mathbf a_1=(1,0,2)\), \(\mathbf a_2=(2,1,3)\), \(\mathbf a_3=(0,1,-1)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2\mathbf a_1-\mathbf a_2+\mathbf a_3=\mathbf0\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S2 Gauss elimination; consistency
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="Gauss elimination; consistency" data-num="S2">
+  <div class="lesson-head"><span class="lesson-num">S2</span><h2>Systems of Linear Equations: Gauss Elimination and Consistency</h2></div>
+  <div class="session-meta"><span class="chip">Session 2</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §7.3 Linear Systems of Equations. Gauss Elimination; §7.5 Solutions of Linear Systems: Existence, Uniqueness</span></div>
+  <div class="notes">
+<h3>Linear systems and Gauss elimination</h3>
+<div class="box box--defn"><span class="box-label">Linear system</span><p>A system of \(m\) linear equations in \(n\) unknowns is \(A\mathbf x=\mathbf b\), where \(A\) is the \(m\times n\) coefficient matrix. The
+<strong>augmented matrix</strong> is \(\tilde A=[A\,|\,\mathbf b]\). The system is <strong>homogeneous</strong> if \(\mathbf b=\mathbf0\), and <strong>consistent</strong> if it has at
+least one solution.</p></div>
+<div class="box box--result"><span class="box-label">Gauss elimination</span><p>Apply elementary row operations to \(\tilde A\): (i) interchange two rows; (ii) add a multiple of one row to another; (iii) multiply a row by a
+nonzero constant. These do not change the solution set. Reduce to <strong>row echelon form</strong>, then solve from the last equation upwards
+(<strong>back substitution</strong>).</p></div>
+<h3>Existence and uniqueness</h3>
+<div class="box box--result"><span class="box-label">Fundamental theorem (Kreyszig §7.5)</span><p>Let \(r=\operatorname{rank} A\), \(\tilde r=\operatorname{rank}\tilde A\) and \(n\) the number of unknowns.</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Condition</th><th>Solutions</th></tr><tr><td>\(r\neq\tilde r\)</td><td>none (inconsistent)</td></tr><tr><td>\(r=\tilde r=n\)</td><td>exactly one</td></tr><tr><td>\(r=\tilde r&lt;n\)</td><td>infinitely many, with \(n-r\) free parameters</td></tr></table></div></div>
+<p>A homogeneous system \(A\mathbf x=\mathbf0\) is always consistent (\(\mathbf x=\mathbf0\)). It has nontrivial solutions \(\iff r&lt;n\); for a square matrix,
+\(\iff\det A=0\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>After elimination, a row \((0\ 0\ \cdots\ 0\,|\,c)\) with \(c\neq0\) means \(0=c\), so there is no solution; this is \(\tilde r&gt;r\).
+If \(\tilde r=r\), each of the \(r\) nonzero rows has a leading (pivot) unknown, and the remaining \(n-r\) unknowns can be chosen freely. Back substitution then
+determines the pivots. With no free unknowns the solution is unique.</p></div></details>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>In parameter problems, do the elimination <em>before</em> looking at cases; the case analysis happens in the last row only.</p></li><li><p>Do not divide by an expression such as \(\lambda-3\) without first treating \(\lambda=3\) separately.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.1</span><span class="worked-title">Unique solution</span></div><div class="problem"><p>Solve \(x+y+z=6,\ 2x-y+z=3,\ x+2y-z=2\).</p></div><ol class="steps"><li><p>\(\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\2&amp;-1&amp;1&amp;3\\1&amp;2&amp;-1&amp;2\end{array}\right]\to\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\0&amp;-3&amp;-1&amp;-9\\0&amp;1&amp;-2&amp;-4\end{array}\right]\to\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;6\\0&amp;-3&amp;-1&amp;-9\\0&amp;0&amp;-7&amp;-21\end{array}\right]\)
+(\(R_2-2R_1,\ R_3-R_1\), then \(3R_3+R_2\)).</p></li><li class="answer"><p>So \(z=3\), \(y=2\), \(x=1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.2</span><span class="worked-title">Infinitely many solutions</span></div><div class="problem"><p>Solve \(x+y+z=2,\ x+2y+3z=5,\ 2x+3y+4z=7\).</p></div><ol class="steps"><li><p>\(R_2-R_1\) and \(R_3-2R_1\) both give \((0,1,2\,|\,3)\); after \(R_3-R_2\) the last row is zero.</p></li><li class="answer"><p>\(r=\tilde r=2&lt;3\): one free unknown. With \(z=t\): \(y=3-2t\), \(x=-1+t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.3</span><span class="worked-title">Values of \(\lambda,\mu\)</span></div><div class="problem"><p>Discuss \(x+y+z=6,\ x+2y+3z=10,\ x+2y+\lambda z=\mu\).</p></div><ol class="steps"><li><p>Echelon form: \(\left[\begin{array}{ccc|c}1&amp;1&amp;1&amp;6\\0&amp;1&amp;2&amp;4\\0&amp;0&amp;\lambda-3&amp;\mu-10\end{array}\right]\).</p></li><li class="answer"><p>\(\lambda\neq3\): unique solution. \(\lambda=3,\ \mu\neq10\): no solution. \(\lambda=3,\ \mu=10\): infinitely many.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.4</span><span class="worked-title">Homogeneous system with a parameter</span></div><div class="problem"><p>For which \(k\) does \(x+y+z=0,\ x+2y+kz=0,\ x+4y+k^2z=0\) have nontrivial solutions? Find them.</p></div><ol class="steps"><li><p>\(\det A=\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;k\\1&amp;4&amp;k^2\end{vmatrix}=(k-1)(k-2)\) (a Vandermonde determinant). Nontrivial solutions exist for \(k=1,2\).</p></li><li class="answer"><p>\(k=1\): the equations reduce to \(y=0,\ x+z=0\), so \((x,y,z)=t(-1,0,1)\). \(k=2\): \(x=0,\ y+z=0\), so \((x,y,z)=t(0,-1,1)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.5</span><span class="worked-title">Nontrivial solutions</span></div><div class="problem"><p>Solve \(x+2y-z=0,\ 2x+y+z=0,\ x-y+2z=0\).</p></div><ol class="steps"><li><p>\(\det A=0\); the echelon form has rows \((1,2,-1)\), \((0,-3,3)\), \((0,0,0)\).</p></li><li class="answer"><p>So \(y=z=t\) and \(x=-t\): \((x,y,z)=t(-1,1,1)\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(2x+y=5,\ x-y=1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((2,1)\)</p></div></details></li><li><div class="pq"><p>Discuss \(x+y=1,\ 2x+2y=k\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(k=2\): infinitely many; \(k\neq2\): none</p></div></details></li><li><div class="pq"><p>Discuss \(x+2y+3z=6,\ x+3y+5z=9,\ 2x+5y+az=b\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a\neq8\): unique; \(a=8,b\neq15\): none; \(a=8,b=15\): infinite</p></div></details></li><li><div class="pq"><p>Show that \(x+y-z=0,\ 2x-y+z=0,\ 3x+y+z=0\) has only the trivial solution.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\det=-6\neq0\)</p></div></details></li><li><div class="pq"><p>Solve \(x-y+z=1,\ 2x+y-z=2,\ x+2y+z=4\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((1,1,1)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S3 Eigenvalues and eigenvectors
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Eigenvalues and eigenvectors" data-num="S3">
+  <div class="lesson-head"><span class="lesson-num">S3</span><h2>The Matrix Eigenvalue Problem: Eigenvalues and Eigenvectors</h2></div>
+  <div class="session-meta"><span class="chip">Session 3</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §8.1 The Matrix Eigenvalue Problem. Determining Eigenvalues and Eigenvectors</span></div>
+  <div class="notes">
+<h3>The eigenvalue problem</h3>
+<div class="box box--defn"><span class="box-label">Eigenvalues and eigenvectors</span><p>Let \(A\) be an \(n\times n\) matrix. A number \(\lambda\) (real or complex) is an <strong>eigenvalue</strong> of \(A\) if
+\(A\mathbf x=\lambda\mathbf x\) has a solution \(\mathbf x\neq\mathbf0\); such an \(\mathbf x\) is an <strong>eigenvector</strong> for \(\lambda\).
+The set of eigenvectors for \(\lambda\) together with \(\mathbf0\) is the <strong>eigenspace</strong> of \(\lambda\). Multiplication by \(A\) only stretches
+(or reverses) an eigenvector; it does not change its direction.</p></div>
+<div class="box box--result"><span class="box-label">Characteristic equation</span><p>\(\lambda\) is an eigenvalue \(\iff\) \(D(\lambda)=\det(A-\lambda I)=0\). \(D(\lambda)\) is a polynomial of degree \(n\) (the characteristic
+polynomial), so \(A\) has at least one and at most \(n\) distinct eigenvalues.
+\[ 2\times2:\ \lambda^2-(\operatorname{tr} A)\lambda+\det A=0;\qquad 3\times3:\ \lambda^3-S_1\lambda^2+S_2\lambda-S_3=0, \]
+where \(S_1=\operatorname{tr} A\), \(S_2=\) sum of the principal minors of order 2 (delete row \(i\) and column \(i\), \(i=1,2,3\)), and \(S_3=\det A\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>\(A\mathbf x=\lambda\mathbf x\iff(A-\lambda I)\mathbf x=\mathbf0\). This homogeneous system has a nonzero solution exactly when its coefficient matrix is singular,
+i.e. \(\det(A-\lambda I)=0\) (Session 2). For each root \(\lambda\), the eigenvectors are the nonzero solutions of \((A-\lambda I)\mathbf x=\mathbf0\).</p></div></details>
+<div class="box box--defn"><span class="box-label">Multiplicities</span><p>The <strong>algebraic multiplicity</strong> \(M_\lambda\) is the multiplicity of \(\lambda\) as a root of \(D(\lambda)\). The <strong>geometric multiplicity</strong>
+\(m_\lambda=n-\operatorname{rank}(A-\lambda I)\) is the number of independent eigenvectors for \(\lambda\). Always \(1\le m_\lambda\le M_\lambda\); the
+<strong>defect</strong> is \(M_\lambda-m_\lambda\).</p></div>
+<div class="box box--note"><span class="box-label">Cross-product shortcut for \(3\times3\) matrices</span><p>If \(\lambda\) is a simple eigenvalue of a \(3\times3\) matrix, \(A-\lambda I\) has rank 2. An eigenvector is orthogonal to every row of
+\(A-\lambda I\), so it is parallel to the cross product of two independent rows.</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>An eigenvector is never \(\mathbf0\). Any nonzero multiple of an eigenvector is again an eigenvector, so answers may differ by a factor.</p></li><li><p>A repeated eigenvalue may have fewer independent eigenvectors than its multiplicity; always find \(\operatorname{rank}(A-\lambda I)\).</p></li><li><p>Check your eigenvalues: their sum is \(\operatorname{tr} A\) and their product is \(\det A\) (Session 4).</p></li></ul></div>
+<div class="widget" id="w-eig">
+    <div class="widget-head">
+      <span class="widget-title">An eigenvector is a direction that \(A\) only stretches</span>
+      <span class="widget-hint">Drag the vector \(\mathbf x\) until \(A\mathbf x\) lies on the same line</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas class="grab" aria-label="A vector x, its image Ax, the unit circle and its image ellipse"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="egPreset">
+          <button aria-pressed="true" data-value="1,4,2,3">Ex. 3.1</button>
+          <button aria-pressed="false" data-value="2,1,1,2">Symmetric</button>
+          <button aria-pressed="false" data-value="2,1,0,2">Defective</button>
+          <button aria-pressed="false" data-value="0,1,-1,0">Ex. 3.5</button>
+        </div>
+        <div class="mat-in" id="egMat" aria-label="Matrix entries">
+          <input type="number" step="0.5" aria-label="a11"><input type="number" step="0.5" aria-label="a12">
+          <input type="number" step="0.5" aria-label="a21"><input type="number" step="0.5" aria-label="a22">
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>characteristic equation</span><b id="egChar">—</b></div>
+          <div class="ro hl"><span>eigenvalues</span><b id="egLam">—</b></div>
+          <div class="ro"><span>eigenvectors</span><b id="egVec">—</b></div>
+          <div class="ro"><span>angle between \(\mathbf x\) and \(A\mathbf x\)</span><b id="egAng">—</b></div>
+        </div>
+        <p class="side-note" id="egNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.1</span><span class="worked-title">A \(2\times2\) matrix</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda^2-4\lambda-5=0\Rightarrow\lambda=5,-1\).</p></li><li class="answer"><p>\(\lambda=5\): \(-4x_1+4x_2=0\), \(\mathbf x=(1,1)^T\). \(\lambda=-1\): \(2x_1+4x_2=0\), \(\mathbf x=(2,-1)^T\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.2</span><span class="worked-title">Distinct eigenvalues, \(3\times3\)</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}2&amp;0&amp;1\\0&amp;2&amp;0\\1&amp;0&amp;2\end{bmatrix}\).</p></div><ol class="steps"><li><p>Expand along row 2: \(D(\lambda)=(2-\lambda)\big[(2-\lambda)^2-1\big]=(2-\lambda)(1-\lambda)(3-\lambda)\), so \(\lambda=1,2,3\).</p></li><li class="answer"><p>\(\lambda=1\): \(x_1+x_3=0,\ x_2=0\Rightarrow(1,0,-1)^T\). \(\lambda=2\): \(x_1=x_3=0\Rightarrow(0,1,0)^T\). \(\lambda=3\): \(x_1=x_3,\ x_2=0\Rightarrow(1,0,1)^T\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.3</span><span class="worked-title">Repeated eigenvalue (Kreyszig §8.1, Example 2)</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}-2&amp;2&amp;-3\\2&amp;1&amp;-6\\-1&amp;-2&amp;0\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(S_1=-1\), \(S_2=(-2-4)+(0-3)+(0-12)=-21\), \(S_3=45\): \(\lambda^3+\lambda^2-21\lambda-45=(\lambda-5)(\lambda+3)^2=0\). \(\lambda=5\): \(\mathbf x=(1,2,-1)^T\).</p></li><li class="answer"><p>\(\lambda=-3\): \(A+3I\) has rows proportional to \((1,2,-3)\), rank 1, so \(m_{-3}=2\):
+\(x_1+2x_2-3x_3=0\), e.g. \((-2,1,0)^T\) and \((3,0,1)^T\). Here \(M_{-3}=m_{-3}=2\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.4</span><span class="worked-title">A defective matrix</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}2&amp;1&amp;0\\0&amp;2&amp;1\\0&amp;0&amp;2\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(A\) is triangular: \(\lambda=2\) with \(M_2=3\).</p></li><li class="answer"><p>\(A-2I=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;0\end{bmatrix}\) has rank 2, so \(m_2=1\): only
+\(\mathbf x=(1,0,0)^T\). Defect \(2\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.5</span><span class="worked-title">Complex eigenvalues</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda^2+1=0\Rightarrow\lambda=\pm i\). For \(\lambda=i\): \(-ix_1+x_2=0\Rightarrow\mathbf x=(1,i)^T\); for \(\lambda=-i\): \((1,-i)^T\).</p></li><li class="answer"><p>(This
+matrix rotates the plane through \(90^\circ\), so no real direction is kept.)</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\begin{bmatrix}5&amp;4\\1&amp;2\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(6,\ (4,1)^T;\ \ 1,\ (1,-1)^T\)</p></div></details></li><li><div class="pq"><p>\(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(5,\ (1,1)^T;\ \ 2,\ (1,-2)^T\)</p></div></details></li><li><div class="pq"><p>\(\begin{bmatrix}1&amp;1&amp;3\\1&amp;5&amp;1\\3&amp;1&amp;1\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(-2,\ (1,0,-1)^T;\ 3,\ (1,-1,1)^T;\ 6,\ (1,2,1)^T\)</p></div></details></li><li><div class="pq"><p>\(\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(4,\ (1,1,1)^T;\ 1\ (\text{twice}),\ (1,-1,0)^T,(1,0,-1)^T\)</p></div></details></li><li><div class="pq"><p>\(\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(1\pm i,\ (1,\mp i)^T\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S4 Cayley–Hamilton theorem
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Cayley–Hamilton theorem" data-num="S4">
+  <div class="lesson-head"><span class="lesson-num">S4</span><h2>Properties of Eigenvalues; the Cayley–Hamilton Theorem</h2></div>
+  <div class="session-meta"><span class="chip">Session 4</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §8.1 (properties of eigenvalues); Cayley–Hamilton theorem: B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em> (Kreyszig does not treat it)</span></div>
+  <div class="notes">
+<h3>Properties of eigenvalues</h3>
+<div class="box box--result"><span class="box-label">Let \(A\) be \(n\times n\) with eigenvalues \(\lambda_1,\dots,\lambda_n\), counted with multiplicity</span><ol><li><p>\(\lambda_1+\lambda_2+\dots+\lambda_n=\operatorname{tr} A\) and \(\lambda_1\lambda_2\cdots\lambda_n=\det A\).</p></li><li><p>\(A\) is singular \(\iff\) \(0\) is an eigenvalue.</p></li><li><p>\(A^T\) has the same eigenvalues as \(A\). A triangular (or diagonal) matrix has its diagonal entries as eigenvalues.</p></li><li><p>If \(A\mathbf x=\lambda\mathbf x\), then with the same \(\mathbf x\): \(kA\) has \(k\lambda\); \(A^m\) has \(\lambda^m\); \(A-kI\) has \(\lambda-k\);
+ \(A^{-1}\) has \(1/\lambda\) (\(\lambda\neq0\)); and any polynomial \(p(A)\) has \(p(\lambda)\).</p></li><li><p>Eigenvectors belonging to distinct eigenvalues are linearly independent.</p></li></ol></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Since the eigenvalues are the roots, \(\det(A-\lambda I)=(\lambda_1-\lambda)\cdots(\lambda_n-\lambda)\). Putting \(\lambda=0\) gives
+\(\det A=\lambda_1\cdots\lambda_n\). The coefficient of \((-\lambda)^{n-1}\) on the right is \(\lambda_1+\dots+\lambda_n\); on the left this power
+arises only from \((a_{11}-\lambda)\cdots(a_{nn}-\lambda)\), giving \(a_{11}+\dots+a_{nn}=\operatorname{tr} A\).
+For powers: \(A\mathbf x=\lambda\mathbf x\Rightarrow A^2\mathbf x=\lambda A\mathbf x=\lambda^2\mathbf x\); for the inverse: \(\mathbf x=A^{-1}A\mathbf x=\lambda A^{-1}\mathbf x\).</p></div></details>
+<h3>The Cayley–Hamilton theorem</h3>
+<div class="box box--result"><span class="box-label">Cayley–Hamilton</span><p>Every square matrix satisfies its own characteristic equation. If the characteristic equation of \(A\) is
+\(\lambda^n+c_{n-1}\lambda^{n-1}+\dots+c_1\lambda+c_0=0\), then
+\[ A^n+c_{n-1}A^{n-1}+\dots+c_1A+c_0I=O . \]
+<strong>Inverse.</strong> \(c_0=(-1)^n\det A\). If \(c_0\neq0\), multiplying by \(A^{-1}\) gives
+\[ A^{-1}=-\frac{1}{c_0}\big(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I\big) . \]
+<strong>Powers.</strong> \(A^n=-(c_{n-1}A^{n-1}+\dots+c_0I)\); multiplying by \(A\) and substituting again expresses every power \(A^m\) as a combination of
+\(I,A,\dots,A^{n-1}\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The constant term becomes \(c_0I\), not \(c_0\).</p></li><li><p>Write the characteristic equation in the monic form \(\lambda^3-S_1\lambda^2+S_2\lambda-S_3=0\) before replacing \(\lambda\) by \(A\).</p></li><li><p>\(\det(A-AI)=0\) is not a proof of the theorem: the left side is a number, whereas the theorem is a matrix identity.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.1</span><span class="worked-title">Using the properties</span></div><div class="problem"><p>The eigenvalues of \(A=\begin{bmatrix}2&amp;1&amp;0\\0&amp;3&amp;4\\0&amp;0&amp;5\end{bmatrix}\) are \(2,3,5\). Find the eigenvalues of \(A^{-1}\), \(A^3+I\), \(3A-2I\) and \(\det A^{-1}\).</p></div><ol class="steps"><li><p>\(A^{-1}\): \(\tfrac12,\tfrac13,\tfrac15\). \(A^3+I\): \(9,28,126\).</p></li><li class="answer"><p>\(3A-2I\): \(4,7,13\). \(\det A^{-1}=1/\det A=1/30\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.2</span><span class="worked-title">A missing eigenvalue</span></div><div class="problem"><p>Two eigenvalues of \(A=\begin{bmatrix}6&amp;-2&amp;2\\-2&amp;3&amp;-1\\2&amp;-1&amp;3\end{bmatrix}\) are \(2,2\). Find the third.</p></div><ol class="steps"><li><p>\(\lambda_3=\operatorname{tr} A-4=12-4=8\).</p></li><li class="answer"><p>Check: \(2\cdot2\cdot8=32=\det A\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.3</span><span class="worked-title">Inverse and powers of a \(2\times2\) matrix</span></div><div class="problem"><p>For \(A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\), find \(A^{-1}\) and \(A^4\) by the Cayley–Hamilton theorem.</p></div><ol class="steps"><li><p>\(\lambda^2-5\lambda-2=0\), so \(A^2=5A+2I\).</p></li><li class="answer"><p>Then \(A^{-1}=\tfrac12(A-5I)=\begin{bmatrix}-2&amp;1\\3/2&amp;-1/2\end{bmatrix}\);
+\(A^3=5A^2+2A=27A+10I\); \(A^4=27A^2+10A=145A+54I=\begin{bmatrix}199&amp;290\\435&amp;634\end{bmatrix}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.4</span><span class="worked-title">A \(3\times3\) inverse</span></div><div class="problem"><p>Verify the Cayley–Hamilton theorem for \(A=\begin{bmatrix}2&amp;-1&amp;1\\-1&amp;2&amp;-1\\1&amp;-1&amp;2\end{bmatrix}\) and find \(A^{-1}\).</p></div><ol class="steps"><li><p>\(S_1=6,\ S_2=9,\ S_3=4\): \(\lambda^3-6\lambda^2+9\lambda-4=0\). \(A^2=\begin{bmatrix}6&amp;-5&amp;5\\-5&amp;6&amp;-5\\5&amp;-5&amp;6\end{bmatrix}\), \(A^3=\begin{bmatrix}22&amp;-21&amp;21\\-21&amp;22&amp;-21\\21&amp;-21&amp;22\end{bmatrix}\), and
+\(A^3-6A^2+9A-4I=O\) entry by entry.</p></li><li class="answer"><p>Hence \(A^{-1}=\tfrac14(A^2-6A+9I)=\tfrac14\begin{bmatrix}3&amp;1&amp;-1\\1&amp;3&amp;1\\-1&amp;1&amp;3\end{bmatrix}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.5</span><span class="worked-title">A non-symmetric \(3\times3\) matrix</span></div><div class="problem"><p>Use the Cayley–Hamilton theorem to find \(A^{-1}\) for \(A=\begin{bmatrix}1&amp;0&amp;3\\2&amp;1&amp;-1\\1&amp;-1&amp;1\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(S_1=3\), \(S_2=(1-0)+(1-3)+(1-1)=-1\), \(S_3=\det A=-9\): \(\lambda^3-3\lambda^2-\lambda+9=0\), so \(A^3-3A^2-A+9I=O\) and
+\(A^{-1}=-\tfrac19(A^2-3A-I)\).</p></li><li class="answer"><p>With \(A^2=\begin{bmatrix}4&amp;-3&amp;6\\3&amp;2&amp;4\\0&amp;-2&amp;5\end{bmatrix}\):
+\(A^2-3A-I=\begin{bmatrix}0&amp;-3&amp;-3\\-3&amp;-2&amp;7\\-3&amp;1&amp;1\end{bmatrix}\), so \(A^{-1}=\tfrac19\begin{bmatrix}0&amp;3&amp;3\\3&amp;2&amp;-7\\3&amp;-1&amp;-1\end{bmatrix}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Find \(A^{-1}\) for \(A=\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}\) by the Cayley–Hamilton theorem.</p></div><details class="ans"><summary>Answer</summary><div><p>\(A^{-1}=\tfrac13(A-2I)\)</p></div></details></li><li><div class="pq"><p>\(A\) has eigenvalues \(1,-2,3\). Find the eigenvalues of \(A^2\), \(A^{-1}\) and \(A+2I\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1,4,9;\ 1,-\tfrac12,\tfrac13;\ 3,0,5\)</p></div></details></li><li><div class="pq"><p>A \(3\times3\) matrix has \(\operatorname{tr} A=7\), \(\det A=12\) and a double eigenvalue \(2\). Find the third eigenvalue.</p></div><details class="ans"><summary>Answer</summary><div><p>\(3\)</p></div></details></li><li><div class="pq"><p>For \(A=\begin{bmatrix}1&amp;2&amp;0\\2&amp;-1&amp;0\\0&amp;0&amp;-1\end{bmatrix}\), find \(A^{-1}\) and \(A^4\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\tfrac15(A^2+A-5I);\ A^4=6A^2-5I\)</p></div></details></li><li><div class="pq"><p>Express \(A^5\) as \(aA+bI\) for \(A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(A^5=779A+290I\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S5 Symmetric, orthogonal, similar
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Symmetric, orthogonal, similar" data-num="S5">
+  <div class="lesson-head"><span class="lesson-num">S5</span><h2>Symmetric, Skew-Symmetric, Orthogonal and Similar Matrices</h2></div>
+  <div class="session-meta"><span class="chip">Session 5</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §8.3 Symmetric, Skew-Symmetric, and Orthogonal Matrices; §8.4 (similarity of matrices)</span></div>
+  <div class="notes">
+<h3>Special real matrices</h3>
+<div class="box box--defn"><span class="box-label">Kreyszig §8.3</span><p>A real square matrix \(A=[a_{jk}]\) is
+<strong>symmetric</strong> if \(A^T=A\) (\(a_{kj}=a_{jk}\)); <strong>skew-symmetric</strong> if \(A^T=-A\) (so \(a_{jj}=0\)); <strong>orthogonal</strong> if \(A^T=A^{-1}\).</p></div>
+<div class="box box--result"><span class="box-label">Facts to know</span><ol><li><p>Every square matrix is \(A=S+K\) with \(S=\tfrac12(A+A^T)\) symmetric and \(K=\tfrac12(A-A^T)\) skew-symmetric.</p></li><li><p>The eigenvalues of a symmetric matrix are real; those of a skew-symmetric matrix are pure imaginary or zero.</p></li><li><p>Eigenvectors of a symmetric matrix belonging to distinct eigenvalues are orthogonal.</p></li><li><p>\(A\) is orthogonal \(\iff\) its columns (equivalently its rows) form an orthonormal set. Then \(\det A=\pm1\), every eigenvalue has
+ \(|\lambda|=1\), and \(A\) preserves inner products: \((A\mathbf u)\cdot(A\mathbf v)=\mathbf u\cdot\mathbf v\).</p></li></ol></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p><strong>Real eigenvalues.</strong> Let \(A\mathbf x=\lambda\mathbf x\), \(\mathbf x\neq\mathbf0\), \(A\) real symmetric. Conjugating, \(A\bar{\mathbf x}=\bar\lambda\bar{\mathbf x}\). Then
+\(\bar{\mathbf x}^TA\mathbf x=\lambda\,\bar{\mathbf x}^T\mathbf x\), and also \(\bar{\mathbf x}^TA\mathbf x=(A\bar{\mathbf x})^T\mathbf x=\bar\lambda\,\bar{\mathbf x}^T\mathbf x\). Since
+\(\bar{\mathbf x}^T\mathbf x=\sum|x_j|^2&gt;0\), \(\lambda=\bar\lambda\).<br>
+<strong>Orthogonal eigenvectors.</strong> If \(A\mathbf x_1=\lambda_1\mathbf x_1\), \(A\mathbf x_2=\lambda_2\mathbf x_2\), \(\lambda_1\neq\lambda_2\), then
+\(\lambda_1\mathbf x_1^T\mathbf x_2=(A\mathbf x_1)^T\mathbf x_2=\mathbf x_1^TA\mathbf x_2=\lambda_2\mathbf x_1^T\mathbf x_2\), so \(\mathbf x_1^T\mathbf x_2=0\).</p></div></details>
+<h3>Similar matrices</h3>
+<div class="box box--defn"><span class="box-label">Similarity</span><p>An \(n\times n\) matrix \(\hat A\) is <strong>similar</strong> to \(A\) if \(\hat A=P^{-1}AP\) for some nonsingular \(P\).</p></div>
+<div class="box box--result"><span class="box-label">Kreyszig §8.4, Theorem 3</span><p>Similar matrices have the same characteristic polynomial, hence the same eigenvalues, trace and determinant. If \(\mathbf x\) is an eigenvector of \(A\),
+then \(\mathbf y=P^{-1}\mathbf x\) is an eigenvector of \(\hat A\) for the same eigenvalue.</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>\(\det(\hat A-\lambda I)=\det\big(P^{-1}(A-\lambda I)P\big)=\det P^{-1}\det(A-\lambda I)\det P=\det(A-\lambda I)\), and
+\(\hat A(P^{-1}\mathbf x)=P^{-1}A\mathbf x=\lambda P^{-1}\mathbf x\).</p></div></details>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>To test orthogonality, check <em>both</em> unit length and mutual orthogonality of the columns (or compute \(A^TA\)).</p></li><li><p>Similar matrices share eigenvalues but not eigenvectors: convert with \(\mathbf y=P^{-1}\mathbf x\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.1</span><span class="worked-title">Symmetric plus skew-symmetric</span></div><div class="problem"><p>Write \(A=\begin{bmatrix}1&amp;2&amp;4\\6&amp;3&amp;5\\0&amp;7&amp;2\end{bmatrix}\) as \(S+K\).</p></div><ol class="steps"><li class="answer"><p>\(S=\tfrac12(A+A^T)=\begin{bmatrix}1&amp;4&amp;2\\4&amp;3&amp;6\\2&amp;6&amp;2\end{bmatrix}\), \(K=\tfrac12(A-A^T)=\begin{bmatrix}0&amp;-2&amp;2\\2&amp;0&amp;-1\\-2&amp;1&amp;0\end{bmatrix}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.2</span><span class="worked-title">An orthogonal matrix</span></div><div class="problem"><p>Show that \(Q=\tfrac13\begin{bmatrix}2&amp;-2&amp;1\\1&amp;2&amp;2\\2&amp;1&amp;-2\end{bmatrix}\) is orthogonal and find \(Q^{-1}\) and \(\det Q\).</p></div><ol class="steps"><li><p>Each column has length \(\tfrac13\sqrt{4+1+4}=1\), and the columns are pairwise orthogonal (dot products \(\tfrac19(-4+2+2)\), \(\tfrac19(2+2-4)\),
+\(\tfrac19(-2+4-2)\), all zero).</p></li><li class="answer"><p>So \(Q^{-1}=Q^T\). Expanding, \(\det Q=-1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.3</span><span class="worked-title">Rotation matrix</span></div><div class="problem"><p>Show that \(R=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}\) is orthogonal and find its eigenvalues.</p></div><ol class="steps"><li><p>The columns are unit vectors and \((\cos\theta)(-\sin\theta)+(\sin\theta)(\cos\theta)=0\), so \(R^TR=I\).</p></li><li class="answer"><p>\(\lambda^2-2\cos\theta\,\lambda+1=0\)
+gives \(\lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}\), with \(|\lambda|=1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.4</span><span class="worked-title">Skew-symmetric eigenvalues</span></div><div class="problem"><p>Find the eigenvalues of \(K=\begin{bmatrix}0&amp;1&amp;2\\-1&amp;0&amp;2\\-2&amp;-2&amp;0\end{bmatrix}\).</p></div><ol class="steps"><li class="answer"><p>\(S_1=0\), \(S_2=1+4+4=9\), \(S_3=0\): \(\lambda^3+9\lambda=0\Rightarrow\lambda=0,\pm3i\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">Similar matrices</span></div><div class="problem"><p>\(A=\begin{bmatrix}1&amp;2\\3&amp;2\end{bmatrix}\), \(P=\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}\). Find \(\hat A=P^{-1}AP\) and its eigenvectors.</p></div><ol class="steps"><li><p>\(P^{-1}=\begin{bmatrix}0&amp;1\\1&amp;-1\end{bmatrix}\), \(\hat A=\begin{bmatrix}5&amp;3\\-2&amp;-2\end{bmatrix}\).</p></li><li class="answer"><p>Both matrices have \(\lambda=4,-1\). \(A\): \((2,3)^T\), \((1,-1)^T\); hence \(\hat A\): \(P^{-1}(2,3)^T=(3,-1)^T\) and \(P^{-1}(1,-1)^T=(-1,2)^T\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Write \(\begin{bmatrix}2&amp;5\\1&amp;3\end{bmatrix}\) as \(S+K\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(S=\begin{bmatrix}2&amp;3\\3&amp;3\end{bmatrix},\ K=\begin{bmatrix}0&amp;2\\-2&amp;0\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Is \(\tfrac13\begin{bmatrix}1&amp;2&amp;2\\2&amp;1&amp;-2\\2&amp;-2&amp;1\end{bmatrix}\) orthogonal?</p></div><details class="ans"><summary>Answer</summary><div><p>yes</p></div></details></li><li><div class="pq"><p>Find the eigenvalues of \(\begin{bmatrix}0&amp;3\\-3&amp;0\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\pm3i\)</p></div></details></li><li><div class="pq"><p>If \(\hat A=P^{-1}AP\) and \(A\) has \(\operatorname{tr} A=5\), \(\det A=6\), find the eigenvalues of \(\hat A\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2,3\)</p></div></details></li><li><div class="pq"><p>Show that the eigenvectors \((1,0,-1)\), \((1,-1,1)\), \((1,2,1)\) of \(\begin{bmatrix}1&amp;1&amp;3\\1&amp;5&amp;1\\3&amp;1&amp;1\end{bmatrix}\) are orthogonal.</p></div><details class="ans"><summary>Answer</summary><div><p>dot products \(0\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S6 Diagonalization; powers
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Diagonalization; powers" data-num="S6">
+  <div class="lesson-head"><span class="lesson-num">S6</span><h2>Diagonalization of a Matrix; Powers of a Matrix</h2></div>
+  <div class="session-meta"><span class="chip">Session 6</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §8.4 Eigenbases. Diagonalization. Quadratic Forms</span></div>
+  <div class="notes">
+<h3>Eigenbases and diagonalization</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §8.4</span><ul><li><p><strong>Theorem 1.</strong> If an \(n\times n\) matrix has \(n\) distinct eigenvalues, its eigenvectors form a basis of \(\mathbb R^n\) (an <strong>eigenbasis</strong>).</p></li><li><p><strong>Theorem 2.</strong> A symmetric matrix has an orthonormal eigenbasis.</p></li><li><p><strong>Theorem 4.</strong> If \(A\) has an eigenbasis \(\mathbf x_1,\dots,\mathbf x_n\) and \(X=[\mathbf x_1\ \cdots\ \mathbf x_n]\), then
+ \[ D=X^{-1}AX=\operatorname{diag}(\lambda_1,\dots,\lambda_n),\qquad A^m=XD^mX^{-1}\quad(m=1,2,\dots). \]</p></li></ul>
+<p>In general, \(A\) is diagonalizable \(\iff\) \(m_\lambda=M_\lambda\) for every eigenvalue.</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Column by column, \(AX=[A\mathbf x_1\ \cdots\ A\mathbf x_n]=[\lambda_1\mathbf x_1\ \cdots\ \lambda_n\mathbf x_n]=XD\). The columns of \(X\) are independent, so
+\(X^{-1}\) exists and \(X^{-1}AX=D\), i.e. \(A=XDX^{-1}\). Then \(A^2=XDX^{-1}XDX^{-1}=XD^2X^{-1}\), and so on.</p></div></details>
+<div class="box box--result"><span class="box-label">Orthogonal diagonalization</span><p>If \(A\) is symmetric, normalize the eigenvectors (and, for a repeated eigenvalue, choose them orthogonal within its eigenspace). Then \(X\) is
+orthogonal, \(X^{-1}=X^T\), and \(D=X^TAX\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The order of the eigenvectors in \(X\) fixes the order of the eigenvalues in \(D\).</p></li><li><p>A matrix with a defective eigenvalue (\(m_\lambda&lt;M_\lambda\)) cannot be diagonalized.</p></li><li><p>For a repeated eigenvalue of a symmetric matrix, two eigenvectors found at random need not be orthogonal: use Gram–Schmidt,
+ \(\mathbf v_2\to\mathbf v_2-\frac{\mathbf v_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1\), or choose the second vector orthogonal to the first directly.</p></li></ul></div>
+<div class="widget" id="w-power">
+    <div class="widget-head">
+      <span class="widget-title">Powers by diagonalization: \(A^n = XD^nX^{-1}\)</span>
+      <span class="widget-hint">Raise \(n\): the direction of \(A^n\mathbf x\) turns towards the dominant eigenvector</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas class="grab" aria-label="Directions of A to the power n times x"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="pwPreset">
+          <button aria-pressed="true" data-value="4,1,2,3">Ex. 6.1</button>
+          <button aria-pressed="false" data-value="1,1,-2,4">Ex. 6.2</button>
+          <button aria-pressed="false" data-value="1,4,2,3">Ex. 3.1</button>
+        </div>
+        <label class="slider"><span>power \(n\) <b id="pwNOut">3</b></span><input type="range" id="pwN" min="0" max="10" step="1" value="3"></label>
+        <div id="pwD" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>\(A^n\) by repeated multiplication</span><b id="pwMul">—</b></div>
+          <div class="ro hl"><span>\(A^n = XD^nX^{-1}\)</span><b id="pwDiag">—</b></div>
+          <div class="ro"><span>\(|A^n\mathbf x| \,/\, |A^{n-1}\mathbf x|\)</span><b id="pwRatio">—</b></div>
+        </div>
+        <p class="side-note">Drag the starting vector \(\mathbf x\). Faint arrows: the unit directions of \(\mathbf x, A\mathbf x, A^2\mathbf x,\dots\); dashed lines: the eigenvector directions. The growth ratio tends to the dominant eigenvalue.</p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.1</span><span class="worked-title">Diagonalization and \(A^n\)</span></div><div class="problem"><p>Diagonalize \(A=\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\) and find \(A^n\).</p></div><ol class="steps"><li><p>\(\lambda=5,\ (1,1)^T\); \(\lambda=2,\ (1,-2)^T\). \(X=\begin{bmatrix}1&amp;1\\1&amp;-2\end{bmatrix}\), \(X^{-1}=\tfrac13\begin{bmatrix}2&amp;1\\1&amp;-1\end{bmatrix}\),
+\(X^{-1}AX=\operatorname{diag}(5,2)\).</p></li><li class="answer"><p>\(A^n=XD^nX^{-1}=\tfrac13\begin{bmatrix}2\cdot5^n+2^n&amp;5^n-2^n\\2\cdot5^n-2\cdot2^n&amp;5^n+2\cdot2^n\end{bmatrix}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.2</span><span class="worked-title">Another power</span></div><div class="problem"><p>Find \(A^n\) for \(A=\begin{bmatrix}1&amp;1\\-2&amp;4\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda^2-5\lambda+6=0\Rightarrow\lambda=2,3\); \(\lambda=2\): \((1,1)^T\); \(\lambda=3\): \((1,2)^T\). \(X=\begin{bmatrix}1&amp;1\\1&amp;2\end{bmatrix}\),
+\(X^{-1}=\begin{bmatrix}2&amp;-1\\-1&amp;1\end{bmatrix}\).</p></li><li class="answer"><p>\(A^n=\begin{bmatrix}2^{n+1}-3^n&amp;3^n-2^n\\2^{n+1}-2\cdot3^n&amp;2\cdot3^n-2^n\end{bmatrix}\) (check \(n=1\): \(A\)).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.3</span><span class="worked-title">A \(3\times3\) matrix</span></div><div class="problem"><p>Diagonalize \(A=\begin{bmatrix}1&amp;0&amp;-1\\1&amp;2&amp;1\\2&amp;2&amp;3\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda^3-6\lambda^2+11\lambda-6=(\lambda-1)(\lambda-2)(\lambda-3)\); eigenvectors \((1,-1,0)^T\), \((-2,1,2)^T\), \((1,-1,-2)^T\).</p></li><li class="answer"><p>\(X=\begin{bmatrix}1&amp;-2&amp;1\\-1&amp;1&amp;-1\\0&amp;2&amp;-2\end{bmatrix}\), \(X^{-1}=\begin{bmatrix}0&amp;-1&amp;1/2\\-1&amp;-1&amp;0\\-1&amp;-1&amp;-1/2\end{bmatrix}\), \(X^{-1}AX=\operatorname{diag}(1,2,3)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.4</span><span class="worked-title">Orthogonal diagonalization</span></div><div class="problem"><p>Orthogonally diagonalize \(A=\begin{bmatrix}3&amp;-1&amp;1\\-1&amp;5&amp;-1\\1&amp;-1&amp;3\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda^3-11\lambda^2+36\lambda-36=(\lambda-2)(\lambda-3)(\lambda-6)\); eigenvectors \((1,0,-1)\), \((1,1,1)\), \((1,-2,1)\), mutually orthogonal.</p></li><li class="answer"><p>\(X=\begin{bmatrix}1/\sqrt2&amp;1/\sqrt3&amp;1/\sqrt6\\0&amp;1/\sqrt3&amp;-2/\sqrt6\\-1/\sqrt2&amp;1/\sqrt3&amp;1/\sqrt6\end{bmatrix}\), \(X^TAX=\operatorname{diag}(2,3,6)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.5</span><span class="worked-title">Repeated eigenvalue of a symmetric matrix</span></div><div class="problem"><p>Orthogonally diagonalize \(A=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda=4\): \((1,1,1)\). \(\lambda=1\) (twice): eigenspace \(x_1+x_2+x_3=0\). Take \((1,-1,0)\); a second vector in the plane, orthogonal to it,
+is \((1,1,-2)\).</p></li><li class="answer"><p>Normalizing,
+\(X=\begin{bmatrix}1/\sqrt3&amp;1/\sqrt2&amp;1/\sqrt6\\1/\sqrt3&amp;-1/\sqrt2&amp;1/\sqrt6\\1/\sqrt3&amp;0&amp;-2/\sqrt6\end{bmatrix}\), \(X^TAX=\operatorname{diag}(4,1,1)\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Diagonalize \(\begin{bmatrix}5&amp;4\\1&amp;2\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(X=\begin{bmatrix}4&amp;1\\1&amp;-1\end{bmatrix},\ D=\operatorname{diag}(6,1)\)</p></div></details></li><li><div class="pq"><p>Find \(A^{n}\) for \(A=\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\tfrac12\begin{bmatrix}3^n+(-1)^n&amp;3^n-(-1)^n\\3^n-(-1)^n&amp;3^n+(-1)^n\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Is \(\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}\) diagonalizable?</p></div><details class="ans"><summary>Answer</summary><div><p>no (\(m_2=1&lt;M_2=2\))</p></div></details></li><li><div class="pq"><p>Orthogonally diagonalize \(\begin{bmatrix}8&amp;-6&amp;2\\-6&amp;7&amp;-4\\2&amp;-4&amp;3\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(X=\tfrac13\begin{bmatrix}1&amp;2&amp;2\\2&amp;1&amp;-2\\2&amp;-2&amp;1\end{bmatrix},\ D=\operatorname{diag}(0,3,15)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S7 Quadratic forms
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Quadratic forms" data-num="S7">
+  <div class="lesson-head"><span class="lesson-num">S7</span><h2>Quadratic Forms: Canonical Form, Nature, Rank, Index and Signature</h2></div>
+  <div class="session-meta"><span class="chip">Session 7</span><span class="chip">7 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §8.4 Quadratic Forms. Transformation to Principal Axes; index and signature: Grewal, <em>Higher Engineering Mathematics</em></span></div>
+  <div class="notes">
+<h3>Quadratic forms and their matrices</h3>
+<div class="box box--defn"><span class="box-label">Quadratic form</span><p>A <strong>quadratic form</strong> in \(x_1,\dots,x_n\) is \(Q=\mathbf x^TA\mathbf x=\sum_{j=1}^n\sum_{k=1}^na_{jk}x_jx_k\) with \(A\) symmetric. For three variables
+\[ Q=a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2+2a_{12}x_1x_2+2a_{23}x_2x_3+2a_{13}x_1x_3 . \]
+So the diagonal entries are the coefficients of the squares, and \(a_{jk}=a_{kj}\) is <em>half</em> the coefficient of \(x_jx_k\).</p></div>
+<h3>Reduction to canonical form</h3>
+<div class="box box--result"><span class="box-label">Principal axes theorem (Kreyszig §8.4, Theorem 5)</span><p>Let \(X\) be an orthogonal matrix whose columns are orthonormal eigenvectors of \(A\), with eigenvalues \(\lambda_1,\dots,\lambda_n\). The orthogonal
+transformation \(\mathbf x=X\mathbf y\) gives
+\[ Q=\mathbf y^T(X^TAX)\mathbf y=\lambda_1y_1^2+\lambda_2y_2^2+\dots+\lambda_ny_n^2\qquad(\text{canonical form}). \]</p></div>
+<div class="box box--defn"><span class="box-label">Rank, index, signature and nature</span><p><strong>Rank</strong> \(r\) = number of nonzero eigenvalues; <strong>index</strong> \(p\) = number of positive eigenvalues; <strong>signature</strong> \(s=p-(r-p)=2p-r\).</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Eigenvalues of \(A\)</th><th>Nature of \(Q\)</th></tr><tr><td>all \(&gt;0\)</td><td>positive definite (\(Q&gt;0\) for \(\mathbf x\neq\mathbf0\))</td></tr><tr><td>all \(\ge0\), at least one \(=0\)</td><td>positive semidefinite</td></tr><tr><td>all \(&lt;0\)</td><td>negative definite</td></tr><tr><td>all \(\le0\), at least one \(=0\)</td><td>negative semidefinite</td></tr><tr><td>some \(&gt;0\) and some \(&lt;0\)</td><td>indefinite</td></tr></table></div></div></div>
+<div class="box box--result"><span class="box-label">Sylvester's criterion (leading principal minors)</span><p>With \(D_1=a_{11}\), \(D_2=a_{11}a_{22}-a_{12}^2\), \(D_3=\det A\): \(Q\) is positive definite \(\iff D_1,D_2,D_3&gt;0\), and negative definite
+\(\iff D_1&lt;0,\ D_2&gt;0,\ D_3&lt;0\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Halve the cross-term coefficients when forming \(A\); this is the most common mistake.</p></li><li><p>Sylvester's criterion detects definiteness only; for semidefinite or indefinite forms use the eigenvalues.</p></li><li><p>The transformation must be orthogonal: normalize the eigenvectors.</p></li></ul></div>
+<div class="widget" id="w-qform">
+    <div class="widget-head">
+      <span class="widget-title">Principal axes of \(Q = ax_1^2 + 2bx_1x_2 + cx_2^2\)</span>
+      <span class="widget-hint">The eigenvectors of the matrix of \(Q\) are the axes of every level curve</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Level curves of a quadratic form with its principal axes"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="qfPreset">
+          <button aria-pressed="true" data-value="5,2,2,6">Ex. 7.1</button>
+          <button aria-pressed="false" data-value="1,2,1,3">Ex. 7.2</button>
+          <button aria-pressed="false" data-value="1,1,1,2">Semidefinite</button>
+          <button aria-pressed="false" data-value="-3,1,-2,-4">Negative</button>
+        </div>
+        <label class="slider"><span>\(a\) <b id="qfAOut">5</b></span><input type="range" id="qfA" min="-5" max="6" step="0.5" value="5"></label>
+        <label class="slider"><span>\(b\) <b id="qfBOut">2</b></span><input type="range" id="qfB" min="-4" max="4" step="0.5" value="2"></label>
+        <label class="slider"><span>\(c\) <b id="qfCOut">2</b></span><input type="range" id="qfC" min="-5" max="6" step="0.5" value="2"></label>
+        <label class="slider"><span>level \(Q = k\) <b id="qfKOut">6</b></span><input type="range" id="qfK" min="-8" max="8" step="0.5" value="6"></label>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues of \(\begin{bmatrix}a&b\\b&c\end{bmatrix}\)</span><b id="qfLam">—</b></div>
+          <div class="ro"><span>canonical form</span><b id="qfCan">—</b></div>
+          <div class="ro hl"><span>nature</span><b id="qfNat">—</b></div>
+          <div class="ro"><span>rank · index · signature</span><b id="qfRIS">—</b></div>
+        </div>
+        <p class="side-note">Gold: the curve \(Q = k\). Faint: other levels. Blue and red: the principal axes \(\mathbf x_1, \mathbf x_2\), along which \(Q = \lambda_1y_1^2 + \lambda_2y_2^2\).</p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.1</span><span class="worked-title">Two variables: a conic</span></div><div class="problem"><p>Reduce \(Q=5x_1^2+4x_1x_2+2x_2^2\) to canonical form and identify the curve \(Q=6\).</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}5&amp;2\\2&amp;2\end{bmatrix}\): \(\lambda=1\), \((1,-2)^T\); \(\lambda=6\), \((2,1)^T\).</p></li><li class="answer"><p>With \(x_1=(y_1+2y_2)/\sqrt5\), \(x_2=(-2y_1+y_2)/\sqrt5\):
+\(Q=y_1^2+6y_2^2\) (positive definite). \(Q=6\) is the ellipse \(y_1^2/6+y_2^2=1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.2</span><span class="worked-title">An indefinite form in two variables</span></div><div class="problem"><p>Find the nature of \(Q=x_1^2+4x_1x_2+x_2^2\).</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}\), \(\lambda=3,-1\): \(Q=3y_1^2-y_2^2\), indefinite; rank 2, index 1, signature 0.</p></li><li class="answer"><p>(\(Q=c\) is a hyperbola.)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.3</span><span class="worked-title">Orthogonal reduction in three variables</span></div><div class="problem"><p>Reduce \(Q=3x_1^2+5x_2^2+3x_3^2-2x_2x_3+2x_3x_1-2x_1x_2\) to canonical form.</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}3&amp;-1&amp;1\\-1&amp;5&amp;-1\\1&amp;-1&amp;3\end{bmatrix}\), \(\lambda=2,3,6\) with eigenvectors \((1,0,-1),(1,1,1),(1,-2,1)\).</p></li><li class="answer"><p>With
+\(X=\begin{bmatrix}1/\sqrt2&amp;1/\sqrt3&amp;1/\sqrt6\\0&amp;1/\sqrt3&amp;-2/\sqrt6\\-1/\sqrt2&amp;1/\sqrt3&amp;1/\sqrt6\end{bmatrix}\) and \(\mathbf x=X\mathbf y\):
+\(Q=2y_1^2+3y_2^2+6y_3^2\). Positive definite; rank 3, index 3, signature 3.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.4</span><span class="worked-title">A repeated eigenvalue</span></div><div class="problem"><p>Reduce \(Q=6x_1^2+3x_2^2+3x_3^2-4x_1x_2-2x_2x_3+4x_3x_1\) to canonical form.</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}6&amp;-2&amp;2\\-2&amp;3&amp;-1\\2&amp;-1&amp;3\end{bmatrix}\), \(\lambda=8,2,2\). \(\lambda=8\): \((2,-1,1)\). \(\lambda=2\): plane \(2x_1-x_2+x_3=0\); choose
+\((1,2,0)\) and \((2,-1,-5)\) (orthogonal to each other).</p></li><li class="answer"><p>Normalizing by \(\sqrt6,\sqrt5,\sqrt{30}\) gives \(X\), and
+\(Q=8y_1^2+2y_2^2+2y_3^2\): positive definite, rank 3, index 3, signature 3.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.5</span><span class="worked-title">Indefinite, three variables</span></div><div class="problem"><p>Find the canonical form of \(Q=2x_1x_2+2x_2x_3+2x_3x_1\).</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{bmatrix}\), \(\lambda^3-3\lambda-2=(\lambda-2)(\lambda+1)^2\): \(Q=2y_1^2-y_2^2-y_3^2\).</p></li><li class="answer"><p>Indefinite; rank 3, index 1, signature \(-1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.6</span><span class="worked-title">Semidefinite</span></div><div class="problem"><p>Find the nature of \(Q=2x_1^2+2x_2^2+2x_3^2-2x_1x_2-2x_2x_3-2x_3x_1\).</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}2&amp;-1&amp;-1\\-1&amp;2&amp;-1\\-1&amp;-1&amp;2\end{bmatrix}\), \(\lambda=0,3,3\): \(Q=3y_2^2+3y_3^2\).</p></li><li class="answer"><p>Positive semidefinite; rank 2, index 2, signature 2. (Indeed \(Q=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2\), which vanishes for \(x_1=x_2=x_3\).)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.7</span><span class="worked-title">Sylvester's criterion</span></div><div class="problem"><p>Show that \(Q=x_1^2+2x_2^2+3x_3^2+2x_1x_2+2x_2x_3\) is positive definite.</p></div><ol class="steps"><li><p>\(A=\begin{bmatrix}1&amp;1&amp;0\\1&amp;2&amp;1\\0&amp;1&amp;3\end{bmatrix}\): \(D_1=1\), \(D_2=1\), \(D_3=2\).</p></li><li class="answer"><p>All positive, so \(Q\) is positive definite.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Write the matrix of \(x_1^2+2x_2^2+3x_3^2+4x_1x_2-2x_2x_3+6x_1x_3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\begin{bmatrix}1&amp;2&amp;3\\2&amp;2&amp;-1\\3&amp;-1&amp;3\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Nature of \(-x_1^2-2x_2^2+2x_1x_2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(D_1=-1,\ D_2=1\): negative definite</p></div></details></li><li><div class="pq"><p>Canonical form of \(8x_1^2+7x_2^2+3x_3^2-12x_1x_2-8x_2x_3+4x_3x_1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3y_2^2+15y_3^2\); pos. semidefinite, \(r=2,p=2,s=2\)</p></div></details></li><li><div class="pq"><p>Canonical form of \(x_1^2+x_2^2+x_3^2+4x_1x_2+4x_2x_3+4x_3x_1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(5y_1^2-y_2^2-y_3^2\); indefinite, \(s=-1\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S8 Systems of ODEs; state space
+     ===================================================================== -->
+<section class="lesson" id="s8" data-toc="Systems of ODEs; state space" data-num="S8">
+  <div class="lesson-head"><span class="lesson-num">S8</span><h2>Systems of ODEs: Models, Reduction of an \(n\)th-Order ODE, State-Space Form</h2></div>
+  <div class="session-meta"><span class="chip">Session 8</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §4.1 Systems of ODEs as Models in Engineering Applications; §4.2 Basic Theory of Systems of ODEs. Wronskian; state-space form: Glyn James, <em>Advanced Modern Engineering Mathematics</em></span></div>
+  <div class="notes">
+<h3>Linear systems of ODEs</h3>
+<div class="box box--defn"><span class="box-label">First-order linear system</span><p>\[ y_1'=a_{11}(t)y_1+\dots+a_{1n}(t)y_n+g_1(t),\ \ \dots,\ \ y_n'=a_{n1}(t)y_1+\dots+a_{nn}(t)y_n+g_n(t), \]
+or \(\mathbf y'=A\mathbf y+\mathbf g\). It is <strong>homogeneous</strong> if \(\mathbf g=\mathbf0\). An <strong>initial value problem</strong> (IVP) adds \(\mathbf y(t_0)=\mathbf y_0\). If the
+\(a_{jk}\) and \(g_j\) are continuous on an interval \(J\) containing \(t_0\), the IVP has a unique solution on \(J\).</p></div>
+<div class="box box--result"><span class="box-label">Basis and Wronskian (Kreyszig §4.2)</span><p>For the homogeneous system with \(n\) equations, \(n\) solutions \(\mathbf y^{(1)},\dots,\mathbf y^{(n)}\) that are linearly independent on \(J\) form a
+<strong>basis</strong>; the general solution is \(\mathbf y=c_1\mathbf y^{(1)}+\dots+c_n\mathbf y^{(n)}\). They form a basis \(\iff\) the <strong>Wronskian</strong>
+\(W=\det[\mathbf y^{(1)}\ \cdots\ \mathbf y^{(n)}]\) is nonzero at one (and then every) point of \(J\).</p></div>
+<h3>Building models</h3>
+<div class="box box--note"><span class="box-label">Two standard models</span><p><strong>Mixing tanks.</strong> For each tank: rate of change of salt = (salt in per minute) \(-\) (salt out per minute), where the outflow concentration is
+(amount)/(volume). Coupled tanks give a first-order system.<br>
+<strong>Masses and springs.</strong> For each mass, Newton's law: \(m_jy_j''=\) sum of spring forces, each force \(=\) stiffness \(\times\) stretch. This gives a
+second-order system \(M\mathbf y''=-K\mathbf y\), i.e. \(\mathbf y''=A\mathbf y\).</p></div>
+<h3>Reduction of order and state space</h3>
+<div class="box box--result"><span class="box-label">Reduction of an \(n\)th-order ODE (Kreyszig §4.1, Theorem 1)</span><p>\(y^{(n)}=F(t,y,\dots,y^{(n-1)})\) is equivalent to the system \(y_1'=y_2,\ \dots,\ y_{n-1}'=y_n,\ y_n'=F(t,y_1,\dots,y_n)\) with \(y_1=y,\ y_2=y',\ \dots,\ y_n=y^{(n-1)}\).
+For \(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_1y'+a_0y=r(t)\) the matrix is the <strong>companion matrix</strong>
+\[ A=\begin{bmatrix}0&amp;1&amp;0&amp;\cdots&amp;0\\0&amp;0&amp;1&amp;\cdots&amp;0\\\vdots&amp;&amp;&amp;\ddots&amp;\vdots\\-a_0&amp;-a_1&amp;-a_2&amp;\cdots&amp;-a_{n-1}\end{bmatrix},\qquad \mathbf g=(0,\dots,0,r(t))^T, \]
+whose characteristic equation is \(\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0=0\), the characteristic equation of the ODE.</p></div>
+<div class="box box--defn"><span class="box-label">State-space form</span><p>A linear system with input \(u(t)\) and output \(y(t)\): \(\ \mathbf x'=A\mathbf x+Bu,\ \ y=C\mathbf x+Du\). The state vector \(\mathbf x\) contains the quantities needed
+to predict the future (for an \(n\)th-order ODE: \(y,y',\dots,y^{(n-1)}\)).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>In the companion matrix the last row carries the coefficients with a <em>minus</em> sign (the ODE must first be solved for \(y^{(n)}\)).</p></li><li><p>For \(my''+cy'+ky=F\), divide by \(m\) before writing the last row.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.1</span><span class="worked-title">Two tanks</span></div><div class="problem"><p>Two 50-litre tanks exchange brine at 10 L/min in each direction. Set up the model for the salt amounts \(y_1,y_2\) (kg).</p></div><ol class="steps"><li class="answer"><p>\(y_1'=10\cdot\frac{y_2}{50}-10\cdot\frac{y_1}{50}\), \(y_2'=10\cdot\frac{y_1}{50}-10\cdot\frac{y_2}{50}\): \(\ \mathbf y'=\begin{bmatrix}-1/5&amp;1/5\\1/5&amp;-1/5\end{bmatrix}\mathbf y\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.2</span><span class="worked-title">Two masses</span></div><div class="problem"><p>Masses \(m_1=m_2=1\) hang in a chain: spring \(k_1=3\) from the support to \(m_1\), spring \(k_2=2\) from \(m_1\) to \(m_2\). Set up the system.</p></div><ol class="steps"><li class="answer"><p>\(y_1''=-3y_1+2(y_2-y_1)\), \(y_2''=-2(y_2-y_1)\): \(\ \mathbf y''=\begin{bmatrix}-5&amp;2\\2&amp;-2\end{bmatrix}\mathbf y\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.3</span><span class="worked-title">Reduction of a third-order ODE</span></div><div class="problem"><p>Write \(y'''-6y''+11y'-6y=0\) as a system and find the eigenvalues of its matrix.</p></div><ol class="steps"><li><p>\(y_1'=y_2,\ y_2'=y_3,\ y_3'=6y_1-11y_2+6y_3\); \(A=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\6&amp;-11&amp;6\end{bmatrix}\).</p></li><li class="answer"><p>\(\det(A-\lambda I)=-(\lambda^3-6\lambda^2+11\lambda-6)\),
+eigenvalues \(1,2,3\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.4</span><span class="worked-title">State-space form of a damped oscillator</span></div><div class="problem"><p>Write \(my''+cy'+ky=F(t)\) in state-space form with output \(y\).</p></div><ol class="steps"><li><p>\(x_1=y,\ x_2=y'\): \(x_1'=x_2,\ x_2'=-\frac kmx_1-\frac cmx_2+\frac1mF\).</p></li><li class="answer"><p>\(A=\begin{bmatrix}0&amp;1\\-k/m&amp;-c/m\end{bmatrix}\), \(B=\begin{bmatrix}0\\1/m\end{bmatrix}\), \(C=\begin{bmatrix}1&amp;0\end{bmatrix}\), \(D=0\), \(u=F\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.5</span><span class="worked-title">Wronskian</span></div><div class="problem"><p>Show that \(\mathbf y^{(1)}=(1,1)^T\) and \(\mathbf y^{(2)}=(1,-1)^Te^{-2t/5}\) form a basis of solutions of the tank system.</p></div><ol class="steps"><li><p>\(A\mathbf y^{(1)}=\mathbf0=\mathbf y^{(1)\prime}\) and \(A(1,-1)^T=-\tfrac25(1,-1)^T\), so \(\mathbf y^{(2)\prime}=A\mathbf y^{(2)}\).</p></li><li class="answer"><p>\(W=\begin{vmatrix}1&amp;e^{-2t/5}\\1&amp;-e^{-2t/5}\end{vmatrix}=-2e^{-2t/5}\neq0\): a basis.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Write \(y''+4y'+5y=0\) as a first-order system.</p></div><details class="ans"><summary>Answer</summary><div><p>\(A=\begin{bmatrix}0&amp;1\\-5&amp;-4\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Write \(y'''+2y''-y'-2y=e^t\) as a system.</p></div><details class="ans"><summary>Answer</summary><div><p>\(A=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\2&amp;1&amp;-2\end{bmatrix},\ \mathbf g=(0,0,e^t)^T\)</p></div></details></li><li><div class="pq"><p>State-space form of \(y''+3y'+2y=u\), output \(y\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(A=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix},\ B=\begin{bmatrix}0\\1\end{bmatrix},\ C=[1\ \ 0]\)</p></div></details></li><li><div class="pq"><p>Do \(\mathbf y^{(1)}=(e^{t},e^{t})^T\) and \(\mathbf y^{(2)}=(e^{-t},-e^{-t})^T\) form a basis of solutions of \(\mathbf y'=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\mathbf y\)?</p></div><details class="ans"><summary>Answer</summary><div><p>yes; \(W=-2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S9 Eigenvalue method
+     ===================================================================== -->
+<section class="lesson" id="s9" data-toc="Eigenvalue method" data-num="S9">
+  <div class="lesson-head"><span class="lesson-num">S9</span><h2>Direct (Eigenvalue) Method for \(\mathbf y'=A\mathbf y\)</h2></div>
+  <div class="session-meta"><span class="chip">Session 9</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §4.3 Constant-Coefficient Systems (phase portraits and critical points are not part of this course)</span></div>
+  <div class="notes">
+<h3>The method</h3>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Try \(\mathbf y=\mathbf xe^{\lambda t}\) with a constant vector \(\mathbf x\neq\mathbf0\). Then \(\mathbf y'=\lambda\mathbf xe^{\lambda t}\) and \(A\mathbf y=A\mathbf xe^{\lambda t}\).
+Dividing by \(e^{\lambda t}\neq0\): \(A\mathbf x=\lambda\mathbf x\). So every eigenpair \((\lambda,\mathbf x)\) of \(A\) gives a solution \(\mathbf xe^{\lambda t}\).</p></div></details>
+<div class="box box--result"><span class="box-label">Kreyszig §4.3, Theorem 1</span><p>If the constant matrix \(A\) has a basis of eigenvectors \(\mathbf x_1,\dots,\mathbf x_n\) with eigenvalues \(\lambda_1,\dots,\lambda_n\), the general solution of \(\mathbf y'=A\mathbf y\) is
+\[ \mathbf y=c_1\mathbf x_1e^{\lambda_1t}+c_2\mathbf x_2e^{\lambda_2t}+\dots+c_n\mathbf x_ne^{\lambda_nt} . \]
+For an IVP with \(\mathbf y(0)=\mathbf y_0\), solve \(X\mathbf c=\mathbf y_0\), where \(X=[\mathbf x_1\ \cdots\ \mathbf x_n]\).</p></div>
+<div class="box box--result"><span class="box-label">Complex eigenvalues</span><p>If \(\lambda=\alpha+i\beta\) (\(\beta\neq0\)) has eigenvector \(\mathbf x=\mathbf a+i\mathbf b\), two real independent solutions are
+\[ \mathbf y^{(1)}=e^{\alpha t}\big(\mathbf a\cos\beta t-\mathbf b\sin\beta t\big),\qquad \mathbf y^{(2)}=e^{\alpha t}\big(\mathbf a\sin\beta t+\mathbf b\cos\beta t\big). \]
+These are the real and imaginary parts of \(\mathbf xe^{\lambda t}\). The conjugate eigenvalue gives nothing new.</p></div>
+<div class="box box--result"><span class="box-label">Defective double eigenvalue</span><p>If \(\lambda\) is a double root with only one eigenvector \(\mathbf x\), the solutions are \(\mathbf y^{(1)}=\mathbf xe^{\lambda t}\) and
+\(\mathbf y^{(2)}=\mathbf x\,te^{\lambda t}+\mathbf u\,e^{\lambda t}\), where \(\mathbf u\) is any solution of \((A-\lambda I)\mathbf u=\mathbf x\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>A repeated eigenvalue with enough eigenvectors (for example \(\lambda=1\) of \(\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\)) needs no \(t\)-terms.</p></li><li><p>For complex eigenvalues use only one of the pair, and split \(\mathbf x\) correctly into \(\mathbf a\) and \(\mathbf b\).</p></li><li><p>Always check an answer by substituting \(t=0\) into the initial conditions.</p></li></ul></div>
+<div class="widget" id="w-phase">
+    <div class="widget-head">
+      <span class="widget-title">The eigenvalue method: \(\mathbf y = c_1e^{\lambda_1t}\mathbf x_1 + c_2e^{\lambda_2t}\mathbf x_2\)</span>
+      <span class="widget-hint">Change the initial values and watch \(c_1, c_2\) and the long-term behaviour</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Solution components y1 and y2 against time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="phPreset">
+          <button aria-pressed="true" data-value="ex1">Ex. 9.1</button>
+          <button aria-pressed="false" data-value="tank">Ex. 9.2</button>
+          <button aria-pressed="false" data-value="cplx">Ex. 9.4</button>
+          <button aria-pressed="false" data-value="defect">Ex. 9.5</button>
+        </div>
+        <div id="phEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>\(y_1(0)\) <b id="phY1Out">3</b></span><input type="range" id="phY1" min="-5" max="5" step="0.1" value="3"></label>
+        <label class="slider"><span>\(y_2(0)\) <b id="phY2Out">0</b></span><input type="range" id="phY2" min="-5" max="5" step="0.1" value="0"></label>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues</span><b id="phLam">—</b></div>
+          <div class="ro hl"><span>constants</span><b id="phC">—</b></div>
+          <div class="ro"><span>as \(t\to\infty\)</span><b id="phLong">—</b></div>
+        </div>
+        <p class="side-note" id="phNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.1</span><span class="worked-title">Real eigenvalues, IVP</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;4\\2&amp;3\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(3,0)^T\).</p></div><ol class="steps"><li><p>\(\lambda=5,\ (1,1)^T\); \(\lambda=-1,\ (2,-1)^T\).</p></li><li class="answer"><p>\(\mathbf y=c_1(1,1)^Te^{5t}+c_2(2,-1)^Te^{-t}\); \(c_1+2c_2=3,\ c_1-c_2=0\Rightarrow c_1=c_2=1\). \(y_1=e^{5t}+2e^{-t}\), \(y_2=e^{5t}-e^{-t}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.2</span><span class="worked-title">The tank problem</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}-1/5&amp;1/5\\1/5&amp;-1/5\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(30,0)^T\).</p></div><ol class="steps"><li><p>\(\lambda=0,\ (1,1)^T\); \(\lambda=-\tfrac25,\ (1,-1)^T\).</p></li><li class="answer"><p>\(c_1=c_2=15\): \(y_1=15+15e^{-0.4t}\), \(y_2=15-15e^{-0.4t}\); both tend to 15 kg.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.3</span><span class="worked-title">A \(3\times3\) IVP with a repeated eigenvalue</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}2&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;2\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(2,0,1)^T\).</p></div><ol class="steps"><li><p>\(\lambda=4\): \((1,1,1)\); \(\lambda=1\) (twice): \((1,-1,0)\), \((1,0,-1)\).</p></li><li class="answer"><p>From \(c_1+c_2+c_3=2,\ c_1-c_2=0,\ c_1-c_3=1\): \(c_1=1,\ c_2=1,\ c_3=0\). \(\mathbf y=(1,1,1)^Te^{4t}+(1,-1,0)^Te^{t}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.4</span><span class="worked-title">Complex eigenvalues</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;-1\\1&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\).</p></div><ol class="steps"><li><p>\(\lambda=1\pm i\). For \(1+i\): \(-ix_1-x_2=0\Rightarrow\mathbf x=(1,-i)^T\), so \(\mathbf a=(1,0)^T\), \(\mathbf b=(0,-1)^T\).</p></li><li class="answer"><p>\(\mathbf y^{(1)}=e^t(\cos t,\sin t)^T\), \(\mathbf y^{(2)}=e^t(\sin t,-\cos t)^T\). \(\mathbf y(0)=c_1(1,0)^T+c_2(0,-1)^T=(1,0)^T\Rightarrow c_1=1,\ c_2=0\):
+\(y_1=e^t\cos t\), \(y_2=e^t\sin t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.5</span><span class="worked-title">Defective eigenvalue</span></div><div class="problem"><p>Find the general solution of \(\mathbf y'=\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}\mathbf y\).</p></div><ol class="steps"><li><p>\(\lambda=2\) (double), \(\mathbf x=(1,-1)^T\). \((A-2I)\mathbf u=\mathbf x\): \(u_1+u_2=1\), \(\mathbf u=(1,0)^T\).</p></li><li class="answer"><p>\(\mathbf y=c_1(1,-1)^Te^{2t}+c_2\big[(1,-1)^Tt+(1,0)^T\big]e^{2t}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=\cosh t,\ y_2=\sinh t\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(2,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=e^{-t}+e^{-3t},\ y_2=e^{-t}-e^{-3t}\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}0&amp;1\\-4&amp;0\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=\cos2t,\ y_2=-2\sin2t\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,1)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=(1+t)e^t,\ y_2=e^t\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}1&amp;1\\4&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(2,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=e^{3t}+e^{-t},\ y_2=2e^{3t}-2e^{-t}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S10 Diagonalization; normal modes
+     ===================================================================== -->
+<section class="lesson" id="s10" data-toc="Diagonalization; normal modes" data-num="S10">
+  <div class="lesson-head"><span class="lesson-num">S10</span><h2>Diagonalization Method; Second-Order Systems and Normal Modes</h2></div>
+  <div class="session-meta"><span class="chip">Session 10</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §4.6 Nonhomogeneous Linear Systems of ODEs (method of diagonalization); §8.2 Some Applications of Eigenvalue Problems</span></div>
+  <div class="notes">
+<h3>Diagonalization method for \(\mathbf y'=A\mathbf y+\mathbf g\)</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §4.6</span><p>If \(A\) has an eigenbasis, \(X^{-1}AX=D\). The substitution \(\mathbf y=X\mathbf z\) gives
+\[ \mathbf z'=D\mathbf z+\mathbf h,\qquad \mathbf h=X^{-1}\mathbf g,\qquad\text{that is}\qquad z_j'=\lambda_jz_j+h_j(t)\ \ (j=1,\dots,n). \]
+Solve each first-order linear ODE: \(z_j=c_je^{\lambda_jt}+e^{\lambda_jt}\int e^{-\lambda_jt}h_j(t)\,\mathrm{d} t\) (or undetermined coefficients), then
+\(\mathbf y=X\mathbf z\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>\(\mathbf y=X\mathbf z\Rightarrow\mathbf y'=X\mathbf z'\). Substituting, \(X\mathbf z'=AX\mathbf z+\mathbf g\). Multiplying by \(X^{-1}\): \(\mathbf z'=X^{-1}AX\mathbf z+X^{-1}\mathbf g=D\mathbf z+\mathbf h\).</p></div></details>
+<h3>Second-order systems \(\mathbf y''=A\mathbf y\)</h3>
+<div class="box box--result"><span class="box-label">Normal modes</span><p>Substituting \(\mathbf y=\mathbf x\cos\omega t\) gives \(A\mathbf x=-\omega^2\mathbf x\). If \(A\) has eigenvalues \(\lambda_j=-\omega_j^2&lt;0\) with eigenvectors
+\(\mathbf x_j\), the general solution is
+\[ \mathbf y(t)=\sum_{j}\mathbf x_j\big(a_j\cos\omega_jt+b_j\sin\omega_jt\big). \]
+Each term is a <strong>normal mode</strong> with <strong>natural frequency</strong> \(\omega_j\) and <strong>mode shape</strong> \(\mathbf x_j\). A zero eigenvalue gives a
+non-oscillating motion \(\mathbf x(a+bt)\) (a rigid translation). Initial displacements fix the \(a_j\); initial velocities fix the \(b_j\).</p></div>
+<div class="box box--note"><span class="box-label">Vibrations of the CO\(_2\) molecule</span><p>Model O–C–O as masses \(m,M,m\) joined by two springs of stiffness \(k\):
+\(A=\begin{bmatrix}-k/m&amp;k/m&amp;0\\k/M&amp;-2k/M&amp;k/M\\0&amp;k/m&amp;-k/m\end{bmatrix}\). Its eigenpairs are
+\(0,\ (1,1,1)\) (translation); \(-k/m,\ (1,0,-1)\) (symmetric stretch, \(\omega_1=\sqrt{k/m}\)); and
+\(-\frac km(1+\frac{2m}M),\ (1,-\frac{2m}M,1)\) (asymmetric stretch, \(\omega_2=\omega_1\sqrt{1+2m/M}\)). With \(m:M=16:12\), \(\omega_2/\omega_1=\sqrt{11/3}\approx1.91\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>\(\mathbf h=X^{-1}\mathbf g\), not \(X\mathbf g\). Transform back with \(\mathbf y=X\mathbf z\).</p></li><li><p>For \(\mathbf y''=A\mathbf y\) the frequencies are \(\omega_j=\sqrt{-\lambda_j}\), not \(\lambda_j\).</p></li></ul></div>
+<div class="widget" id="w-modes">
+    <div class="widget-head">
+      <span class="widget-title">Two masses, two normal modes</span>
+      <span class="widget-hint">Start in one mode and the masses keep a fixed pattern; start anywhere else and the modes mix</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="Two masses on springs and their displacements over time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="mdPreset">
+          <button aria-pressed="true" data-value="ex3">Ex. 10.3</button>
+          <button aria-pressed="false" data-value="ex4">Ex. 10.4</button>
+          <button aria-pressed="false" data-value="kc">Coupling \(k\)</button>
+        </div>
+        <label class="slider" id="mdKRow"><span>coupling spring \(k\) <b id="mdKOut">1</b></span><input type="range" id="mdK" min="0.1" max="5" step="0.1" value="1"></label>
+        <div class="seg" id="mdStart">
+          <button aria-pressed="true" data-value="given">\(\mathbf y(0) = (1, 0)\)</button>
+          <button aria-pressed="false" data-value="m1">Mode 1 only</button>
+          <button aria-pressed="false" data-value="m2">Mode 2 only</button>
+        </div>
+        <button class="btn btn-small" id="mdPlay" aria-pressed="false">Play motion</button>
+        <div id="mdEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues \(\lambda = -\omega^2\)</span><b id="mdLam">—</b></div>
+          <div class="ro hl"><span>frequencies \(\omega_1, \omega_2\)</span><b id="mdOm">—</b></div>
+          <div class="ro"><span>mode shapes</span><b id="mdVec">—</b></div>
+        </div>
+        <p class="side-note" id="mdNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.1</span><span class="worked-title">Exponential forcing</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}\mathbf y+\begin{bmatrix}e^t\\e^t\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda=3,\ (1,1)^T\); \(\lambda=-1,\ (1,-1)^T\); \(X^{-1}=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}\), \(\mathbf h=(e^t,0)^T\).</p></li><li class="answer"><p>\(z_1=c_1e^{3t}-\tfrac12e^t\), \(z_2=c_2e^{-t}\). \(y_1=c_1e^{3t}+c_2e^{-t}-\tfrac12e^t\), \(y_2=c_1e^{3t}-c_2e^{-t}-\tfrac12e^t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.2</span><span class="worked-title">Constant forcing</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}-3&amp;1\\1&amp;-3\end{bmatrix}\mathbf y+\begin{bmatrix}2\\2\end{bmatrix}\).</p></div><ol class="steps"><li><p>\(\lambda=-2,\ (1,1)^T\); \(\lambda=-4,\ (1,-1)^T\); \(\mathbf h=X^{-1}\mathbf g=(2,0)^T\). \(z_1'=-2z_1+2\Rightarrow z_1=c_1e^{-2t}+1\); \(z_2=c_2e^{-4t}\).</p></li><li class="answer"><p>\(\mathbf y=c_1(1,1)^Te^{-2t}+c_2(1,-1)^Te^{-4t}+(1,1)^T\); every solution tends to the equilibrium \((1,1)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.3</span><span class="worked-title">Two-mass system from rest</span></div><div class="problem"><p>Solve \(\mathbf y''=\begin{bmatrix}-5&amp;2\\2&amp;-2\end{bmatrix}\mathbf y\) with \(\mathbf y(0)=(1,0)^T\), \(\mathbf y'(0)=\mathbf0\).</p></div><ol class="steps"><li><p>\(\lambda=-1\): \((1,2)\), \(\omega_1=1\); \(\lambda=-6\): \((2,-1)\), \(\omega_2=\sqrt6\). Zero velocity: \(b_1=b_2=0\). \(a_1(1,2)+a_2(2,-1)=(1,0)\Rightarrow a_1=\tfrac15,\ a_2=\tfrac25\).</p></li><li class="answer"><p>\(y_1=\tfrac15\cos t+\tfrac45\cos\sqrt6\,t\), \(y_2=\tfrac25\cos t-\tfrac25\cos\sqrt6\,t\) (the same answer is found by Laplace in Session 11).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.4</span><span class="worked-title">Three springs, two masses</span></div><div class="problem"><p>Two unit masses between two walls are joined by three unit springs: \(\mathbf y''=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}\mathbf y\). Solve with \(\mathbf y(0)=(1,0)^T\), \(\mathbf y'(0)=\mathbf0\).</p></div><ol class="steps"><li><p>\(\lambda=-1\): \((1,1)\), \(\omega=1\) (in phase); \(\lambda=-3\): \((1,-1)\), \(\omega=\sqrt3\) (opposite phase).</p></li><li class="answer"><p>\(a_1=a_2=\tfrac12\):
+\(y_1=\tfrac12(\cos t+\cos\sqrt3\,t)\), \(y_2=\tfrac12(\cos t-\cos\sqrt3\,t)\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(\mathbf y'=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\mathbf y+\begin{bmatrix}e^{2t}\\-e^{2t}\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{1,2}=c_1e^{3t}\pm c_2e^{t}\pm e^{2t}\)</p></div></details></li><li><div class="pq"><p>Normal modes of \(\mathbf y''=\begin{bmatrix}-5&amp;2\\2&amp;-2\end{bmatrix}\mathbf y\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\omega=1,\ (1,2);\ \omega=\sqrt6,\ (2,-1)\)</p></div></details></li><li><div class="pq"><p>Solve \(\mathbf y''=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}\mathbf y\), \(\mathbf y(0)=\mathbf0\), \(\mathbf y'(0)=(1,1)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=y_2=\sin t\)</p></div></details></li><li><div class="pq"><p>Check that \((1,-2m/M,1)\) is an eigenvector of the CO\(_2\) matrix.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda=-\tfrac km(1+\tfrac{2m}M)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S11 Laplace method for systems
+     ===================================================================== -->
+<section class="lesson" id="s11" data-toc="Laplace method for systems" data-num="S11">
+  <div class="lesson-head"><span class="lesson-num">S11</span><h2>Laplace Transform Method for Systems; State-Space Transfer Function</h2></div>
+  <div class="session-meta"><span class="chip">Session 11</span><span class="chip">6 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §6.7 Systems of ODEs; Module 2 (transforms of derivatives, partial fractions, transfer function)</span></div>
+  <div class="notes">
+<h3>The method</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §6.7</span><p>For \(\mathbf y'=A\mathbf y+\mathbf g(t)\), \(\mathbf y(0)=\mathbf y_0\), take transforms using \(\mathcal{L}\{y_j'\}=sY_j-y_j(0)\):
+\[ (sI-A)\,\mathbf Y(s)=\mathbf y_0+\mathbf G(s). \]
+For two equations this is
+\[ (s-a_{11})Y_1-a_{12}Y_2=y_1(0)+G_1,\qquad -a_{21}Y_1+(s-a_{22})Y_2=y_2(0)+G_2 . \]
+Solve by Cramer's rule with \(\Delta(s)=\det(sI-A)\), split into partial fractions and invert. For second-order systems use
+\(\mathcal{L}\{y_j''\}=s^2Y_j-sy_j(0)-y_j'(0)\).</p></div>
+<div class="box box--note"><span class="box-label">Link with the eigenvalue method</span><p>\(\Delta(s)=\det(sI-A)\) is the characteristic polynomial of \(A\), so the poles of \(Y_j\) (apart from those of \(\mathbf G\)) are the eigenvalues of \(A\).
+The Laplace method gives the particular solution of the IVP directly, without the general solution.</p></div>
+<div class="box box--result"><span class="box-label">Transfer function of a state-space model</span><p>For \(\mathbf x'=A\mathbf x+Bu,\ y=C\mathbf x\) with \(\mathbf x(0)=\mathbf0\): \(\mathbf X=(sI-A)^{-1}BU\), so
+\[ H(s)=\frac{Y(s)}{U(s)}=C(sI-A)^{-1}B . \]
+The poles of \(H\) are eigenvalues of \(A\); the system is stable if all of them have negative real part.</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Move all \(Y\)-terms to the left and keep the initial values on the right before using Cramer's rule.</p></li><li><p>With a quadratic factor in \(s^2\) (second-order systems), do the partial fractions in \(u=s^2\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.1</span><span class="worked-title">Homogeneous IVP</span></div><div class="problem"><p>Solve \(y_1'=2y_1-3y_2,\ y_2'=-2y_1+y_2\), \(y_1(0)=8,\ y_2(0)=3\).</p></div><ol class="steps"><li><p>\((s-2)Y_1+3Y_2=8,\ 2Y_1+(s-1)Y_2=3\); \(\Delta=(s-4)(s+1)\).</p></li><li class="answer"><p>\(Y_1=\frac{8s-17}{(s-4)(s+1)}=\frac{3}{s-4}+\frac{5}{s+1}\), \(Y_2=\frac{3s-22}{(s-4)(s+1)}=\frac{-2}{s-4}+\frac{5}{s+1}\). \(y_1=3e^{4t}+5e^{-t}\), \(y_2=-2e^{4t}+5e^{-t}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.2</span><span class="worked-title">Comparing two methods</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;1\\4&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(2,0)^T\) by Laplace transforms.</p></div><ol class="steps"><li><p>\((s-1)Y_1-Y_2=2,\ -4Y_1+(s-1)Y_2=0\); \(\Delta=(s-1)^2-4=(s-3)(s+1)\). \(Y_1=\frac{2(s-1)}{\Delta}=\frac{1}{s-3}+\frac{1}{s+1}\), \(Y_2=\frac{8}{\Delta}=\frac{2}{s-3}-\frac{2}{s+1}\).</p></li><li class="answer"><p>\(y_1=e^{3t}+e^{-t}\), \(y_2=2e^{3t}-2e^{-t}\), as by the eigenvalue method (Session 9).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.3</span><span class="worked-title">Constant input</span></div><div class="problem"><p>Solve \(y_1'=-y_2+1,\ y_2'=y_1\), \(y_1(0)=y_2(0)=0\).</p></div><ol class="steps"><li><p>\(sY_1+Y_2=1/s,\ -Y_1+sY_2=0\); \(\Delta=s^2+1\).</p></li><li class="answer"><p>\(Y_1=\frac{1}{s^2+1}\), \(Y_2=\frac{1}{s(s^2+1)}=\frac1s-\frac{s}{s^2+1}\). \(y_1=\sin t\), \(y_2=1-\cos t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.4</span><span class="worked-title">A forced two-tank system</span></div><div class="problem"><p>Solve \(y_1'=-2y_1+y_2,\ y_2'=y_1-2y_2+1\), \(\mathbf y(0)=\mathbf0\).</p></div><ol class="steps"><li><p>\(\Delta=(s+1)(s+3)\); \(Y_1=\frac{1}{s(s+1)(s+3)}\), \(Y_2=\frac{s+2}{s(s+1)(s+3)}\).</p></li><li class="answer"><p>\(y_1=\tfrac13-\tfrac12e^{-t}+\tfrac16e^{-3t}\), \(y_2=\tfrac23-\tfrac12e^{-t}-\tfrac16e^{-3t}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.5</span><span class="worked-title">Second-order system</span></div><div class="problem"><p>Solve \(y_1''=-5y_1+2y_2,\ y_2''=2y_1-2y_2\), \(y_1(0)=1,\ y_2(0)=0,\ y_1'(0)=y_2'(0)=0\).</p></div><ol class="steps"><li><p>\((s^2+5)Y_1-2Y_2=s,\ -2Y_1+(s^2+2)Y_2=0\); \(\Delta=(s^2+1)(s^2+6)\). With \(u=s^2\):
+\(\frac{u+2}{(u+1)(u+6)}=\frac{1/5}{u+1}+\frac{4/5}{u+6}\) and \(\frac{2}{(u+1)(u+6)}=\frac{2/5}{u+1}-\frac{2/5}{u+6}\).</p></li><li class="answer"><p>\(y_1=\tfrac15\cos t+\tfrac45\cos\sqrt6\,t\), \(y_2=\tfrac25\cos t-\tfrac25\cos\sqrt6\,t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.6</span><span class="worked-title">Transfer function</span></div><div class="problem"><p>Find \(H(s)\) for \(A=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}\), \(B=\begin{bmatrix}0\\1\end{bmatrix}\), \(C=\begin{bmatrix}1&amp;0\end{bmatrix}\).</p></div><ol class="steps"><li><p>\((sI-A)^{-1}=\frac{1}{s^2+3s+2}\begin{bmatrix}s+3&amp;1\\-2&amp;s\end{bmatrix}\), \(H(s)=\frac{1}{s^2+3s+2}\).</p></li><li class="answer"><p>Poles \(-1,-2\): stable.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=\cos t,\ y_2=-\sin t\)</p></div></details></li><li><div class="pq"><p>\(y_1'=-y_1,\ y_2'=y_1-2y_2\), \(\mathbf y(0)=(1,0)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=e^{-t},\ y_2=e^{-t}-e^{-2t}\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y'=\begin{bmatrix}1&amp;2\\3&amp;2\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(0,5)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=2e^{4t}-2e^{-t},\ y_2=3e^{4t}+2e^{-t}\)</p></div></details></li><li><div class="pq"><p>\(\mathbf y''=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\), \(\mathbf y'(0)=\mathbf0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{1,2}=\tfrac12(\cos t\pm\cos\sqrt3\,t)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S12 Problem-solving session
+     ===================================================================== -->
+<section class="lesson" id="pss" data-toc="Problem-solving session" data-num="S12">
+  <div class="lesson-head"><span class="lesson-num">S12</span><h2>Session 12: problem-solving session</h2></div>
+<p class="prose">Session 12 is a problem-solving class: mixed, exam-level problems from the whole module. Attempt each problem before it is discussed in class, then check your final answer. Full solutions are worked in class.</p>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 1</span><span class="worked-title">consistency</span></div><div class="problem"><p>Discuss for all values of \(\lambda\) and \(\mu\) the system \(2x+3y+5z=9,\ 7x+3y-2z=8,\ 2x+3y+\lambda z=\mu\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(\lambda\neq5\): unique; \(\lambda=5,\ \mu\neq9\): no solution; \(\lambda=5,\ \mu=9\): infinitely many.</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 2</span><span class="worked-title">eigenvalues and orthogonal diagonalization</span></div><div class="problem"><p>Find the eigenvalues and eigenvectors of \(A=\begin{bmatrix}1&amp;1&amp;3\\1&amp;5&amp;1\\3&amp;1&amp;1\end{bmatrix}\) and an orthogonal matrix \(X\) such that \(X^TAX\) is diagonal.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(\lambda=-2,3,6\); \((1,0,-1),(1,-1,1),(1,2,1)\); \(X\) has columns \((1,0,-1)/\sqrt2\), \((1,-1,1)/\sqrt3\), \((1,2,1)/\sqrt6\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 3</span><span class="worked-title">Cayley–Hamilton</span></div><div class="problem"><p>Verify the Cayley–Hamilton theorem for \(A=\begin{bmatrix}1&amp;2&amp;0\\2&amp;-1&amp;0\\0&amp;0&amp;-1\end{bmatrix}\). Hence find \(A^{-1}\) and express \(A^4\) in terms of \(A^2\) and \(I\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(\lambda^3+\lambda^2-5\lambda-5=0\); \(A^{-1}=\tfrac15(A^2+A-5I)\); \(A^4=6A^2-5I=\operatorname{diag}(25,25,1)\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 4</span><span class="worked-title">quadratic form with a repeated eigenvalue</span></div><div class="problem"><p>Reduce \(Q=6x_1^2+3x_2^2+3x_3^2-4x_1x_2-2x_2x_3+4x_3x_1\) to canonical form by an orthogonal transformation. State its nature, rank, index and signature.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(8y_1^2+2y_2^2+2y_3^2\); positive definite; rank 3, index 3, signature 3.</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 5</span><span class="worked-title">reduction of order</span></div><div class="problem"><p>Reduce \(y'''+2y''-y'-2y=0\) to a first-order system and solve it by the eigenvalue method with \(y(0)=0\), \(y'(0)=0\), \(y''(0)=6\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=e^{t}-3e^{-t}+2e^{-2t}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 6</span><span class="worked-title">complex eigenvalues</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(1,0)^T\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y_1=e^t\cos t\), \(y_2=-e^t\sin t\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 7</span><span class="worked-title">diagonalization method</span></div><div class="problem"><p>Solve \(\mathbf y'=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\mathbf y+\begin{bmatrix}e^{2t}\\-e^{2t}\end{bmatrix}\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y_1=c_1e^{3t}+c_2e^{t}+e^{2t}\), \(y_2=c_1e^{3t}-c_2e^{t}-e^{2t}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 8</span><span class="worked-title">vibrations</span></div><div class="problem"><p>Two unit masses between two walls are joined by three springs of stiffness 1, so \(\mathbf y''=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}\mathbf y\).
+Find the normal modes, then solve by Laplace transforms with \(\mathbf y(0)=(1,0)^T\), \(\mathbf y'(0)=\mathbf0\).</p></div><details class="ans"><summary>Final answer</summary><div><p>Modes \((1,1)\), \(\omega=1\); \((1,-1)\), \(\omega=\sqrt3\). \(y_1=\tfrac12(\cos t+\cos\sqrt3\,t)\), \(y_2=\tfrac12(\cos t-\cos\sqrt3\,t)\).</p></div></details></div>
+</section>
+
+
+<!-- =====================================================================
+     F Formula sheet
+     ===================================================================== -->
+<section class="lesson" id="formulas" data-toc="Formula sheet" data-num="F">
+  <div class="lesson-head"><span class="lesson-num">F</span><h2>Formula sheet</h2></div>
+<p class="prose">The one-page formula sheet for Module 3, section by section. Try to reproduce each card from memory before an exam.</p>
+<div class="fs-grid"><div class="fs-card"><h4>Rank and linear systems (§7.3–7.5)</h4><p>Rank = number of nonzero rows in row echelon form \(=\operatorname{rank} A^T\).<br>
+\(n\) vectors in \(\mathbb R^n\) independent \(\iff\det\neq0\).<br>
+\(A\mathbf x=\mathbf b\), \(n\) unknowns, \(r=\operatorname{rank} A\), \(\tilde r=\operatorname{rank}[A|\mathbf b]\):<br>
+\(r\neq\tilde r\): none; \(r=\tilde r=n\): unique; \(r=\tilde r&lt;n\): \(n-r\) parameters.<br>
+\(A\mathbf x=\mathbf0\), \(A\) square: nontrivial \(\iff\det A=0\).</p></div>
+<div class="fs-card"><h4>Eigenvalues and eigenvectors (§8.1)</h4><p>\(A\mathbf x=\lambda\mathbf x\), \(\mathbf x\neq\mathbf0\); \(\det(A-\lambda I)=0\); \((A-\lambda I)\mathbf x=\mathbf0\).<br>
+\(2\times2\): \(\lambda^2-(\operatorname{tr} A)\lambda+\det A=0\).<br>
+\(3\times3\): \(\lambda^3-S_1\lambda^2+S_2\lambda-S_3=0\); \(S_1=\operatorname{tr} A\), \(S_2=\sum\) principal \(2\times2\) minors, \(S_3=\det A\).<br>
+\(m_\lambda=n-\operatorname{rank}(A-\lambda I)\le M_\lambda\). Simple \(\lambda\) (\(3\times3\)): \(\mathbf x\parallel\) cross product of two rows of \(A-\lambda I\).</p></div>
+<div class="fs-card"><h4>Properties; Cayley–Hamilton</h4><p>\(\sum\lambda_i=\operatorname{tr} A\), \(\prod\lambda_i=\det A\); singular \(\iff\lambda=0\) occurs.<br>
+Same \(\mathbf x\): \(kA\to k\lambda\), \(A^m\to\lambda^m\), \(A^{-1}\to1/\lambda\), \(A-kI\to\lambda-k\), \(p(A)\to p(\lambda)\); \(A^T\): same \(\lambda\).<br>
+Triangular: \(\lambda\) = diagonal entries.<br>
+C–H: \(\lambda^n+c_{n-1}\lambda^{n-1}+\dots+c_0=0\Rightarrow A^n+\dots+c_1A+c_0I=O\).<br>
+\(A^{-1}=-\frac1{c_0}(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I)\); \(c_0=(-1)^n\det A\).</p></div>
+<div class="fs-card"><h4>Special matrices; similarity (§8.3, §8.4)</h4><p>Symmetric \(A^T=A\): real \(\lambda\), orthogonal eigenvectors.<br>
+Skew \(A^T=-A\): \(\lambda=0\) or pure imaginary. \(A=\tfrac12(A+A^T)+\tfrac12(A-A^T)\).<br>
+Orthogonal \(A^T=A^{-1}\): orthonormal columns, \(\det=\pm1\), \(|\lambda|=1\).<br>
+\(\hat A=P^{-1}AP\): same \(\lambda\), \(\operatorname{tr}\), \(\det\); eigenvectors \(P^{-1}\mathbf x\).</p></div>
+<div class="fs-card"><h4>Diagonalization (§8.4)</h4><p>Eigenbasis \(X=[\mathbf x_1\cdots\mathbf x_n]\): \(X^{-1}AX=D=\operatorname{diag}(\lambda_i)\); \(A^m=XD^mX^{-1}\).<br>
+\(n\) distinct \(\lambda\) \(\Rightarrow\) diagonalizable; need \(m_\lambda=M_\lambda\) for all \(\lambda\).<br>
+Symmetric: normalized orthogonal eigenvectors, \(D=X^TAX\).<br>
+Gram–Schmidt: \(\mathbf v_2\to\mathbf v_2-\frac{\mathbf v_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1\).</p></div>
+<div class="fs-card"><h4>Quadratic forms (§8.4)</h4><p>\(Q=\mathbf x^TA\mathbf x\), \(a_{jj}\) = coefficient of \(x_j^2\), \(a_{jk}=\tfrac12\)(coefficient of \(x_jx_k\)).<br>
+\(\mathbf x=X\mathbf y\) (orthogonal): \(Q=\lambda_1y_1^2+\dots+\lambda_ny_n^2\).<br>
+Rank \(r\) = #\(\lambda\neq0\); index \(p\) = #\(\lambda&gt;0\); signature \(s=2p-r\).<br>
+All \(\lambda&gt;0\): pos. def.; \(\ge0\) with a 0: pos. semidef.; all \(&lt;0\): neg. def.; \(\le0\) with a 0: neg. semidef.; mixed: indefinite.<br>
+Sylvester: pos. def. \(\iff D_1,D_2,D_3&gt;0\); neg. def. \(\iff D_1&lt;0,D_2&gt;0,D_3&lt;0\).</p></div>
+<div class="fs-card"><h4>Systems: models and reduction (§4.1, §4.2)</h4><p>\(\mathbf y'=A\mathbf y+\mathbf g\). Basis \(\iff W=\det[\mathbf y^{(1)}\cdots\mathbf y^{(n)}]\neq0\).<br>
+\(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=r\): \(y_1=y,\dots,y_n=y^{(n-1)}\);<br>
+companion matrix: ones on the superdiagonal, last row \((-a_0,-a_1,\dots,-a_{n-1})\).<br>
+State space: \(\mathbf x'=A\mathbf x+Bu\), \(y=C\mathbf x+Du\).</p></div>
+<div class="fs-card"><h4>Solving \(\mathbf y'=A\mathbf y\) (§4.3)</h4><p>\(\mathbf y=c_1\mathbf x_1e^{\lambda_1t}+\dots+c_n\mathbf x_ne^{\lambda_nt}\); IVP: \(X\mathbf c=\mathbf y(0)\).<br>
+\(\lambda=\alpha+i\beta\), \(\mathbf x=\mathbf a+i\mathbf b\): \(e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)\), \(e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)\).<br>
+Defective double \(\lambda\): \(\mathbf xe^{\lambda t}\) and \((\mathbf xt+\mathbf u)e^{\lambda t}\), \((A-\lambda I)\mathbf u=\mathbf x\).</p></div>
+<div class="fs-card"><h4>Diagonalization method; normal modes (§4.6, §8.2)</h4><p>\(\mathbf y=X\mathbf z\): \(\mathbf z'=D\mathbf z+X^{-1}\mathbf g\), i.e. \(z_j'=\lambda_jz_j+h_j\); then \(\mathbf y=X\mathbf z\).<br>
+\(z_j=c_je^{\lambda_jt}+e^{\lambda_jt}\int e^{-\lambda_jt}h_j\,\mathrm{d} t\).<br>
+\(\mathbf y''=A\mathbf y\): \(\lambda_j=-\omega_j^2\); \(\mathbf y=\sum\mathbf x_j(a_j\cos\omega_jt+b_j\sin\omega_jt)\).<br>
+CO\(_2\) (\(m,M,m\); \(k\)): \(\omega=0,\ \sqrt{k/m},\ \sqrt{\tfrac km(1+\tfrac{2m}M)}\).</p></div>
+<div class="fs-card"><h4>Laplace method (§6.7)</h4><p>\(\mathcal{L}\{y'\}=sY-y(0)\), \(\mathcal{L}\{y''\}=s^2Y-sy(0)-y'(0)\).<br>
+\((sI-A)\mathbf Y=\mathbf y(0)+\mathbf G\); \(\Delta=\det(sI-A)\); Cramer, partial fractions, invert.<br>
+\(H(s)=C(sI-A)^{-1}B\); poles of \(H\) are eigenvalues of \(A\); stable if all \(\operatorname{Re}\lambda&lt;0\).</p></div>
+<div class="fs-card"><h4>Which method for a system?</h4><p>\(\mathbf y'=A\mathbf y\), general solution: eigenvalue method.<br>
+\(\mathbf y'=A\mathbf y+\mathbf g\), general solution: diagonalization (\(\mathbf y=X\mathbf z\)).<br>
+IVP with inputs (steps, constants, exponentials): Laplace transform.<br>
+\(\mathbf y''=A\mathbf y\) (vibrations): normal modes, or Laplace for an IVP.<br>
+\(n\)th-order ODE: reduce to a system first (companion matrix).</p></div>
+<div class="fs-card"><h4>Quick checks before you write the answer</h4><p>\(A\mathbf x=\lambda\mathbf x\) for each eigenpair; \(\sum\lambda=\operatorname{tr} A\), \(\prod\lambda=\det A\).<br>
+\(X^TX=I\) for an orthogonal \(X\); \(X^{-1}AX=D\) column order matches.<br>
+IVP: substitute \(t=0\); substitute the solution back into one equation.<br>
+Quadratic form: \(Q(\mathbf x)\) at a test point agrees with \(\sum\lambda_iy_i^2\).</p></div></div>
+</section>
+
+
+<!-- =====================================================================
+     Q Objective quiz
+     ===================================================================== -->
+<section class="lesson" id="quiz" data-toc="Objective quiz" data-num="Q">
+  <div class="lesson-head"><span class="lesson-num">Q</span><h2>Objective quiz</h2></div>
+<p class="prose">20 objective questions (20 questions • 1 mark each • suggested time 20 minutes). Work through them on paper, choose one option for each, and bring your answers to class. The answers are discussed in class.</p>
+<ol class="quiz"><li><div class="qtext"><p>The rank of \(\begin{bmatrix}1&amp;2&amp;3\\2&amp;4&amp;6\\1&amp;1&amp;1\end{bmatrix}\) is</p></div><ul class="opts"><li><b>(A)</b>\(1\)</li><li><b>(B)</b>\(2\)</li><li><b>(C)</b>\(3\)</li><li><b>(D)</b>\(0\)</li></ul></li><li><div class="qtext"><p>A system of 3 equations in 3 unknowns has \(\operatorname{rank} A=2\) and \(\operatorname{rank}[A\,|\,\mathbf b]=3\). The system has</p></div><ul class="opts"><li><b>(A)</b>a unique solution</li><li><b>(B)</b>infinitely many solutions</li><li><b>(C)</b>no solution</li><li><b>(D)</b>exactly three solutions</li></ul></li><li><div class="qtext"><p>For a square matrix \(A\), the system \(A\mathbf x=\mathbf0\) has a nontrivial solution if and only if</p></div><ul class="opts"><li><b>(A)</b>\(\det A=0\)</li><li><b>(B)</b>\(\det A\neq0\)</li><li><b>(C)</b>\(A\) is symmetric</li><li><b>(D)</b>\(\operatorname{rank} A=n\)</li></ul></li><li><div class="qtext"><p>The eigenvalues of \(\begin{bmatrix}2&amp;0&amp;0\\1&amp;3&amp;0\\4&amp;5&amp;-1\end{bmatrix}\) are</p></div><ul class="opts"><li><b>(A)</b>\(2,\ 1,\ 4\)</li><li><b>(B)</b>\(2,\ 3,\ 5\)</li><li><b>(C)</b>\(1,\ 3,\ -1\)</li><li><b>(D)</b>\(2,\ 3,\ -1\)</li></ul></li><li><div class="qtext"><p>The product of the eigenvalues of \(\begin{bmatrix}1&amp;2&amp;3\\0&amp;4&amp;5\\6&amp;7&amp;8\end{bmatrix}\) is</p></div><ul class="opts"><li><b>(A)</b>\(13\)</li><li><b>(B)</b>\(-15\)</li><li><b>(C)</b>\(15\)</li><li><b>(D)</b>\(0\)</li></ul></li><li><div class="qtext"><p>For the system \(\mathbf y''=A\mathbf y\), an eigenvalue \(\lambda=-9\) of \(A\) gives a normal mode of angular frequency</p></div><ul class="opts"><li><b>(A)</b>\(3\)</li><li><b>(B)</b>\(9\)</li><li><b>(C)</b>\(-9\)</li><li><b>(D)</b>\(81\)</li></ul></li><li><div class="qtext"><p>\(A\) has eigenvalues \(1,2,3\). The eigenvalues of \(A^2-2A\) are</p></div><ul class="opts"><li><b>(A)</b>\(1,\ 4,\ 9\)</li><li><b>(B)</b>\(-1,\ 0,\ 1\)</li><li><b>(C)</b>\(-1,\ 0,\ 3\)</li><li><b>(D)</b>\(1,\ 2,\ 3\)</li></ul></li><li><div class="qtext"><p>A \(2\times2\) matrix \(A\) has characteristic equation \(\lambda^2-5\lambda+6=0\). By the Cayley–Hamilton theorem, \(A^{-1}=\)</p></div><ul class="opts"><li><b>(A)</b>\(\tfrac16(A-5I)\)</li><li><b>(B)</b>\(\tfrac16(5I-A)\)</li><li><b>(C)</b>\(\tfrac16(A+5I)\)</li><li><b>(D)</b>\(6(5I-A)\)</li></ul></li><li><div class="qtext"><p>The eigenvalues of a real symmetric matrix are always</p></div><ul class="opts"><li><b>(A)</b>purely imaginary</li><li><b>(B)</b>positive</li><li><b>(C)</b>distinct</li><li><b>(D)</b>real</li></ul></li><li><div class="qtext"><p>The eigenvalues of a real skew-symmetric matrix are</p></div><ul class="opts"><li><b>(A)</b>zero or purely imaginary</li><li><b>(B)</b>real and distinct</li><li><b>(C)</b>all of modulus 1</li><li><b>(D)</b>always positive</li></ul></li><li><div class="qtext"><p>A real square matrix \(A\) is orthogonal if</p></div><ul class="opts"><li><b>(A)</b>\(A^T=A\)</li><li><b>(B)</b>\(A^T=-A\)</li><li><b>(C)</b>\(A^T=A^{-1}\)</li><li><b>(D)</b>\(A^2=I\)</li></ul></li><li><div class="qtext"><p>If \(B=P^{-1}AP\), then \(A\) and \(B\) always have the same</p></div><ul class="opts"><li><b>(A)</b>eigenvectors</li><li><b>(B)</b>eigenvalues</li><li><b>(C)</b>first rows</li><li><b>(D)</b>symmetric parts</li></ul></li><li><div class="qtext"><p>An \(n\times n\) matrix \(A\) is diagonalizable if and only if</p></div><ul class="opts"><li><b>(A)</b>\(\det A\neq0\)</li><li><b>(B)</b>\(A\) is triangular</li><li><b>(C)</b>all its eigenvalues are real</li><li><b>(D)</b>\(A\) has \(n\) linearly independent eigenvectors</li></ul></li><li><div class="qtext"><p>Taking Laplace transforms of \(\mathbf y'=A\mathbf y+\mathbf g\), \(\mathbf y(0)=\mathbf y_0\), gives</p></div><ul class="opts"><li><b>(A)</b>\((sI-A)\mathbf Y=\mathbf y_0+\mathbf G\)</li><li><b>(B)</b>\((A-sI)\mathbf Y=\mathbf y_0+\mathbf G\)</li><li><b>(C)</b>\((sI-A)\mathbf Y=\mathbf G-\mathbf y_0\)</li><li><b>(D)</b>\((sI+A)\mathbf Y=\mathbf y_0+\mathbf G\)</li></ul></li><li><div class="qtext"><p>The symmetric matrix of the quadratic form \(x_1^2+4x_1x_2+3x_2^2\) is</p></div><ul class="opts"><li><b>(A)</b>\(\begin{bmatrix}1&amp;4\\0&amp;3\end{bmatrix}\)</li><li><b>(B)</b>\(\begin{bmatrix}1&amp;4\\4&amp;3\end{bmatrix}\)</li><li><b>(C)</b>\(\begin{bmatrix}1&amp;2\\2&amp;3\end{bmatrix}\)</li><li><b>(D)</b>\(\begin{bmatrix}1&amp;2\\0&amp;3\end{bmatrix}\)</li></ul></li><li><div class="qtext"><p>A quadratic form whose matrix has eigenvalues \(3,\ 0,\ -2\) is</p></div><ul class="opts"><li><b>(A)</b>positive definite</li><li><b>(B)</b>positive semidefinite</li><li><b>(C)</b>negative semidefinite</li><li><b>(D)</b>indefinite</li></ul></li><li><div class="qtext"><p>The signature of the quadratic form with canonical form \(2y_1^2+5y_2^2-y_3^2\) is</p></div><ul class="opts"><li><b>(A)</b>\(3\)</li><li><b>(B)</b>\(1\)</li><li><b>(C)</b>\(2\)</li><li><b>(D)</b>\(-1\)</li></ul></li><li><div class="qtext"><p>Writing \(y'''+2y''-5y'+6y=0\) as \(\mathbf y'=A\mathbf y\) with \(y_1=y,\ y_2=y',\ y_3=y''\), the last row of \(A\) is</p></div><ul class="opts"><li><b>(A)</b>\((6,\ -5,\ 2)\)</li><li><b>(B)</b>\((1,\ 2,\ -5)\)</li><li><b>(C)</b>\((-6,\ 5,\ -2)\)</li><li><b>(D)</b>\((0,\ 0,\ 1)\)</li></ul></li><li><div class="qtext"><p>If \(A\mathbf x=3\mathbf x\) with \(\mathbf x=(1,2)^T\), then a solution of \(\mathbf y'=A\mathbf y\) is</p></div><ul class="opts"><li><b>(A)</b>\((1,2)^Te^{3t}\)</li><li><b>(B)</b>\((1,2)^Te^{t/3}\)</li><li><b>(C)</b>\((3,6)^T\)</li><li><b>(D)</b>\((1,2)^Tte^{3t}\)</li></ul></li><li><div class="qtext"><p>A real \(2\times2\) matrix \(A\) has eigenvalues \(-1\pm2i\). Every solution of \(\mathbf y'=A\mathbf y\)</p></div><ul class="opts"><li><b>(A)</b>grows without bound</li><li><b>(B)</b>tends to a nonzero constant</li><li><b>(C)</b>oscillates with constant amplitude</li><li><b>(D)</b>oscillates and tends to \(\mathbf0\)</li></ul></li></ol>
+</section>
+
+
+<!-- =====================================================================
+     A3 Assignment 3
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 3" data-num="A3">
+  <div class="lesson-head"><span class="lesson-num">A3</span><h2>Assignment 3 · personalised</h2></div>
+
+  <div class="assignment">
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: announced in class</span>
+      <span class="chip">10 marks: written work 8 + viva 2</span>
+      <span class="chip">Counts toward Assignment / Mini project (40%)</span>
+    </div>
+    <p class="prose" style="margin:14px 0 0">This assignment is <strong>personal</strong>: its numbers come from the last four digits of your register number, written \(P\,Q\,R\,S\). For example, 25BCE7468 gives \(P = 7,\ Q = 4,\ R = 6,\ S = 8\). Type your four digits to see your own questions. Answers that use another student's values receive no credit.</p>
+    <div class="calc" data-calc="3">
+      <div class="calc-row">
+        <label>Last four digits of your register number<input inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="7468" aria-describedby="calcMsg3"></label>
+        <div class="params"><span>a = S + 4 = <b data-param="a">?</b></span><span>b = R + 1 = <b data-param="b">?</b></span><span>c = Q − 4 = <b data-param="c">?</b></span><span>k = P + 1 = <b data-param="k">?</b></span></div>
+      </div>
+      <p class="calc-msg" id="calcMsg3">Your digits stay in this browser; nothing is sent anywhere.</p>
+    </div>
+    <div class="assign-q"><h4><span>Question 1: eigenvalues and Cayley–Hamilton</span><span class="marks">2 marks</span></h4><p data-template="Let \(A=\begin{bmatrix}{a1}&amp;2\\2&amp;{am2}\end{bmatrix}\). Find the eigenvalues and eigenvectors of \(A\). Verify the Cayley–Hamilton theorem for \(A\) and use it to find \(A^{-1}\).">With \(a=S+4\), let \(A=\begin{bmatrix}a+1&2\\2&a-2\end{bmatrix}\). Find the eigenvalues and eigenvectors of \(A\). Verify the Cayley–Hamilton theorem for \(A\) and use it to find \(A^{-1}\).</p></div><div class="assign-q"><h4><span>Question 2: quadratic form</span><span class="marks">2 marks</span></h4><p data-template="Reduce \(Q={bco}(x_1^2+x_2^2+x_3^2)+2x_1x_2+2x_2x_3+2x_3x_1\) to canonical form by an orthogonal transformation (give the transformation). State the nature, rank, index and signature of \(Q\).">With \(b=R+1\), reduce \(Q=b\,(x_1^2+x_2^2+x_3^2)+2x_1x_2+2x_2x_3+2x_3x_1\) to canonical form by an orthogonal transformation (give the transformation). State the nature, rank, index and signature of \(Q\).</p></div><div class="assign-q"><h4><span>Question 3: eigenvalue method</span><span class="marks">2 marks</span></h4><p data-template="Solve \(\mathbf y&#x27;=\begin{bmatrix}{c}&amp;2\\2&amp;{c}\end{bmatrix}\mathbf y\), \(\mathbf y(0)=\begin{bmatrix}3\\1\end{bmatrix}\). Describe what happens to \(y_1(t)\) and \(y_2(t)\) as \(t\to\infty\) for \(c={c}\).">With \(c=Q-4\), solve \(\mathbf y'=\begin{bmatrix}c&2\\2&c\end{bmatrix}\mathbf y\), \(\mathbf y(0)=\begin{bmatrix}3\\1\end{bmatrix}\). Describe what happens to \(y_1(t)\) and \(y_2(t)\) as \(t\to\infty\) for your value of \(c\).</p></div><div class="assign-q"><h4><span>Question 4: coupled oscillators by Laplace transforms</span><span class="marks">2 marks</span></h4><p data-template="Two unit masses are each attached to a wall by a spring of stiffness 1 and to each other by a spring of stiffness \(k={k}\), so that \(y_1&#x27;&#x27;=-{k1}y_1+{kc}y_2\), \(y_2&#x27;&#x27;={kc}y_1-{k1}y_2\). Solve by the Laplace transform with \(y_1(0)=1\), \(y_2(0)=0\), \(y_1&#x27;(0)=y_2&#x27;(0)=0\). Identify the two normal modes and their frequencies.">Two unit masses are each attached to a wall by a spring of stiffness 1 and to each other by a spring of stiffness \(k=P+1\), so that \(y_1''=-(1+k)\,y_1+k\,y_2\), \(y_2''=k\,y_1-(1+k)\,y_2\). Solve by the Laplace transform with \(y_1(0)=1\), \(y_2(0)=0\), \(y_1'(0)=y_2'(0)=0\). Identify the two normal modes and their frequencies.</p></div>
+    <p class="prose" style="margin-top:14px"><strong>Instructions.</strong> Answer all four questions in your own handwriting, showing every step. Scan the pages as one PDF and
+upload it on VTOP by the date announced in class. In the viva (2 marks) you may be asked to explain any step of your work.</p>
+  </div>
+  <script>window.MAT1002_PARAMS = window.MAT1002_PARAMS || {}; window.MAT1002_PARAMS[3] = { params: [{id:"a",f:(P,Q,R,S)=>S+4},{id:"b",f:(P,Q,R,S)=>R+1},{id:"c",f:(P,Q,R,S)=>Q-4},{id:"k",f:(P,Q,R,S)=>P+1}], derived: function (v) { v.a1 = v.a + 1; v.am2 = v.a - 2; v.bco = v.b === 1 ? '' : v.b; v.k1 = v.k + 1; v.kc = v.k === 1 ? '' : v.k; } };</script>
+
+</section>
+
+
+<!-- =====================================================================
+     X Exam preparation
+     ===================================================================== -->
+<section class="lesson" id="exam" data-toc="Exam preparation" data-num="X">
+  <div class="lesson-head"><span class="lesson-num">X</span><h2>Exam preparation</h2></div>
+<p class="prose" style="color:var(--muted)">Method selection, common mistakes and a practice set with answers.</p>
+<div class="notes"><h3>Choosing the method</h3>
+<div class="flow-pair"><div class="tex-mini"><p><strong>Matrix questions</strong></p>
+<div class="flow"><ol><li><span class="q">\(A^{-1}\) or \(A^m\) asked?</span><span class="yes">yes →</span><span class="a">Cayley–Hamilton</span></li><li><span class="q">\(A^n\) for general \(n\)?</span><span class="yes">yes →</span><span class="a">diagonalize: \(XD^nX^{-1}\)</span></li><li><span class="q">quadratic form?</span><span class="yes">yes →</span><span class="a">eigenvalues of \(A\); orthonormal \(X\)</span></li><li><span class="q">system with parameters?</span><span class="yes">yes →</span><span class="a">echelon form; compare ranks</span></li></ol></div></div><div class="tex-mini"><p><strong>Systems of ODEs</strong></p>
+<div class="flow"><ol><li><span class="q">\(n\)th-order ODE?</span><span class="yes">yes →</span><span class="a">reduce: companion matrix</span></li><li><span class="q">second order \(\mathbf y''=A\mathbf y\)?</span><span class="yes">yes →</span><span class="a">normal modes, \(\lambda=-\omega^2\)</span></li><li><span class="q">IVP with an input \(\mathbf g(t)\)?</span><span class="yes">yes →</span><span class="a">Laplace transform method</span></li><li><span class="q">homogeneous \(\mathbf y'=A\mathbf y\)?</span><span class="yes">yes →</span><span class="a">eigenvalue method (real, complex, defective)</span></li></ol></div></div>
+<p>A nonhomogeneous system \(\mathbf y'=A\mathbf y+\mathbf g\) without initial conditions is solved by diagonalization, \(\mathbf y=X\mathbf z\).</p>
+<h3>Typical question types in this module</h3>
+<ul><li><p>Find the rank of a matrix; test vectors for linear independence and find a relation.</p></li><li><p>Discuss a linear system with parameters \(\lambda,\mu\); find nontrivial solutions of a homogeneous system.</p></li><li><p>Find eigenvalues and eigenvectors (distinct, repeated, complex); use the properties of eigenvalues.</p></li><li><p>Verify the Cayley–Hamilton theorem and use it for \(A^{-1}\) and powers.</p></li><li><p>Diagonalize a matrix (orthogonally, if symmetric) and compute \(A^n\).</p></li><li><p>Reduce a quadratic form to canonical form; state nature, rank, index and signature.</p></li><li><p>Reduce an \(n\)th-order ODE to a system; write a state-space model.</p></li><li><p>Solve \(\mathbf y'=A\mathbf y\), \(\mathbf y'=A\mathbf y+\mathbf g\) or \(\mathbf y''=A\mathbf y\) by eigenvalues, diagonalization or Laplace transforms.</p></li></ul>
+<h3>Common mistakes</h3>
+<div class="box box--warn"><span class="box-label">Check these before you hand in</span><ol><li><p>Using both row and column operations when computing the rank of an augmented matrix.</p></li><li><p>Wrong \(S_2\): it is the sum of the three <em>principal</em> minors (delete row \(i\) and column \(i\)).</p></li><li><p>Taking \(\mathbf x=\mathbf0\) as an eigenvector, or giving fewer eigenvectors than \(m_\lambda\) for a repeated eigenvalue.</p></li><li><p>In Cayley–Hamilton, writing the constant \(c_0\) instead of \(c_0I\).</p></li><li><p>Putting the eigenvectors in \(X\) in a different order from the eigenvalues in \(D\).</p></li><li><p>Forgetting to normalize (or orthogonalize) eigenvectors for an orthogonal transformation.</p></li><li><p>Not halving the cross-term coefficients of a quadratic form.</p></li><li><p>For complex eigenvalues, mixing up \(\mathbf a\) and \(\mathbf b\), or using both conjugate eigenvalues.</p></li><li><p>Writing \(\mathbf h=X\mathbf g\) instead of \(X^{-1}\mathbf g\) in the diagonalization method.</p></li><li><p>Giving \(\lambda\) instead of \(\omega=\sqrt{-\lambda}\) as the frequency of a normal mode.</p></li></ol></div></div>
+<h3>Practice set (with final answers)</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Exam-style practice</span></div><ol class="practice-list"><li><div class="pq"><p>Rank of \(\begin{bmatrix}1&amp;2&amp;-1&amp;0\\2&amp;4&amp;1&amp;3\\3&amp;6&amp;0&amp;3\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2\)</p></div></details></li><li><div class="pq"><p>For which \(\lambda\) is \(x+y+z=1,\ x+2y+4z=\lambda,\ x+4y+10z=\lambda^2\) consistent? Solve in each case.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda=1\): \((1+2t,-3t,t)\); \(\lambda=2\): \((2t,1-3t,t)\)</p></div></details></li><li><div class="pq"><p>Eigenvalues and eigenvectors of \(\begin{bmatrix}6&amp;-2&amp;2\\-2&amp;3&amp;-1\\2&amp;-1&amp;3\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(8,(2,-1,1);\ 2,(1,2,0),(1,0,-2)\)</p></div></details></li><li><div class="pq"><p>For \(A=\begin{bmatrix}1&amp;2\\2&amp;-1\end{bmatrix}\), use Cayley–Hamilton to find \(A^{-1}\) and \(A^8\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(A^{-1}=\tfrac15A;\ A^8=625I\)</p></div></details></li><li><div class="pq"><p>Find \(A^n\) for \(A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\tfrac12\begin{bmatrix}3^n+1&amp;3^n-1\\3^n-1&amp;3^n+1\end{bmatrix}\)</p></div></details></li><li><div class="pq"><p>Canonical form of \(2x_1^2+2x_2^2+3x_3^2+2x_1x_2\); nature, rank, index, signature.</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1^2+3y_2^2+3y_3^2\); positive definite; \(3,3,3\)</p></div></details></li><li><div class="pq"><p>Reduce \(y''+5y'+6y=0\) to a system and solve with \(y(0)=1,\ y'(0)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=3e^{-2t}-2e^{-3t}\)</p></div></details></li><li><div class="pq"><p>Solve \(\mathbf y'=\begin{bmatrix}1&amp;-2\\2&amp;1\end{bmatrix}\mathbf y\), \(\mathbf y(0)=(0,1)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=-e^t\sin2t,\ y_2=e^t\cos2t\)</p></div></details></li><li><div class="pq"><p>Solve by Laplace transforms \(y_1'=3y_1-2y_2,\ y_2'=2y_1-2y_2\), \(\mathbf y(0)=(1,1)^T\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=\tfrac13(2e^{2t}+e^{-t}),\ y_2=\tfrac13(e^{2t}+2e^{-t})\)</p></div></details></li><li><div class="pq"><p>Normal modes of \(\mathbf y''=\begin{bmatrix}-3&amp;1\\2&amp;-2\end{bmatrix}\mathbf y\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\omega=1,\ (1,2);\ \omega=2,\ (1,-1)\)</p></div></details></li></ol></div></div>
+</section>
+
+
+<!-- =====================================================================
+     ✓ Completion checklist
+     ===================================================================== -->
+<section class="lesson" id="checklist" data-toc="Completion checklist" data-num="✓">
+  <div class="lesson-head"><span class="lesson-num">✓</span><h2>Completion checklist</h2></div>
+
+  <p class="prose">Tick each item when you can do it <em>without looking at the notes</em>. Your ticks are saved in this browser only.</p>
+  <div class="check-progress" data-progress="m3"><span class="bar"><i></i></span><span class="pct">0%</span></div>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th>Session</th><th>I can …</th><th>Read text</th><th>Notes done</th><th>Practice done</th></tr></thead><tbody><tr><td>1</td><td>I can test vectors for linear independence, find a relation, and compute the rank by echelon form (§7.4)</td><td class="c"><input type="checkbox" data-key="m3-s1-0" aria-label="Session 1: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s1-1" aria-label="Session 1: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s1-2" aria-label="Session 1: practice done"></td></tr><tr><td>2</td><td>I can solve linear systems by Gauss elimination and discuss consistency with parameters (§7.3, §7.5)</td><td class="c"><input type="checkbox" data-key="m3-s2-0" aria-label="Session 2: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s2-1" aria-label="Session 2: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s2-2" aria-label="Session 2: practice done"></td></tr><tr><td>3</td><td>I can find eigenvalues and eigenvectors, including repeated and complex cases; find multiplicities (§8.1)</td><td class="c"><input type="checkbox" data-key="m3-s3-0" aria-label="Session 3: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s3-1" aria-label="Session 3: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s3-2" aria-label="Session 3: practice done"></td></tr><tr><td>4</td><td>I can use trace, determinant and the eigenvalue properties; apply Cayley–Hamilton for \(A^{-1}\) and powers</td><td class="c"><input type="checkbox" data-key="m3-s4-0" aria-label="Session 4: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s4-1" aria-label="Session 4: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s4-2" aria-label="Session 4: practice done"></td></tr><tr><td>5</td><td>I can work with symmetric, skew-symmetric, orthogonal and similar matrices (§8.3, §8.4)</td><td class="c"><input type="checkbox" data-key="m3-s5-0" aria-label="Session 5: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s5-1" aria-label="Session 5: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s5-2" aria-label="Session 5: practice done"></td></tr><tr><td>6</td><td>I can diagonalize a matrix, orthogonally diagonalize a symmetric matrix, and compute \(A^n\) (§8.4)</td><td class="c"><input type="checkbox" data-key="m3-s6-0" aria-label="Session 6: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s6-1" aria-label="Session 6: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s6-2" aria-label="Session 6: practice done"></td></tr><tr><td>7</td><td>I can reduce a quadratic form to canonical form and give its nature, rank, index and signature (§8.4)</td><td class="c"><input type="checkbox" data-key="m3-s7-0" aria-label="Session 7: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s7-1" aria-label="Session 7: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s7-2" aria-label="Session 7: practice done"></td></tr><tr><td>8</td><td>I can model tanks and mass–spring systems; reduce an \(n\)th-order ODE; write state-space form (§4.1, §4.2)</td><td class="c"><input type="checkbox" data-key="m3-s8-0" aria-label="Session 8: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s8-1" aria-label="Session 8: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s8-2" aria-label="Session 8: practice done"></td></tr><tr><td>9</td><td>I can solve \(\mathbf y'=A\mathbf y\) for real, complex and defective eigenvalues, with initial conditions (§4.3)</td><td class="c"><input type="checkbox" data-key="m3-s9-0" aria-label="Session 9: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s9-1" aria-label="Session 9: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s9-2" aria-label="Session 9: practice done"></td></tr><tr><td>10</td><td>I can solve \(\mathbf y'=A\mathbf y+\mathbf g\) by diagonalization; find normal modes of \(\mathbf y''=A\mathbf y\), including CO\(_2\) (§4.6, §8.2)</td><td class="c"><input type="checkbox" data-key="m3-s10-0" aria-label="Session 10: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s10-1" aria-label="Session 10: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s10-2" aria-label="Session 10: practice done"></td></tr><tr><td>11</td><td>I can solve systems by Laplace transforms and find \(C(sI-A)^{-1}B\) (§6.7)</td><td class="c"><input type="checkbox" data-key="m3-s11-0" aria-label="Session 11: read the text"></td><td class="c"><input type="checkbox" data-key="m3-s11-1" aria-label="Session 11: notes done"></td><td class="c"><input type="checkbox" data-key="m3-s11-2" aria-label="Session 11: practice done"></td></tr></tbody></table></div>
+  <h3>Module tasks</h3>
+  <ul class="task-list"><li><label><input type="checkbox" data-key="m3-task-0"><span>Attempted all eight problems of the problem-solving session (Session 12) before the solutions were discussed.</span></label></li><li><label><input type="checkbox" data-key="m3-task-1"><span>Submitted the module assignment on VTOP using my own register-number parameters.</span></label></li><li><label><input type="checkbox" data-key="m3-task-2"><span>Prepared for the assignment viva: I can explain every step of my own answers.</span></label></li><li><label><input type="checkbox" data-key="m3-task-3"><span>Attempted the objective quiz and reviewed every question I got wrong.</span></label></li><li><label><input type="checkbox" data-key="m3-task-4"><span>Reproduced the formula sheet from memory (eigenvalue properties, Cayley–Hamilton, quadratic forms, the three ODE methods).</span></label></li><li><label><input type="checkbox" data-key="m3-task-5"><span>Completed the exam-preparation practice set and compared with the final answers.</span></label></li><li><label><input type="checkbox" data-key="m3-task-6"><span>Revised the prerequisite topics (determinants, inverses, cubic equations, partial fractions) where I was unsure.</span></label></li></ul>
+  <h3>Self-assessment</h3>
+  <p class="prose">Rate your confidence in each topic; for every topic rated 1 or 2, revisit its session and practice problems.</p>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th></th><th>Topic</th><th>1 · not yet</th><th>2</th><th>3 · confident</th></tr></thead><tbody><tr><td>1</td><td>Rank and linear systems</td><td class="c"><input type="radio" name="m3-conf-0" value="1" data-key="m3-conf-0" aria-label="Rank and linear systems: 1"></td><td class="c"><input type="radio" name="m3-conf-0" value="2" data-key="m3-conf-0" aria-label="Rank and linear systems: 2"></td><td class="c"><input type="radio" name="m3-conf-0" value="3" data-key="m3-conf-0" aria-label="Rank and linear systems: 3"></td></tr><tr><td>2</td><td>Eigenvalues and eigenvectors</td><td class="c"><input type="radio" name="m3-conf-1" value="1" data-key="m3-conf-1" aria-label="Eigenvalues and eigenvectors: 1"></td><td class="c"><input type="radio" name="m3-conf-1" value="2" data-key="m3-conf-1" aria-label="Eigenvalues and eigenvectors: 2"></td><td class="c"><input type="radio" name="m3-conf-1" value="3" data-key="m3-conf-1" aria-label="Eigenvalues and eigenvectors: 3"></td></tr><tr><td>3</td><td>Cayley–Hamilton theorem</td><td class="c"><input type="radio" name="m3-conf-2" value="1" data-key="m3-conf-2" aria-label="Cayley–Hamilton theorem: 1"></td><td class="c"><input type="radio" name="m3-conf-2" value="2" data-key="m3-conf-2" aria-label="Cayley–Hamilton theorem: 2"></td><td class="c"><input type="radio" name="m3-conf-2" value="3" data-key="m3-conf-2" aria-label="Cayley–Hamilton theorem: 3"></td></tr><tr><td>4</td><td>Diagonalization; special matrices</td><td class="c"><input type="radio" name="m3-conf-3" value="1" data-key="m3-conf-3" aria-label="Diagonalization; special matrices: 1"></td><td class="c"><input type="radio" name="m3-conf-3" value="2" data-key="m3-conf-3" aria-label="Diagonalization; special matrices: 2"></td><td class="c"><input type="radio" name="m3-conf-3" value="3" data-key="m3-conf-3" aria-label="Diagonalization; special matrices: 3"></td></tr><tr><td>5</td><td>Quadratic forms</td><td class="c"><input type="radio" name="m3-conf-4" value="1" data-key="m3-conf-4" aria-label="Quadratic forms: 1"></td><td class="c"><input type="radio" name="m3-conf-4" value="2" data-key="m3-conf-4" aria-label="Quadratic forms: 2"></td><td class="c"><input type="radio" name="m3-conf-4" value="3" data-key="m3-conf-4" aria-label="Quadratic forms: 3"></td></tr><tr><td>6</td><td>Systems: eigenvalue and diagonalization methods</td><td class="c"><input type="radio" name="m3-conf-5" value="1" data-key="m3-conf-5" aria-label="Systems: eigenvalue and diagonalization methods: 1"></td><td class="c"><input type="radio" name="m3-conf-5" value="2" data-key="m3-conf-5" aria-label="Systems: eigenvalue and diagonalization methods: 2"></td><td class="c"><input type="radio" name="m3-conf-5" value="3" data-key="m3-conf-5" aria-label="Systems: eigenvalue and diagonalization methods: 3"></td></tr><tr><td>7</td><td>Systems: Laplace method; normal modes</td><td class="c"><input type="radio" name="m3-conf-6" value="1" data-key="m3-conf-6" aria-label="Systems: Laplace method; normal modes: 1"></td><td class="c"><input type="radio" name="m3-conf-6" value="2" data-key="m3-conf-6" aria-label="Systems: Laplace method; normal modes: 2"></td><td class="c"><input type="radio" name="m3-conf-6" value="3" data-key="m3-conf-6" aria-label="Systems: Laplace method; normal modes: 3"></td></tr></tbody></table></div>
+  <p><button class="step-btn" data-clear="m3">Clear my ticks</button></p>
+
+</section>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-2/"><small>← Previous</small>Module 2 · Laplace Transforms</a>
+    <a class="next" href="../module-4/"><small>Next →</small>Module 4 · Differential Equations with Variable Coefficients</a>
+  </nav>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1002 · Module 3 · Matrix Methods for Systems of ODEs</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<div class="widget" id="w-phase">
+    <div class="widget-head">
+      <span class="widget-title">The eigenvalue method: \(\mathbf y = c_1e^{\lambda_1t}\mathbf x_1 + c_2e^{\lambda_2t}\mathbf x_2\)</span>
+      <span class="widget-hint">Change the initial values and watch \(c_1, c_2\) and the long-term behaviour</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Solution components y1 and y2 against time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="phPreset">
+          <button aria-pressed="true" data-value="ex1">Ex. 9.1</button>
+          <button aria-pressed="false" data-value="tank">Ex. 9.2</button>
+          <button aria-pressed="false" data-value="cplx">Ex. 9.4</button>
+          <button aria-pressed="false" data-value="defect">Ex. 9.5</button>
+        </div>
+        <div id="phEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>\(y_1(0)\) <b id="phY1Out">3</b></span><input type="range" id="phY1" min="-5" max="5" step="0.1" value="3"></label>
+        <label class="slider"><span>\(y_2(0)\) <b id="phY2Out">0</b></span><input type="range" id="phY2" min="-5" max="5" step="0.1" value="0"></label>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues</span><b id="phLam">—</b></div>
+          <div class="ro hl"><span>constants</span><b id="phC">—</b></div>
+          <div class="ro"><span>as \(t\to\infty\)</span><b id="phLong">—</b></div>
+        </div>
+        <p class="side-note" id="phNote"></p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,24 @@
+<div class="widget" id="w-power">
+    <div class="widget-head">
+      <span class="widget-title">Powers by diagonalization: \(A^n = XD^nX^{-1}\)</span>
+      <span class="widget-hint">Raise \(n\): the direction of \(A^n\mathbf x\) turns towards the dominant eigenvector</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas class="grab" aria-label="Directions of A to the power n times x"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="pwPreset">
+          <button aria-pressed="true" data-value="4,1,2,3">Ex. 6.1</button>
+          <button aria-pressed="false" data-value="1,1,-2,4">Ex. 6.2</button>
+          <button aria-pressed="false" data-value="1,4,2,3">Ex. 3.1</button>
+        </div>
+        <label class="slider"><span>power \(n\) <b id="pwNOut">3</b></span><input type="range" id="pwN" min="0" max="10" step="1" value="3"></label>
+        <div id="pwD" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>\(A^n\) by repeated multiplication</span><b id="pwMul">—</b></div>
+          <div class="ro hl"><span>\(A^n = XD^nX^{-1}\)</span><b id="pwDiag">—</b></div>
+          <div class="ro"><span>\(|A^n\mathbf x| \,/\, |A^{n-1}\mathbf x|\)</span><b id="pwRatio">—</b></div>
+        </div>
+        <p class="side-note">Drag the starting vector \(\mathbf x\). Faint arrows: the unit directions of \(\mathbf x, A\mathbf x, A^2\mathbf x,\dots\); dashed lines: the eigenvector directions. The growth ratio tends to the dominant eigenvalue.</p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 1 · Ordinary Differential Equations · MAT1002</title>
+  <meta name="description" content="MAT1002 Module 1: first-order linear ODEs, Bernoulli equations, applications, second and higher order linear ODEs, undetermined coefficients, variation of parameters, Cauchy–Euler equations, mass–spring systems and LCR circuits, with live graphs, worked examples and practice problems.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1002/module-1/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23e3c27a' text-anchor='middle'%3Ey%E2%80%B2%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../mat1002.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="../study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-module="mat1002-m1">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1002</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 1</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">01</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Ordinary <em>Differential</em> Equations</h1>
+        <p class="lesson-sub">First-order linear equations and their models, then linear equations of second and higher order: constant coefficients, undetermined coefficients, variation of parameters, Cauchy–Euler and Legendre equations, and the oscillations of springs and circuits.</p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">13 hours · 12 sessions + problem solving</span>
+          <span class="chip">Outcome CO1</span>
+          <span class="chip">8 live graphs</span>
+          <span class="chip">50 worked examples</span>
+        </div>
+        <p class="follows">Follows the MAT1002 study material (student notes, problem-solving session, formula sheet and study aids) and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed., ch. 1–3). Session, example and practice numbers match the printed notes.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     Plan Module at a glance
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Module at a glance" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Module at a glance: session plan and materials</h2></div>
+
+  <div class="prose"><p>The syllabus gives Module 1 thirteen hours: twelve one-hour sessions and one problem-solving session. Sessions 1–3 treat first-order linear equations and their models; Sessions 4–10 build the theory and the solution methods for linear equations of second and higher order; Sessions 11–12 apply them to vibrating springs and electric circuits. Each session below has the notes, worked examples you can reveal step by step, and practice problems with answers.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Session</th><th>Topic</th><th>Kreyszig (10th ed.)</th></tr></thead>
+      <tbody><tr><td>1</td><td><a href="#s1">First-Order Linear ODEs</a><small>Basic concepts; The first-order linear ODE.</small></td><td class="books">§1.1 Basic Concepts. Modeling; §1.5 Linear ODEs</td></tr><tr><td>2</td><td><a href="#s2">Equations Linear in \(x\); the Bernoulli Equation</a><small>Initial value problems for linear ODEs; Equations linear in \(x\); The Bernoulli equation.</small></td><td class="books">§1.5 Linear ODEs. Bernoulli Equation. Population Dynamics</td></tr><tr><td>3</td><td><a href="#s3">Applications of First-Order ODEs</a><small>Modelling; Newton's law of cooling; Radioactive decay and exponential growth; Motion in a resisting medium; Mixing problems; RL circuits.</small></td><td class="books">§1.1 (Example 5); §1.3 (Examples 4–6); §1.5 (Example 2)</td></tr><tr><td>4</td><td><a href="#s4">Second-Order Homogeneous Linear ODEs</a><small>Standard form and superposition; The Wronskian; Reduction of order.</small></td><td class="books">§2.1 Homogeneous Linear ODEs of Second Order; §2.6 Existence and Uniqueness of Solutions. Wronskian</td></tr><tr><td>5</td><td><a href="#s5">Homogeneous Linear ODEs with Constant Coefficients</a><small>The characteristic equation; Higher-order equations.</small></td><td class="books">§2.2 Homogeneous Linear ODEs with Constant Coefficients; §3.1 Homogeneous Linear ODEs; §3.2 Constant Coefficients (higher order)</td></tr><tr><td>6</td><td><a href="#s6">Nonhomogeneous ODEs: Method of Undetermined Coefficients</a><small>Structure of the general solution; Method of undetermined coefficients.</small></td><td class="books">§2.7 Nonhomogeneous ODEs</td></tr><tr><td>7</td><td><a href="#s7">Undetermined Coefficients: the Modification Rule</a><small>When the basic rule fails.</small></td><td class="books">§2.7 Nonhomogeneous ODEs; §3.3 Nonhomogeneous Linear ODEs</td></tr><tr><td>8</td><td><a href="#s8">Variation of Parameters</a><small>The method.</small></td><td class="books">§2.10 Solution by Variation of Parameters; §3.3 Nonhomogeneous Linear ODEs</td></tr><tr><td>9</td><td><a href="#s9">Cauchy–Euler Equations</a><small>The equation and its auxiliary equation; Third-order equations.</small></td><td class="books">§2.5 Euler–Cauchy Equations; §3.1 (Example 4, third order)</td></tr><tr><td>10</td><td><a href="#s10">Nonhomogeneous Cauchy–Euler Equations; Legendre's Linear Equation</a><small>The substitution \(x=e^{t}\); Legendre's linear equation.</small></td><td class="books">§2.5; §2.10 (problems on Euler–Cauchy equations); §3.3 (Example 2). Legendre's equation: Grewal, </td></tr><tr><td>11</td><td><a href="#s11">Free Oscillations of a Mass–Spring System</a><small>The model; Undamped motion (\(c=0\)); Damped motion.</small></td><td class="books">§2.4 Modeling of Free Oscillations of a Mass–Spring System</td></tr><tr><td>12</td><td><a href="#s12">Forced Oscillations, Resonance and LCR Circuits</a><small>Forced oscillations; LCR circuits.</small></td><td class="books">§2.8 Modeling: Forced Oscillations. Resonance; §2.9 Modeling: Electric Circuits</td></tr><tr class="review"><td>13</td><td><a href="#pss">Problem-solving session</a><small>Mixed exam-level problems from the whole module, with final answers.</small></td><td class="books">–</td></tr></tbody>
+    </table>
+  </div>
+  <h3>Materials on this page</h3>
+  <div class="materials"><a href="#prereq"><span class="m-num">Before you start</span><b>Prerequisite knowledge</b><small>What you need from MAT1001 and school mathematics, with a self-check.</small></a><a href="#s1"><span class="m-num">Sessions</span><b>12 sessions of notes</b><small>Definitions, results, derivations, worked examples (step by step) and practice problems with answers.</small></a><a href="#pss"><span class="m-num">Session 13</span><b>Problem-solving session</b><small>Exam-level problems; check your final answers.</small></a><a href="#formulas"><span class="m-num">Revise</span><b>Formula sheet</b><small>Every formula of the module on cards.</small></a><a href="#quiz"><span class="m-num">Test yourself</span><b>Objective quiz</b><small>20 multiple-choice questions (answers discussed in class).</small></a><a href="#assignment"><span class="m-num">Assess</span><b>Personal assignment</b><small>Type the last four digits of your register number to get your own questions.</small></a><a href="#exam"><span class="m-num">Exam</span><b>Exam preparation</b><small>Choosing the method, common mistakes and a practice set with answers.</small></a><a href="#checklist"><span class="m-num">Track</span><b>Completion checklist</b><small>Tick off what you can do; saved in your browser.</small></a></div>
+
+</section>
+
+
+<!-- =====================================================================
+     Pre Before you start
+     ===================================================================== -->
+<section class="lesson" id="prereq" data-toc="Before you start" data-num="Pre">
+  <div class="lesson-head"><span class="lesson-num">Pre</span><h2>Before you start: prerequisite knowledge</h2></div>
+<p class="prose" style="color:var(--muted)">What you need from MAT1001 and school mathematics before starting ordinary differential equations.</p>
+  <div class="notes">
+<p>Module 1 uses calculus and algebra constantly. Most mistakes in ODE problems are not about the ODE method but about an
+integral, a logarithm or a root of a polynomial. Revise the items below and try the self-check at the end.</p>
+<h3>Differentiation</h3>
+<div class="box box--result"><span class="box-label">Rules</span><p>\((uv)'=u'v+uv'\), \(\Big(\dfrac uv\Big)'=\dfrac{u'v-uv'}{v^2}\), \(\dfrac{\mathrm{d}}{\mathrm{d} x}f(g(x))=f'(g(x))\,g'(x)\).<br>
+\((x^n)'=nx^{n-1}\), \((e^{ax})'=ae^{ax}\), \((\ln x)'=\tfrac1x\), \((\sin ax)'=a\cos ax\), \((\cos ax)'=-a\sin ax\),
+\((\tan x)'=\sec^2x\), \((\sec x)'=\sec x\tan x\), \((\tan^{-1}x)'=\dfrac{1}{1+x^2}\).</p></div>
+<h3>Integration</h3>
+<div class="box box--result"><span class="box-label">Standard integrals (constants omitted)</span><div class="table-scroll"><table class="tex-table"><tr><td>\(\int x^n\,\mathrm{d} x\)</td><td>\(\frac{x^{n+1}}{n+1}\ (n\ne-1)\)</td><td>\(\int\frac{\mathrm{d} x}{x}\)</td><td>\(\ln|x|\)</td></tr><tr><td>\(\int e^{ax}\,\mathrm{d} x\)</td><td>\(\frac1ae^{ax}\)</td><td>\(\int\frac{\mathrm{d} x}{1+x^2}\)</td><td>\(\tan^{-1}x\)</td></tr><tr><td>\(\int\tan x\,\mathrm{d} x\)</td><td>\(-\ln|\cos x|\)</td><td>\(\int\cot x\,\mathrm{d} x\)</td><td>\(\ln|\sin x|\)</td></tr><tr><td>\(\int\sec x\,\mathrm{d} x\)</td><td>\(\ln|\sec x+\tan x|\)</td><td>\(\int\csc x\,\mathrm{d} x\)</td><td>\(\ln|\csc x-\cot x|\)</td></tr><tr><td>\(\int\sec^2x\,\mathrm{d} x\)</td><td>\(\tan x\)</td><td>\(\int\csc^2x\,\mathrm{d} x\)</td><td>\(-\cot x\)</td></tr><tr><td>\(\int e^{ax}\sin bx\,\mathrm{d} x\)</td><td>\(\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}\)</td><td>\(\int e^{ax}\cos bx\,\mathrm{d} x\)</td><td>\(\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}\)</td></tr></table></div></div>
+<div class="box box--defn"><span class="box-label">Techniques</span><p><strong>Substitution:</strong> \(\int f(g(x))g'(x)\,\mathrm{d} x=\int f(u)\,\mathrm{d} u\); e.g. \(\int xe^{x^2}\mathrm{d} x=\tfrac12e^{x^2}\).<br>
+<strong>By parts:</strong> \(\int u\,\mathrm{d} v=uv-\int v\,\mathrm{d} u\); choose \(u\) in the order Logarithmic, Inverse trig, Algebraic, Trig, Exponential (LIATE).
+For example \(\int xe^{2x}\mathrm{d} x=\big(\tfrac x2-\tfrac14\big)e^{2x}\) and \(\int x\ln x\,\mathrm{d} x=\tfrac{x^2}{2}\ln x-\tfrac{x^2}{4}\).<br>
+<strong>Partial fractions:</strong> \(\dfrac{1}{t^2(1+t)}=\dfrac1{t^2}-\dfrac1t+\dfrac1{1+t}\) (needed in variation of parameters).</p></div>
+<h3>Exponentials and logarithms</h3>
+<div class="box box--result"><span class="box-label">Rules used with integrating factors</span><p>\(e^{\ln u}=u\), \(e^{a\ln x}=x^a\), \(e^{-\ln x}=\dfrac1x\), \(\ln(ab)=\ln a+\ln b\), \(\ln a^k=k\ln a\), 
+\(e^{\int\tan x\,\mathrm{d} x}=\sec x\).</p></div>
+<h3>Complex numbers and Euler's formula</h3>
+<p>\(i^2=-1\). The roots of \(\lambda^2+a\lambda+b=0\) with \(a^2&lt;4b\) are \(\alpha\pm i\beta\) with \(\alpha=-\tfrac a2\),
+\(\beta=\tfrac12\sqrt{4b-a^2}\). <strong>Euler's formula:</strong> \(e^{i\theta}=\cos\theta+i\sin\theta\), so
+\(e^{(\alpha+i\beta)x}=e^{\alpha x}(\cos\beta x+i\sin\beta x)\).</p>
+<h3>Roots of polynomials</h3>
+<ul><li><p>Quadratic formula \(\lambda=\dfrac{-a\pm\sqrt{a^2-4b}}{2}\) for \(\lambda^2+a\lambda+b=0\).</p></li><li><p><strong>Factor theorem:</strong> if \(P(c)=0\) then \((\lambda-c)\) divides \(P(\lambda)\). Try integer divisors of the constant term, then divide (synthetic division).</p></li><li><p>Grouping: \(\lambda^3-2\lambda^2-\lambda+2=\lambda^2(\lambda-2)-(\lambda-2)\). Biquadratics: \(\lambda^4+4=(\lambda^2+2)^2-(2\lambda)^2\).</p></li></ul>
+<h3>Determinants</h3>
+<p>\(\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\); a \(3\times3\) determinant is expanded along a row or column with signs
+\(\begin{smallmatrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{smallmatrix}\). Cramer's rule for \(a_1u+b_1v=c_1\), \(a_2u+b_2v=c_2\):
+\(u=\dfrac{c_1b_2-b_1c_2}{a_1b_2-b_1a_2}\), \(v=\dfrac{a_1c_2-c_1a_2}{a_1b_2-b_1a_2}\).</p>
+<h3>Trigonometric identities</h3>
+<p>\(\sin^2x+\cos^2x=1\), \(\sin2x=2\sin x\cos x\), \(\cos2x=1-2\sin^2x=2\cos^2x-1\), \(1+\tan^2x=\sec^2x\).<br>
+\(\cos A-\cos B=-2\sin\dfrac{A+B}{2}\sin\dfrac{A-B}{2}\) (beats). 
+\(A\cos\omega t+B\sin\omega t=C\cos(\omega t-\delta)\), \(C=\sqrt{A^2+B^2}\), \(\tan\delta=B/A\) (amplitude–phase form).</p>
+<h3>Self-check</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Try these; answers on the right</span></div><ol class="practice-list"><li><div class="pq"><p>\(\dfrac{\mathrm{d}}{\mathrm{d} x}\big(x^2e^{3x}\big)\)</p></div><details class="ans"><summary>Answer</summary><div><p>\((2x+3x^2)e^{3x}\)</p></div></details></li><li><div class="pq"><p>\(\int xe^{2x}\,\mathrm{d} x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\big(\tfrac x2-\tfrac14\big)e^{2x}+C\)</p></div></details></li><li><div class="pq"><p>\(\int e^{x}\sin x\,\mathrm{d} x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\tfrac12e^{x}(\sin x-\cos x)+C\)</p></div></details></li><li><div class="pq"><p>Simplify \(e^{-3\ln x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(x^{-3}\)</p></div></details></li><li><div class="pq"><p>Roots of \(\lambda^2+4\lambda+13=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(-2\pm3i\)</p></div></details></li><li><div class="pq"><p>Factorise \(\lambda^3-6\lambda^2+11\lambda-6\)</p></div><details class="ans"><summary>Answer</summary><div><p>\((\lambda-1)(\lambda-2)(\lambda-3)\)</p></div></details></li><li><div class="pq"><p>\(\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(2\)</p></div></details></li><li><div class="pq"><p>Write \(3\cos2x+4\sin2x\) as \(C\cos(2x-\delta)\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(C=5\), \(\delta=\tan^{-1}\tfrac43\approx0.927\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S1 First-order linear ODEs
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="First-order linear ODEs" data-num="S1">
+  <div class="lesson-head"><span class="lesson-num">S1</span><h2>First-Order Linear ODEs</h2></div>
+  <div class="session-meta"><span class="chip">Session 1</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §1.1 Basic Concepts. Modeling; §1.5 Linear ODEs</span></div>
+  <div class="notes">
+<h3>Basic concepts</h3>
+<div class="box box--defn"><span class="box-label">Ordinary differential equation</span><p>An <strong>ordinary differential equation (ODE)</strong> is an equation that contains an unknown function \(y(x)\)
+of one variable and one or more of its derivatives. The <strong>order</strong> of the ODE is the order of the
+highest derivative that occurs.</p></div>
+<div class="box box--defn"><span class="box-label">Linear and nonlinear ODEs</span><p>An ODE of order \(n\) is <strong>linear</strong> if it can be written as
+\[ a_n(x)y^{(n)}+a_{n-1}(x)y^{(n-1)}+\dots+a_1(x)y'+a_0(x)y=r(x). \]
+The coefficients may depend on \(x\), but \(y\) and its derivatives occur only to the first power, never
+multiplied together and never inside functions such as \(\sin y\), \(e^{y}\) or \(\sqrt{y}\).
+Otherwise the ODE is <strong>nonlinear</strong>. For example, \(y'+x^2y=e^x\) is linear, while \(y''+yy'=0\) and
+\((y')^2+y=x\) are nonlinear.</p></div>
+<div class="box box--defn"><span class="box-label">Solutions and initial value problems</span><p>A <strong>solution</strong> of an ODE on an interval \(I\) is a function \(y=h(x)\), defined and differentiable on
+\(I\), that reduces the ODE to an identity. A solution containing an arbitrary constant \(c\) is a
+<strong>general solution</strong>; choosing a value of \(c\) gives a <strong>particular solution</strong>.
+An <strong>initial value problem (IVP)</strong> is an ODE together with an initial condition
+\(y(x_0)=y_0\), which fixes the constant.</p></div>
+<h3>The first-order linear ODE</h3>
+<p>A first-order linear ODE in <strong>standard form</strong> is
+\[ y'+p(x)\,y=r(x). \tag{1} \]
+It is <em>homogeneous</em> when \(r(x)\equiv0\). In that case the variables separate:
+\(\dfrac{\mathrm{d} y}{y}=-p(x)\,\mathrm{d} x\), so \(y=c\,e^{-\int p\,\mathrm{d} x}\).</p>
+<details class="derive"><summary><span>Derivation</span> · Derivation of the integrating factor</summary><div class="derive-body"><p>Multiply (1) by a function \(F(x)\). We want the left side to be an exact derivative:
+\[ Fy'+Fp\,y=(Fy)'=Fy'+F'y \quad\Longleftrightarrow\quad F'=pF \quad\Longleftrightarrow\quad F=e^{\int p\,\mathrm{d} x}. \]
+With this choice (1) becomes \((Fy)'=Fr\), which can be integrated directly:
+\[ Fy=\int Fr\,\mathrm{d} x+c . \]
+No constant of integration is needed inside \(\int p\,\mathrm{d} x\): any one choice of \(F\) works.</p></div></details>
+<div class="box box--result"><span class="box-label">Solution of \(y'+p(x)y=r(x)\)</span>\[ \text{I.F.}=e^{\int p(x)\,\mathrm{d} x},\qquad y\cdot\text{I.F.}=\int r(x)\cdot\text{I.F.}\,\mathrm{d} x+c,\qquad
+   y(x)=e^{-h}\Big(\int e^{h}r\,\mathrm{d} x+c\Big),\ \ h=\int p\,\mathrm{d} x . \]</div>
+<p><strong>Method.</strong></p>
+<ol><li><p>Divide by the coefficient of \(y'\) to obtain the standard form; identify \(p(x)\) and \(r(x)\).</p></li><li><p>Compute \(\text{I.F.}=e^{\int p\,\mathrm{d} x}\) and simplify using \(e^{\ln u}=u\).</p></li><li><p>Write \((y\cdot\text{I.F.})'=r\cdot\text{I.F.}\), integrate both sides and add the constant \(c\).</p></li><li><p>Divide by \(\text{I.F.}\). If an initial condition is given, substitute it last to find \(c\).</p></li></ol>
+<div class="box box--warn"><span class="box-label">Common mistakes</span><ul><li><p>Forgetting to divide by the coefficient of \(y'\): for \(xy'+2y=x^2\) the correct \(p\) is \(2/x\), not \(2\).</p></li><li><p>Writing \(y=\dfrac{1}{\text{I.F.}}\int r\,\text{I.F.}\,\mathrm{d} x\;+\;c\). The constant must also be divided by \(\text{I.F.}\).</p></li><li><p>Useful simplifications: \(e^{2\ln x}=x^2\), \(e^{-\ln x}=1/x\), \(e^{\int\tan x\,\mathrm{d} x}=\sec x\), \(e^{\int\cot x\,\mathrm{d} x}=\sin x\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.1</span><span class="worked-title">An IVP</span></div><div class="problem"><p>Solve \(y'+y=x\), \(y(0)=0\).</p></div><ol class="steps"><li><p>Here \(p=1\), \(r=x\), \(\text{I.F.}=e^{x}\). Then \((ye^{x})'=xe^{x}\). Integrating by parts,
+\(\int xe^{x}\,\mathrm{d} x=(x-1)e^{x}\), so
+\[ ye^{x}=(x-1)e^{x}+c \quad\Longrightarrow\quad y=x-1+ce^{-x}. \]
+ \(y(0)=-1+c=0\) gives \(c=1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=x-1+e^{-x}\).</p></li></ol></div>
+<div class="tex-center"><div class="widget" id="w-family">
+    <div class="widget-head">
+      <span class="widget-title">One initial condition picks one curve from the family</span>
+      <span class="widget-hint">Drag the point; short strokes show the slope \(y' = r - p\,y\)</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Slope field and solution curves of a first-order linear ODE"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="fmPreset">
+          <button aria-pressed="true" data-value="ex1">Ex. 1.1</button>
+          <button aria-pressed="false" data-value="ex2">Ex. 1.2</button>
+          <button aria-pressed="false" data-value="ex4">Ex. 1.4</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>ODE</span><b id="fmEq" class="no-math">—</b></div>
+          <div class="ro"><span>general solution</span><b id="fmSol" class="no-math">—</b></div>
+          <div class="ro hl"><span>\(c\) for this curve</span><b id="fmC">—</b></div>
+        </div>
+        <p class="side-note" id="fmNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Every solution approaches the line \(y=x-1\) as \(x\to\infty\), because \(ce^{-x}\to0\).
+The initial condition picks out one curve of the family.</p>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.2</span><span class="worked-title">Power of \(x\) as integrating factor</span></div><div class="problem"><p>Find the general solution of \(y'-\dfrac{2}{x}\,y=x^2e^{x}\), \(x&gt;0\).</p></div><ol class="steps"><li><p>\(p=-2/x\), so \(\text{I.F.}=e^{-2\ln x}=x^{-2}\).</p></li><li class="answer"><p>Then
+\[ \Big(\frac{y}{x^2}\Big)'=x^{-2}\cdot x^2e^{x}=e^{x}\quad\Longrightarrow\quad \frac{y}{x^2}=e^{x}+c
+   \quad\Longrightarrow\quad y=x^2\big(e^{x}+c\big). \]</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.3</span><span class="worked-title">Trigonometric coefficients</span></div><div class="problem"><p>Solve \(\cos x\,\dfrac{\mathrm{d} y}{\mathrm{d} x}+y\sin x=1\) on \(-\pi/2&lt;x&lt;\pi/2\).</p></div><ol class="steps"><li><p>Divide by \(\cos x\): \(y'+y\tan x=\sec x\).</p></li><li class="answer"><p>Then \(\text{I.F.}=e^{\int\tan x\,\mathrm{d} x}=e^{\ln\sec x}=\sec x\), and
+\[ (y\sec x)'=\sec^2x\quad\Longrightarrow\quad y\sec x=\tan x+c\quad\Longrightarrow\quad y=\sin x+c\cos x. \]</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.4</span><span class="worked-title">An exponential integrating factor</span></div><div class="problem"><p>Solve \(y'+2xy=x\), \(y(0)=\tfrac32\).</p></div><ol class="steps"><li><p>\(\text{I.F.}=e^{\int2x\,\mathrm{d} x}=e^{x^2}\). Then \((ye^{x^2})'=xe^{x^2}\), and with \(u=x^2\),
+\(\int xe^{x^2}\mathrm{d} x=\tfrac12e^{x^2}\). Hence
+\[ ye^{x^2}=\tfrac12e^{x^2}+c\quad\Longrightarrow\quad y=\tfrac12+ce^{-x^2}. \]
+ \(y(0)=\tfrac12+c=\tfrac32\Rightarrow c=1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=\tfrac12+e^{-x^2}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><p>Solve each ODE (find the particular solution where an initial condition is given).</p><ol class="practice-list"><li><div class="pq"><p>\(y'+4y=8\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=2+ce^{-4x}\)</p></div></details></li><li><div class="pq"><p>\(y'-3y=e^{3x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=(x+c)e^{3x}\)</p></div></details></li><li><div class="pq"><p>\(xy'-y=x^3\), \(x&gt;0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\tfrac12x^3+cx\)</p></div></details></li><li><div class="pq"><p>\(y'+y=\sin x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\tfrac12(\sin x-\cos x)+ce^{-x}\)</p></div></details></li><li><div class="pq"><p>\(y'+\dfrac{y}{x}=\cos x\), \(x&gt;0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\sin x+\dfrac{\cos x+c}{x}\)</p></div></details></li><li><div class="pq"><p>\(y'+y=e^{-x}\), \(y(0)=2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=(x+2)e^{-x}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S2 Linear in x; Bernoulli
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="Linear in x; Bernoulli" data-num="S2">
+  <div class="lesson-head"><span class="lesson-num">S2</span><h2>Equations Linear in \(x\); the Bernoulli Equation</h2></div>
+  <div class="session-meta"><span class="chip">Session 2</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §1.5 Linear ODEs. Bernoulli Equation. Population Dynamics</span></div>
+  <div class="notes">
+<h3>Initial value problems for linear ODEs</h3>
+<p>For \(y'+p(x)y=r(x)\) we use \(\text{I.F.}=e^{\int p\,\mathrm{d} x}\) and \(y\cdot\text{I.F.}=\int r\cdot\text{I.F.}\,\mathrm{d} x+c\)
+(Session 1). In an IVP, find the general solution first and substitute the initial condition last.</p>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.1</span><span class="worked-title">An IVP with a variable coefficient</span></div><div class="problem"><p>Solve \(y'+\dfrac{2}{x}\,y=\dfrac{\cos x}{x^2}\), \(y(\pi)=0\), for \(x&gt;0\).</p></div><ol class="steps"><li><p>\(\text{I.F.}=e^{2\ln x}=x^2\). Then \((x^2y)'=\cos x\), so \(x^2y=\sin x+c\) and \(y=\dfrac{\sin x+c}{x^2}\).
+\(y(\pi)=\dfrac{c}{\pi^2}=0\Rightarrow c=0\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=\dfrac{\sin x}{x^2}\).</p></li></ol></div>
+<h3>Equations linear in \(x\)</h3>
+<div class="box box--defn"><span class="box-label">Linear in \(x\)</span><p>An ODE is <strong>linear in \(x\)</strong> if, regarding \(x\) as the unknown function of \(y\), it can be written as
+\[ \frac{\mathrm{d} x}{\mathrm{d} y}+P(y)\,x=Q(y). \]
+Its integrating factor is \(\text{I.F.}=e^{\int P(y)\,\mathrm{d} y}\), and \(\;x\cdot\text{I.F.}=\int Q(y)\cdot\text{I.F.}\,\mathrm{d} y+c\).</p></div>
+<div class="box box--note"><span class="box-label">How to recognise it</span><p>If \(y\) appears in a complicated way (powers, \(\ln y\), \(\tan^{-1}y\)) but \(x\) appears only to the first
+power, rewrite the equation as \(\mathrm{d} x/\mathrm{d} y\). In differential form \(M\,\mathrm{d} x+N\,\mathrm{d} y=0\), divide by \(\mathrm{d} y\).</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.2</span><span class="worked-title">Inverse tangent</span></div><div class="problem"><p>Solve \((1+y^2)\,\mathrm{d} x=(\tan^{-1}y-x)\,\mathrm{d} y\).</p></div><ol class="steps"><li><p>\(\dfrac{\mathrm{d} x}{\mathrm{d} y}+\dfrac{x}{1+y^2}=\dfrac{\tan^{-1}y}{1+y^2}\). \(\text{I.F.}=e^{\int\frac{\mathrm{d} y}{1+y^2}}=e^{\tan^{-1}y}\).</p></li><li class="answer"><p>Put \(t=\tan^{-1}y\), \(\mathrm{d} t=\dfrac{\mathrm{d} y}{1+y^2}\):
+\[ x\,e^{\tan^{-1}y}=\int te^{t}\,\mathrm{d} t=(t-1)e^{t}+c
+   \quad\Longrightarrow\quad x=\tan^{-1}y-1+c\,e^{-\tan^{-1}y}. \]</p></li></ol></div>
+<h3>The Bernoulli equation</h3>
+<div class="box box--defn"><span class="box-label">Bernoulli equation</span><p>\(y'+p(x)\,y=g(x)\,y^{n}\) with \(n\ne0,1\). It is nonlinear, but the substitution \(u=y^{1-n}\) makes it linear.</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Divide by \(y^n\): \(y^{-n}y'+p\,y^{1-n}=g\). With \(u=y^{1-n}\) we have \(u'=(1-n)y^{-n}y'\), so
+\[ \frac{u'}{1-n}+p\,u=g\qquad\Longleftrightarrow\qquad u'+(1-n)\,p\,u=(1-n)\,g, \]
+which is linear in \(u\).</p></div></details>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Identify \(n\) correctly. Typical substitutions: \(n=2\Rightarrow u=1/y\); \(n=3\Rightarrow u=1/y^2\); \(n=\tfrac12\Rightarrow u=\sqrt y\).</p></li><li><p>Dividing by \(y^n\) loses the trivial solution \(y\equiv0\) when \(n&gt;0\).</p></li><li><p>The logistic equation \(y'=Ay-By^2\) is Bernoulli with \(n=2\).</p></li></ul></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.3</span><span class="worked-title">\(n=2\) with an exponential</span></div><div class="problem"><p>Solve \(y'+y=y^2e^{x}\).</p></div><ol class="steps"><li><p>\(u=1/y\), \(u'=-y'/y^2\). Dividing the ODE by \(y^2\): \(y^{-2}y'+y^{-1}=e^{x}\), i.e. \(-u'+u=e^{x}\), so
+\(u'-u=-e^{x}\). \(\text{I.F.}=e^{-x}\): \((ue^{-x})'=-1\Rightarrow ue^{-x}=c-x\).</p></li><li class="answer"><p><strong>Answer:</strong> \(\dfrac1y=(c-x)e^{x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.4</span><span class="worked-title">\(n=2\) with a logarithm</span></div><div class="problem"><p>Solve \(y'+\dfrac{y}{x}=y^2\), \(x&gt;0\).</p></div><ol class="steps"><li><p>\(u=1/y\): \(-u'+\dfrac ux=1\Rightarrow u'-\dfrac ux=-1\). \(\text{I.F.}=\dfrac1x\):
+\(\Big(\dfrac ux\Big)'=-\dfrac1x\Rightarrow\dfrac ux=c-\ln x\).</p></li><li class="answer"><p><strong>Answer:</strong> \(\dfrac1y=x(c-\ln x)\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\((x+y+1)\,\dfrac{\mathrm{d} y}{\mathrm{d} x}=1\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(x=ce^{y}-y-2\)</p></div></details></li><li><div class="pq"><p>\(\dfrac{\mathrm{d} y}{\mathrm{d} x}=\dfrac{y}{2y\ln y+y-x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(x=y\ln y+\dfrac{c}{y}\)</p></div></details></li><li><div class="pq"><p>\(y'+y=y^2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\dfrac1y=1+ce^{x}\)</p></div></details></li><li><div class="pq"><p>\(y'-y=xy^2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\dfrac1y=1-x+ce^{-x}\)</p></div></details></li><li><div class="pq"><p>\(xy'+y=y^2\ln x\), \(x&gt;0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(\dfrac1y=1+\ln x+cx\)</p></div></details></li><li><div class="pq"><p>\(y'=2y-y^2\), \(y(0)=1\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\dfrac{2}{1+e^{-2x}}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S3 Applications of first order
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Applications of first order" data-num="S3">
+  <div class="lesson-head"><span class="lesson-num">S3</span><h2>Applications of First-Order ODEs</h2></div>
+  <div class="session-meta"><span class="chip">Session 3</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §1.1 (Example 5); §1.3 (Examples 4–6); §1.5 (Example 2)</span></div>
+  <div class="notes">
+<h3>Modelling</h3>
+<p>A model is built in three steps: (1) express the physical law as an ODE, (2) solve it and use the data to find the
+constants, (3) interpret the result. Each model in this session is a first-order linear ODE.</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Situation</th><th>ODE</th><th>Solution</th><th>Key quantity</th></tr><tr><td>Newton's law of cooling</td><td>\(T'=-k(T-T_s)\)</td><td>\(T=T_s+(T_0-T_s)e^{-kt}\)</td><td>\(T\to T_s\)</td></tr><tr><td>Decay / growth</td><td>\(A'=\mp kA\)</td><td>\(A=A_0e^{\mp kt}\)</td><td>\(T_{1/2}=\ln2/k\)</td></tr><tr><td>Fall with resistance \(kv\)</td><td>\(mv'=mg-kv\)</td><td>\(v=\frac{mg}{k}(1-e^{-kt/m})\)</td><td>\(v_T=mg/k\)</td></tr><tr><td>Retarded motion</td><td>\(mv'=-kv\)</td><td>\(v=v_0e^{-kt/m}\)</td><td>distance \(=mv_0/k\)</td></tr><tr><td>RL circuit</td><td>\(LI'+RI=E(t)\)</td><td>\(I=\frac{E_0}{R}(1-e^{-Rt/L})\) for \(E=E_0\)</td><td>\(I\to E_0/R\)</td></tr></table></div></div>
+<h3>Newton's law of cooling</h3>
+<div class="box box--defn"><span class="box-label">Newton's law of cooling</span><p>The rate of change of the temperature \(T(t)\) of a body is proportional to the difference between \(T\) and the
+constant temperature \(T_s\) of the surroundings: \(\dfrac{\mathrm{d} T}{\mathrm{d} t}=-k(T-T_s)\), \(k&gt;0\).
+With \(T(0)=T_0\), the integrating factor \(e^{kt}\) gives \(T(t)=T_s+(T_0-T_s)e^{-kt}\).</p></div>
+<p>Two measurements fix the two unknowns \(T_0\) (if not given) and \(k\). A useful trick: if \(T\) is known at
+\(t\) and \(2t\), then \(e^{-2kt}=(e^{-kt})^2\), so no logarithm is needed.</p>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.1</span><span class="worked-title">A warming thermometer</span></div><div class="problem"><p>A thermometer reading \(5^\circ\)C is brought into a room at \(20^\circ\)C. After 1 minute it reads \(12^\circ\)C.
+When will it read \(19^\circ\)C?</p></div><ol class="steps"><li><p>\(T=20+(5-20)e^{-kt}=20-15e^{-kt}\). From \(T(1)=12\): \(15e^{-k}=8\), so \(k=\ln\tfrac{15}{8}\approx0.6286\ \text{min}^{-1}\).</p></li><li class="answer"><p>For \(T=19\): \(15e^{-kt}=1\Rightarrow t=\dfrac{\ln15}{\ln(15/8)}\approx\mathbf{4.31\ min}\).</p></li></ol></div>
+<h3>Radioactive decay and exponential growth</h3>
+<div class="box box--defn"><span class="box-label">Decay law and half-life</span><p>\(A'=-kA\Rightarrow A=A_0e^{-kt}\). The half-life satisfies \(e^{-kT_{1/2}}=\tfrac12\), so \(T_{1/2}=\dfrac{\ln2}{k}\),
+whatever the initial amount. For growth (\(A'=kA\)) the doubling time is also \(\ln2/k\).</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.2</span><span class="worked-title">Half-life from a percentage</span></div><div class="problem"><p>If \(5\%\) of a radioactive substance decays in 50 years, find its half-life and the percentage left after 200 years.</p></div><ol class="steps"><li><p>\(e^{-50k}=0.95\Rightarrow k=\dfrac{\ln(1/0.95)}{50}\). Half-life \(=\dfrac{\ln2}{k}=\dfrac{50\ln2}{\ln(1/0.95)}\approx\mathbf{675.7\ years}\).</p></li><li class="answer"><p>After 200 years: \(A/A_0=e^{-200k}=(0.95)^4\approx0.8145\), i.e. \(\mathbf{81.45\%}\) remains.</p></li></ol></div>
+<h3>Motion in a resisting medium</h3>
+<div class="box box--defn"><span class="box-label">Falling body</span><p>With air resistance \(kv\), Newton's second law gives \(mv'=mg-kv\). For \(v(0)=0\),
+\[ v(t)=\frac{mg}{k}\big(1-e^{-kt/m}\big),\qquad
+   x(t)=\int_0^t v\,\mathrm{d} t=\frac{mg}{k}\,t-\frac{m^2g}{k^2}\big(1-e^{-kt/m}\big), \]
+and the terminal velocity is \(v_T=mg/k\). If only resistance acts (\(mv'=-kv\)), the speed decays exponentially.</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.3</span><span class="worked-title">Falling body</span></div><div class="problem"><p>A body of mass 5&thinsp;kg falls from rest against air resistance \(2v\) newtons (\(g=9.8\ \text{m/s}^2\)). Find the terminal velocity,
+the velocity after 5&thinsp;s, and the distance fallen in 5&thinsp;s.</p></div><ol class="steps"><li><p>\(k/m=0.4\), \(v_T=\dfrac{5(9.8)}{2}=\mathbf{24.5\ m/s}\), \(v=24.5(1-e^{-0.4t})\), so
+\(v(5)=24.5(1-e^{-2})\approx\mathbf{21.18\ m/s}\).</p></li><li class="answer"><p>\(x(5)=24.5(5)-24.5(2.5)(1-e^{-2})\approx122.5-52.96=\mathbf{69.54\ m}\).</p></li></ol></div>
+<h3>Mixing problems</h3>
+<p>For a tank with inflow and outflow, \(\dfrac{\mathrm{d} y}{\mathrm{d} t}=(\text{rate in})-(\text{rate out})\), where
+rate out \(=\) (concentration in tank) \(\times\) (outflow rate).</p>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.4</span><span class="worked-title">Brine tank</span></div><div class="problem"><p>A tank holds 1000&thinsp;L of water with 50&thinsp;kg of salt dissolved. Brine with 0.2&thinsp;kg/L of salt flows in at 10&thinsp;L/min, and the
+well-stirred mixture flows out at the same rate. Find the salt \(y(t)\) and when it reaches 100&thinsp;kg.</p></div><ol class="steps"><li><p>Rate in \(=0.2\times10=2\) kg/min; rate out \(=\dfrac{y}{1000}\times10=\dfrac{y}{100}\). So \(y'+\dfrac{y}{100}=2\), \(y(0)=50\). \(\text{I.F.}=e^{t/100}\) gives \(y=200+ce^{-t/100}\), and \(c=-150\): \(\;y=200-150e^{-t/100}\).</p></li><li class="answer"><p>\(y=100\Rightarrow e^{-t/100}=\tfrac23\Rightarrow t=100\ln1.5\approx\mathbf{40.55\ min}\). In the long run \(y\to200\) kg.</p></li></ol></div>
+<h3>RL circuits</h3>
+<div class="box box--defn"><span class="box-label">RL circuit</span><p>Kirchhoff's voltage law: \(LI'+RI=E(t)\). For a constant EMF \(E_0\) and \(I(0)=0\):
+\(I(t)=\dfrac{E_0}{R}\big(1-e^{-Rt/L}\big)\). The current approaches \(E_0/R\); \(L/R\) is the time constant.</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.5</span><span class="worked-title">Switching on a circuit</span></div><div class="problem"><p>\(L=0.4\) H, \(R=8\ \Omega\), \(E=24\) V, \(I(0)=0\). Find \(I(t)\) and the time at which the current reaches \(95\%\) of its final value.</p></div><ol class="steps"><li><p>\(I'+20I=60\Rightarrow I=3(1-e^{-20t})\). Final value 3&thinsp;A.</p></li><li class="answer"><p>\(e^{-20t}=0.05\Rightarrow t=\dfrac{\ln20}{20}\approx\mathbf{0.1498\ s}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>A body cools from \(80^\circ\)C to \(60^\circ\)C in 20 min in a room at \(20^\circ\)C. Find its temperature after 40 min
+ and the time at which it reaches \(30^\circ\)C.</p></div><details class="ans"><summary>Answer</summary><div><p>\(46.67^\circ\)C; 88.38 min</p></div></details></li><li><div class="pq"><p>\(20\%\) of a radioactive substance decays in 10 days. Find its half-life.</p></div><details class="ans"><summary>Answer</summary><div><p>31.06 days</p></div></details></li><li><div class="pq"><p>A 2&thinsp;kg mass falls from rest with resistance \(0.5v\) N. Find \(v_T\) and \(v(4)\).</p></div><details class="ans"><summary>Answer</summary><div><p>39.2 m/s; 24.78 m/s</p></div></details></li><li><div class="pq"><p>\(L=1\) H, \(R=2\ \Omega\), \(E=10\) V, \(I(0)=0\). Find \(I(t)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(I=5(1-e^{-2t})\)</p></div></details></li><li><div class="pq"><p>A bacterial culture doubles in 3 hours. When will it be 10 times its initial size?</p></div><details class="ans"><summary>Answer</summary><div><p>9.97 h</p></div></details></li></ol></div>
+<div class="widget" id="w-models">
+    <div class="widget-head">
+      <span class="widget-title">Five models, one equation: \(y' = -\lambda\,(y - y_\infty)\)</span>
+      <span class="widget-hint">Pick a model, then move the sliders</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Exponential approach of a first-order model to its final value"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="mdPreset">
+          <button aria-pressed="true" data-value="cool">Cooling</button>
+          <button aria-pressed="false" data-value="decay">Decay</button>
+          <button aria-pressed="false" data-value="fall">Falling</button>
+          <button aria-pressed="false" data-value="mix">Mixing</button>
+          <button aria-pressed="false" data-value="rl">RL circuit</button>
+        </div>
+        <div id="mdEq" class="no-math" style="margin-top:10px"></div>
+        <label class="slider"><span><span id="mdLamLab">rate</span> <b id="mdLamOut">—</b></span><input type="range" id="mdLam"></label>
+        <label class="slider"><span><span id="mdY0Lab">start</span> <b id="mdY0Out">—</b></span><input type="range" id="mdY0"></label>
+        <label class="slider" id="mdYiRow"><span><span id="mdYiLab">final</span> <b id="mdYiOut">—</b></span><input type="range" id="mdYi"></label>
+        <label class="slider"><span>time \(t\) <b id="mdTOut">—</b></span><input type="range" id="mdT" min="0" max="100" step="0.5" value="30"></label>
+        <div class="readouts">
+          <div class="ro hl"><span>value at \(t\)</span><b id="mdVal">—</b></div>
+          <div class="ro"><span>time constant \(1/\lambda\)</span><b id="mdTau">—</b></div>
+          <div class="ro"><span>half-way time \(\ln 2/\lambda\)</span><b id="mdHalf">—</b></div>
+        </div>
+        <div id="mdSol" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <p class="side-note" id="mdRead"></p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S4 Homogeneous; Wronskian
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Homogeneous; Wronskian" data-num="S4">
+  <div class="lesson-head"><span class="lesson-num">S4</span><h2>Second-Order Homogeneous Linear ODEs</h2></div>
+  <div class="session-meta"><span class="chip">Session 4</span><span class="chip">3 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.1 Homogeneous Linear ODEs of Second Order; §2.6 Existence and Uniqueness of Solutions. Wronskian</span></div>
+  <div class="notes">
+<h3>Standard form and superposition</h3>
+<div class="box box--defn"><span class="box-label">Second-order linear ODE</span><p>A second-order linear ODE in <strong>standard form</strong> is \(y''+p(x)y'+q(x)y=r(x)\). It is <strong>homogeneous</strong>
+if \(r\equiv0\). If the ODE is given as \(f(x)y''+g(x)y'+h(x)y=k(x)\), divide by \(f(x)\) to obtain \(p,q,r\).</p></div>
+<div class="box box--result"><span class="box-label">Superposition principle</span><p>If \(y_1\) and \(y_2\) are solutions of the homogeneous ODE \(y''+py'+qy=0\) on an interval \(I\), then
+\(c_1y_1+c_2y_2\) is also a solution on \(I\) for all constants \(c_1,c_2\).</p></div>
+<p><strong>Proof.</strong> Let \(L[y]=y''+py'+qy\). Since differentiation is linear,
+\(L[c_1y_1+c_2y_2]=c_1L[y_1]+c_2L[y_2]=0\).</p>
+<div class="box box--warn"><span class="box-label">Caution</span><p>Superposition is false for nonhomogeneous ODEs (if \(L[y_1]=L[y_2]=r\), then \(L[y_1+y_2]=2r\)) and for nonlinear ODEs.</p></div>
+<div class="box box--defn"><span class="box-label">Basis, general solution, IVP</span><p>Two functions are <strong>linearly independent</strong> on \(I\) if \(k_1y_1+k_2y_2\equiv0\) forces \(k_1=k_2=0\), i.e. they are not
+proportional. Two linearly independent solutions form a <strong>basis</strong>, and \(y=c_1y_1+c_2y_2\) is the
+<strong>general solution</strong>. An IVP prescribes \(y(x_0)=K_0\), \(y'(x_0)=K_1\). If \(p\) and \(q\) are continuous on \(I\),
+the IVP has a unique solution on \(I\).</p></div>
+<h3>The Wronskian</h3>
+<div class="box box--defn"><span class="box-label">Wronskian</span><p>\(W(y_1,y_2)=\begin{vmatrix}y_1&amp;y_2\\y_1'&amp;y_2'\end{vmatrix}=y_1y_2'-y_1'y_2\).</p></div>
+<div class="box box--result"><span class="box-label">Wronskian test (Kreyszig §2.6, Theorem 2)</span><p>Let \(p,q\) be continuous on \(I\) and let \(y_1,y_2\) be solutions of \(y''+py'+qy=0\) on \(I\). Then \(y_1,y_2\) are
+linearly dependent on \(I\) if and only if \(W(x_0)=0\) for some \(x_0\in I\); in that case \(W\equiv0\) on \(I\).
+Hence, if \(W\neq0\) at one point, \(y_1,y_2\) form a basis.</p></div>
+<details class="derive"><summary><span>Derivation</span> · Abel's formula</summary><div class="derive-body"><p>\(W'=y_1y_2''-y_1''y_2=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2=-p\,(y_1y_2'-y_1'y_2)=-pW\). Therefore
+\[ W(x)=C\,e^{-\int p(x)\,\mathrm{d} x}, \]
+so the Wronskian of two solutions is either identically zero (\(C=0\)) or never zero.</p></div></details>
+<h3>Reduction of order</h3>
+<details class="derive"><summary><span>Derivation</span> · Second solution from a known one</summary><div class="derive-body"><p>If \(y_1\) is a solution, try \(y_2=u\,y_1\). Substituting into \(y''+py'+qy=0\) and using \(L[y_1]=0\) gives
+\(u''y_1+u'(2y_1'+py_1)=0\). With \(U=u'\) this is first order and separable:
+\[ U=\frac{1}{y_1^{2}}\,e^{-\int p\,\mathrm{d} x},\qquad u=\int U\,\mathrm{d} x,\qquad y_2=y_1\int\frac{e^{-\int p\,\mathrm{d} x}}{y_1^2}\,\mathrm{d} x . \]
+Since \(u\) is not constant, \(y_2\) is not proportional to \(y_1\), so \(y_1,y_2\) form a basis.</p></div></details>
+<div class="widget" id="w-ivp">
+    <div class="widget-head">
+      <span class="widget-title">Two initial conditions pick out one solution</span>
+      <span class="widget-hint">Drag the starting point and the slope handle</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="ivpCanvas" aria-label="A family of solution curves with one highlighted by its initial value and slope"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="ivPreset">
+          <button aria-pressed="false" data-value="grow">Ex. 4.1</button>
+          <button aria-pressed="true" data-value="osc">Oscillator</button>
+          <button aria-pressed="false" data-value="damp">Damped</button>
+          <button aria-pressed="false" data-value="crit">Critical</button>
+        </div>
+        <div id="ivEq" class="no-math"></div>
+        <div id="ivBasis" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>\(y(0)\)</span><b id="ivY0">—</b></div>
+          <div class="ro"><span>\(y'(0)\)</span><b id="ivV0">—</b></div>
+          <div class="ro hl"><span>constants \(c_1, c_2\)</span><b id="ivC">—</b></div>
+        </div>
+        <p class="side-note">The faint curves are other members of the two-parameter family \(c_1y_1 + c_2y_2\). One value plus one slope picks out exactly one curve: the uniqueness theorem in action.</p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.1</span><span class="worked-title">Basis and IVP</span></div><div class="problem"><p>Show that \(e^{2x}\) and \(e^{-2x}\) form a basis for \(y''-4y=0\) and solve \(y(0)=3\), \(y'(0)=2\).</p></div><ol class="steps"><li><p>Both satisfy \(y''=4y\). \(W=e^{2x}(-2e^{-2x})-2e^{2x}e^{-2x}=-4\neq0\). With \(y=c_1e^{2x}+c_2e^{-2x}\):
+\(c_1+c_2=3\), \(2c_1-2c_2=2\Rightarrow c_1=2\), \(c_2=1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=2e^{2x}+e^{-2x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.2</span><span class="worked-title">Reduction of order and Abel's formula</span></div><div class="problem"><p>\(y_1=\dfrac{\sin x}{x}\) is a solution of \(xy''+2y'+xy=0\), \(x&gt;0\). Find a second solution and check Abel's formula.</p></div><ol class="steps"><li><p>Standard form: \(p=\dfrac2x\), so \(e^{-\int p\,\mathrm{d} x}=x^{-2}\) and
+\[ U=\frac{x^{-2}}{\sin^2x/x^2}=\csc^2x,\qquad u=-\cot x,\qquad y_2=-\cot x\cdot\frac{\sin x}{x}=-\frac{\cos x}{x}. \]</p></li><li class="answer"><p>So a basis is \(\dfrac{\sin x}{x},\ \dfrac{\cos x}{x}\). A direct computation gives \(W\Big(\dfrac{\sin x}{x},\dfrac{\cos x}{x}\Big)=-\dfrac{1}{x^2}\),
+which agrees with Abel's formula \(W=Ce^{-\int 2/x\,\mathrm{d} x}=C/x^2\) with \(C=-1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.3</span><span class="worked-title">An exponential first solution</span></div><div class="problem"><p>Verify that \(y_1=e^{x^2}\) solves \(y''-4xy'+(4x^2-2)y=0\) and find a second solution.</p></div><ol class="steps"><li><p>\(y_1'=2xe^{x^2}\), \(y_1''=(2+4x^2)e^{x^2}\): \((2+4x^2)-8x^2+(4x^2-2)=0\). ✓<br>
+\(p=-4x\), \(e^{-\int p\,\mathrm{d} x}=e^{2x^2}\), \(U=\dfrac{e^{2x^2}}{e^{2x^2}}=1\), \(u=x\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_2=xe^{x^2}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Find \(W(e^{3x},xe^{3x})\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(e^{6x}\)</p></div></details></li><li><div class="pq"><p>Find \(W\big(\cos(\ln x),\sin(\ln x)\big)\) for \(x&gt;0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1/x\)</p></div></details></li><li><div class="pq"><p>\(y_1=x\) solves \((x^2-x)y''-xy'+y=0\). Find \(y_2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_2=x\ln x+1\)</p></div></details></li><li><div class="pq"><p>Solve \(y''+9y=0\), \(y(0)=2\), \(y'(0)=-3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=2\cos3x-\sin3x\)</p></div></details></li><li><div class="pq"><p>Show that \(x,\,x^2\) form a basis for \(x^2y''-2xy'+2y=0\) on \(x&gt;0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(W=x^2\neq0\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S5 Constant coefficients
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Constant coefficients" data-num="S5">
+  <div class="lesson-head"><span class="lesson-num">S5</span><h2>Homogeneous Linear ODEs with Constant Coefficients</h2></div>
+  <div class="session-meta"><span class="chip">Session 5</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.2 Homogeneous Linear ODEs with Constant Coefficients; §3.1 Homogeneous Linear ODEs; §3.2 Constant Coefficients (higher order)</span></div>
+  <div class="notes">
+<h3>The characteristic equation</h3>
+<p>For \(y''+ay'+by=0\) with real constants \(a,b\), the trial solution \(y=e^{\lambda x}\) gives
+\((\lambda^2+a\lambda+b)e^{\lambda x}=0\), hence the <strong>characteristic (auxiliary) equation</strong>
+\[ \lambda^2+a\lambda+b=0,\qquad \lambda_{1,2}=\tfrac12\big(-a\pm\sqrt{a^2-4b}\big). \]</p>
+<div class="box box--result"><span class="box-label">General solution of \(y''+ay'+by=0\)</span><div class="table-scroll"><table class="tex-table"><tr><td>Case I</td><td>\(a^2-4b&gt;0\), roots \(\lambda_1\neq\lambda_2\) real</td><td>\(y=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}\)</td></tr><tr><td>Case II</td><td>\(a^2-4b=0\), double root \(\lambda=-a/2\)</td><td>\(y=(c_1+c_2x)e^{\lambda x}\)</td></tr><tr><td>Case III</td><td>\(a^2-4b&lt;0\), roots \(\alpha\pm i\beta\)</td><td>\(y=e^{\alpha x}(A\cos\beta x+B\sin\beta x)\)</td></tr></table></div></div>
+<details class="derive"><summary><span>Derivation</span> · Where Cases II and III come from</summary><div class="derive-body"><p><strong>Case II.</strong> Reduction of order with \(y_1=e^{-ax/2}\) and \(p=a\) gives \(U=e^{-ax}/y_1^2=1\), so \(u=x\) and \(y_2=xe^{-ax/2}\).<br>
+<strong>Case III.</strong> By Euler's formula, \(e^{(\alpha+i\beta)x}=e^{\alpha x}(\cos\beta x+i\sin\beta x)\). Since the ODE has real
+coefficients, the real and imaginary parts are real solutions, and \(W(e^{\alpha x}\cos\beta x,e^{\alpha x}\sin\beta x)=\beta e^{2\alpha x}\neq0\).</p></div></details>
+<h3>Higher-order equations</h3>
+<p>For \(y^{(n)}+a_{n-1}y^{(n-1)}+\dots+a_0y=0\) the characteristic equation is \(\lambda^n+a_{n-1}\lambda^{n-1}+\dots+a_0=0\).
+Each root contributes basis functions:</p>
+<ul><li><p>a real root \(\lambda\) of multiplicity \(m\): \(e^{\lambda x},\ xe^{\lambda x},\ \dots,\ x^{m-1}e^{\lambda x}\);</p></li><li><p>a complex pair \(\alpha\pm i\beta\) of multiplicity \(m\): \(x^ke^{\alpha x}\cos\beta x\) and \(x^ke^{\alpha x}\sin\beta x\), \(k=0,\dots,m-1\).</p></li></ul>
+<p>Altogether there are exactly \(n\) basis functions.</p>
+<div class="box box--warn"><span class="box-label">Finding roots of cubics and quartics</span><ul><li><p>Try integer divisors of the constant term (\(\pm1,\pm2,\dots\)), then divide out the factor.</p></li><li><p>Look for grouping: \(\lambda^3-2\lambda^2-\lambda+2=(\lambda-2)(\lambda^2-1)\).</p></li><li><p>Biquadratics: \(\lambda^4+4=(\lambda^2+2)^2-(2\lambda)^2\); \(\lambda^4-16=(\lambda^2-4)(\lambda^2+4)\).</p></li></ul></div>
+<div class="widget" id="w-roots">
+    <div class="widget-head">
+      <span class="widget-title">Where the roots are decides how the solution behaves</span>
+      <span class="widget-hint">Move a and b</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><span class="stage-label">roots of λ² + aλ + b = 0</span><canvas id="rootsPlane" aria-label="Characteristic roots in the complex plane"></canvas></div>
+        <div><canvas id="rootsSol" aria-label="Solution curve"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <label class="slider"><span>\(a\) <b id="rtAOut">1</b></span><input type="range" id="rtA" min="-4" max="10" step="0.05" value="1"></label>
+          <label class="slider" style="margin-top:12px"><span>\(b\) <b id="rtBOut">4</b></span><input type="range" id="rtB" min="-25" max="25" step="0.05" value="4"></label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+            <button class="step-btn" data-ab="0,-4">Ex. 4.1</button>
+            <button class="step-btn" data-ab="-1,-0.75">Ex. 5.1</button>
+            <button class="step-btn" data-ab="2,5">Ex. 5.2</button>
+            <button class="step-btn" data-ab="0,9">No damping</button>
+          </div>
+        </div>
+        <div class="readouts">
+          <div id="rtChar" class="no-math"></div>
+          <div class="ro"><span>discriminant \(a^2 - 4b\)</span><b id="rtDisc">—</b></div>
+          <div class="ro hl"><span>case</span><b id="rtKind">—</b></div>
+          <div id="rtGen" class="no-math" style="overflow-x:auto"></div>
+        </div>
+        <p class="side-note">Roots in the shaded left half-plane (\(\operatorname{Re}\lambda &lt; 0\)) give decay; roots on the imaginary axis give pure oscillation; a root with \(\operatorname{Re}\lambda &gt; 0\) gives growth. The dashed curves in the solution panel are the envelope \(\pm Ce^{\alpha x}\).</p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.1</span><span class="worked-title">Distinct roots, fractional</span></div><div class="problem"><p>Solve \(4y''-4y'-3y=0\), \(y(0)=2\), \(y'(0)=1\).</p></div><ol class="steps"><li><p>\(4\lambda^2-4\lambda-3=(2\lambda-3)(2\lambda+1)=0\Rightarrow\lambda=\tfrac32,-\tfrac12\); \(y=c_1e^{3x/2}+c_2e^{-x/2}\).
+\(c_1+c_2=2\), \(\tfrac32c_1-\tfrac12c_2=1\Rightarrow c_1=c_2=1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=e^{3x/2}+e^{-x/2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.2</span><span class="worked-title">Complex roots</span></div><div class="problem"><p>Solve \(y''+2y'+5y=0\), \(y(0)=1\), \(y'(0)=5\).</p></div><ol class="steps"><li><p>\(\lambda=-1\pm2i\); \(y=e^{-x}(A\cos2x+B\sin2x)\). \(A=1\); \(y'(0)=-A+2B=5\Rightarrow B=3\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=e^{-x}(\cos2x+3\sin2x)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.3</span><span class="worked-title">Triple root</span></div><div class="problem"><p>Solve \(y'''-3y''+3y'-y=0\), \(y(0)=1\), \(y'(0)=2\), \(y''(0)=5\).</p></div><ol class="steps"><li><p>\((\lambda-1)^3=0\Rightarrow y=(c_1+c_2x+c_3x^2)e^{x}\). Writing \(y=Pe^{x}\) with \(P=c_1+c_2x+c_3x^2\):
+\(y'=(P+P')e^x\), \(y''=(P+2P'+P'')e^x\). At \(x=0\): \(c_1=1\), \(c_1+c_2=2\), \(c_1+2c_2+2c_3=5\), so \(c_2=1\), \(c_3=1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=(1+x+x^2)e^{x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.4</span><span class="worked-title">Cubic with a complex pair</span></div><div class="problem"><p>Find the general solution of \(y'''+y=0\).</p></div><ol class="steps"><li><p>\(\lambda^3+1=(\lambda+1)(\lambda^2-\lambda+1)=0\Rightarrow\lambda=-1,\ \tfrac12\pm\tfrac{\sqrt3}{2}i\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=c_1e^{-x}+e^{x/2}\Big(c_2\cos\tfrac{\sqrt3}{2}x+c_3\sin\tfrac{\sqrt3}{2}x\Big)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">Finding the ODE from a basis</span></div><div class="problem"><p>Find a constant-coefficient ODE whose general solution is \(y=(c_1+c_2x)e^{2x}\).</p></div><ol class="steps"><li><p>The basis \(e^{2x},xe^{2x}\) means \(\lambda=2\) is a double root: \((\lambda-2)^2=\lambda^2-4\lambda+4\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y''-4y'+4y=0\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y''-9y=0\), \(y(0)=2\), \(y'(0)=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=e^{3x}+e^{-3x}=2\cosh3x\)</p></div></details></li><li><div class="pq"><p>\(y''-2y'+2y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=e^{x}(A\cos x+B\sin x)\)</p></div></details></li><li><div class="pq"><p>\(9y''-6y'+y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=(c_1+c_2x)e^{x/3}\)</p></div></details></li><li><div class="pq"><p>\(y'''-6y''+11y'-6y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1e^{x}+c_2e^{2x}+c_3e^{3x}\)</p></div></details></li><li><div class="pq"><p>\(y^{(4)}-16y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1e^{2x}+c_2e^{-2x}+c_3\cos2x+c_4\sin2x\)</p></div></details></li><li><div class="pq"><p>\(y^{(4)}-2y'''+y''=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1+c_2x+(c_3+c_4x)e^{x}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S6 Undetermined coefficients
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Undetermined coefficients" data-num="S6">
+  <div class="lesson-head"><span class="lesson-num">S6</span><h2>Nonhomogeneous ODEs: Method of Undetermined Coefficients</h2></div>
+  <div class="session-meta"><span class="chip">Session 6</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.7 Nonhomogeneous ODEs</span></div>
+  <div class="notes">
+<h3>Structure of the general solution</h3>
+<div class="box box--result"><span class="box-label">General solution of a nonhomogeneous linear ODE</span><p>If \(y_p\) is any particular solution of \(y''+py'+qy=r(x)\) and \(y_h=c_1y_1+c_2y_2\) is the general solution of the
+homogeneous ODE, then every solution is \(y=y_h+y_p\).</p></div>
+<p><strong>Reason.</strong> With \(L[y]=y''+py'+qy\): if \(L[y]=r=L[y_p]\), then \(L[y-y_p]=0\), so \(y-y_p\) is a homogeneous solution.</p>
+<p>In many Indian textbooks \(y_h\) is called the <em>complementary function</em> (C.F.) and \(y_p\) the <em>particular integral</em> (P.I.).</p>
+<h3>Method of undetermined coefficients</h3>
+<div class="box box--result"><span class="box-label">Choice of the trial function \(y_p\)</span><div class="table-scroll"><table class="tex-table"><tr><th>Term in \(r(x)\)</th><th>Choice for \(y_p\)</th></tr><tr><td>\(ke^{\gamma x}\)</td><td>\(Ce^{\gamma x}\)</td></tr><tr><td>\(kx^n\ (n=0,1,\dots)\)</td><td>\(K_nx^n+\dots+K_1x+K_0\) (all lower powers too)</td></tr><tr><td>\(k\cos\omega x\) or \(k\sin\omega x\)</td><td>\(K\cos\omega x+M\sin\omega x\) (both functions)</td></tr><tr><td>\(ke^{\alpha x}\cos\omega x\) or \(ke^{\alpha x}\sin\omega x\)</td><td>\(e^{\alpha x}(K\cos\omega x+M\sin\omega x)\)</td></tr></table></div></div>
+<div class="box box--defn"><span class="box-label">Rules</span><p><strong>(a) Basic rule.</strong> If \(r(x)\) is one of the functions in the first column, choose \(y_p\) from the same line and
+determine the coefficients by substituting \(y_p\) into the ODE.<br>
+<strong>(b) Modification rule.</strong> If a term in the choice for \(y_p\) is a solution of the homogeneous ODE, multiply it by \(x\)
+(by \(x^2\) if it corresponds to a double root). See Session 7.<br>
+<strong>(c) Sum rule.</strong> If \(r(x)\) is a sum of functions from the first column, choose \(y_p\) as the sum of the corresponding choices.</p></div>
+<div class="box box--note"><span class="box-label">A shortcut for exponentials</span><p>If \(P(\lambda)\) is the characteristic polynomial, then \(L[e^{\gamma x}]=P(\gamma)e^{\gamma x}\). So for \(r=ke^{\gamma x}\)
+with \(P(\gamma)\neq0\): \(\;y_p=\dfrac{k}{P(\gamma)}e^{\gamma x}\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The method needs constant coefficients and \(r(x)\) of the forms above. It fails for \(\sec x\), \(\tan x\), \(\ln x\), \(1/x\).</p></li><li><p>For \(r=\sin\omega x\) alone you still need <em>both</em> \(K\cos\omega x\) and \(M\sin\omega x\) (unless there is no \(y'\) term).</p></li><li><p>Apply initial conditions to \(y=y_h+y_p\), never to \(y_h\) alone.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.1</span><span class="worked-title">Exponential input with an IVP</span></div><div class="problem"><p>Solve \(y''-4y=6e^{x}\), \(y(0)=0\), \(y'(0)=0\).</p></div><ol class="steps"><li><p>\(y_h=c_1e^{2x}+c_2e^{-2x}\). \(P(1)=1-4=-3\), so \(y_p=\dfrac{6}{-3}e^{x}=-2e^{x}\).
+\(y(0)=c_1+c_2-2=0\), \(y'(0)=2c_1-2c_2-2=0\Rightarrow c_1=\tfrac32\), \(c_2=\tfrac12\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=\tfrac32e^{2x}+\tfrac12e^{-2x}-2e^{x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.2</span><span class="worked-title">Quadratic input</span></div><div class="problem"><p>Find the general solution of \(y''+2y'+y=x^2+x\).</p></div><ol class="steps"><li><p>\(y_h=(c_1+c_2x)e^{-x}\). Try \(y_p=ax^2+bx+c\): \(2a+2(2ax+b)+ax^2+bx+c=x^2+x\).
+\(x^2\!:\ a=1\); \(x\!:\ 4a+b=1\Rightarrow b=-3\); \(1\!:\ 2a+2b+c=0\Rightarrow c=4\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=(c_1+c_2x)e^{-x}+x^2-3x+4\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.3</span><span class="worked-title">Trigonometric input, no \(y'\) term</span></div><div class="problem"><p>Find the general solution of \(y''+9y=2\sin2x\).</p></div><ol class="steps"><li><p>\(y_h=A\cos3x+B\sin3x\). Try \(y_p=K\cos2x+M\sin2x\): \((9-4)(K\cos2x+M\sin2x)=2\sin2x\Rightarrow K=0\), \(M=\tfrac25\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=A\cos3x+B\sin3x+\tfrac25\sin2x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.4</span><span class="worked-title">Sum rule</span></div><div class="problem"><p>Find the general solution of \(y''-2y'+2y=e^{x}+\cos x\).</p></div><ol class="steps"><li><p>\(\lambda=1\pm i\): \(y_h=e^{x}(A\cos x+B\sin x)\). For \(e^{x}\): \(P(1)=1\), so \(y_{p1}=e^{x}\).
+For \(\cos x\): \(y_{p2}=K\cos x+M\sin x\) gives \((K-2M)\cos x+(2K+M)\sin x=\cos x\), so \(K=\tfrac15\), \(M=-\tfrac25\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=e^{x}(A\cos x+B\sin x)+e^{x}+\tfrac15(\cos x-2\sin x)\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><p>Find a particular solution (or the full solution of the IVP).</p><ol class="practice-list"><li><div class="pq"><p>\(y''+y'-6y=12e^{x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-3e^{x}\)</p></div></details></li><li><div class="pq"><p>\(y''+4y'+4y=8x+4\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=2x-1\)</p></div></details></li><li><div class="pq"><p>\(y''+y=3\cos2x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-\cos2x\)</p></div></details></li><li><div class="pq"><p>\(y''-y=e^{2x}+x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\tfrac13e^{2x}-x\)</p></div></details></li><li><div class="pq"><p>\(y''+2y'+2y=5\sin x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\sin x-2\cos x\)</p></div></details></li><li><div class="pq"><p>\(y''-y=2x\), \(y(0)=0\), \(y'(0)=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=e^{x}-e^{-x}-2x\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S7 Modification rule
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Modification rule" data-num="S7">
+  <div class="lesson-head"><span class="lesson-num">S7</span><h2>Undetermined Coefficients: the Modification Rule</h2></div>
+  <div class="session-meta"><span class="chip">Session 7</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.7 Nonhomogeneous ODEs; §3.3 Nonhomogeneous Linear ODEs</span></div>
+  <div class="notes">
+<h3>When the basic rule fails</h3>
+<p>If the trial function chosen from the table is itself a solution of the homogeneous ODE, substituting it gives
+\(L[y_p]=0\), which can never equal \(r(x)\neq0\). For example, in \(y''-3y'+2y=e^{x}\) the root \(\lambda=1\) makes
+\(L[Ce^{x}]=0\). Multiplying by \(x\) fixes this: \(y_p=Cxe^{x}\) gives \(L[y_p]=-Ce^{x}\), so \(C=-1\).</p>
+<div class="box box--result"><span class="box-label">Modification rule</span><p>If a term of the trial function is a solution of the homogeneous ODE, multiply the whole trial function (for that
+term of \(r\)) by \(x^k\), where \(k\) is the multiplicity of the corresponding root of the characteristic equation.</p></div>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>\(r(x)\)</th><th>condition</th><th>trial \(y_p\)</th></tr><tr><td>\(ke^{\gamma x}\)</td><td>\(\gamma\) simple root</td><td>\(Cxe^{\gamma x}\)</td></tr><tr><td>\(ke^{\gamma x}\)</td><td>\(\gamma\) double root</td><td>\(Cx^2e^{\gamma x}\)</td></tr><tr><td>\(k\cos\omega x\), \(k\sin\omega x\)</td><td>\(\pm i\omega\) are roots</td><td>\(x(K\cos\omega x+M\sin\omega x)\)</td></tr><tr><td>\(ke^{\alpha x}\cos\omega x\), \(ke^{\alpha x}\sin\omega x\)</td><td>\(\alpha\pm i\omega\) are roots</td><td>\(xe^{\alpha x}(K\cos\omega x+M\sin\omega x)\)</td></tr><tr><td>polynomial of degree \(n\)</td><td>\(0\) is a root of multiplicity \(k\)</td><td>\(x^k(K_nx^n+\dots+K_0)\)</td></tr><tr><td>(poly of degree \(n\))\(\,e^{\gamma x}\)</td><td>\(\gamma\) of multiplicity \(k\) (\(k=0\) if not a root)</td><td>\(x^k(K_nx^n+\dots+K_0)e^{\gamma x}\)</td></tr></table></div></div>
+<details class="derive"><summary><span>Derivation</span> · The shift identity</summary><div class="derive-body"><p>For \(L[y]=y''+ay'+by\) with characteristic polynomial \(P(\lambda)=\lambda^2+a\lambda+b\) and any function \(u(x)\):
+\[ L[u\,e^{\gamma x}]=\big[u''+P'(\gamma)\,u'+P(\gamma)\,u\big]e^{\gamma x}. \]
+(Expand \(y=ue^{\gamma x}\), \(y'=(u'+\gamma u)e^{\gamma x}\), \(y''=(u''+2\gamma u'+\gamma^2u)e^{\gamma x}\) and collect terms.)
+Consequences:</p>
+<ul><li><p>\(P(\gamma)\neq0\): \(L[e^{\gamma x}]=P(\gamma)e^{\gamma x}\), so \(y_p=\dfrac{k}{P(\gamma)}e^{\gamma x}\).</p></li><li><p>\(\gamma\) simple root: \(L[xe^{\gamma x}]=P'(\gamma)e^{\gamma x}\), so \(y_p=\dfrac{k}{P'(\gamma)}xe^{\gamma x}\).</p></li><li><p>\(\gamma\) double root: \(L[u\,e^{\gamma x}]=u''e^{\gamma x}\); for \(r=f(x)e^{\gamma x}\) we just need \(u''=f\).</p></li></ul>
+<p>For an \(n\)th-order ODE the first two formulas still hold: \(L[e^{\gamma x}]=P(\gamma)e^{\gamma x}\) and, if \(P(\gamma)=0\),
+\(L[xe^{\gamma x}]=P'(\gamma)e^{\gamma x}\).</p></div></details>
+<div class="widget" id="w-undet">
+    <div class="widget-head">
+      <span class="widget-title">Trial form, modification rule, and the steady state</span>
+      <span class="widget-hint">Choose the left side and the forcing</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="udCanvas" aria-label="The particular solution and several full solutions"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="udLhs">
+          <button aria-pressed="true" data-value="stable">y″+5y′+6y</button>
+          <button aria-pressed="false" data-value="spring">y″+4y</button>
+          <button aria-pressed="false" data-value="mixed">y″−y′−2y</button>
+        </div>
+        <div class="seg" id="udRhs">
+          <button aria-pressed="true" data-value="exp">e<sup>kx</sup></button>
+          <button aria-pressed="false" data-value="cos">cos ωx</button>
+          <button aria-pressed="false" data-value="poly">x²</button>
+        </div>
+        <label class="slider" id="udKRow"><span>\(k\) <b id="udKOut">0.5</b></span><input type="range" id="udK" min="-3" max="3" step="0.05" value="0.5"></label>
+        <label class="slider" id="udWRow" hidden><span>\(\omega\) <b id="udWOut">1</b></span><input type="range" id="udW" min="0.2" max="4" step="0.05" value="1"></label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="step-btn" data-res="mixed,exp,2">Modification rule</button>
+          <button class="step-btn" data-res="spring,cos,2">Resonance</button>
+        </div>
+        <div id="udEq" class="no-math" style="overflow-x:auto"></div>
+        <div id="udRoots" class="no-math" style="font-size:14px"></div>
+        <div class="texbox is-on"><small>trial form</small><div id="udTrial" class="no-math"></div></div>
+        <div class="texbox"><small>particular solution</small><div id="udYp" class="no-math"></div></div>
+        <div class="verdict" id="udNote"></div>
+        <p class="side-note" id="udSettle"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.1</span><span class="worked-title">Simple root</span></div><div class="problem"><p>Find a particular solution of \(y''+3y'+2y=4e^{-x}\).</p></div><ol class="steps"><li><p>\(P(\lambda)=\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)\): \(-1\) is a simple root, \(P'(-1)=2(-1)+3=1\).
+\(y_p=\dfrac{4}{1}xe^{-x}\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=4xe^{-x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.2</span><span class="worked-title">Resonance-type trigonometric input</span></div><div class="problem"><p>Find a particular solution of \(y''+9y=6\cos3x\).</p></div><ol class="steps"><li><p>\(\pm3i\) are roots, so \(y_p=x(K\cos3x+M\sin3x)\). Since \((x\sin3x)''=6\cos3x-9x\sin3x\) and
+\((x\cos3x)''=-6\sin3x-9x\cos3x\): \(L[x\sin3x]=6\cos3x\), \(L[x\cos3x]=-6\sin3x\).
+Hence \(6M\cos3x-6K\sin3x=6\cos3x\Rightarrow M=1\), \(K=0\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=x\sin3x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.3</span><span class="worked-title">Double root</span></div><div class="problem"><p>Find a particular solution of \(y''+4y'+4y=e^{-2x}\).</p></div><ol class="steps"><li><p>\(-2\) is a double root, so by the shift identity \(L[u\,e^{-2x}]=u''e^{-2x}\). We need \(u''=1\), so \(u=\tfrac12x^2\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=\tfrac12x^2e^{-2x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.4</span><span class="worked-title">Polynomial times exponential</span></div><div class="problem"><p>Find a particular solution of \(y''-y=xe^{x}\).</p></div><ol class="steps"><li><p>\(P(\lambda)=\lambda^2-1\): \(1\) is a simple root, \(P(1)=0\), \(P'(1)=2\). Trial \(y_p=x(ax+b)e^{x}\), i.e. \(u=ax^2+bx\).
+The shift identity gives \(u''+2u'=x\): \(2a+4ax+2b=x\Rightarrow a=\tfrac14\), \(b=-\tfrac14\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=\tfrac14(x^2-x)e^{x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.5</span><span class="worked-title">Third order, zero double root</span></div><div class="problem"><p>Find a particular solution of \(y'''+y''=12x\).</p></div><ol class="steps"><li><p>\(\lambda^2(\lambda+1)=0\): \(0\) is a double root, so \(y_p=x^2(ax+b)=ax^3+bx^2\).
+\(y_p''=6ax+2b\), \(y_p'''=6a\): \(6a+6ax+2b=12x\Rightarrow a=2\), \(b=-6\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=2x^3-6x^2\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y''-4y'+3y=6e^{3x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=3xe^{3x}\)</p></div></details></li><li><div class="pq"><p>\(y''+y=4\cos x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=2x\sin x\)</p></div></details></li><li><div class="pq"><p>\(y''-2y'=4\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-2x\)</p></div></details></li><li><div class="pq"><p>\(y''-4y'+4y=2e^{2x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=x^2e^{2x}\)</p></div></details></li><li><div class="pq"><p>\(y''+16y=8\sin4x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-x\cos4x\)</p></div></details></li><li><div class="pq"><p>\(y'''-3y''+3y'-y=e^{x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\tfrac16x^3e^{x}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S8 Variation of parameters
+     ===================================================================== -->
+<section class="lesson" id="s8" data-toc="Variation of parameters" data-num="S8">
+  <div class="lesson-head"><span class="lesson-num">S8</span><h2>Variation of Parameters</h2></div>
+  <div class="session-meta"><span class="chip">Session 8</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.10 Solution by Variation of Parameters; §3.3 Nonhomogeneous Linear ODEs</span></div>
+  <div class="notes">
+<h3>The method</h3>
+<p>Undetermined coefficients works only for special right-hand sides. Variation of parameters works for any continuous
+\(r(x)\), provided a basis \(y_1,y_2\) of the homogeneous ODE is known.</p>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>For \(y''+py'+qy=r\), look for \(y_p=u_1y_1+u_2y_2\) and impose \(u_1'y_1+u_2'y_2=0\). Then
+\(y_p'=u_1y_1'+u_2y_2'\) and \(y_p''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'\). Substituting, and using \(L[y_1]=L[y_2]=0\):
+\[ u_1'y_1+u_2'y_2=0,\qquad u_1'y_1'+u_2'y_2'=r . \]
+By Cramer's rule, with \(W=y_1y_2'-y_1'y_2\neq0\): \(\;u_1'=-\dfrac{y_2r}{W}\), \(\;u_2'=\dfrac{y_1r}{W}\).</p></div></details>
+<div class="box box--result"><span class="box-label">Variation of parameters</span><p>\[ y_p=-y_1\int\frac{y_2\,r}{W}\,\mathrm{d} x+y_2\int\frac{y_1\,r}{W}\,\mathrm{d} x,\qquad y=c_1y_1+c_2y_2+y_p . \]
+<strong>\(n\)th order:</strong> \(y_p=\displaystyle\sum_{k=1}^{n}y_k\int\frac{W_k}{W}\,r\,\mathrm{d} x\), where \(W_k\) is the Wronskian with its \(k\)th
+column replaced by \((0,\dots,0,1)^T\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>\(r\) is the right side of the <strong>standard form</strong> (coefficient of \(y''\) equal to 1).</p></li><li><p>Constants of integration in \(u_1,u_2\) may be omitted; they only reproduce \(y_h\).</p></li><li><p>Terms of \(y_p\) that are multiples of \(y_1\) or \(y_2\) can be absorbed into \(y_h\).</p></li><li><p>Useful integrals: \(\int\tan x\,\mathrm{d} x=-\ln|\cos x|\), \(\int\sec x\,\mathrm{d} x=\ln|\sec x+\tan x|\), \(\int\csc x\,\mathrm{d} x=\ln|\csc x-\cot x|\),
+ \(\int\cot x\,\mathrm{d} x=\ln|\sin x|\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.1</span><span class="worked-title">Secant input</span></div><div class="problem"><p>Solve \(y''+9y=\sec3x\).</p></div><ol class="steps"><li><p>\(y_1=\cos3x\), \(y_2=\sin3x\), \(W=3\). \(u_1=-\dfrac13\displaystyle\int\tan3x\,\mathrm{d} x=\dfrac19\ln|\cos3x|\), \(u_2=\dfrac13\displaystyle\int\mathrm{d} x=\dfrac x3\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=c_1\cos3x+c_2\sin3x+\tfrac19\cos3x\ln|\cos3x|+\tfrac x3\sin3x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.2</span><span class="worked-title">Tangent input</span></div><div class="problem"><p>Find a particular solution of \(y''+y=\tan x\).</p></div><ol class="steps"><li><p>\(y_1=\cos x\), \(y_2=\sin x\), \(W=1\).
+\(u_1=-\displaystyle\int\sin x\tan x\,\mathrm{d} x=-\int(\sec x-\cos x)\,\mathrm{d} x=-\ln|\sec x+\tan x|+\sin x\);
+\(u_2=\displaystyle\int\sin x\,\mathrm{d} x=-\cos x\).
+Then \(y_p=u_1\cos x+u_2\sin x\), and the \(\sin x\cos x\) terms cancel.</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=-\cos x\ln|\sec x+\tan x|\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.3</span><span class="worked-title">Logarithmic input (Kreyszig-type)</span></div><div class="problem"><p>Solve \(y''+2y'+y=e^{-x}\ln x\), \(x&gt;0\).</p></div><ol class="steps"><li><p>\(y_1=e^{-x}\), \(y_2=xe^{-x}\), \(W=e^{-2x}\).
+\(u_1=-\displaystyle\int x\ln x\,\mathrm{d} x=-\tfrac{x^2}{2}\ln x+\tfrac{x^2}{4}\), \(u_2=\displaystyle\int\ln x\,\mathrm{d} x=x\ln x-x\).
+\[ y_p=e^{-x}\Big(-\tfrac{x^2}{2}\ln x+\tfrac{x^2}{4}+x^2\ln x-x^2\Big)=\tfrac14x^2e^{-x}(2\ln x-3). \]</p></li><li class="answer"><p><strong>Answer:</strong> \(y=(c_1+c_2x)e^{-x}+\tfrac14x^2e^{-x}(2\ln x-3)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.4</span><span class="worked-title">Exponential fraction</span></div><div class="problem"><p>Solve \(y''-3y'+2y=\dfrac{1}{1+e^{-x}}\).</p></div><ol class="steps"><li><p>\(y_1=e^{x}\), \(y_2=e^{2x}\), \(W=e^{3x}\).
+\(u_1=-\displaystyle\int\frac{e^{-x}}{1+e^{-x}}\,\mathrm{d} x=\ln(1+e^{-x})\).
+For \(u_2=\displaystyle\int\frac{e^{-2x}}{1+e^{-x}}\,\mathrm{d} x\) put \(t=e^{-x}\): \(u_2=-\displaystyle\int\frac{t}{1+t}\,\mathrm{d} t=-e^{-x}+\ln(1+e^{-x})\).
+\(y_p=(e^{x}+e^{2x})\ln(1+e^{-x})-e^{x}\), and \(-e^{x}\) is absorbed into \(y_h\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=c_1e^{x}+c_2e^{2x}+(e^{x}+e^{2x})\ln(1+e^{-x})\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><p>Find a particular solution by variation of parameters.</p><ol class="practice-list"><li><div class="pq"><p>\(y''+y=\csc x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-x\cos x+\sin x\ln|\sin x|\)</p></div></details></li><li><div class="pq"><p>\(y''+4y=\sec2x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\tfrac14\cos2x\ln|\cos2x|+\tfrac x2\sin2x\)</p></div></details></li><li><div class="pq"><p>\(y''-2y'+y=\dfrac{e^{x}}{x^2}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-e^{x}\ln x\)</p></div></details></li><li><div class="pq"><p>\(y''+y=\sec^2x\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-1+\sin x\ln|\sec x+\tan x|\)</p></div></details></li><li><div class="pq"><p>\(y''-4y'+4y=\dfrac{e^{2x}}{x}\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=xe^{2x}\ln|x|\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S9 Cauchy–Euler equations
+     ===================================================================== -->
+<section class="lesson" id="s9" data-toc="Cauchy–Euler equations" data-num="S9">
+  <div class="lesson-head"><span class="lesson-num">S9</span><h2>Cauchy–Euler Equations</h2></div>
+  <div class="session-meta"><span class="chip">Session 9</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.5 Euler–Cauchy Equations; §3.1 (Example 4, third order)</span></div>
+  <div class="notes">
+<h3>The equation and its auxiliary equation</h3>
+<div class="box box--defn"><span class="box-label">Cauchy–Euler equation</span><p>\(x^2y''+axy'+by=0\) with constants \(a,b\), considered on \(x&gt;0\). (Kreyszig calls it the Euler–Cauchy equation;
+it is also called the equidimensional equation or Cauchy's homogeneous linear equation.)</p></div>
+<p>Substituting \(y=x^m\) gives \(x^m\big[m(m-1)+am+b\big]=0\), so \(m\) must satisfy the <strong>auxiliary equation</strong>
+\[ m(m-1)+am+b=0\qquad\Longleftrightarrow\qquad m^2+(a-1)m+b=0 . \]</p>
+<div class="box box--result"><span class="box-label">General solution on \(x&gt;0\)</span><div class="table-scroll"><table class="tex-table"><tr><td>distinct real roots \(m_1\neq m_2\)</td><td>\(y=c_1x^{m_1}+c_2x^{m_2}\)</td></tr><tr><td>double root \(m=\tfrac12(1-a)\)</td><td>\(y=(c_1+c_2\ln x)\,x^{m}\)</td></tr><tr><td>complex roots \(\mu\pm i\nu\)</td><td>\(y=x^{\mu}\big[A\cos(\nu\ln x)+B\sin(\nu\ln x)\big]\)</td></tr></table></div></div>
+<details class="derive"><summary><span>Derivation</span> · Why \(\ln x\) and \(\cos(\nu\ln x)\) appear</summary><div class="derive-body"><p><strong>Double root.</strong> Reduction of order with \(p=a/x\): \(U=x^{-a}/x^{2m}=x^{-a}/x^{1-a}=1/x\), so \(u=\ln x\) and \(y_2=x^m\ln x\).<br>
+<strong>Complex roots.</strong> \(x^{\mu+i\nu}=x^{\mu}e^{i\nu\ln x}=x^{\mu}\big[\cos(\nu\ln x)+i\sin(\nu\ln x)\big]\); the real and imaginary parts are real solutions.<br>
+<strong>Another view.</strong> With \(x=e^{t}\) the equation becomes \(\ddot y+(a-1)\dot y+by=0\), a constant-coefficient ODE in \(t\)
+(Session 10). Then \(e^{mt}=x^m\), \(te^{mt}=x^m\ln x\), and \(e^{\mu t}\cos\nu t=x^\mu\cos(\nu\ln x)\).</p></div></details>
+<h3>Third-order equations</h3>
+<p>For \(x^3y'''+a_2x^2y''+a_1xy'+a_0y=0\) the trial \(y=x^m\) gives
+\(m(m-1)(m-2)+a_2m(m-1)+a_1m+a_0=0\). A root of multiplicity \(k\) contributes
+\(x^m,\ x^m\ln x,\ \dots,\ x^m(\ln x)^{k-1}\).</p>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The auxiliary equation is <em>not</em> \(m^2+am+b=0\): the \(y''\) term gives \(m(m-1)\), not \(m^2\).</p></li><li><p>In the complex case the argument is \(\nu\ln x\). Writing \(\cos\nu x\) is a common error.</p></li><li><p>To use initial conditions at \(x=1\), remember \(\ln1=0\).</p></li></ul></div>
+<div class="widget" id="w-euler">
+    <div class="widget-head">
+      <span class="widget-title">Cauchy–Euler in x, constant coefficients in t = ln x</span>
+      <span class="widget-hint">Move a and b</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="euX" aria-label="Basis solutions plotted against x"></canvas></div>
+        <div><canvas id="euT" aria-label="The same solutions plotted against t equals log x"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <label class="slider"><span>\(a\) <b id="euAOut">−2</b></span><input type="range" id="euA" min="-4" max="6" step="0.05" value="-2"></label>
+          <label class="slider" style="margin-top:12px"><span>\(b\) <b id="euBOut">−4</b></span><input type="range" id="euB" min="-6" max="10" step="0.05" value="-4"></label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+            <button class="step-btn" data-ab="-4,6">Ex. 9.1</button>
+            <button class="step-btn" data-ab="2,0.25">Ex. 9.2</button>
+            <button class="step-btn" data-ab="-1,2">Ex. 9.3</button>
+          </div>
+        </div>
+        <div class="readouts">
+          <div id="euEq" class="no-math"></div>
+          <div id="euInd" class="no-math"></div>
+          <div id="euGen" class="no-math" style="overflow-x:auto"></div>
+        </div>
+        <p class="side-note">The right panel shows the same two solutions after \(x = e^t\): ordinary exponentials and sinusoids. The powers \(x^m\) on the left are exponentials in disguise.</p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.1</span><span class="worked-title">Distinct roots, IVP</span></div><div class="problem"><p>Solve \(x^2y''-4xy'+6y=0\), \(y(1)=0\), \(y'(1)=1\).</p></div><ol class="steps"><li><p>\(m^2-5m+6=0\Rightarrow m=2,3\); \(y=c_1x^2+c_2x^3\). \(c_1+c_2=0\), \(2c_1+3c_2=1\Rightarrow c_2=1\), \(c_1=-1\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=x^3-x^2\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.2</span><span class="worked-title">Double root, fractional</span></div><div class="problem"><p>Find the general solution of \(4x^2y''+8xy'+y=0\).</p></div><ol class="steps"><li><p>\(4m(m-1)+8m+1=4m^2+4m+1=(2m+1)^2=0\Rightarrow m=-\tfrac12\) (double).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=(c_1+c_2\ln x)\,x^{-1/2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.3</span><span class="worked-title">Complex roots</span></div><div class="problem"><p>Find the general solution of \(x^2y''-xy'+2y=0\).</p></div><ol class="steps"><li><p>\(m^2-2m+2=0\Rightarrow m=1\pm i\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=x\big[A\cos(\ln x)+B\sin(\ln x)\big]\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.4</span><span class="worked-title">Third order, triple root</span></div><div class="problem"><p>Find the general solution of \(x^3y'''+3x^2y''+xy'=0\).</p></div><ol class="steps"><li><p>\(m(m-1)(m-2)+3m(m-1)+m=m^3-3m^2+2m+3m^2-3m+m=m^3=0\Rightarrow m=0\) (triple).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=c_1+c_2\ln x+c_3(\ln x)^2\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(x^2y''+xy'-4y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1x^2+c_2x^{-2}\)</p></div></details></li><li><div class="pq"><p>\(x^2y''+5xy'+4y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=(c_1+c_2\ln x)x^{-2}\)</p></div></details></li><li><div class="pq"><p>\(x^2y''+xy'+4y=0\), \(y(1)=1\), \(y'(1)=2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\cos(2\ln x)+\sin(2\ln x)\)</p></div></details></li><li><div class="pq"><p>\(x^2y''-3xy'+13y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=x^2[A\cos(3\ln x)+B\sin(3\ln x)]\)</p></div></details></li><li><div class="pq"><p>\(x^3y'''+xy'-y=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=x\big[c_1+c_2\ln x+c_3(\ln x)^2\big]\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S10 Cauchy–Euler with input; Legendre
+     ===================================================================== -->
+<section class="lesson" id="s10" data-toc="Cauchy–Euler with input; Legendre" data-num="S10">
+  <div class="lesson-head"><span class="lesson-num">S10</span><h2>Nonhomogeneous Cauchy–Euler Equations; Legendre's Linear Equation</h2></div>
+  <div class="session-meta"><span class="chip">Session 10</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.5; §2.10 (problems on Euler–Cauchy equations); §3.3 (Example 2). Legendre's equation: Grewal, <em>Higher Engineering Mathematics</em></span></div>
+  <div class="notes">
+<h3>The substitution \(x=e^{t}\)</h3>
+<details class="derive"><summary><span>Derivation</span> · Derivative formulas</summary><div class="derive-body"><p>Let \(x=e^{t}\) (\(x&gt;0\)), \(t=\ln x\), \(D=\mathrm{d}/\mathrm{d} t\). Since \(\mathrm{d} t/\mathrm{d} x=1/x\):
+\[ xy'=Dy,\qquad x^2y''=D(D-1)y,\qquad x^3y'''=D(D-1)(D-2)y . \]
+For the second: \(y''=\dfrac{\mathrm{d}}{\mathrm{d} x}\Big(\dfrac1x Dy\Big)=-\dfrac{1}{x^2}Dy+\dfrac{1}{x^2}D^2y\).</p></div></details>
+<div class="box box--result"><span class="box-label">Cauchy–Euler equation with input</span><p>\(x^2y''+axy'+by=r(x)\) becomes the constant-coefficient ODE
+\[ \ddot y+(a-1)\dot y+by=r(e^{t}). \]
+Solve it in \(t\) (undetermined coefficients, with the modification rule if necessary) and substitute \(t=\ln x\).</p></div>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>in \(x\)</th><th>in \(t\)</th><th>in \(x\)</th><th>in \(t\)</th></tr><tr><td>\(x^k\)</td><td>\(e^{kt}\)</td><td>\(\ln x\)</td><td>\(t\)</td></tr><tr><td>\(\sin(\ln x)\)</td><td>\(\sin t\)</td><td>\(x^k\ln x\)</td><td>\(te^{kt}\)</td></tr><tr><td>\(x^k\cos(\beta\ln x)\)</td><td>\(e^{kt}\cos\beta t\)</td><td>\(1/x^2\)</td><td>\(e^{-2t}\)</td></tr></table></div></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Convert the right-hand side as well as the left-hand side.</p></li><li><p>If \(r(e^{t})\) is not of UC type (e.g. \(r(x)=x\cos x\)), use variation of parameters with the basis \(x^{m_1},x^{m_2}\)
+ and \(r\) taken from the standard form (divide by \(x^2\)).</p></li></ul></div>
+<h3>Legendre's linear equation</h3>
+<div class="box box--defn"><span class="box-label">Legendre's linear equation</span><p>\((ax+b)^2y''+A(ax+b)y'+By=r(x)\). Put \(ax+b=e^{t}\). Then
+\[ (ax+b)y'=a\,Dy,\qquad (ax+b)^2y''=a^2D(D-1)y , \]
+and \(x=\dfrac{e^{t}-b}{a}\) is used to convert \(r(x)\).</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.1</span><span class="worked-title">Two inputs, one resonant</span></div><div class="problem"><p>Solve \(x^2y''+4xy'+2y=x^2+\dfrac{1}{x^2}\), \(x&gt;0\).</p></div><ol class="steps"><li><p>\(D(D-1)+4D+2=D^2+3D+2=(D+1)(D+2)\): \(y_h=c_1e^{-t}+c_2e^{-2t}\). Input \(e^{2t}+e^{-2t}\).
+\(P(2)=12\Rightarrow\tfrac1{12}e^{2t}\). \(-2\) is a simple root, \(P'(-2)=-1\Rightarrow-te^{-2t}\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=\dfrac{c_1}{x}+\dfrac{c_2}{x^2}+\dfrac{x^2}{12}-\dfrac{\ln x}{x^2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.2</span><span class="worked-title">Input \(x\ln x\)</span></div><div class="problem"><p>Solve \(x^2y''-xy'+2y=x\ln x\), \(x&gt;0\).</p></div><ol class="steps"><li><p>\(D^2-2D+2\): roots \(1\pm i\). Input \(te^{t}\). With \(y=ue^{t}\), the shift identity gives \(\ddot u+P'(1)\dot u+P(1)u=t\),
+where \(P(1)=1\), \(P'(1)=0\): \(\ddot u+u=t\Rightarrow u=t\). So \(y_p=te^{t}=x\ln x\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=x\big[A\cos(\ln x)+B\sin(\ln x)\big]+x\ln x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.3</span><span class="worked-title">Legendre's equation with resonance</span></div><div class="problem"><p>Solve \((x+1)^2y''+(x+1)y'+y=4\cos\big(\ln(x+1)\big)\).</p></div><ol class="steps"><li><p>\(x+1=e^{t}\) (\(a=1\)): \(D(D-1)+D+1=D^2+1\), input \(4\cos t\). Since \(\pm i\) are roots, \(y_p=t(K\cos t+M\sin t)\);
+\(L[t\sin t]=2\cos t\), \(L[t\cos t]=-2\sin t\Rightarrow M=2\), \(K=0\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=A\cos\ln(x+1)+B\sin\ln(x+1)+2\ln(x+1)\sin\ln(x+1)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.4</span><span class="worked-title">Legendre's equation with a polynomial input</span></div><div class="problem"><p>Solve \((3x+2)^2y''+3(3x+2)y'-36y=3x^2+4x+1\).</p></div><ol class="steps"><li><p>\(3x+2=e^{t}\) (\(a=3\)): \(9D(D-1)+9D-36=9(D^2-4)\). With \(x=\tfrac{e^{t}-2}{3}\):
+\(3x^2+4x+1=\tfrac13(e^{2t}-1)\). So \(\ddot y-4y=\tfrac1{27}(e^{2t}-1)\).
+\(2\) is a simple root, \(P'(2)=4\Rightarrow y_{p1}=\tfrac{1}{108}te^{2t}\); constant: \(P(0)=-4\Rightarrow y_{p2}=\tfrac{1}{108}\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=c_1(3x+2)^2+c_2(3x+2)^{-2}+\tfrac{1}{108}\big[(3x+2)^2\ln(3x+2)+1\big]\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(x^2y''-2y=x^2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1x^2+c_2x^{-1}+\tfrac13x^2\ln x\)</p></div></details></li><li><div class="pq"><p>\(x^2y''+xy'-y=x^2\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1x+c_2x^{-1}+\tfrac13x^2\)</p></div></details></li><li><div class="pq"><p>\(x^2y''-3xy'+5y=x^2\sin(\ln x)\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=x^2[A\cos(\ln x)+B\sin(\ln x)]-\tfrac12x^2\ln x\cos(\ln x)\)</p></div></details></li><li><div class="pq"><p>\((1+x)^2y''+(1+x)y'+y=\sin\big(2\ln(1+x)\big)\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=A\cos\ln(1+x)+B\sin\ln(1+x)-\tfrac13\sin\big(2\ln(1+x)\big)\)</p></div></details></li><li><div class="pq"><p>\(x^2y''-2xy'+2y=x^3\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1x+c_2x^2+\tfrac12x^3\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S11 Free oscillations
+     ===================================================================== -->
+<section class="lesson" id="s11" data-toc="Free oscillations" data-num="S11">
+  <div class="lesson-head"><span class="lesson-num">S11</span><h2>Free Oscillations of a Mass–Spring System</h2></div>
+  <div class="session-meta"><span class="chip">Session 11</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.4 Modeling of Free Oscillations of a Mass–Spring System</span></div>
+  <div class="notes">
+<h3>The model</h3>
+<div class="fig-row"><div><p>A body of mass \(m\) hangs from a spring of stiffness \(k\) and is attached to a dashpot with damping constant \(c\).
+Measure the displacement \(y(t)\) from the equilibrium position, downward positive. At equilibrium the spring stretch
+\(s_0\) satisfies \(ks_0=mg\), so gravity cancels the static spring force. The remaining forces are the restoring force
+\(-ky\) (Hooke's law) and the damping force \(-cy'\). Newton's second law gives
+\[ my''+cy'+ky=0 . \]</p></div><figure class="svg-figure" style="max-width:190px"><svg viewBox="0 0 160 220" role="img" aria-label="Mass on a spring with a dashpot">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#8f7340" stroke-width="2"/></pattern></defs>
+<rect x="10" y="6" width="140" height="12" fill="url(#hatch)"/><line x1="10" y1="18" x2="150" y2="18" stroke="#e3c27a" stroke-width="2"/>
+<polyline points="55,18 55,30 43,38 67,48 43,58 67,68 43,78 67,88 43,98 67,108 55,116 55,128" fill="none" stroke="#f4ecdb" stroke-width="2"/>
+<text x="30" y="78" fill="#e3c27a" font-family="Georgia" font-style="italic" font-size="16">k</text>
+<line x1="105" y1="18" x2="105" y2="62" stroke="#f4ecdb" stroke-width="2"/><rect x="93" y="62" width="24" height="34" fill="none" stroke="#f4ecdb" stroke-width="2"/>
+<line x1="98" y1="80" x2="112" y2="80" stroke="#f4ecdb" stroke-width="2"/><line x1="105" y1="80" x2="105" y2="128" stroke="#f4ecdb" stroke-width="2"/>
+<text x="124" y="86" fill="#e3c27a" font-family="Georgia" font-style="italic" font-size="16">c</text>
+<rect x="35" y="128" width="90" height="44" rx="4" fill="rgba(227,194,122,0.85)"/><text x="80" y="156" text-anchor="middle" fill="#070a14" font-family="Georgia" font-style="italic" font-size="18">m</text>
+<line x1="140" y1="140" x2="140" y2="200" stroke="#f0a08c" stroke-width="2"/><polygon points="134,196 146,196 140,208" fill="#f0a08c"/>
+<text x="148" y="200" fill="#f0a08c" font-family="Georgia" font-style="italic" font-size="16">y</text></svg>
+<figcaption>Spring (stiffness \(k\)), dashpot (damping \(c\)), mass \(m\); \(y\) downward from equilibrium.</figcaption></figure></div>
+<h3>Undamped motion (\(c=0\))</h3>
+<div class="box box--result"><span class="box-label">Harmonic oscillation</span><p>\(y''+\omega_0^2y=0\), \(\omega_0=\sqrt{k/m}\): \(y=A\cos\omega_0t+B\sin\omega_0t=C\cos(\omega_0t-\delta)\), with
+\(C=\sqrt{A^2+B^2}\) and \(\tan\delta=B/A\) (choose \(\delta\) in the quadrant of the point \((A,B)\)).
+Frequency \(f=\omega_0/2\pi\) cycles per second, period \(T=2\pi/\omega_0\).</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.1</span><span class="worked-title">Natural frequency and amplitude</span></div><div class="problem"><p>A 0.5&thinsp;kg mass is attached to a spring with \(k=32\) N/m. It starts at \(y(0)=0.1\) m with velocity \(y'(0)=-0.8\) m/s.
+Find \(y(t)\), the amplitude and the period.</p></div><ol class="steps"><li><p>\(\omega_0=\sqrt{32/0.5}=8\) rad/s. \(A=0.1\), \(8B=-0.8\Rightarrow B=-0.1\):
+\(y=0.1(\cos8t-\sin8t)=0.1\sqrt2\cos\!\big(8t+\tfrac\pi4\big)\).</p></li><li class="answer"><p>Amplitude \(0.1\sqrt2\approx\mathbf{0.141\ m}\); period \(2\pi/8=\pi/4\approx\mathbf{0.785\ s}\).</p></li></ol></div>
+<h3>Damped motion</h3>
+<p>The characteristic equation \(m\lambda^2+c\lambda+k=0\) has roots \(\lambda=-\alpha\pm\beta\), \(\alpha=\dfrac{c}{2m}\), \(\beta=\dfrac{\sqrt{c^2-4mk}}{2m}\).</p>
+<div class="box box--result"><span class="box-label">The three cases</span><div class="table-scroll"><table class="tex-table"><tr><th>Case</th><th>Condition</th><th>Solution</th></tr><tr><td>Overdamped</td><td>\(c^2&gt;4mk\)</td><td>\(y=c_1e^{-(\alpha-\beta)t}+c_2e^{-(\alpha+\beta)t}\) (no oscillation)</td></tr><tr><td>Critically damped</td><td>\(c^2=4mk\)</td><td>\(y=(c_1+c_2t)e^{-\alpha t}\) (crosses equilibrium at most once)</td></tr><tr><td>Underdamped</td><td>\(c^2&lt;4mk\)</td><td>\(y=e^{-\alpha t}(A\cos\omega^*t+B\sin\omega^*t)\), \(\omega^*=\sqrt{\dfrac km-\dfrac{c^2}{4m^2}}\)</td></tr></table></div></div>
+<div class="tex-center"><div class="widget" id="w-damp">
+    <div class="widget-head">
+      <span class="widget-title">Over, critical or under: the damping decides the motion</span>
+      <span class="widget-hint">Released from \(y(0) = 1\) at rest; press Play to watch the mass</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A mass on a spring and its displacement over time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg-row" style="display:flex;flex-wrap:wrap;gap:6px">
+          <button class="step-btn" data-mck="1,5,4">Overdamped</button>
+          <button class="step-btn" data-mck="1,4,4">Critical</button>
+          <button class="step-btn" data-mck="1,2,10">Underdamped</button>
+          <button class="step-btn" data-mck="4,40,100">Ex. 11.4</button>
+        </div>
+        <label class="slider"><span>mass \(m\) <b id="dpMOut">1</b></span><input type="range" id="dpM" min="0.5" max="5" step="0.1" value="1"></label>
+        <label class="slider"><span>damping \(c\) <b id="dpCOut">2</b></span><input type="range" id="dpC" min="0" max="45" step="0.05" value="2"></label>
+        <label class="slider"><span>stiffness \(k\) <b id="dpKOut">10</b></span><input type="range" id="dpK" min="1" max="110" step="0.5" value="10"></label>
+        <button class="btn btn-small" id="dpPlay" aria-pressed="false">Play motion</button>
+        <div class="readouts">
+          <div class="ro hl"><span>regime</span><b id="dpKind">—</b></div>
+          <div class="ro"><span>roots of \(m\lambda^2 + c\lambda + k = 0\)</span><b id="dpRoots">—</b></div>
+          <div class="ro"><span>critical damping \(2\sqrt{mk}\)</span><b id="dpCrit">—</b></div>
+          <div class="ro"><span>\(\omega_0 = \sqrt{k/m}\)</span><b id="dpOm0">—</b></div>
+          <div class="ro"><span>quasi-period \(2\pi/\omega^*\)</span><b id="dpPer">—</b></div>
+        </div>
+        <p class="side-note">Faint curves: the same \(m\) and \(k\) with under-, critical and overdamping. Dashed blue: the decaying envelope \(\pm Ce^{-\alpha t}\).</p>
+      </div>
+    </div>
+  </div>
+
+<p>All three curves start from \(y(0)=1\), \(y'(0)=0\).</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.2</span><span class="worked-title">Overdamped: maximum displacement</span></div><div class="problem"><p>Solve \(y''+6y'+8y=0\), \(y(0)=0\), \(y'(0)=2\), and find the maximum displacement.</p></div><ol class="steps"><li><p>\(\lambda=-2,-4\): \(y=c_1e^{-2t}+c_2e^{-4t}\); \(c_1+c_2=0\), \(-2c_1-4c_2=2\Rightarrow c_1=1\), \(c_2=-1\). So \(y=e^{-2t}-e^{-4t}\).</p></li><li class="answer"><p>\(y'=0\Rightarrow e^{-2t}=\tfrac12\Rightarrow t=\tfrac12\ln2\approx0.347\); \(y_{\max}=\tfrac12-\tfrac14=\mathbf{0.25}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.3</span><span class="worked-title">Underdamped: decay of the amplitude</span></div><div class="problem"><p>Solve \(y''+2y'+5y=0\), \(y(0)=2\), \(y'(0)=0\). By what factor do successive maxima decrease?</p></div><ol class="steps"><li><p>\(\lambda=-1\pm2i\): \(y=e^{-t}(A\cos2t+B\sin2t)\), \(A=2\), \(-A+2B=0\Rightarrow B=1\): \(y=e^{-t}(2\cos2t+\sin2t)\).</p></li><li class="answer"><p>Successive maxima are one quasi-period \(2\pi/\omega^*=\pi\) apart, so their ratio is \(e^{-\alpha\pi}=e^{-\pi}\approx0.043\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.4</span><span class="worked-title">Critical damping constant</span></div><div class="problem"><p>For \(m=4\) kg and \(k=100\) N/m, find the damping constant for critical damping.</p></div><ol class="steps"><li><p>\(c^2=4mk=1600\Rightarrow c=\mathbf{40\ N\,s/m}\).</p></li><li class="answer"><p>The motion is overdamped for \(c&gt;40\), underdamped for \(c&lt;40\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y''+25y=0\), \(y(0)=0.3\), \(y'(0)=-2\). Find \(y\) and the amplitude.</p></div><details class="ans"><summary>Answer</summary><div><p>\(0.3\cos5t-0.4\sin5t\); \(0.5\)</p></div></details></li><li><div class="pq"><p>\(m=1\), \(c=3\), \(k=2\), \(y(0)=1\), \(y'(0)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=2e^{-t}-e^{-2t}\)</p></div></details></li><li><div class="pq"><p>\(m=1\), \(c=6\), \(k=9\), \(y(0)=0\), \(y'(0)=3\). Find \(y\) and its maximum.</p></div><details class="ans"><summary>Answer</summary><div><p>\(3te^{-3t}\); \(e^{-1}\approx0.368\) at \(t=\tfrac13\)</p></div></details></li><li><div class="pq"><p>\(m=1\), \(c=4\), \(k=13\), \(y(0)=1\), \(y'(0)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=e^{-2t}(\cos3t+\tfrac23\sin3t)\)</p></div></details></li><li><div class="pq"><p>For \(m=2\) kg and \(k=50\) N/m, find the critical damping constant.</p></div><details class="ans"><summary>Answer</summary><div><p>\(20\) N&thinsp;s/m</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S12 Forced oscillations; LCR
+     ===================================================================== -->
+<section class="lesson" id="s12" data-toc="Forced oscillations; LCR" data-num="S12">
+  <div class="lesson-head"><span class="lesson-num">S12</span><h2>Forced Oscillations, Resonance and LCR Circuits</h2></div>
+  <div class="session-meta"><span class="chip">Session 12</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §2.8 Modeling: Forced Oscillations. Resonance; §2.9 Modeling: Electric Circuits</span></div>
+  <div class="notes">
+<h3>Forced oscillations</h3>
+<div class="box box--defn"><span class="box-label">Model</span><p>A mass–spring system driven by an external force \(F_0\cos\omega t\):
+\(\;my''+cy'+ky=F_0\cos\omega t\). The natural frequency is \(\omega_0=\sqrt{k/m}\).</p></div>
+<h4>Undamped (\(c=0\))</h4>
+<div class="box box--result"><span class="box-label">Three behaviours</span><p><strong>\(\omega\neq\omega_0\):</strong> \(y_p=\dfrac{F_0}{m(\omega_0^2-\omega^2)}\cos\omega t\); bounded, but large when \(\omega\approx\omega_0\).<br>
+<strong>Beats</strong> (\(\omega\approx\omega_0\), \(y(0)=y'(0)=0\)):
+\(y=\dfrac{2F_0}{m(\omega_0^2-\omega^2)}\sin\dfrac{(\omega_0+\omega)t}{2}\,\sin\dfrac{(\omega_0-\omega)t}{2}\).<br>
+<strong>Resonance</strong> (\(\omega=\omega_0\)): \(y_p=\dfrac{F_0}{2m\omega_0}\,t\sin\omega_0t\); the amplitude grows without bound.</p></div>
+<details class="derive"><summary><span>Derivation</span> · The resonance term</summary><div class="derive-body"><p>For \(y''+\omega_0^2y=(F_0/m)\cos\omega_0t\), the modification rule gives \(y_p=t(K\cos\omega_0t+M\sin\omega_0t)\).
+Since \((t\sin\omega_0t)''=2\omega_0\cos\omega_0t-\omega_0^2t\sin\omega_0t\), we get \(L[t\sin\omega_0t]=2\omega_0\cos\omega_0t\);
+similarly \(L[t\cos\omega_0t]=-2\omega_0\sin\omega_0t\). So \(K=0\) and \(M=\dfrac{F_0}{2m\omega_0}\).</p></div></details>
+<h4>Damped (\(c&gt;0\))</h4>
+<div class="box box--result"><span class="box-label">Transient and steady state</span><p>\(y=y_h+y_p\), where \(y_h\to0\) (transient) and \(y_p=a\cos\omega t+b\sin\omega t\) (steady state) with
+\[ a=\frac{F_0\,m(\omega_0^2-\omega^2)}{\Delta},\qquad b=\frac{F_0\,\omega c}{\Delta},\qquad \Delta=m^2(\omega_0^2-\omega^2)^2+\omega^2c^2 . \]
+Amplitude \(C^*(\omega)=F_0/\sqrt\Delta\), largest at \(\omega_{\max}^2=\omega_0^2-\dfrac{c^2}{2m^2}\) when this is positive (practical resonance).</p></div>
+<h3>LCR circuits</h3>
+<div class="fig-row"><div><p>Kirchhoff's voltage law for a resistor \(R\), inductor \(L\) and capacitor \(C\) in series with EMF \(E(t)\):
+\[ Lq''+Rq'+\frac1Cq=E(t),\qquad LI''+RI'+\frac1CI=E'(t),\quad I=q'. \]
+<strong>Analogy:</strong> \(m\leftrightarrow L\), \(c\leftrightarrow R\), \(k\leftrightarrow1/C\), \(F(t)\leftrightarrow E(t)\), \(y\leftrightarrow q\).
+For \(E=E_0\sin\omega t\) the steady-state current is \(I_p=\dfrac{E_0}{\sqrt{R^2+S^2}}\sin(\omega t-\theta)\), with reactance
+\(S=\omega L-\dfrac{1}{\omega C}\) and \(\tan\theta=-S/R\). It is largest when \(S=0\), i.e. \(\omega=1/\sqrt{LC}\).</p></div><figure class="svg-figure" style="max-width:240px"><svg viewBox="0 0 240 180" role="img" aria-label="Series LCR circuit">
+<g fill="none" stroke="#f4ecdb" stroke-width="2">
+<path d="M30 150 V105"/><circle cx="30" cy="90" r="15"/><path d="M22 90 q4 -8 8 0 t8 0"/><path d="M30 75 V30 H70"/>
+<path d="M70 30 l5 -8 l10 16 l10 -16 l10 16 l10 -16 l5 8"/><path d="M120 30 H210 V55"/>
+<path d="M210 55 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"/><path d="M210 119 V150 H128"/>
+<path d="M128 138 V162 M118 138 V162" /><path d="M118 150 H30"/></g>
+<g font-family="Georgia" font-style="italic" font-size="15" fill="#e3c27a">
+<text x="2" y="95">E</text><text x="92" y="18">R</text><text x="222" y="92">L</text><text x="117" y="178">C</text></g></svg>
+<figcaption>Series circuit: EMF \(E(t)\), resistor \(R\), inductor \(L\), capacitor \(C\).</figcaption></figure></div>
+<div class="widget" id="w-forced">
+    <div class="widget-head">
+      <span class="widget-title">Forced oscillations and resonance</span>
+      <span class="widget-hint">Change damping and forcing frequency</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="fcAmp" aria-label="Amplitude response curve"></canvas></div>
+        <div><canvas id="fcTime" aria-label="Response over time starting from rest"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="fcMode">
+            <button aria-pressed="true" data-value="mech">Mass–spring</button>
+            <button aria-pressed="false" data-value="elec">LCR circuit</button>
+          </div>
+          <div id="fcEq" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+          <div id="fcW0" class="no-math" style="font-size:14px"></div>
+        </div>
+        <div>
+          <label class="slider"><span><span id="fcCLab">damping c</span> <b id="fcCOut">0.4</b></span><input type="range" id="fcC" min="0" max="3" step="0.01" value="0.4"></label>
+          <label class="slider" style="margin-top:12px"><span>forcing frequency \(\omega\) <b id="fcWOut">1.5</b></span><input type="range" id="fcW" min="0.1" max="4" step="0.01" value="1.5"></label>
+          <button class="step-btn" id="fcRes" style="margin-top:12px">Show pure resonance</button>
+        </div>
+        <div class="readouts">
+          <div class="ro hl"><span>steady-state amplitude</span><b id="fcA">—</b></div>
+          <div class="ro"><span>vs. static deflection \(F_0/k\)</span><b id="fcRatio">—</b></div>
+        </div>
+        <div class="verdict" id="fcVerdict"></div>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.1</span><span class="worked-title">Resonance</span></div><div class="problem"><p>Solve \(y''+16y=16\cos4t\), \(y(0)=0\), \(y'(0)=0\).</p></div><ol class="steps"><li><p>\(\omega=\omega_0=4\), \(m=1\), \(F_0=16\): \(y_p=\dfrac{16}{2\cdot4}t\sin4t=2t\sin4t\). With \(y=A\cos4t+B\sin4t+2t\sin4t\):
+\(A=0\), \(4B=0\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y=2t\sin4t\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.2</span><span class="worked-title">Beats</span></div><div class="problem"><p>Solve \(y''+100y=19\cos9t\), \(y(0)=0\), \(y'(0)=0\).</p></div><ol class="steps"><li class="answer"><p>\(\dfrac{19}{100-81}=1\), so \(y=\cos9t-\cos10t=2\sin\dfrac{t}{2}\sin\dfrac{19t}{2}\): a rapid oscillation of frequency \(19/2\) inside the slow envelope \(\pm2\sin(t/2)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.3</span><span class="worked-title">Steady state of an overdamped system</span></div><div class="problem"><p>Find the steady-state solution of \(y''+3y'+2y=10\cos t\) and its amplitude.</p></div><ol class="steps"><li><p>\(y_p=a\cos t+b\sin t\): \((2-1)a+3b=10\), \((2-1)b-3a=0\Rightarrow b=3a\), \(10a=10\): \(a=1\), \(b=3\).</p></li><li class="answer"><p><strong>Answer:</strong> \(y_p=\cos t+3\sin t\), amplitude \(\sqrt{10}\approx3.162\). (The transient \(c_1e^{-t}+c_2e^{-2t}\) dies out.)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.4</span><span class="worked-title">LCR circuit at electrical resonance</span></div><div class="problem"><p>\(L=0.5\) H, \(R=6\ \Omega\), \(C=0.02\) F, \(E(t)=24\sin10t\) V, \(q(0)=0\), \(I(0)=0\). Find \(q(t)\) and the steady-state current.</p></div><ol class="steps"><li><p>\(0.5q''+6q'+50q=24\sin10t\iff q''+12q'+100q=48\sin10t\). Here \(1/\sqrt{LC}=10=\omega\).
+\(q_p=a\cos10t+b\sin10t\): \(120b\cos10t-120a\sin10t=48\sin10t\Rightarrow a=-0.4\), \(b=0\).
+\(\lambda=-6\pm8i\): \(q=e^{-6t}(A\cos8t+B\sin8t)-0.4\cos10t\); \(q(0)=0\Rightarrow A=0.4\); \(q'(0)=-6A+8B=0\Rightarrow B=0.3\).</p></li><li class="answer"><p><strong>Answer:</strong> \(q=e^{-6t}(0.4\cos8t+0.3\sin8t)-0.4\cos10t\); steady current \(I_p=q_p'=4\sin10t\), amplitude \(E_0/R=4\) A.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y''+9y=5\cos2t\), \(y(0)=y'(0)=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=\cos2t-\cos3t\)</p></div></details></li><li><div class="pq"><p>\(y''+y=2\cos t\), \(y(0)=y'(0)=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=t\sin t\)</p></div></details></li><li><div class="pq"><p>Steady state of \(y''+2y'+2y=5\cos t\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\cos t+2\sin t\)</p></div></details></li><li><div class="pq"><p>\(L=1\), \(R=0\), \(C=\tfrac14\), \(E=0\), \(q(0)=2\), \(I(0)=0\)</p></div><details class="ans"><summary>Answer</summary><div><p>\(q=2\cos2t\)</p></div></details></li><li><div class="pq"><p>For \(y''+2y'+17y=F_0\cos\omega t\), find \(\omega_{\max}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\sqrt{15}\approx3.873\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S13 Problem-solving session
+     ===================================================================== -->
+<section class="lesson" id="pss" data-toc="Problem-solving session" data-num="S13">
+  <div class="lesson-head"><span class="lesson-num">S13</span><h2>Session 13: problem-solving session</h2></div>
+<p class="prose">Session 13 is a problem-solving class: mixed, exam-level problems from the whole module. Attempt each problem before it is discussed in class, then check your final answer. Full solutions are worked in class.</p>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 1</span><span class="worked-title">first order</span></div><div class="problem"><p>Solve \((1+y^2)\,\mathrm{d} x+\big(x-e^{-\tan^{-1}y}\big)\,\mathrm{d} y=0\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(x\,e^{\tan^{-1}y}=\tan^{-1}y+c\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 2</span><span class="worked-title">Newton's law of cooling</span></div><div class="problem"><p>A steel ball heated to \(400^\circ\)C is placed in air at \(25^\circ\)C and cools to \(250^\circ\)C in 10 minutes.
+When will its temperature be \(100^\circ\)C?</p></div><details class="ans"><summary>Final answer</summary><div><p>\(t=10\ln5/\ln(5/3)\approx31.51\) min</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 3</span><span class="worked-title">resisting medium</span></div><div class="problem"><p>A 70&thinsp;kg skydiver falls from rest with air resistance \(14v\) N. Find \(v(t)\), the terminal velocity, and the time taken
+to reach 40&thinsp;m/s (\(g=9.8\ \text{m/s}^2\)).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(v=49(1-e^{-0.2t})\); \(v_T=49\) m/s; \(t=5\ln(49/9)\approx8.47\) s</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 4</span><span class="worked-title">undetermined coefficients</span></div><div class="problem"><p>Solve \(y''-y'-2y=3e^{2x}\), \(y(0)=0\), \(y'(0)=-2\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=(x-1)e^{2x}+e^{-x}\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 5</span><span class="worked-title">third order</span></div><div class="problem"><p>Find the general solution of \(y'''+y''-y'-y=e^{x}+\cos x\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=c_1e^{x}+(c_2+c_3x)e^{-x}+\tfrac14xe^{x}-\tfrac14(\cos x+\sin x)\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 6</span><span class="worked-title">variation of parameters</span></div><div class="problem"><p>Solve \(y''+4y=4\sec^22x\) by the method of variation of parameters.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=c_1\cos2x+c_2\sin2x-1+\sin2x\ln|\sec2x+\tan2x|\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 7</span><span class="worked-title">Legendre's linear equation</span></div><div class="problem"><p>Solve \((x+2)^2y''-(x+2)y'+y=3x+4\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=[c_1+c_2\ln(x+2)](x+2)+\tfrac32(x+2)\ln^2(x+2)-2\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 8</span><span class="worked-title">forced damped oscillation</span></div><div class="problem"><p>A 1&thinsp;kg mass with \(k=8\) N/m and \(c=4\) N&thinsp;s/m is driven by \(F=20\cos2t\) N, starting from rest at equilibrium.
+Find \(y(t)\), the steady-state solution and its amplitude.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=-e^{-2t}(\cos2t+3\sin2t)+\cos2t+2\sin2t\); amplitude \(\sqrt5\approx2.236\)</p></div></details></div>
+</section>
+
+
+<!-- =====================================================================
+     F Formula sheet
+     ===================================================================== -->
+<section class="lesson" id="formulas" data-toc="Formula sheet" data-num="F">
+  <div class="lesson-head"><span class="lesson-num">F</span><h2>Formula sheet</h2></div>
+<p class="prose">The one-page formula sheet for Module 1, section by section. Try to reproduce each card from memory before an exam.</p>
+<div class="fs-grid"><div class="fs-card"><h4>First-order equations (§1.5)</h4><p><strong>Linear in \(y\):</strong> \(y'+p(x)y=r(x)\): \(\text{I.F.}=e^{\int p\,\mathrm{d} x}\), \(y\cdot\text{I.F.}=\int r\cdot\text{I.F.}\,\mathrm{d} x+c\).<br>
+<strong>Linear in \(x\):</strong> \(\frac{\mathrm{d} x}{\mathrm{d} y}+P(y)x=Q(y)\): \(x\,e^{\int P\,\mathrm{d} y}=\int Q\,e^{\int P\,\mathrm{d} y}\mathrm{d} y+c\).<br>
+<strong>Bernoulli:</strong> \(y'+py=gy^n\) (\(n\ne0,1\)): \(u=y^{1-n}\), \(u'+(1-n)pu=(1-n)g\).</p></div>
+<div class="fs-card"><h4>First-order models (§1.1, §1.3, §1.5)</h4><p>Cooling: \(T'=-k(T-T_s)\Rightarrow T=T_s+(T_0-T_s)e^{-kt}\).<br>
+Decay: \(A=A_0e^{-kt}\), half-life \(T_{1/2}=\ln2/k\); growth: doubling time \(\ln2/k\).<br>
+Falling body, resistance \(kv\): \(v=\frac{mg}{k}(1-e^{-kt/m})\), \(v_T=\frac{mg}{k}\).<br>
+Retarded motion \(mv'=-kv\): \(v=v_0e^{-kt/m}\), total distance \(mv_0/k\).<br>
+RL circuit: \(LI'+RI=E(t)\); \(E=E_0\), \(I(0)=0\): \(I=\frac{E_0}{R}(1-e^{-Rt/L})\).</p></div>
+<div class="fs-card"><h4>Second-order linear theory (§2.1, §2.6)</h4><p>\(y''+p(x)y'+q(x)y=0\): \(y=c_1y_1+c_2y_2\) if \(W\ne0\).<br>
+\(W=y_1y_2'-y_1'y_2\); Abel: \(W=Ce^{-\int p\,\mathrm{d} x}\).<br>
+Reduction of order: \(y_2=y_1\displaystyle\int\frac{e^{-\int p\,\mathrm{d} x}}{y_1^2}\,\mathrm{d} x\).</p></div>
+<div class="fs-card"><h4>Constant coefficients (§2.2, §3.2)</h4><p>\(y''+ay'+by=0\), \(\lambda^2+a\lambda+b=0\):<br>
+\(\lambda_1\ne\lambda_2\) real: \(c_1e^{\lambda_1x}+c_2e^{\lambda_2x}\); double \(\lambda\): \((c_1+c_2x)e^{\lambda x}\);<br>
+\(\alpha\pm i\beta\): \(e^{\alpha x}(A\cos\beta x+B\sin\beta x)\).<br>
+Higher order: root of multiplicity \(m\) \(\to\) \(e^{\lambda x},xe^{\lambda x},\dots,x^{m-1}e^{\lambda x}\) (same for complex pairs).</p></div>
+<div class="fs-card"><h4>Undetermined coefficients (§2.7, §3.3)</h4><p>\(y=y_h+y_p\). \(ke^{\gamma x}\to Ce^{\gamma x}\); \(kx^n\to K_nx^n+\dots+K_0\);<br>
+\(k\cos\omega x,\ k\sin\omega x\to K\cos\omega x+M\sin\omega x\);<br>
+\(ke^{\alpha x}\cos\omega x,\ ke^{\alpha x}\sin\omega x\to e^{\alpha x}(K\cos\omega x+M\sin\omega x)\).<br>
+<strong>Modification:</strong> multiply by \(x^k\), \(k=\) multiplicity of the root. <strong>Sum rule:</strong> add choices.<br>
+Shortcuts (\(P\) = characteristic polynomial, \(r=ke^{\gamma x}\)):<br>
+\(P(\gamma)\ne0\): \(y_p=\dfrac{k}{P(\gamma)}e^{\gamma x}\); simple root: \(y_p=\dfrac{k}{P'(\gamma)}xe^{\gamma x}\).<br>
+Shift (2nd order): \(L[ue^{\gamma x}]=[u''+P'(\gamma)u'+P(\gamma)u]e^{\gamma x}\).</p></div>
+<div class="fs-card"><h4>Variation of parameters (§2.10, §3.3)</h4><p>Standard form \(y''+py'+qy=r\):
+\(\;y_p=-y_1\displaystyle\int\frac{y_2r}{W}\mathrm{d} x+y_2\int\frac{y_1r}{W}\mathrm{d} x\).<br>
+\(n\)th order: \(y_p=\sum_k y_k\int\frac{W_k}{W}r\,\mathrm{d} x\) (\(k\)th column of \(W\) \(\to(0,\dots,0,1)^T\)).</p></div>
+<div class="fs-card"><h4>Cauchy–Euler (§2.5, §3.1)</h4><p>\(x^2y''+axy'+by=0\): \(y=x^m\), \(m(m-1)+am+b=0\).<br>
+\(m_1\ne m_2\): \(c_1x^{m_1}+c_2x^{m_2}\); double \(m\): \((c_1+c_2\ln x)x^m\);<br>
+\(\mu\pm i\nu\): \(x^\mu[A\cos(\nu\ln x)+B\sin(\nu\ln x)]\).<br>
+Third order: \(m(m-1)(m-2)+a_2m(m-1)+a_1m+a_0=0\).<br>
+<strong>With input:</strong> \(x=e^{t}\), \(D=\frac{\mathrm{d}}{\mathrm{d} t}\): \(xy'=Dy\), \(x^2y''=D(D-1)y\), \(x^3y'''=D(D-1)(D-2)y\).<br>
+<strong>Legendre:</strong> \(ax+b=e^{t}\): \((ax+b)y'=aDy\), \((ax+b)^2y''=a^2D(D-1)y\).</p></div>
+<div class="fs-card"><h4>Free oscillations (§2.4)</h4><p>\(my''+cy'+ky=0\), \(\omega_0=\sqrt{k/m}\), \(f=\frac{\omega_0}{2\pi}\), \(T=\frac{2\pi}{\omega_0}\); static stretch: \(k=mg/s_0\).<br>
+\(c=0\): \(y=A\cos\omega_0t+B\sin\omega_0t=C\cos(\omega_0t-\delta)\), \(C=\sqrt{A^2+B^2}\), \(\tan\delta=B/A\).<br>
+\(\alpha=\frac{c}{2m}\), \(\beta=\frac{\sqrt{c^2-4mk}}{2m}\):<br>
+\(c^2&gt;4mk\) overdamped: \(c_1e^{-(\alpha-\beta)t}+c_2e^{-(\alpha+\beta)t}\);<br>
+\(c^2=4mk\) critical: \((c_1+c_2t)e^{-\alpha t}\);<br>
+\(c^2&lt;4mk\) underdamped: \(e^{-\alpha t}(A\cos\omega^*t+B\sin\omega^*t)\),<br> \(\omega^*=\sqrt{k/m-c^2/(4m^2)}\).</p></div>
+<div class="fs-card"><h4>Forced oscillations (§2.8)</h4><p>\(my''+cy'+ky=F_0\cos\omega t\).<br>
+\(c=0\), \(\omega\ne\omega_0\): \(y_p=\dfrac{F_0\cos\omega t}{m(\omega_0^2-\omega^2)}\);<br>
+\(c=0\), \(\omega=\omega_0\): \(y_p=\dfrac{F_0}{2m\omega_0}\,t\sin\omega_0t\) (resonance).<br>
+Beats (\(y(0)=y'(0)=0\)):
+\[ y=\frac{2F_0}{m(\omega_0^2-\omega^2)}\sin\frac{(\omega_0+\omega)t}{2}\,\sin\frac{(\omega_0-\omega)t}{2}. \]
+\(c&gt;0\): steady state \(a\cos\omega t+b\sin\omega t\), \(\Delta=m^2(\omega_0^2-\omega^2)^2+\omega^2c^2\),<br>
+\(a=\frac{F_0m(\omega_0^2-\omega^2)}{\Delta}\), \(b=\frac{F_0\omega c}{\Delta}\), amplitude \(\frac{F_0}{\sqrt\Delta}\);
+\(\omega_{\max}^2=\omega_0^2-\frac{c^2}{2m^2}\).</p></div>
+<div class="fs-card"><h4>LCR circuits (§2.9)</h4><p>\(Lq''+Rq'+\frac1Cq=E(t)\), \(LI''+RI'+\frac1CI=E'(t)\), \(I=q'\).<br>
+Analogy: \(m\leftrightarrow L\), \(c\leftrightarrow R\), \(k\leftrightarrow1/C\), \(F\leftrightarrow E\).<br>
+\(E=E_0\sin\omega t\): \(I_p=\dfrac{E_0}{\sqrt{R^2+S^2}}\sin(\omega t-\theta)\),<br> \(S=\omega L-\dfrac1{\omega C}\) (reactance), \(\tan\theta=-\dfrac SR\).</p></div>
+<div class="fs-card"><h4>Useful integrals</h4><p>\(\displaystyle\int e^{ax}\sin bx\,\mathrm{d} x=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}\),<br>
+\(\displaystyle\int e^{ax}\cos bx\,\mathrm{d} x=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}\).<br>
+\(\int\tan x=-\ln|\cos x|\), \(\int\cot x=\ln|\sin x|\), \(\int\sec x=\ln|\sec x+\tan x|\), \(\int\csc x=\ln|\csc x-\cot x|\).<br>
+By parts: \(\int uv'=uv-\int u'v\); \(\int xe^{ax}\mathrm{d} x=\frac{e^{ax}}{a^2}(ax-1)\).</p></div></div>
+</section>
+
+
+<!-- =====================================================================
+     Q Objective quiz
+     ===================================================================== -->
+<section class="lesson" id="quiz" data-toc="Objective quiz" data-num="Q">
+  <div class="lesson-head"><span class="lesson-num">Q</span><h2>Objective quiz</h2></div>
+<p class="prose">20 objective questions (20 questions • 1 mark each • suggested time 20 minutes). Work through them on paper, choose one option for each, and bring your answers to class. The answers are discussed in class.</p>
+<ol class="quiz"><li><div class="qtext"><p>The order and degree of \((y'')^3+(y')^4+y=x\) are</p></div><ul class="opts"><li><b>(A)</b>2 and 3</li><li><b>(B)</b>3 and 2</li><li><b>(C)</b>2 and 4</li><li><b>(D)</b>1 and 4</li></ul></li><li><div class="qtext"><p>An integrating factor of \(y'+\dfrac{2}{x}\,y=x^3\) (\(x&gt;0\)) is</p></div><ul class="opts"><li><b>(A)</b>\(2x\)</li><li><b>(B)</b>\(1/x^2\)</li><li><b>(C)</b>\(e^{2x}\)</li><li><b>(D)</b>\(x^2\)</li></ul></li><li><div class="qtext"><p>The ODE \((x+2y^3)\,\dfrac{\mathrm{d} y}{\mathrm{d} x}=y\) is best solved by</p></div><ul class="opts"><li><b>(A)</b>an integrating factor in \(x\)</li><li><b>(B)</b>treating it as Bernoulli in \(y\)</li><li><b>(C)</b>separating the variables</li><li><b>(D)</b>treating it as linear in \(x\)</li></ul></li><li><div class="qtext"><p>The substitution that makes \(y'+y=xy^3\) linear is</p></div><ul class="opts"><li><b>(A)</b>\(u=y^2\)</li><li><b>(B)</b>\(u=y^{-3}\)</li><li><b>(C)</b>\(u=y^{-2}\)</li><li><b>(D)</b>\(u=y^3\)</li></ul></li><li><div class="qtext"><p>A body at \(80^\circ\)C in a room at \(20^\circ\)C cools to \(50^\circ\)C in 10 min. Its temperature after 20 min is</p></div><ul class="opts"><li><b>(A)</b>\(20^\circ\)C</li><li><b>(B)</b>\(30^\circ\)C</li><li><b>(C)</b>\(35^\circ\)C</li><li><b>(D)</b>\(40^\circ\)C</li></ul></li><li><div class="qtext"><p>If \(A'=-kA\), the half-life of the substance is</p></div><ul class="opts"><li><b>(A)</b>\(\tfrac{\ln2}{k}\)</li><li><b>(B)</b>\(k\ln2\)</li><li><b>(C)</b>\(\tfrac{2}{k}\)</li><li><b>(D)</b>\(e^{-k/2}\)</li></ul></li><li><div class="qtext"><p>A body falling from rest with air resistance \(kv\) has terminal velocity</p></div><ul class="opts"><li><b>(A)</b>\(\tfrac{mg}{k}\)</li><li><b>(B)</b>\(\tfrac{k}{mg}\)</li><li><b>(C)</b>\(mgk\)</li><li><b>(D)</b>\(\tfrac{g}{k}\)</li></ul></li><li><div class="qtext"><p>The Wronskian \(W(e^{x},e^{2x})\) equals</p></div><ul class="opts"><li><b>(A)</b>\(2e^{3x}\)</li><li><b>(B)</b>\(e^{3x}\)</li><li><b>(C)</b>\(-e^{3x}\)</li><li><b>(D)</b>\(0\)</li></ul></li><li><div class="qtext"><p>If \(y_1,y_2\) solve \(y''+py'+qy=0\) (\(p,q\) continuous) and \(W(y_1,y_2)=0\) at one point, then</p></div><ul class="opts"><li><b>(A)</b>they form a basis</li><li><b>(B)</b>\(W\neq0\) at other points</li><li><b>(C)</b>\(y_1,y_2\) are linearly dependent</li><li><b>(D)</b>nothing can be concluded</li></ul></li><li><div class="qtext"><p>The general solution of \(y''+6y'+9y=0\) is</p></div><ul class="opts"><li><b>(A)</b>\(c_1e^{3x}+c_2e^{-3x}\)</li><li><b>(B)</b>\((c_1+c_2x)e^{3x}\)</li><li><b>(C)</b>\(c_1\cos3x+c_2\sin3x\)</li><li><b>(D)</b>\((c_1+c_2x)e^{-3x}\)</li></ul></li><li><div class="qtext"><p>If the characteristic roots are \(2\pm3i\), the general solution is</p></div><ul class="opts"><li><b>(A)</b>\(e^{2x}(A\cos3x+B\sin3x)\)</li><li><b>(B)</b>\(e^{3x}(A\cos2x+B\sin2x)\)</li><li><b>(C)</b>\(Ae^{2x}+Be^{3x}\)</li><li><b>(D)</b>\(e^{-2x}(A\cos3x+B\sin3x)\)</li></ul></li><li><div class="qtext"><p>The correct trial solution for \(y''-3y'+2y=e^{2x}\) is</p></div><ul class="opts"><li><b>(A)</b>\(Ce^{2x}\)</li><li><b>(B)</b>\(Ce^{-2x}\)</li><li><b>(C)</b>\(Cx^2e^{2x}\)</li><li><b>(D)</b>\(Cxe^{2x}\)</li></ul></li><li><div class="qtext"><p>The correct trial solution for \(y''+4y=\sin2x\) is</p></div><ul class="opts"><li><b>(A)</b>\(K\sin2x\)</li><li><b>(B)</b>\(K\cos2x+M\sin2x\)</li><li><b>(C)</b>\(x(K\cos2x+M\sin2x)\)</li><li><b>(D)</b>\(x^2K\sin2x\)</li></ul></li><li><div class="qtext"><p>For \(y''+y=r(x)\), which input needs variation of parameters (not undetermined coefficients)?</p></div><ul class="opts"><li><b>(A)</b>\(x^2e^{x}\)</li><li><b>(B)</b>\(e^{x}\cos x\)</li><li><b>(C)</b>\(x\sin x\)</li><li><b>(D)</b>\(\tan x\)</li></ul></li><li><div class="qtext"><p>In variation of parameters for \(y''+py'+qy=r\) with basis \(y_1,y_2\), \(u_2'=\)</p></div><ul class="opts"><li><b>(A)</b>\(-\tfrac{y_2r}{W}\)</li><li><b>(B)</b>\(\tfrac{y_1r}{W}\)</li><li><b>(C)</b>\(\tfrac{y_2r}{W}\)</li><li><b>(D)</b>\(-\tfrac{y_1r}{W}\)</li></ul></li><li><div class="qtext"><p>The general solution of \(x^2y''-2y=0\), \(x&gt;0\), is</p></div><ul class="opts"><li><b>(A)</b>\(c_1x^2+c_2x^{-1}\)</li><li><b>(B)</b>\(c_1x+c_2x^{-2}\)</li><li><b>(C)</b>\(c_1e^{2x}+c_2e^{-x}\)</li><li><b>(D)</b>\((c_1+c_2\ln x)x\)</li></ul></li><li><div class="qtext"><p>Under \(x=e^{t}\), \(D=\dfrac{\mathrm{d}}{\mathrm{d} t}\), the term \(x^2y''\) becomes</p></div><ul class="opts"><li><b>(A)</b>\(D^2y\)</li><li><b>(B)</b>\(D(D+1)y\)</li><li><b>(C)</b>\(D(D-1)y\)</li><li><b>(D)</b>\((D-1)^2y\)</li></ul></li><li><div class="qtext"><p>The system \(my''+cy'+ky=0\) is critically damped when</p></div><ul class="opts"><li><b>(A)</b>\(c=0\)</li><li><b>(B)</b>\(c^2=4mk\)</li><li><b>(C)</b>\(c^2&lt;4mk\)</li><li><b>(D)</b>\(c^2&gt;4mk\)</li></ul></li><li><div class="qtext"><p>The solution of \(y''+9y=\cos\omega t\) grows without bound (resonance) when \(\omega=\)</p></div><ul class="opts"><li><b>(A)</b>\(9\)</li><li><b>(B)</b>\(3\)</li><li><b>(C)</b>\(1/3\)</li><li><b>(D)</b>\(81\)</li></ul></li><li><div class="qtext"><p>In the analogy between \(my''+cy'+ky=F(t)\) and an LCR circuit, the mass \(m\) corresponds to</p></div><ul class="opts"><li><b>(A)</b>the resistance \(R\)</li><li><b>(B)</b>the inductance \(L\)</li><li><b>(C)</b>the capacitance \(C\)</li><li><b>(D)</b>\(1/C\)</li></ul></li></ol>
+</section>
+
+
+<!-- =====================================================================
+     A1 Assignment 1
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 1" data-num="A1">
+  <div class="lesson-head"><span class="lesson-num">A1</span><h2>Assignment 1 · personalised</h2></div>
+
+  <div class="assignment">
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: announced in class</span>
+      <span class="chip">10 marks: written work 8 + viva 2</span>
+      <span class="chip">Counts toward Assignment / Mini project (40%)</span>
+    </div>
+    <p class="prose" style="margin:14px 0 0">This assignment is <strong>personal</strong>: its numbers come from the last four digits of your register number, written \(P\,Q\,R\,S\). For example, 25BCE7468 gives \(P = 7,\ Q = 4,\ R = 6,\ S = 8\). Type your four digits to see your own questions. Answers that use another student's values receive no credit.</p>
+    <div class="calc" data-calc="1">
+      <div class="calc-row">
+        <label>Last four digits of your register number<input inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="7468" aria-describedby="calcMsg1"></label>
+        <div class="params"><span>T₀ = 100 + 10S = <b data-param="T0">?</b></span><span>n = R + 1 = <b data-param="n">?</b></span><span>m = Q + 1 = <b data-param="m">?</b></span><span>p = P + 2 = <b data-param="p">?</b></span></div>
+      </div>
+      <p class="calc-msg" id="calcMsg1">Your digits stay in this browser; nothing is sent anywhere.</p>
+    </div>
+    <div class="assign-q"><h4><span>Question 1: Newton's law of cooling</span><span class="marks">2 marks</span></h4><p data-template="A metal casting at \(T_0={T0}^\circ\)C is placed in a room at \(30^\circ\)C, and after 10 minutes its temperature is \(70^\circ\)C. Find the cooling constant \(k\), the temperature after 20 minutes, and the time at which the casting reaches \(40^\circ\)C.">A metal casting at \(T_0=(100+10S)^\circ\)C is placed in a room at \(30^\circ\)C, and after 10 minutes its temperature is \(70^\circ\)C. Find the cooling constant \(k\), the temperature after 20 minutes, and the time at which the casting reaches \(40^\circ\)C.</p></div><div class="assign-q"><h4><span>Question 2: forced damped oscillation</span><span class="marks">2 marks</span></h4><p data-template="A 1 kg mass hangs on a spring of stiffness \(k={k2}\) N/m with damping constant 2 N s/m and is driven by \(F(t)=10\cos t\) N. Find the general solution of the equation of motion, the steady-state solution and its amplitude.">A 1 kg mass hangs on a spring of stiffness \(k=1+n^2\) N/m (\(n=R+1\)) with damping constant 2 N s/m and is driven by \(F(t)=10\cos t\) N. Find the general solution of the equation of motion, the steady-state solution and its amplitude.</p></div><div class="assign-q"><h4><span>Question 3: variation of parameters</span><span class="marks">2 marks</span></h4><p data-template="Solve \(y&#x27;&#x27;+{m2y}=\sec {mx}\) by the method of variation of parameters.">With \(m=Q+1\), solve \(y''+m^2y=\sec(mx)\) by the method of variation of parameters.</p></div><div class="assign-q"><h4><span>Question 4: Cauchy–Euler equation</span><span class="marks">2 marks</span></h4><p data-template="Solve \(x^2y&#x27;&#x27;-{p}xy&#x27;+{p}y=x^{{p1}}\) for \(x&gt;0\).">With \(p=P+2\), solve \(x^2y''-p\,x\,y'+p\,y=x^{p+1}\) for \(x>0\).</p></div>
+    <p class="prose" style="margin-top:14px"><strong>Instructions.</strong> Answer all four questions in your own handwriting, showing every step. Scan the pages as one PDF and
+upload it on VTOP by the date announced in class. In the viva (2 marks) you may be asked to explain any step of your work.</p>
+  </div>
+  <script>window.MAT1002_PARAMS = window.MAT1002_PARAMS || {}; window.MAT1002_PARAMS[1] = { params: [{id:"T0",f:(P,Q,R,S)=>100+10*S},{id:"n",f:(P,Q,R,S)=>R+1},{id:"m",f:(P,Q,R,S)=>Q+1},{id:"p",f:(P,Q,R,S)=>P+2}], derived: function (v) { v.k2 = 1 + v.n*v.n; v.m2y = (v.m*v.m === 1 ? '' : v.m*v.m) + 'y'; v.mx = '(' + (v.m === 1 ? '' : v.m) + 'x)'; if (v.m === 1) v.mx = 'x'; v.p1 = v.p + 1; } };</script>
+
+</section>
+
+
+<!-- =====================================================================
+     X Exam preparation
+     ===================================================================== -->
+<section class="lesson" id="exam" data-toc="Exam preparation" data-num="X">
+  <div class="lesson-head"><span class="lesson-num">X</span><h2>Exam preparation</h2></div>
+<p class="prose" style="color:var(--muted)">Method selection, common mistakes and a practice set with answers.</p>
+<div class="notes"><h3>Choosing the method</h3>
+<div class="flow-pair"><div class="tex-mini"><p><strong>First-order ODE</strong></p>
+<div class="flow"><ol><li><span class="q">Linear in \(y\)?</span><span class="yes">yes →</span><span class="a">\(\text{I.F.}=e^{\int p\,\mathrm{d} x}\)</span></li><li><span class="q">Linear in \(x\)?</span><span class="yes">yes →</span><span class="a">\(\text{I.F.}=e^{\int P\,\mathrm{d} y}\)</span></li><li><span class="q">\(y'+py=gy^n\)?</span><span class="yes">yes →</span><span class="a">\(u=y^{1-n}\), then linear</span></li></ol></div></div><div class="tex-mini"><p><strong>Higher-order linear ODE</strong></p>
+<div class="flow"><ol><li><span class="q">Constant coefficients?</span><span class="yes">yes →</span><span class="a">characteristic equation \(\Rightarrow y_h\)</span></li><li><span class="q">terms \(x^ky^{(k)}\) or \((ax+b)^ky^{(k)}\)?</span><span class="yes">yes →</span><span class="a">\(x=e^{t}\) or \(ax+b=e^{t}\) gives constant coefficients</span></li><li><span class="q">Input \(r\) of UC type?</span><span class="yes">yes →</span><span class="a">undetermined coefficients (+ modification rule)</span></li><li><span class="else">otherwise →</span><span></span><span class="a" style="grid-column:1/-1">variation of parameters</span></li></ol></div>
+<p>After finding \(y_h\), choose the method for \(y_p\) from the input \(r\).</p></div></div>
+<h3>Typical question types in this module</h3>
+<ul><li><p>Solve a first-order linear ODE or IVP; an equation linear in \(x\); a Bernoulli equation.</p></li><li><p>A modelling problem: Newton's law of cooling, radioactive decay or dating, falling body with air resistance, RL circuit.</p></li><li><p>Show that given functions form a basis (Wronskian); find a second solution by reduction of order.</p></li><li><p>Solve a constant-coefficient ODE (second or higher order), with or without initial conditions.</p></li><li><p>Find a particular solution by undetermined coefficients, including the modification and sum rules.</p></li><li><p>Solve by variation of parameters (\(\sec x\), \(\tan x\), \(\csc x\), \(e^{x}/x\), \(\ln x\) type inputs).</p></li><li><p>Solve a Cauchy–Euler or Legendre linear equation, with an input.</p></li><li><p>Free or forced oscillations of a mass–spring system; resonance; LCR circuits.</p></li></ul>
+<h3>Common mistakes</h3>
+<div class="box box--warn"><span class="box-label">Check these before you hand in</span><ol><li><p>Not dividing by the leading coefficient before reading off \(p(x)\) or \(r(x)\).</p></li><li><p>Forgetting to divide the constant \(c\) by the integrating factor.</p></li><li><p>Using \(m^2+am+b=0\) instead of \(m(m-1)+am+b=0\) for Cauchy–Euler equations.</p></li><li><p>Writing \(\cos\nu x\) instead of \(\cos(\nu\ln x)\) in Cauchy–Euler solutions.</p></li><li><p>Choosing \(y_p\) without comparing it with \(y_h\) (missing the modification rule).</p></li><li><p>Including only \(\sin\omega x\) in the trial function when \(y'\) is present.</p></li><li><p>Applying initial conditions to \(y_h\) instead of \(y_h+y_p\).</p></li><li><p>Forgetting to convert the right-hand side when substituting \(x=e^{t}\) or \(ax+b=e^{t}\).</p></li><li><p>Sign errors in \(u_1'=-y_2r/W\).</p></li><li><p>Leaving out units or the physical meaning in application problems.</p></li></ol></div>
+<div class="box box--note"><span class="box-label">Check your answer</span><p>Substitute your \(y\) back into the ODE when time permits; for an IVP, check \(y(x_0)\) and \(y'(x_0)\). In applications,
+check limits: a cooling body approaches room temperature, a damped transient dies out.</p></div>
+<h3>Practice set (with final answers)</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Exam-style practice</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(y'-y\tan x=y^2\sec x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\dfrac1y=c\cos x-\sin x\)</p></div></details></li><li><div class="pq"><p>Solve \((x+1)y'-y=e^{3x}(x+1)^2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=(x+1)\big(\tfrac13e^{3x}+c\big)\)</p></div></details></li><li><div class="pq"><p>A cake at \(180^\circ\)C is placed in a kitchen at \(20^\circ\)C and cools to \(140^\circ\)C in 5 min. When is it at \(40^\circ\)C?</p></div><details class="ans"><summary>Answer</summary><div><p>\(5\ln8/\ln\tfrac43\approx36.14\) min</p></div></details></li><li><div class="pq"><p>Find \(y_p\) for \(y''+4y'+4y=3xe^{-2x}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\tfrac12x^3e^{-2x}\)</p></div></details></li><li><div class="pq"><p>Find \(y_p\) for \(y''+y=x\cos x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=\tfrac14x\cos x+\tfrac14x^2\sin x\)</p></div></details></li><li><div class="pq"><p>Find \(y_p\) for \(y''-2y'+5y=e^{x}\sin2x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_p=-\tfrac14xe^{x}\cos2x\)</p></div></details></li><li><div class="pq"><p>Solve \(y''+y=\csc x\cot x\) by variation of parameters.</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1\cos x+c_2\sin x-\cos x\ln|\sin x|-x\sin x\)</p></div></details></li><li><div class="pq"><p>Solve \(x^2y''-xy'-3y=x^2\ln x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=c_1x^3+\dfrac{c_2}{x}-\dfrac{x^2}{9}(3\ln x+2)\)</p></div></details></li><li><div class="pq"><p>\(m=0.5\) kg, \(c=2\) N&thinsp;s/m, \(k=4\) N/m, \(y(0)=0.1\) m, \(y'(0)=0\). Find \(y(t)\) and the critical damping constant.</p></div><details class="ans"><summary>Answer</summary><div><p>\(y=0.1e^{-2t}(\cos2t+\sin2t)\); \(c_{\text{crit}}=2\sqrt2\approx2.83\)</p></div></details></li><li><div class="pq"><p>LCR: \(L=1\) H, \(R=4\ \Omega\), \(C=0.2\) F, \(E=20\sin t\) V. Find the steady-state current and its amplitude.</p></div><details class="ans"><summary>Answer</summary><div><p>\(I_p=2.5(\cos t+\sin t)\); amplitude \(2.5\sqrt2\approx3.54\) A</p></div></details></li></ol></div></div>
+</section>
+
+
+<!-- =====================================================================
+     ✓ Completion checklist
+     ===================================================================== -->
+<section class="lesson" id="checklist" data-toc="Completion checklist" data-num="✓">
+  <div class="lesson-head"><span class="lesson-num">✓</span><h2>Completion checklist</h2></div>
+
+  <p class="prose">Tick each item when you can do it <em>without looking at the notes</em>. Your ticks are saved in this browser only.</p>
+  <div class="check-progress" data-progress="m1"><span class="bar"><i></i></span><span class="pct">0%</span></div>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th>Session</th><th>I can …</th><th>Read text</th><th>Notes done</th><th>Practice done</th></tr></thead><tbody><tr><td>1</td><td>I can state the order and linearity of an ODE; solve \(y'+py=r\) with an integrating factor and use an initial condition (§1.1, §1.5)</td><td class="c"><input type="checkbox" data-key="m1-s1-0" aria-label="Session 1: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s1-1" aria-label="Session 1: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s1-2" aria-label="Session 1: practice done"></td></tr><tr><td>2</td><td>I can solve equations linear in \(x\) and Bernoulli equations, including the logistic equation (§1.5)</td><td class="c"><input type="checkbox" data-key="m1-s2-0" aria-label="Session 2: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s2-1" aria-label="Session 2: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s2-2" aria-label="Session 2: practice done"></td></tr><tr><td>3</td><td>I can set up and solve cooling, decay, falling-body and RL-circuit models and interpret the answers (§1.1, §1.3, §1.5)</td><td class="c"><input type="checkbox" data-key="m1-s3-0" aria-label="Session 3: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s3-1" aria-label="Session 3: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s3-2" aria-label="Session 3: practice done"></td></tr><tr><td>4</td><td>I can use superposition, test a basis with the Wronskian, find a second solution by reduction of order (§2.1, §2.6)</td><td class="c"><input type="checkbox" data-key="m1-s4-0" aria-label="Session 4: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s4-1" aria-label="Session 4: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s4-2" aria-label="Session 4: practice done"></td></tr><tr><td>5</td><td>I can solve constant-coefficient ODEs of any order in all root cases (§2.2, §3.2)</td><td class="c"><input type="checkbox" data-key="m1-s5-0" aria-label="Session 5: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s5-1" aria-label="Session 5: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s5-2" aria-label="Session 5: practice done"></td></tr><tr><td>6</td><td>I can write \(y=y_h+y_p\) and find \(y_p\) by undetermined coefficients with the sum rule (§2.7)</td><td class="c"><input type="checkbox" data-key="m1-s6-0" aria-label="Session 6: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s6-1" aria-label="Session 6: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s6-2" aria-label="Session 6: practice done"></td></tr><tr><td>7</td><td>I can apply the modification rule, including resonance-type and polynomial\(\times\)exponential inputs (§2.7, §3.3)</td><td class="c"><input type="checkbox" data-key="m1-s7-0" aria-label="Session 7: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s7-1" aria-label="Session 7: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s7-2" aria-label="Session 7: practice done"></td></tr><tr><td>8</td><td>I can derive and apply variation of parameters for second- and third-order ODEs (§2.10, §3.3)</td><td class="c"><input type="checkbox" data-key="m1-s8-0" aria-label="Session 8: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s8-1" aria-label="Session 8: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s8-2" aria-label="Session 8: practice done"></td></tr><tr><td>9</td><td>I can solve homogeneous Cauchy–Euler equations of second and third order (§2.5, §3.1)</td><td class="c"><input type="checkbox" data-key="m1-s9-0" aria-label="Session 9: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s9-1" aria-label="Session 9: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s9-2" aria-label="Session 9: practice done"></td></tr><tr><td>10</td><td>I can solve Cauchy–Euler equations with an input via \(x=e^{t}\), and Legendre's linear equation</td><td class="c"><input type="checkbox" data-key="m1-s10-0" aria-label="Session 10: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s10-1" aria-label="Session 10: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s10-2" aria-label="Session 10: practice done"></td></tr><tr><td>11</td><td>I can model free oscillations and classify over-, critically and underdamped motion (§2.4)</td><td class="c"><input type="checkbox" data-key="m1-s11-0" aria-label="Session 11: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s11-1" aria-label="Session 11: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s11-2" aria-label="Session 11: practice done"></td></tr><tr><td>12</td><td>I can solve forced-oscillation problems (resonance, beats, steady state) and LCR circuits (§2.8, §2.9)</td><td class="c"><input type="checkbox" data-key="m1-s12-0" aria-label="Session 12: read the text"></td><td class="c"><input type="checkbox" data-key="m1-s12-1" aria-label="Session 12: notes done"></td><td class="c"><input type="checkbox" data-key="m1-s12-2" aria-label="Session 12: practice done"></td></tr></tbody></table></div>
+  <h3>Module tasks</h3>
+  <ul class="task-list"><li><label><input type="checkbox" data-key="m1-task-0"><span>Attempted all eight problems of the problem-solving session (Session 13) before the solutions were discussed.</span></label></li><li><label><input type="checkbox" data-key="m1-task-1"><span>Submitted the module assignment on VTOP using my own register-number parameters.</span></label></li><li><label><input type="checkbox" data-key="m1-task-2"><span>Prepared for the assignment viva: I can explain every step of my own answers.</span></label></li><li><label><input type="checkbox" data-key="m1-task-3"><span>Attempted the objective quiz and reviewed every question I got wrong.</span></label></li><li><label><input type="checkbox" data-key="m1-task-4"><span>Reproduced the formula sheet from memory, section by section.</span></label></li><li><label><input type="checkbox" data-key="m1-task-5"><span>Completed the exam-preparation practice set and compared with the final answers.</span></label></li><li><label><input type="checkbox" data-key="m1-task-6"><span>Revised the prerequisite topics (integration, logarithms, complex roots) where I was unsure.</span></label></li></ul>
+  <h3>Self-assessment</h3>
+  <p class="prose">Rate your confidence in each topic; for every topic rated 1 or 2, revisit its session and practice problems.</p>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th></th><th>Topic</th><th>1 · not yet</th><th>2</th><th>3 · confident</th></tr></thead><tbody><tr><td>1</td><td>First-order ODEs and models</td><td class="c"><input type="radio" name="m1-conf-0" value="1" data-key="m1-conf-0" aria-label="First-order ODEs and models: 1"></td><td class="c"><input type="radio" name="m1-conf-0" value="2" data-key="m1-conf-0" aria-label="First-order ODEs and models: 2"></td><td class="c"><input type="radio" name="m1-conf-0" value="3" data-key="m1-conf-0" aria-label="First-order ODEs and models: 3"></td></tr><tr><td>2</td><td>Homogeneous linear ODEs</td><td class="c"><input type="radio" name="m1-conf-1" value="1" data-key="m1-conf-1" aria-label="Homogeneous linear ODEs: 1"></td><td class="c"><input type="radio" name="m1-conf-1" value="2" data-key="m1-conf-1" aria-label="Homogeneous linear ODEs: 2"></td><td class="c"><input type="radio" name="m1-conf-1" value="3" data-key="m1-conf-1" aria-label="Homogeneous linear ODEs: 3"></td></tr><tr><td>3</td><td>Undetermined coefficients</td><td class="c"><input type="radio" name="m1-conf-2" value="1" data-key="m1-conf-2" aria-label="Undetermined coefficients: 1"></td><td class="c"><input type="radio" name="m1-conf-2" value="2" data-key="m1-conf-2" aria-label="Undetermined coefficients: 2"></td><td class="c"><input type="radio" name="m1-conf-2" value="3" data-key="m1-conf-2" aria-label="Undetermined coefficients: 3"></td></tr><tr><td>4</td><td>Variation of parameters</td><td class="c"><input type="radio" name="m1-conf-3" value="1" data-key="m1-conf-3" aria-label="Variation of parameters: 1"></td><td class="c"><input type="radio" name="m1-conf-3" value="2" data-key="m1-conf-3" aria-label="Variation of parameters: 2"></td><td class="c"><input type="radio" name="m1-conf-3" value="3" data-key="m1-conf-3" aria-label="Variation of parameters: 3"></td></tr><tr><td>5</td><td>Cauchy–Euler / Legendre</td><td class="c"><input type="radio" name="m1-conf-4" value="1" data-key="m1-conf-4" aria-label="Cauchy–Euler / Legendre: 1"></td><td class="c"><input type="radio" name="m1-conf-4" value="2" data-key="m1-conf-4" aria-label="Cauchy–Euler / Legendre: 2"></td><td class="c"><input type="radio" name="m1-conf-4" value="3" data-key="m1-conf-4" aria-label="Cauchy–Euler / Legendre: 3"></td></tr><tr><td>6</td><td>Oscillations and circuits</td><td class="c"><input type="radio" name="m1-conf-5" value="1" data-key="m1-conf-5" aria-label="Oscillations and circuits: 1"></td><td class="c"><input type="radio" name="m1-conf-5" value="2" data-key="m1-conf-5" aria-label="Oscillations and circuits: 2"></td><td class="c"><input type="radio" name="m1-conf-5" value="3" data-key="m1-conf-5" aria-label="Oscillations and circuits: 3"></td></tr></tbody></table></div>
+  <p><button class="step-btn" data-clear="m1">Clear my ticks</button></p>
+
+</section>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../"><small>← Previous</small>Course hub</a>
+    <a class="next" href="../module-2/"><small>Next →</small>Module 2 · Laplace Transforms</a>
+  </nav>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1002 · Module 1 · Ordinary Differential Equations</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

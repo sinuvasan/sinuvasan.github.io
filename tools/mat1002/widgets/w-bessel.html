@@ -1,0 +1,25 @@
+<div class="widget" id="w-bessel">
+    <div class="widget-head">
+      <span class="widget-title">Bessel functions \(J_\nu(x)\): decaying oscillations</span>
+      <span class="widget-hint">Change the order \(\nu\); half-integer orders are elementary functions</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Bessel function of the first kind"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="bsPreset">
+          <button aria-pressed="true" data-value="0">\(J_0\)</button>
+          <button aria-pressed="false" data-value="1">\(J_1\)</button>
+          <button aria-pressed="false" data-value="0.5">\(J_{1/2}\)</button>
+          <button aria-pressed="false" data-value="-0.5">\(J_{-1/2}\)</button>
+        </div>
+        <label class="slider"><span>order \(\nu\) <b id="bsNuOut">0</b></span><input type="range" id="bsNu" min="-0.5" max="5" step="0.5" value="0"></label>
+        <div id="bsSer" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro hl"><span>first positive zeros</span><b id="bsZ">—</b></div>
+          <div class="ro"><span>\(J_\nu(1)\)</span><b id="bsV">—</b></div>
+          <div class="ro"><span>\(\Gamma(\nu + 1)\)</span><b id="bsG">—</b></div>
+        </div>
+        <p class="side-note" id="bsNote"></p>
+      </div>
+    </div>
+  </div>

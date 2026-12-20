@@ -1,0 +1,23 @@
+<div class="widget" id="w-step">
+    <div class="widget-head">
+      <span class="widget-title">Building a function from unit steps</span>
+      <span class="widget-hint">Each step term switches a piece on or off</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A piecewise function built from unit step functions"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="stPreset">
+          <button aria-pressed="true" data-value="three">Ex. 3.3</button>
+          <button aria-pressed="false" data-value="pulse">Pulse</button>
+          <button aria-pressed="false" data-value="ramp">Delayed ramp</button>
+          <button aria-pressed="false" data-value="sinStep">Ex. 3.4(b)</button>
+        </div>
+        <label class="slider" id="stARow"><span>\(a\) <b id="stAOut">1</b></span><input type="range" id="stA" min="0" max="4" step="0.01" value="1.5708"></label>
+        <label class="slider" id="stBRow"><span>\(b\) <b id="stBOut">3</b></span><input type="range" id="stB" min="0" max="4.8" step="0.01" value="3"></label>
+        <div id="stF" class="no-math" style="overflow-x:auto;font-size:14px;margin-top:8px"></div>
+        <div id="stL" class="no-math" style="overflow-x:auto;font-size:14px;margin-top:8px"></div>
+        <p class="side-note" id="stLegend">Thin coloured lines: the separate step terms. Gold: their sum.</p>
+        <p class="side-note" id="stNote"></p>
+      </div>
+    </div>
+  </div>

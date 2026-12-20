@@ -1,0 +1,23 @@
+<div class="widget" id="w-legendre">
+    <div class="widget-head">
+      <span class="widget-title">Legendre polynomials and Fourier–Legendre series</span>
+      <span class="widget-hint">\(a_n = \frac{2n+1}{2}\int_{-1}^{1} f P_n\,\mathrm{d}x\); orthogonality makes each coefficient independent</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Legendre polynomials or a Fourier–Legendre partial sum"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="lgPreset">
+          <button aria-pressed="true" data-value="poly">\(P_0, \dots, P_6\)</button>
+          <button aria-pressed="false" data-value="abs">Ex. 7.3</button>
+          <button aria-pressed="false" data-value="step">Ex. 7.4</button>
+          <button aria-pressed="false" data-value="exp">Ex. 7.5</button>
+        </div>
+        <label class="slider"><span><span id="lgNLab">degree \(n\)</span> <b id="lgNOut">3</b></span><input type="range" id="lgN" min="0" max="6" step="1" value="3"></label>
+        <div class="readouts">
+          <div class="ro hl"><span id="lgR1">\(P_n(x)\)</span><b id="lgV1">—</b></div>
+          <div class="ro"><span id="lgR2">\(P_n(1)\), zeros in \((-1, 1)\)</span><b id="lgV2">—</b></div>
+        </div>
+        <p class="side-note" id="lgNote"></p>
+      </div>
+    </div>
+  </div>

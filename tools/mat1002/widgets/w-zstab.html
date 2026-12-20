@@ -1,0 +1,24 @@
+<div class="widget" id="w-zstab">
+    <div class="widget-head">
+      <span class="widget-title">Stability of \(y_{n+2} + a_1y_{n+1} + a_0y_n = x_n\)</span>
+      <span class="widget-hint">Drag the point in the triangle: inside it both poles lie in the unit circle and the impulse response dies out</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas class="grab" aria-label="Stability triangle, poles in the z-plane and the impulse response"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="zbPreset">
+          <button aria-pressed="true" data-value="-1,0.5">Ex. 11.1(d)</button>
+          <button aria-pressed="false" data-value="-1,0.9">Ex. 11.2, \(K = 0.9\)</button>
+          <button aria-pressed="false" data-value="-1,1">Marginal</button>
+          <button aria-pressed="false" data-value="-2.5,1">Unstable</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>\(H(z)\)</span><b id="zbH">—</b></div>
+          <div class="ro"><span>poles and \(|z|\)</span><b id="zbPoles">—</b></div>
+          <div class="ro"><span>test \(|a_0| &lt; 1,\ |a_1| &lt; 1 + a_0\)</span><b id="zbTest">—</b></div>
+          <div class="ro hl"><span>system</span><b id="zbKind">—</b></div>
+        </div>
+        <p class="side-note" id="zbNote"></p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,26 @@
+<div class="widget" id="w-roots2">
+    <div class="widget-head">
+      <span class="widget-title">Second-order equations: the characteristic roots set the pattern</span>
+      <span class="widget-hint">Left: the roots of \(m^2 + pm + q = 0\) and the unit circle. Right: the terms \(y_n\)</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Characteristic roots and terms of a second-order difference equation"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="r2Preset">
+          <button aria-pressed="true" data-value="-5,6,0,1">Ex. 3.1</button>
+          <button aria-pressed="false" data-value="-4,4,1,4">Ex. 3.2</button>
+          <button aria-pressed="false" data-value="-2,2,1,2">Ex. 3.3</button>
+          <button aria-pressed="false" data-value="-1,-1,0,1">Fibonacci</button>
+        </div>
+        <div id="r2Eq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>\(p\) <b id="r2POut">−5</b></span><input type="range" id="r2P" min="-5" max="3" step="0.05" value="-5"></label>
+        <label class="slider"><span>\(q\) <b id="r2QOut">6</b></span><input type="range" id="r2Q" min="-2" max="6" step="0.05" value="6"></label>
+        <div class="readouts">
+          <div class="ro"><span>roots</span><b id="r2Roots">—</b></div>
+          <div class="ro hl"><span>general solution</span><b id="r2Gen">—</b></div>
+          <div class="ro"><span>\(y_2, y_3, \dots, y_6\)</span><b id="r2Vals">—</b></div>
+        </div>
+        <p class="side-note" id="r2Note"></p>
+      </div>
+    </div>
+  </div>

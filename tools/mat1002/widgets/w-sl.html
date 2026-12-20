@@ -1,0 +1,27 @@
+<div class="widget" id="w-sl">
+    <div class="widget-head">
+      <span class="widget-title">Eigenfunctions of \(y'' + \lambda y = 0\) under different boundary conditions</span>
+      <span class="widget-hint">The conditions at the ends decide which \(\lambda\) are allowed</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Eigenfunctions of a Sturm–Liouville problem"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="slPreset">
+          <button aria-pressed="true" data-value="D">Ex. 1.1</button>
+          <button aria-pressed="false" data-value="N">Ex. 1.2</button>
+          <button aria-pressed="false" data-value="M">Ex. 1.3</button>
+          <button aria-pressed="false" data-value="R">Ex. 1.5</button>
+        </div>
+        <div id="slBC" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>eigenfunction number \(n\) <b id="slNOut">2</b></span><input type="range" id="slN" min="1" max="6" step="1" value="2"></label>
+        <label class="slider"><span>compare with \(m\) <b id="slMOut">1</b></span><input type="range" id="slM" min="1" max="6" step="1" value="1"></label>
+        <div class="readouts">
+          <div class="ro hl"><span>\(\lambda_n\)</span><b id="slLam">—</b></div>
+          <div class="ro"><span>\(y_n(x)\)</span><b id="slY">—</b></div>
+          <div class="ro"><span>zeros inside the interval</span><b id="slZ">—</b></div>
+          <div class="ro"><span>\(\int y_ny_m\,\mathrm{d}x\)</span><b id="slO">—</b></div>
+        </div>
+        <p class="side-note" id="slNote"></p>
+      </div>
+    </div>
+  </div>

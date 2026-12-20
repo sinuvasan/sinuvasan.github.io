@@ -1,0 +1,24 @@
+<div class="widget" id="w-heat">
+    <div class="widget-head">
+      <span class="widget-title">Heat flow: each mode decays like \(e^{-n^2t}\)</span>
+      <span class="widget-hint">Press Play: the higher modes die first, then the profile relaxes to its steady state</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Temperature in a rod at successive times"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="htPreset">
+          <button aria-pressed="true" data-value="para">Ex. 4.3</button>
+          <button aria-pressed="false" data-value="ins">Ex. 4.4</button>
+          <button aria-pressed="false" data-value="two">Ex. 4.5</button>
+        </div>
+        <div id="htEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>time \(t\) <b id="htTOut">0</b></span><input type="range" id="htT" min="0" max="3" step="0.01" value="0"></label>
+        <button class="btn btn-small" id="htPlay" aria-pressed="false">Play</button>
+        <div class="readouts">
+          <div class="ro hl"><span>\(u(\pi/2, t)\)</span><b id="htMid">—</b></div>
+          <div class="ro"><span>steady state</span><b id="htSS">—</b></div>
+        </div>
+        <p class="side-note" id="htNote"></p>
+      </div>
+    </div>
+  </div>

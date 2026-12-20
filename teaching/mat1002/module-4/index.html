@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 4 · Differential Equations with Variable Coefficients · MAT1002</title>
+  <meta name="description" content="MAT1002 Module 4: Sturm–Liouville problems, orthogonality, eigenfunction expansions, column buckling and the heat equation, power series solutions, Legendre polynomials, Frobenius method, Bessel functions, Fourier–Bessel series and the circular membrane, with live graphs, worked examples and practice problems.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1002/module-4/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23e3c27a' text-anchor='middle'%3EJ%E2%82%80%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../mat1002.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="../study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-module="mat1002-m4">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1002</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 4</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">04</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Equations with <em>Variable</em> Coefficients</h1>
+        <p class="lesson-sub">Boundary value problems and their eigenfunctions, expansions in orthogonal functions and their use for buckling columns, rotating strings and heat flow; then series solutions: power series, Legendre polynomials, the Frobenius method and Bessel functions, ending with the vibrations of a circular drum.</p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">13 hours · 12 sessions + problem solving</span>
+          <span class="chip">Outcome CO1, CO5</span>
+          <span class="chip">6 live graphs</span>
+          <span class="chip">58 worked examples</span>
+        </div>
+        <p class="follows">Follows the MAT1002 study material (student notes, problem-solving session, formula sheet and study aids) and <b>Kreyszig, Advanced Engineering Mathematics</b> (10th ed., §§5.1–5.5, 11.5–11.6, 12.6, 12.10). Session, example and practice numbers match the printed notes.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     Plan Module at a glance
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Module at a glance" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Module at a glance: session plan and materials</h2></div>
+
+  <div class="prose"><p>The syllabus gives Module 4 thirteen hours: twelve one-hour sessions and one problem-solving session. Sessions 1–4 treat Sturm–Liouville problems, their orthogonal eigenfunctions and the expansions built from them, with buckling, the rotating string and heat flow as applications. Sessions 5–12 solve equations whose coefficients vary by series: power series, Legendre's equation, the Frobenius method and Bessel's equation, ending with the vibrating circular membrane.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Session</th><th>Topic</th><th>Kreyszig (10th ed.)</th></tr></thead>
+      <tbody><tr><td>1</td><td><a href="#s1">Sturm–Liouville Problems: Eigenvalues and Eigenfunctions</a><small>Boundary value problems; The method for \(y''+\lambda y=0\).</small></td><td class="books">§11.5 Sturm–Liouville Problems. Orthogonal Functions</td></tr><tr><td>2</td><td><a href="#s2">Sturm–Liouville Form; Orthogonality of Eigenfunctions; Special Forms</a><small>Orthogonal functions; The main theorems; Bringing an equation to Sturm–Liouville form.</small></td><td class="books">§11.5 Sturm–Liouville Problems. Orthogonal Functions</td></tr><tr><td>3</td><td><a href="#s3">Eigenfunction Expansions (Generalized Fourier Series)</a><small>Orthogonal series.</small></td><td class="books">§11.6 Orthogonal Series. Generalized Fourier Series</td></tr><tr><td>4</td><td><a href="#s4">Applications: Buckling of a Column, Rotating String, Heat Equation</a><small>Buckling of a thin vertical column; The rotating string; The heat equation by eigenfunction expansion.</small></td><td class="books">§12.5–12.6 Heat Equation: Solution by Fourier Series. Buckling and the rotating string are supplementary models (not in Kreyszig), derived here.</td></tr><tr><td>5</td><td><a href="#s5">Power Series Solutions about an Ordinary Point</a><small>Warm-up: recurrence relations; Ordinary points; The method.</small></td><td class="books">§5.1 Power Series Method; §5.2 Theorem 1 (existence of power series solutions)</td></tr><tr><td>6</td><td><a href="#s6">Legendre's Equation; Legendre Polynomials; Rodrigues' Formula</a><small>Legendre's equation and its series solution; Legendre polynomials.</small></td><td class="books">§5.2 Legendre's Equation. Legendre Polynomials \(P_n(x)\)</td></tr><tr><td>7</td><td><a href="#s7">Generating Function, Recurrences, Orthogonality; Fourier–Legendre Series</a><small>Generating function and recurrences; Orthogonality and Fourier–Legendre series.</small></td><td class="books">§5.2 (generating function, recurrence: Problem Set 5.2); §11.5–11.6 (orthogonality, Fourier–Legendre series, Example 1 of §11.6)</td></tr><tr><td>8</td><td><a href="#s8">Regular Singular Points; the Frobenius Method; Indicial Equation</a><small>Regular singular points.</small></td><td class="books">§5.3 Extended Power Series Method: Frobenius Method</td></tr><tr><td>9</td><td><a href="#s9">Frobenius Method: Double Roots and Roots Differing by an Integer</a><small>Second solutions.</small></td><td class="books">§5.3 Frobenius Method (Theorem 2, Examples 2 and 3); reduction of order (Module 1)</td></tr><tr><td>10</td><td><a href="#s10">Bessel's Equation; the Gamma Function; Bessel Functions \(J_\nu\)</a><small>The gamma function; Bessel's equation and \(J_\nu\).</small></td><td class="books">§5.4 Bessel's Equation. Bessel Functions \(J_\nu(x)\)</td></tr><tr><td>11</td><td><a href="#s11">Bessel Identities; \(Y_\nu\) and the General Solution; Equations Reducible to Bessel's Equation</a><small>Derivative and recurrence formulas; The second solution \(Y_\nu\); Equations reducible to Bessel's equation.</small></td><td class="books">§5.4 (Theorem 1, formulas (21a)–(21d)); §5.5 Bessel Functions \(Y_\nu\). General Solution. Aging spring: supplementary model.</td></tr><tr><td>12</td><td><a href="#s12">Orthogonality of Bessel Functions; Fourier–Bessel Series; Circular Membrane</a><small>Orthogonality; Fourier–Bessel series; The circular membrane (radial vibrations).</small></td><td class="books">§11.6 Orthogonal Series (Theorem 1; Examples 2, 3); §12.10 Laplacian in Polar Coordinates. Circular Membrane. Fourier–Bessel Series</td></tr><tr class="review"><td>13</td><td><a href="#pss">Problem-solving session</a><small>Mixed exam-level problems from the whole module, with final answers.</small></td><td class="books">–</td></tr></tbody>
+    </table>
+  </div>
+  <h3>Materials on this page</h3>
+  <div class="materials"><a href="#prereq"><span class="m-num">Before you start</span><b>Prerequisite knowledge</b><small>What you need from MAT1001 and school mathematics, with a self-check.</small></a><a href="#s1"><span class="m-num">Sessions</span><b>12 sessions of notes</b><small>Definitions, results, derivations, worked examples (step by step) and practice problems with answers.</small></a><a href="#pss"><span class="m-num">Session 13</span><b>Problem-solving session</b><small>Exam-level problems; check your final answers.</small></a><a href="#formulas"><span class="m-num">Revise</span><b>Formula sheet</b><small>Every formula of the module on cards.</small></a><a href="#quiz"><span class="m-num">Test yourself</span><b>Objective quiz</b><small>20 multiple-choice questions (answers discussed in class).</small></a><a href="#assignment"><span class="m-num">Assess</span><b>Personal assignment</b><small>Type the last four digits of your register number to get your own questions.</small></a><a href="#exam"><span class="m-num">Exam</span><b>Exam preparation</b><small>Choosing the method, common mistakes and a practice set with answers.</small></a><a href="#checklist"><span class="m-num">Track</span><b>Completion checklist</b><small>Tick off what you can do; saved in your browser.</small></a></div>
+
+</section>
+
+
+<!-- =====================================================================
+     Pre Before you start
+     ===================================================================== -->
+<section class="lesson" id="prereq" data-toc="Before you start" data-num="Pre">
+  <div class="lesson-head"><span class="lesson-num">Pre</span><h2>Before you start: prerequisite knowledge</h2></div>
+<p class="prose" style="color:var(--muted)">What you need before variable-coefficient equations: series, integration, Module 1 ODE methods.</p>
+  <div class="notes">
+<p>Module 4 combines infinite series (power and Frobenius series), integrals over an interval (orthogonality and expansions) and the ODE methods of
+Module 1. Revise the items below and try the self-check at the end.</p>
+<h3>Series</h3>
+<div class="box box--result"><span class="box-label">Facts used constantly</span><p>Geometric series \(\sum_{m\ge0}r^m=\frac1{1-r}\) (\(|r|&lt;1\)). Ratio test: \(\sum a_mx^m\) converges for \(|x|&lt;R\), \(R=\lim|a_m/a_{m+1}|\).<br>
+Taylor series at 0: \(e^x=\sum\frac{x^m}{m!}\), \(\cos x=\sum\frac{(-1)^mx^{2m}}{(2m)!}\), \(\sin x=\sum\frac{(-1)^mx^{2m+1}}{(2m+1)!}\),
+\(\ln(1+x)=x-\frac{x^2}2+\cdots\), \((1+x)^p=1+px+\frac{p(p-1)}{2!}x^2+\cdots\)<br>
+<strong>Index shifting:</strong> \(\sum_{m=2}^\infty m(m-1)a_mx^{m-2}=\sum_{s=0}^\infty(s+2)(s+1)a_{s+2}x^s\) (put \(s=m-2\)).</p></div>
+<h3>Integrals</h3>
+<div class="box box--result"><span class="box-label">Needed for orthogonality and expansions</span><p>By parts: \(\int x\sin nx\,\mathrm{d} x=-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}\), \(\int x\cos nx\,\mathrm{d} x=\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\).<br>
+\(\sin n\pi=0\), \(\cos n\pi=(-1)^n\), \(\cos\frac{(2n-1)\pi}{2}=0\), \(\sin\frac{(2n-1)\pi}{2}=(-1)^{n+1}\).<br>
+\(\int_0^\pi\sin mx\sin nx\,\mathrm{d} x=\int_0^\pi\cos mx\cos nx\,\mathrm{d} x=0\) (\(m\neq n\)), \(=\frac\pi2\) (\(m=n\ge1\)).</p></div>
+<h3>From Module 1</h3>
+<ul><li><p>Constant-coefficient equations: characteristic roots; real, repeated and complex cases; \(\cosh\) and \(\sinh\) forms.</p></li><li><p>Euler–Cauchy equations \(x^2y''+axy'+by=0\): \(y=x^r\), \(r(r-1)+ar+b=0\); repeated root \(x^r\ln x\); complex roots \(x^\alpha\cos(\beta\ln x)\).</p></li><li><p>Reduction of order: \(y_2=uy_1\), \(u'=e^{-\int p\,\mathrm{d} x}/y_1^2\).</p></li></ul>
+<h3>Fourier series</h3>
+<p>On \((0,L)\): sine series \(f=\sum b_n\sin\frac{n\pi x}{L}\), \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}{L}\,\mathrm{d} x\); cosine series with
+\(a_0=\frac1L\int_0^Lf\), \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}{L}\). Module 4 shows these are special eigenfunction expansions.</p>
+<h3>Self-check</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Try these; answers on the right</span></div><ol class="practice-list"><li><div class="pq"><p>Radius of convergence of \(\sum x^m/2^m\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2\)</p></div></details></li><li><div class="pq"><p>First three terms of \(\cos\sqrt x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1-\frac x2+\frac{x^2}{24}\)</p></div></details></li><li><div class="pq"><p>Write \(\sum_{m=2}^\infty m(m-1)a_mx^{m-1}\) with power \(x^s\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\sum_{s\ge1}(s+1)s\,a_{s+1}x^s\)</p></div></details></li><li><div class="pq"><p>\(\int_0^\pi x\sin2x\,\mathrm{d} x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac\pi2\)</p></div></details></li><li><div class="pq"><p>\(\int_0^\pi\sin2x\sin3x\,\mathrm{d} x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(0\)</p></div></details></li><li><div class="pq"><p>Solve \(x^2y''-2xy'+2y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(c_1x+c_2x^2\)</p></div></details></li><li><div class="pq"><p>Second solution of \(y''-2y'+y=0\) given \(e^x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(xe^x\)</p></div></details></li><li><div class="pq"><p>Sum \(\sum_{m\ge0}\frac{(-1)^mx^{2m}}{(2m)!}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\cos x\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S1 Sturm–Liouville problems
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Sturm–Liouville problems" data-num="S1">
+  <div class="lesson-head"><span class="lesson-num">S1</span><h2>Sturm–Liouville Problems: Eigenvalues and Eigenfunctions</h2></div>
+  <div class="session-meta"><span class="chip">Session 1</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.5 Sturm–Liouville Problems. Orthogonal Functions</span></div>
+  <div class="notes">
+<h3>Boundary value problems</h3>
+<div class="box box--defn"><span class="box-label">Two-point boundary value problem</span><p>An ODE on \(a\le x\le b\) together with conditions at <em>both</em> end points. A homogeneous problem such as
+\(y''+\lambda y=0\), \(y(0)=0\), \(y(L)=0\) always has the trivial solution \(y\equiv0\); nonzero solutions exist only for special values of the
+parameter \(\lambda\).</p></div>
+<div class="box box--defn"><span class="box-label">Sturm–Liouville problem (Kreyszig §11.5)</span><p>\[ \big[p(x)y'\big]'+\big[q(x)+\lambda r(x)\big]y=0,\qquad a\le x\le b, \]
+\[ k_1y(a)+k_2y'(a)=0,\qquad l_1y(b)+l_2y'(b)=0\qquad(k_1,k_2\ \text{not both }0;\ l_1,l_2\ \text{not both }0). \]
+A value \(\lambda\) for which there is a solution \(y\not\equiv0\) is an <strong>eigenvalue</strong>; such a solution is an <strong>eigenfunction</strong>. Nonzero multiples
+of an eigenfunction are eigenfunctions for the same \(\lambda\).</p></div>
+<div class="box box--note"><span class="box-label">Standard boundary conditions</span><p><strong>Dirichlet</strong> \(y=0\); <strong>Neumann</strong> \(y'=0\); <strong>mixed</strong> one of each; <strong>Robin</strong> \(y+hy'=0\); <strong>periodic</strong> \(y(a)=y(b)\), \(y'(a)=y'(b)\).</p></div>
+<h3>The method for \(y''+\lambda y=0\)</h3>
+<div class="box box--result"><span class="box-label">Three cases</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><td>\(\lambda=-\mu^2&lt;0\)</td><td>\(y=A\cosh\mu x+B\sinh\mu x\) (or \(Ae^{\mu x}+Be^{-\mu x}\))</td></tr><tr><td>\(\lambda=0\)</td><td>\(y=A+Bx\)</td></tr><tr><td>\(\lambda=k^2&gt;0\)</td><td>\(y=A\cos kx+B\sin kx\)</td></tr></table></div></div>
+<p>Apply both boundary conditions in each case; an eigenvalue is a value for which \(A,B\) are not both zero.</p></div>
+<div class="box box--result"><span class="box-label">Standard results on \(0\le x\le L\)</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Conditions</th><th>Eigenvalues</th><th>Eigenfunctions</th></tr><tr><td>\(y(0)=0,\ y(L)=0\)</td><td>\(\big(\frac{n\pi}{L}\big)^2,\ n\ge1\)</td><td>\(\sin\frac{n\pi x}{L}\)</td></tr><tr><td>\(y'(0)=0,\ y'(L)=0\)</td><td>\(\big(\frac{n\pi}{L}\big)^2,\ n\ge0\)</td><td>\(\cos\frac{n\pi x}{L}\) (\(y_0=1\))</td></tr><tr><td>\(y(0)=0,\ y'(L)=0\)</td><td>\(\big(\frac{(2n-1)\pi}{2L}\big)^2,\ n\ge1\)</td><td>\(\sin\frac{(2n-1)\pi x}{2L}\)</td></tr><tr><td>\(y'(0)=0,\ y(L)=0\)</td><td>\(\big(\frac{(2n-1)\pi}{2L}\big)^2,\ n\ge1\)</td><td>\(\cos\frac{(2n-1)\pi x}{2L}\)</td></tr><tr><td>periodic on \([-L,L]\)</td><td>\(\big(\frac{n\pi}{L}\big)^2,\ n\ge0\)</td><td>\(1;\ \cos\frac{n\pi x}{L},\ \sin\frac{n\pi x}{L}\)</td></tr></table></div></div></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Never skip the cases \(\lambda\le0\): \(\lambda=0\) <em>is</em> an eigenvalue for Neumann and periodic conditions.</p></li><li><p>“\(B\sin kL=0\)” gives an eigenvalue only with \(B\neq0\); state this.</p></li><li><p>With a Robin condition the eigenvalues come from a transcendental equation and are found graphically or numerically.</p></li></ul></div>
+<div class="widget" id="w-sl">
+    <div class="widget-head">
+      <span class="widget-title">Eigenfunctions of \(y'' + \lambda y = 0\) under different boundary conditions</span>
+      <span class="widget-hint">The conditions at the ends decide which \(\lambda\) are allowed</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Eigenfunctions of a Sturm–Liouville problem"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="slPreset">
+          <button aria-pressed="true" data-value="D">Ex. 1.1</button>
+          <button aria-pressed="false" data-value="N">Ex. 1.2</button>
+          <button aria-pressed="false" data-value="M">Ex. 1.3</button>
+          <button aria-pressed="false" data-value="R">Ex. 1.5</button>
+        </div>
+        <div id="slBC" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>eigenfunction number \(n\) <b id="slNOut">2</b></span><input type="range" id="slN" min="1" max="6" step="1" value="2"></label>
+        <label class="slider"><span>compare with \(m\) <b id="slMOut">1</b></span><input type="range" id="slM" min="1" max="6" step="1" value="1"></label>
+        <div class="readouts">
+          <div class="ro hl"><span>\(\lambda_n\)</span><b id="slLam">—</b></div>
+          <div class="ro"><span>\(y_n(x)\)</span><b id="slY">—</b></div>
+          <div class="ro"><span>zeros inside the interval</span><b id="slZ">—</b></div>
+          <div class="ro"><span>\(\int y_ny_m\,\mathrm{d}x\)</span><b id="slO">—</b></div>
+        </div>
+        <p class="side-note" id="slNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.1</span><span class="worked-title">Dirichlet conditions</span></div><div class="problem"><p>Find the eigenvalues and eigenfunctions of \(y''+\lambda y=0\), \(y(0)=0\), \(y(\pi)=0\).</p></div><ol class="steps"><li><p>\(\lambda&lt;0\): \(A+B=0\) and \(Ae^{\mu\pi}+Be^{-\mu\pi}=0\) force \(A=B=0\). \(\lambda=0\): \(A=0\), \(B\pi=0\).</p></li><li class="answer"><p>\(\lambda=k^2\): \(A=0\), \(B\sin k\pi=0\),
+so \(k=n\). \(\lambda_n=n^2\), \(y_n=\sin nx\), \(n=1,2,\dots\)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.2</span><span class="worked-title">Neumann conditions</span></div><div class="problem"><p>Solve \(y''+\lambda y=0\), \(y'(0)=0\), \(y'(\pi)=0\).</p></div><ol class="steps"><li><p>\(\lambda=0\): \(y=A\) works, so \(\lambda_0=0\), \(y_0=1\).</p></li><li class="answer"><p>\(\lambda=k^2\): \(B=0\) and \(\sin k\pi=0\): \(\lambda_n=n^2\), \(y_n=\cos nx\). \(\lambda&lt;0\) gives only \(y\equiv0\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.3</span><span class="worked-title">Mixed conditions</span></div><div class="problem"><p>Solve \(y''+\lambda y=0\), \(y(0)=0\), \(y'(L)=0\).</p></div><ol class="steps"><li><p>\(y=B\sin kx\) and \(Bk\cos kL=0\Rightarrow kL=(2n-1)\pi/2\).</p></li><li class="answer"><p>\(\lambda_n=\big(\frac{(2n-1)\pi}{2L}\big)^2\), \(y_n=\sin\frac{(2n-1)\pi x}{2L}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.4</span><span class="worked-title">Periodic conditions</span></div><div class="problem"><p>Solve \(y''+\lambda y=0\), \(y(-\pi)=y(\pi)\), \(y'(-\pi)=y'(\pi)\).</p></div><ol class="steps"><li><p>\(\lambda=0\): \(y=1\).</p></li><li class="answer"><p>\(\lambda=k^2\): the conditions give \(2B\sin k\pi=0\) and \(2Ak\sin k\pi=0\), so \(k=n\) with \(A,B\) both free:
+each \(\lambda_n=n^2\) has the two eigenfunctions \(\cos nx\) and \(\sin nx\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.5</span><span class="worked-title">A Robin condition</span></div><div class="problem"><p>Find the eigenvalue equation of \(y''+\lambda y=0\), \(y(0)=0\), \(y(1)+y'(1)=0\).</p></div><ol class="steps"><li><p>\(y=B\sin kx\); \(B(\sin k+k\cos k)=0\Rightarrow\tan k=-k\).</p></li><li class="answer"><p>The graphs of \(\tan k\) and \(-k\) cross at \(k_1\approx2.029\), \(k_2\approx4.913\), …,
+so \(\lambda_1\approx4.116\), \(\lambda_2\approx24.14\), with eigenfunctions \(\sin k_nx\). For large \(n\), \(k_n\approx(2n-1)\pi/2\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y''+\lambda y=0\), \(y(0)=0\), \(y(2)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=(n\pi/2)^2,\ \sin(n\pi x/2)\)</p></div></details></li><li><div class="pq"><p>\(y''+\lambda y=0\), \(y'(0)=0\), \(y(L)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=\big(\frac{(2n-1)\pi}{2L}\big)^2,\ \cos\frac{(2n-1)\pi x}{2L}\)</p></div></details></li><li><div class="pq"><p>\(y''+\lambda y=0\), \(y'(0)=0\), \(y'(1)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=(n\pi)^2,\ \cos n\pi x,\ n\ge0\)</p></div></details></li><li><div class="pq"><p>\(y''+\lambda y=0\), \(y(0)=y(1)\), \(y'(0)=y'(1)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=(2n\pi)^2;\ 1,\ \cos2n\pi x,\ \sin2n\pi x\)</p></div></details></li><li><div class="pq"><p>\(y''+\lambda y=0\), \(y(0)=0\), \(y(10)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=(n\pi/10)^2,\ \sin(n\pi x/10)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S2 S–L form; orthogonality
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="S–L form; orthogonality" data-num="S2">
+  <div class="lesson-head"><span class="lesson-num">S2</span><h2>Sturm–Liouville Form; Orthogonality of Eigenfunctions; Special Forms</h2></div>
+  <div class="session-meta"><span class="chip">Session 2</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.5 Sturm–Liouville Problems. Orthogonal Functions</span></div>
+  <div class="notes">
+<h3>Orthogonal functions</h3>
+<div class="box box--defn"><span class="box-label">Orthogonality with respect to a weight</span><p>\(y_1,y_2,\dots\) are orthogonal on \([a,b]\) with respect to \(r(x)&gt;0\) if \((y_m,y_n)=\int_a^br\,y_my_n\,\mathrm{d} x=0\) for \(m\neq n\).
+The norm is \(\|y_m\|=\big(\int_a^bry_m^2\,\mathrm{d} x\big)^{1/2}\); the set is orthonormal if also \(\|y_m\|=1\).</p></div>
+<h3>The main theorems</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §11.5, Theorems 1 and 2</span><p>Let \(p,q,r,p'\) be real and continuous on \([a,b]\) and \(r&gt;0\) on \((a,b)\). Eigenfunctions \(y_m,y_n\) of the Sturm–Liouville problem with
+different eigenvalues are orthogonal on \([a,b]\) with respect to \(r\). The same holds when</p>
+<ul><li><p>\(p(a)=0\): the condition at \(a\) is dropped (similarly at \(b\)) – a <strong>singular</strong> problem;</p></li><li><p>\(p(a)=p(b)\) and the conditions are periodic, \(y(a)=y(b)\), \(y'(a)=y'(b)\).</p></li></ul>
+<p>For a <strong>regular</strong> problem (\(p&gt;0\), \(r&gt;0\) on \([a,b]\)) all eigenvalues are real.</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Write the equations for \(y_m\) and \(y_n\), multiply crosswise and subtract:
+\[ (\lambda_m-\lambda_n)\,r\,y_my_n=y_m(py_n')'-y_n(py_m')'=\big[p\,(y_my_n'-y_ny_m')\big]' . \]
+Integrate from \(a\) to \(b\). At \(x=b\) both \(y_m\) and \(y_n\) satisfy \(l_1y+l_2y'=0\) with \((l_1,l_2)\neq(0,0)\), so the \(2\times2\) system has a
+nontrivial solution and its determinant \(y_m(b)y_n'(b)-y_n(b)y_m'(b)\) is zero; similarly at \(a\) (or \(p(a)=0\)). Hence
+\((\lambda_m-\lambda_n)\int_a^bry_my_n\,\mathrm{d} x=0\).</p></div></details>
+<h3>Bringing an equation to Sturm–Liouville form</h3>
+<div class="box box--result"><span class="box-label">Integrating factor</span><p>For \(y''+f(x)y'+\big[g(x)+\lambda h(x)\big]y=0\): \(p=e^{\int f\,\mathrm{d} x}\), \(q=pg\), \(r=ph\), and the equation becomes \((py')'+(q+\lambda r)y=0\).
+For \(a_2y''+a_1y'+(a_0+\lambda b)y=0\), first divide by \(a_2\).</p></div>
+<div class="box box--result"><span class="box-label">Special forms</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Equation</th><th>Sturm–Liouville form</th><th>\(r(x)\); interval</th><th>Type</th></tr><tr><td>Legendre</td><td>\([(1-x^2)y']'+\lambda y=0\)</td><td>\(1\); \([-1,1]\)</td><td>singular</td></tr><tr><td>Bessel</td><td>\([xy']'+(-n^2/x+\lambda x)y=0\)</td><td>\(x\); \([0,R]\)</td><td>singular at 0</td></tr><tr><td>Chebyshev</td><td>\([\sqrt{1-x^2}\,y']'+\lambda(1-x^2)^{-1/2}y=0\)</td><td>\((1-x^2)^{-1/2}\); \([-1,1]\)</td><td>singular</td></tr><tr><td>Fourier</td><td>\(y''+\lambda y=0\), periodic conditions</td><td>\(1\); \([-\pi,\pi]\)</td><td>periodic</td></tr></table></div></div></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Orthogonality is with respect to the weight \(r\) of the Sturm–Liouville form, not the original coefficient of \(\lambda\).</p></li><li><p>Only eigenfunctions with <em>different</em> eigenvalues are guaranteed orthogonal (in the periodic case, \(\cos nx\) and \(\sin nx\) share \(\lambda=n^2\) but happen to be orthogonal too).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.1</span><span class="worked-title">Weight \(e^{-2x}\)</span></div><div class="problem"><p>Solve \(y''-2y'+(\lambda+1)y=0\), \(y(0)=y(1)=0\), and state the orthogonality relation.</p></div><ol class="steps"><li><p>\(p=e^{-2x}\), \(q=r=e^{-2x}\). Characteristic roots \(m=1\pm\sqrt{-\lambda}\); for \(\lambda=k^2\): \(y=e^x(A\cos kx+B\sin kx)\), \(A=0\), \(\sin k=0\). \(\lambda=0\): \(y=(A+Bx)e^x\Rightarrow A=B=0\); \(\lambda&lt;0\): only \(y\equiv0\).</p></li><li class="answer"><p>\(\lambda_n=n^2\pi^2\), \(y_n=e^x\sin n\pi x\), and \(\int_0^1e^{-2x}y_my_n\,\mathrm{d} x=\int_0^1\sin m\pi x\sin n\pi x\,\mathrm{d} x=0\) (\(m\neq n\)).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.2</span><span class="worked-title">A Cauchy–Euler problem</span></div><div class="problem"><p>Solve \(x^2y''+xy'+\lambda y=0\), \(y(1)=y(e)=0\).</p></div><ol class="steps"><li><p>Sturm–Liouville form \((xy')'+\frac\lambda xy=0\) (\(p=x\), \(r=1/x\)).</p></li><li class="answer"><p>With \(x=e^t\) the problem becomes \(\ddot y+\lambda y=0\), \(y(0)=y(1)=0\):
+\(\lambda_n=n^2\pi^2\), \(y_n=\sin(n\pi\ln x)\), orthogonal on \([1,e]\) with weight \(1/x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.3</span><span class="worked-title">Another weight</span></div><div class="problem"><p>Find the Sturm–Liouville form, eigenvalues and eigenfunctions of \(y''+8y'+(\lambda+16)y=0\), \(y(0)=y(\pi)=0\).</p></div><ol class="steps"><li><p>\(p=e^{8x}\), \(q=16e^{8x}\), \(r=e^{8x}\): \((e^{8x}y')'+(16+\lambda)e^{8x}y=0\).</p></li><li class="answer"><p>Roots \(m=-4\pm\sqrt{-\lambda}\); for \(\lambda=k^2\):
+\(y=e^{-4x}(A\cos kx+B\sin kx)\), \(A=0\), \(\sin k\pi=0\). \(\lambda_n=n^2\), \(y_n=e^{-4x}\sin nx\), orthogonal with weight \(e^{8x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.4</span><span class="worked-title">Legendre's equation</span></div><div class="problem"><p>Show that Legendre polynomials of different degrees are orthogonal on \([-1,1]\).</p></div><ol class="steps"><li><p>\((1-x^2)y''-2xy'+n(n+1)y=0\) is \(\big[(1-x^2)y'\big]'+n(n+1)y=0\): \(p=1-x^2\), \(q=0\), \(r=1\), \(\lambda=n(n+1)\).</p></li><li class="answer"><p>Since \(p(\pm1)=0\), no boundary
+conditions are needed (singular problem), and \(P_m\), \(P_n\) (\(m\neq n\), so \(\lambda_m\neq\lambda_n\)) are orthogonal with weight 1.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Sturm–Liouville form of \(xy''+2y'+\lambda xy=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((x^2y')'+\lambda x^2y=0\)</p></div></details></li><li><div class="pq"><p>Sturm–Liouville form of Bessel's equation \(x^2y''+xy'+(k^2x^2-n^2)y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((xy')'+(-n^2/x+k^2x)y=0\)</p></div></details></li><li><div class="pq"><p>Verify \(\int_1^e\frac1x\sin(\pi\ln x)\sin(2\pi\ln x)\,\mathrm{d} x=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>put \(t=\ln x\)</p></div></details></li><li><div class="pq"><p>Eigenfunctions of \(x^2y''+3xy'+\lambda y=0\), \(y(1)=y(e)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=1+n^2\pi^2,\ y_n=\sin(n\pi\ln x)/x\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S3 Eigenfunction expansions
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Eigenfunction expansions" data-num="S3">
+  <div class="lesson-head"><span class="lesson-num">S3</span><h2>Eigenfunction Expansions (Generalized Fourier Series)</h2></div>
+  <div class="session-meta"><span class="chip">Session 3</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.6 Orthogonal Series. Generalized Fourier Series</span></div>
+  <div class="notes">
+<h3>Orthogonal series</h3>
+<div class="box box--defn"><span class="box-label">Generalized Fourier series</span><p>If \(y_0,y_1,\dots\) are orthogonal on \([a,b]\) with respect to \(r\), a series \(f=\sum a_my_m\) is an orthogonal series (generalized Fourier series);
+for Sturm–Liouville eigenfunctions it is an <strong>eigenfunction expansion</strong>. The \(a_m\) are the <strong>Fourier constants</strong>.</p></div>
+<div class="box box--result"><span class="box-label">Fourier constants</span>\[ a_m=\frac{(f,y_m)}{\|y_m\|^2}=\frac{\displaystyle\int_a^br(x)f(x)y_m(x)\,\mathrm{d} x}{\displaystyle\int_a^br(x)y_m^2(x)\,\mathrm{d} x}. \]</div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Multiply \(f=\sum_ma_my_m\) by \(ry_n\) and integrate term by term. By orthogonality every term with \(m\neq n\) vanishes:
+\(\int_a^brfy_n\,\mathrm{d} x=a_n\int_a^bry_n^2\,\mathrm{d} x\).</p></div></details>
+<div class="box box--result"><span class="box-label">Convergence</span><p>For a regular Sturm–Liouville problem the eigenfunctions are complete. A piecewise smooth \(f\) is represented by its eigenfunction expansion
+at every point of continuity in \((a,b)\); at a jump the series gives \(\tfrac12[f(x+0)+f(x-0)]\). In general the convergence is in the mean:
+\(\int_a^br\,(f-s_N)^2\,\mathrm{d} x\to0\).</p></div>
+<div class="box box--note"><span class="box-label">Norms used often</span><p>On \([0,L]\): \(\|\sin\frac{n\pi x}{L}\|^2=\|\cos\frac{n\pi x}{L}\|^2=\frac L2\) (\(n\ge1\)), \(\|1\|^2=L\), \(\|\sin\frac{(2n-1)\pi x}{2L}\|^2=\frac L2\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Include the weight \(r\) in <em>both</em> integrals.</p></li><li><p>The constant eigenfunction (\(\lambda_0=0\)) has norm squared \(L\), not \(L/2\).</p></li><li><p>At an end point where all eigenfunctions vanish, the series gives 0 even if \(f\neq0\) there.</p></li></ul></div>
+<div class="widget" id="w-expand">
+    <div class="widget-head">
+      <span class="widget-title">An eigenfunction expansion converges to \(f\)</span>
+      <span class="widget-hint">Add terms and watch the partial sum settle onto the function</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A function and the partial sum of its eigenfunction expansion"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="exPreset">
+          <button aria-pressed="true" data-value="xsin">Ex. 3.1</button>
+          <button aria-pressed="false" data-value="mixed">Ex. 3.2</button>
+          <button aria-pressed="false" data-value="xcos">Ex. 3.3</button>
+          <button aria-pressed="false" data-value="para">Ex. 3.4</button>
+        </div>
+        <div id="exF" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>number of terms \(N\) <b id="exNOut">3</b></span><input type="range" id="exN" min="1" max="40" step="1" value="3"></label>
+        <div class="readouts">
+          <div class="ro"><span>first coefficients</span><b id="exC">—</b></div>
+          <div class="ro hl"><span>mean-square error</span><b id="exE">—</b></div>
+        </div>
+        <p class="side-note" id="exNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.1</span><span class="worked-title">Sine eigenfunctions</span></div><div class="problem"><p>Expand \(f(x)=x\) on \((0,\pi)\) in \(\sin nx\).</p></div><ol class="steps"><li><p>\(a_n=\frac2\pi\int_0^\pi x\sin nx\,\mathrm{d} x=\frac{2(-1)^{n+1}}{n}\).</p></li><li class="answer"><p>So \(x=2\big(\sin x-\frac12\sin2x+\frac13\sin3x-\cdots\big)\) for \(0&lt;x&lt;\pi\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.2</span><span class="worked-title">Mixed-condition eigenfunctions</span></div><div class="problem"><p>Expand \(f(x)=1\) on \((0,\pi)\) in the eigenfunctions \(\sin\frac{(2n-1)x}{2}\) of \(y(0)=0\), \(y'(\pi)=0\).</p></div><ol class="steps"><li class="answer"><p>\(a_n=\frac2\pi\int_0^\pi\sin\frac{(2n-1)x}{2}\,\mathrm{d} x=\frac{4}{(2n-1)\pi}\), so \(1=\frac4\pi\sum_{n\ge1}\frac{1}{2n-1}\sin\frac{(2n-1)x}{2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.3</span><span class="worked-title">Cosine eigenfunctions</span></div><div class="problem"><p>Expand \(f(x)=x\) on \((0,\pi)\) in \(1,\cos x,\cos2x,\dots\)</p></div><ol class="steps"><li><p>\(a_0=\frac1\pi\int_0^\pi x\,\mathrm{d} x=\frac\pi2\); \(a_n=\frac2\pi\int_0^\pi x\cos nx\,\mathrm{d} x=\frac{2((-1)^n-1)}{\pi n^2}\), i.e. \(-\frac{4}{\pi n^2}\) for odd \(n\), 0 for even \(n\).</p></li><li class="answer"><p>\(x=\frac\pi2-\frac4\pi\big(\cos x+\frac19\cos3x+\frac1{25}\cos5x+\cdots\big)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.4</span><span class="worked-title">A polynomial in sines</span></div><div class="problem"><p>Expand \(f(x)=x(\pi-x)\) on \((0,\pi)\) in \(\sin nx\).</p></div><ol class="steps"><li><p>\(a_n=\frac2\pi\int_0^\pi x(\pi-x)\sin nx\,\mathrm{d} x=\frac{4(1-(-1)^n)}{\pi n^3}\): \(x(\pi-x)=\frac8\pi\big(\sin x+\frac{\sin3x}{27}+\frac{\sin5x}{125}+\cdots\big)\).</p></li><li class="answer"><p>The coefficients decay like \(1/n^3\) because \(f\) is smooth and vanishes at both ends.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.5</span><span class="worked-title">A weight function</span></div><div class="problem"><p>With \(y_n=e^x\sin n\pi x\), weight \(e^{-2x}\) on \([0,1]\), find the Fourier constants of \(f=1\).</p></div><ol class="steps"><li><p>\(\|y_n\|^2=\int_0^1\sin^2n\pi x\,\mathrm{d} x=\frac12\).</p></li><li class="answer"><p>\((f,y_n)=\int_0^1e^{-x}\sin n\pi x\,\mathrm{d} x=\frac{n\pi\,(1-(-1)^n/e)}{1+n^2\pi^2}\). So \(a_n=\dfrac{2n\pi\,(1-(-1)^n/e)}{1+n^2\pi^2}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Expand \(1\) in \(\sin\frac{n\pi x}{L}\) on \((0,L)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac4\pi\sum_{n\ \text{odd}}\frac1n\sin\frac{n\pi x}{L}\)</p></div></details></li><li><div class="pq"><p>Expand \(x\) in \(\sin\frac{(2n-1)x}{2}\) on \((0,\pi)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_n=\frac{8(-1)^{n+1}}{\pi(2n-1)^2}\)</p></div></details></li><li><div class="pq"><p>Expand \(1\) in \(\cos\frac{(2n-1)x}{2}\) on \((0,\pi)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_n=\frac{4(-1)^{n+1}}{(2n-1)\pi}\)</p></div></details></li><li><div class="pq"><p>Fourier constants of \(e^x\) in \(e^x\sin n\pi x\) (weight \(e^{-2x}\)).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{2(1-(-1)^n)}{n\pi}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S4 Buckling, rotating string, heat
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Buckling, rotating string, heat" data-num="S4">
+  <div class="lesson-head"><span class="lesson-num">S4</span><h2>Applications: Buckling of a Column, Rotating String, Heat Equation</h2></div>
+  <div class="session-meta"><span class="chip">Session 4</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §12.5–12.6 Heat Equation: Solution by Fourier Series. Buckling and the rotating string are supplementary models (not in Kreyszig), derived here.</span></div>
+  <div class="notes">
+<h3>Buckling of a thin vertical column</h3>
+<div class="box box--defn"><span class="box-label">Euler buckling model</span><p>A thin column of length \(L\) and flexural rigidity \(EI\) is pinned at both ends and carries an axial compressive load \(P\). A small sideways deflection
+\(y(x)\) produces the bending moment \(-Py\), and beam theory gives \(EIy''=-Py\):
+\[ EIy''+Py=0,\qquad y(0)=0,\quad y(L)=0 . \]</p></div>
+<div class="box box--result"><span class="box-label">Critical loads</span><p>With \(\lambda=P/(EI)\) this is \(y''+\lambda y=0\) with Dirichlet conditions, so a bent equilibrium exists only for
+\[ P_n=\frac{n^2\pi^2EI}{L^2},\qquad y_n=\sin\frac{n\pi x}{L}\qquad(n=1,2,\dots). \]
+The smallest, \(P_1=\pi^2EI/L^2\), is the <strong>Euler load</strong>: above it the straight column is unstable and buckles into half a sine wave.</p></div>
+<div class="box box--note"><span class="box-label">Other end conditions</span><p>Clamped at the base, free at the top: with \(u=y-y(L)\), \(EIu''+Pu=0\), \(u'(0)=0\), \(u(L)=0\), giving \(P_n=(2n-1)^2\pi^2EI/(4L^2)\) and
+\(P_1=\pi^2EI/(4L^2)\), one quarter of the pinned value (“effective length” \(2L\)).</p></div>
+<h3>The rotating string</h3>
+<div class="box box--result"><span class="box-label">Critical speeds</span><p>A string of length \(L\), tension \(T\), mass per unit length \(\rho\), fixed at both ends and rotating about the \(x\)-axis with angular speed \(\omega\):
+the centripetal force on an element balances the tension, \(Ty''+\rho\omega^2y=0\), \(y(0)=y(L)=0\). A deflected shape exists only at the
+<strong>critical speeds</strong>
+\[ \omega_n=\frac{n\pi}{L}\sqrt{\frac T\rho},\qquad y_n=\sin\frac{n\pi x}{L}. \]</p></div>
+<h3>The heat equation by eigenfunction expansion</h3>
+<div class="box box--result"><span class="box-label">Rod with ends at temperature 0 (Kreyszig §12.6)</span><p>\(u_t=c^2u_{xx}\), \(u(0,t)=u(L,t)=0\), \(u(x,0)=f(x)\). Separation \(u=F(x)G(t)\) gives \(F''/F=G'/(c^2G)=-\lambda\):
+\[ F''+\lambda F=0,\ F(0)=F(L)=0;\qquad G'+c^2\lambda G=0 . \]
+Hence \(\lambda_n=(n\pi/L)^2\), \(F_n=\sin\frac{n\pi x}{L}\), \(G_n=e^{-c^2\lambda_nt}\), and
+\[ u(x,t)=\sum_{n=1}^\infty b_n\sin\frac{n\pi x}{L}e^{-c^2(n\pi/L)^2t},\qquad b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,\mathrm{d} x . \]</p></div>
+<div class="box box--note"><span class="box-label">Other end conditions</span><p>Insulated ends (\(u_x=0\)): cosine eigenfunctions and \(\lambda_0=0\); the temperature tends to the average of \(f\). One end at 0 and the other insulated:
+eigenfunctions \(\sin\frac{(2n-1)\pi x}{2L}\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The separation constant must be chosen so that the \(x\)-problem is a Sturm–Liouville problem with the given end conditions.</p></li><li><p>The time factor of each mode has its own decay rate \(c^2\lambda_n\): higher modes die out faster.</p></li></ul></div>
+<div class="widget" id="w-heat">
+    <div class="widget-head">
+      <span class="widget-title">Heat flow: each mode decays like \(e^{-n^2t}\)</span>
+      <span class="widget-hint">Press Play: the higher modes die first, then the profile relaxes to its steady state</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Temperature in a rod at successive times"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="htPreset">
+          <button aria-pressed="true" data-value="para">Ex. 4.3</button>
+          <button aria-pressed="false" data-value="ins">Ex. 4.4</button>
+          <button aria-pressed="false" data-value="two">Ex. 4.5</button>
+        </div>
+        <div id="htEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>time \(t\) <b id="htTOut">0</b></span><input type="range" id="htT" min="0" max="3" step="0.01" value="0"></label>
+        <button class="btn btn-small" id="htPlay" aria-pressed="false">Play</button>
+        <div class="readouts">
+          <div class="ro hl"><span>\(u(\pi/2, t)\)</span><b id="htMid">—</b></div>
+          <div class="ro"><span>steady state</span><b id="htSS">—</b></div>
+        </div>
+        <p class="side-note" id="htNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.1</span><span class="worked-title">Euler load</span></div><div class="problem"><p>A pinned column buckles at 40 kN. Find the buckling load of the same column (a) twice as long; (b) braced at its midpoint.</p></div><ol class="steps"><li><p>(a) \(P_1\propto1/L^2\): 10 kN.</p></li><li class="answer"><p>(b) The midpoint brace suppresses the first mode, so the column buckles in the \(n=2\) shape: \(P_2=4P_1=160\) kN.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.2</span><span class="worked-title">Rotating string</span></div><div class="problem"><p>Find the first two critical speeds of a string with \(L=1\) m and \(T/\rho=4\) m\(^2\)/s\(^2\).</p></div><ol class="steps"><li class="answer"><p>\(\omega_n=n\pi\sqrt{4}=2n\pi\): \(\omega_1=2\pi\approx6.28\) rad/s, \(\omega_2=4\pi\approx12.57\) rad/s.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.3</span><span class="worked-title">Heat flow, ends at zero</span></div><div class="problem"><p>Solve \(u_t=u_{xx}\), \(0&lt;x&lt;\pi\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=x(\pi-x)\).</p></div><ol class="steps"><li class="answer"><p>\(b_n=\frac{4(1-(-1)^n)}{\pi n^3}\) (Session 3): \(u=\frac8\pi\big(e^{-t}\sin x+\frac{1}{27}e^{-9t}\sin3x+\frac1{125}e^{-25t}\sin5x+\cdots\big)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.4</span><span class="worked-title">Heat flow, insulated ends</span></div><div class="problem"><p>Solve \(u_t=u_{xx}\), \(u_x(0,t)=u_x(\pi,t)=0\), \(u(x,0)=x\).</p></div><ol class="steps"><li class="answer"><p>\(u=\frac\pi2-\frac4\pi\big(e^{-t}\cos x+\frac19e^{-9t}\cos3x+\cdots\big)\to\frac\pi2\), the mean initial temperature.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.5</span><span class="worked-title">A two-mode initial condition</span></div><div class="problem"><p>Solve \(u_t=u_{xx}\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=\sin x+3\sin2x\).</p></div><ol class="steps"><li class="answer"><p>The initial function is already an eigenfunction expansion (\(b_1=1\), \(b_2=3\)): \(u=e^{-t}\sin x+3e^{-4t}\sin2x\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Critical loads for \(EIy''+Py=0\), \(y(0)=0\), \(y'(L)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(P_n=\frac{(2n-1)^2\pi^2EI}{4L^2}\)</p></div></details></li><li><div class="pq"><p>By what factor does the Euler load change if \(L\) is reduced by 20%?</p></div><details class="ans"><summary>Answer</summary><div><p>\(1/0.64\approx1.56\)</p></div></details></li><li><div class="pq"><p>Solve \(u_t=4u_{xx}\), \(u(0,t)=u(1,t)=0\), \(u(x,0)=\sin\pi x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(e^{-4\pi^2t}\sin\pi x\)</p></div></details></li><li><div class="pq"><p>Solve \(u_t=u_{xx}\), \(u(0,t)=0\), \(u_x(\pi,t)=0\), \(u(x,0)=\sin\frac x2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(e^{-t/4}\sin\frac x2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S5 Power series solutions
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Power series solutions" data-num="S5">
+  <div class="lesson-head"><span class="lesson-num">S5</span><h2>Power Series Solutions about an Ordinary Point</h2></div>
+  <div class="session-meta"><span class="chip">Session 5</span><span class="chip">6 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.1 Power Series Method; §5.2 Theorem 1 (existence of power series solutions)</span></div>
+  <div class="notes">
+<h3>Warm-up: recurrence relations</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.1</span><span class="worked-title">Tower of Hanoi</span></div><div class="problem"><p>\(n\) discs on peg A, largest at the bottom, must move to peg C, one at a time, never placing a larger disc on a smaller one. Find the least number of moves \(T_n\).</p></div><ol class="steps"><li><p>To free the largest disc, the other \(n-1\) must first go to B (\(T_{n-1}\) moves); then the largest moves (1 move); then the \(n-1\) discs go onto it
+(\(T_{n-1}\) moves).</p></li><li class="answer"><p>So \(T_n=2T_{n-1}+1\), \(T_1=1\). Adding 1: \(T_n+1=2(T_{n-1}+1)\), hence \(T_n+1=2^{n-1}(T_1+1)=2^n\) and \(T_n=2^n-1\). (Difference equations of this kind are the subject of Module 5.)</p></li></ol></div>
+<h3>Ordinary points</h3>
+<div class="box box--defn"><span class="box-label">Analytic function; ordinary and singular points</span><p>A function is <strong>analytic</strong> at \(x_0\) if it is represented by a power series in \(x-x_0\) with positive radius of convergence. For
+\(y''+p(x)y'+q(x)y=0\), \(x_0\) is an <strong>ordinary point</strong> if \(p\) and \(q\) are analytic at \(x_0\), and a <strong>singular point</strong> otherwise.
+For \(P(x)y''+Q(x)y'+R(x)y=0\) with polynomial coefficients (no common factor), the singular points are the zeros of \(P\) (real or complex).</p></div>
+<div class="box box--result"><span class="box-label">Existence (Kreyszig §5.2, Theorem 1)</span><p>If \(p,q,r\) are analytic at \(x_0\), every solution of \(y''+py'+qy=r\) is analytic at \(x_0\): \(y=\sum_{m\ge0}a_m(x-x_0)^m\) with
+\(a_0=y(x_0)\), \(a_1=y'(x_0)\) arbitrary. The radius of convergence is at least the distance from \(x_0\) to the nearest singular point in the complex plane.</p></div>
+<h3>The method</h3>
+<div class="box box--result"><span class="box-label">Steps</span><ol><li><p>Substitute \(y=\sum a_mx^m\), \(y'=\sum ma_mx^{m-1}\), \(y''=\sum m(m-1)a_mx^{m-2}\).</p></li><li><p>Multiply out the coefficients and shift each index so that every sum contains \(x^s\).</p></li><li><p>Equate the coefficient of each power of \(x\) to zero: a <strong>recurrence relation</strong>.</p></li><li><p>Leave \(a_0\) and \(a_1\) free; the terms with \(a_0\) give \(y_1\), those with \(a_1\) give \(y_2\).</p></li></ol>
+<p>Radius of convergence from the recurrence (ratio test): \(R=\lim|a_m/a_{m+1}|\) when the limit exists.</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>After shifting, the sums may start at different \(s\); treat the lowest powers separately (as for \(a_2\) in Airy's equation).</p></li><li><p>A recurrence of the form \(a_{s+2}=(\dots)a_s\) links only even or only odd coefficients; \(a_{s+3}=(\dots)a_s\) links every third.</p></li><li><p>If an initial value problem is given, \(a_0=y(0)\) and \(a_1=y'(0)\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.2</span><span class="worked-title">A first-order equation</span></div><div class="problem"><p>Solve \(y'=2xy\) by power series.</p></div><ol class="steps"><li><p>\(\sum(s+1)a_{s+1}x^s=\sum2a_{s-1}x^s\): \(a_1=0\) and \(a_{s+1}=\frac{2a_{s-1}}{s+1}\).</p></li><li class="answer"><p>So \(a_2=a_0\), \(a_4=\frac{a_0}{2}\), \(a_6=\frac{a_0}{6}\), …:
+\(y=a_0\big(1+x^2+\frac{x^4}{2!}+\frac{x^6}{3!}+\cdots\big)=a_0e^{x^2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.3</span><span class="worked-title">Airy's equation</span></div><div class="problem"><p>Solve \(y''=xy\).</p></div><ol class="steps"><li><p>\(a_2=0\), \(a_{s+2}=\frac{a_{s-1}}{(s+2)(s+1)}\) (\(s\ge1\)).</p></li><li class="answer"><p>\(y_1=1+\frac{x^3}{6}+\frac{x^6}{180}+\cdots\), \(y_2=x+\frac{x^4}{12}+\frac{x^7}{504}+\cdots\);
+no singular points, so \(R=\infty\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.4</span><span class="worked-title">A polynomial solution</span></div><div class="problem"><p>Solve \(y''-2xy'+4y=0\).</p></div><ol class="steps"><li><p>\(a_{s+2}=\frac{2(s-2)}{(s+2)(s+1)}a_s\). Even: \(a_2=-2a_0\), \(a_4=0\), so \(y_1=1-2x^2\).</p></li><li class="answer"><p>Odd: \(y_2=x-\frac{x^3}{3}-\frac{x^5}{30}-\frac{x^7}{210}-\cdots\)
+(This is Hermite's equation; the polynomial is proportional to the Hermite polynomial \(H_2\).)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.5</span><span class="worked-title">An initial value problem</span></div><div class="problem"><p>Solve \(y''+xy'+y=0\), \(y(0)=1\), \(y'(0)=0\).</p></div><ol class="steps"><li class="answer"><p>\(a_{s+2}=-\frac{a_s}{s+2}\); \(a_0=1\), \(a_1=0\): \(y=1-\frac{x^2}{2}+\frac{x^4}{8}-\frac{x^6}{48}+\cdots=e^{-x^2/2}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.6</span><span class="worked-title">Radius of convergence</span></div><div class="problem"><p>Without solving, find a lower bound for the radius of convergence of power series solutions of \((x^2+4)y''+xy'+y=0\) about \(x=0\) and about \(x=1\).</p></div><ol class="steps"><li><p>Singular points: \(x^2+4=0\), \(x=\pm2i\). Distance from 0: \(2\); from 1: \(\sqrt{1+4}=\sqrt5\).</p></li><li class="answer"><p>So \(R\ge2\) about 0 and \(R\ge\sqrt5\) about 1.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(y''-y=0\) by power series.</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_0\cosh x+a_1\sinh x\)</p></div></details></li><li><div class="pq"><p>Solve \((1+x^2)y''+xy'-y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(c_1\sqrt{1+x^2}+c_2x\)</p></div></details></li><li><div class="pq"><p>Solve \(y''-xy'-y=0\), \(y(0)=1\), \(y'(0)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(e^{x^2/2}\)</p></div></details></li><li><div class="pq"><p>Recurrence for \(y''+x^2y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_2=a_3=0,\ a_{s+2}=-\frac{a_{s-2}}{(s+2)(s+1)}\)</p></div></details></li><li><div class="pq"><p>Tower of Hanoi: minimum moves for 10 discs.</p></div><details class="ans"><summary>Answer</summary><div><p>\(1023\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S6 Legendre polynomials
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Legendre polynomials" data-num="S6">
+  <div class="lesson-head"><span class="lesson-num">S6</span><h2>Legendre's Equation; Legendre Polynomials; Rodrigues' Formula</h2></div>
+  <div class="session-meta"><span class="chip">Session 6</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.2 Legendre's Equation. Legendre Polynomials \(P_n(x)\)</span></div>
+  <div class="notes">
+<h3>Legendre's equation and its series solution</h3>
+<div class="box box--defn"><span class="box-label">Legendre's equation</span><p>\((1-x^2)y''-2xy'+n(n+1)y=0\). \(x=0\) is an ordinary point; \(x=\pm1\) are (regular) singular points, so series about 0 converge for \(|x|&lt;1\).</p></div>
+<div class="box box--result"><span class="box-label">Recurrence and two solutions</span><p>\[ a_{s+2}=-\frac{(n-s)(n+s+1)}{(s+2)(s+1)}\,a_s, \]
+\[ y_1=1-\frac{n(n+1)}{2!}x^2+\frac{(n-2)n(n+1)(n+3)}{4!}x^4-\cdots, \]
+\[ y_2=x-\frac{(n-1)(n+2)}{3!}x^3+\frac{(n-3)(n-1)(n+2)(n+4)}{5!}x^5-\cdots \]</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Substituting \(y=\sum a_mx^m\), the coefficient of \(x^s\) is \((s+2)(s+1)a_{s+2}-s(s-1)a_s-2sa_s+n(n+1)a_s\), and
+\(n(n+1)-s(s+1)=(n-s)(n+s+1)\). Setting it to zero gives the recurrence.</p></div></details>
+<h3>Legendre polynomials</h3>
+<div class="box box--result"><span class="box-label">Polynomial solutions</span><p>If \(n\) is a nonnegative integer then \(a_{n+2}=0\), so \(y_1\) (for even \(n\)) or \(y_2\) (for odd \(n\)) is a polynomial of degree \(n\).
+Normalized by \(P_n(1)=1\):
+\[ P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\quad P_3=\tfrac12(5x^3-3x), \]
+\[ P_4=\tfrac18(35x^4-30x^2+3),\qquad P_5=\tfrac18(63x^5-70x^3+15x). \]
+\(P_n\) is even for even \(n\) and odd for odd \(n\); \(P_n(-1)=(-1)^n\); all \(n\) zeros of \(P_n\) lie in \((-1,1)\).</p></div>
+<div class="box box--result"><span class="box-label">Rodrigues' formula (Kreyszig §5.2, Problem 11)</span>\[ P_n(x)=\frac{1}{2^nn!}\frac{\mathrm{d}^n}{\mathrm{d} x^n}\big[(x^2-1)^n\big]. \]</div>
+<div class="box box--result"><span class="box-label">Powers of \(x\)</span><p>\(1=P_0\), \(x=P_1\), \(x^2=\tfrac13(2P_2+P_0)\), \(x^3=\tfrac15(2P_3+3P_1)\), \(x^4=\tfrac1{35}(8P_4+20P_2+7P_0)\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Normalize by \(P_n(1)=1\), not by \(a_0=1\).</p></li><li><p>The nonterminating solution (e.g. \(Q_0=\frac12\ln\frac{1+x}{1-x}\)) is unbounded at \(x=\pm1\); in physical problems it is usually excluded.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.1</span><span class="worked-title">\(P_2\) from the series</span></div><div class="problem"><p>Find the polynomial solution for \(n=2\) and normalize it.</p></div><ol class="steps"><li><p>\(a_2=-3a_0\), \(a_4=0\): \(y=a_0(1-3x^2)\).</p></li><li class="answer"><p>\(y(1)=-2a_0=1\Rightarrow a_0=-\tfrac12\): \(P_2=\tfrac12(3x^2-1)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.2</span><span class="worked-title">\(P_3\) from the series</span></div><div class="problem"><p>Find the polynomial solution for \(n=3\) and normalize it.</p></div><ol class="steps"><li><p>Odd series: \(a_3=-\frac{(3-1)(3+2)}{6}a_1=-\frac53a_1\), \(a_5=0\).</p></li><li class="answer"><p>\(y=a_1(x-\frac53x^3)\); \(y(1)=-\frac23a_1=1\Rightarrow a_1=-\frac32\): \(P_3=\frac12(5x^3-3x)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.3</span><span class="worked-title">Rodrigues' formula</span></div><div class="problem"><p>Find \(P_4\) from Rodrigues' formula.</p></div><ol class="steps"><li><p>\((x^2-1)^4=x^8-4x^6+6x^4-4x^2+1\); the fourth derivative is \(1680x^4-1440x^2+144\).</p></li><li class="answer"><p>Dividing by \(2^4\cdot4!=384\):
+\(P_4=\frac{1680x^4-1440x^2+144}{384}=\frac18(35x^4-30x^2+3)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.4</span><span class="worked-title">A polynomial in Legendre form</span></div><div class="problem"><p>Express \(f(x)=x^3+2x^2-x+1\) in Legendre polynomials.</p></div><ol class="steps"><li class="answer"><p>\(x^3=\frac25P_3+\frac35P_1\), \(2x^2=\frac43P_2+\frac23P_0\): \(f=\frac25P_3+\frac43P_2-\frac25P_1+\frac53P_0\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.5</span><span class="worked-title">The second solution for \(n=0\)</span></div><div class="problem"><p>Find the odd solution of \((1-x^2)y''-2xy'=0\).</p></div><ol class="steps"><li><p>\(a_{s+2}=\frac{s}{s+2}a_s\): \(y_2=x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots=\frac12\ln\frac{1+x}{1-x}\) (\(|x|&lt;1\)).</p></li><li class="answer"><p>Check directly: \(y'=\frac{1}{1-x^2}\), so
+\((1-x^2)y'=1\) and \([(1-x^2)y']'=0\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Find \(P_5\) by Rodrigues' formula.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac18(63x^5-70x^3+15x)\)</p></div></details></li><li><div class="pq"><p>Express \(x^4\) in Legendre polynomials.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac8{35}P_4+\frac47P_2+\frac15P_0\)</p></div></details></li><li><div class="pq"><p>Express \(5x^3+3x^2\) in Legendre polynomials.</p></div><details class="ans"><summary>Answer</summary><div><p>\(2P_3+2P_2+3P_1+P_0\)</p></div></details></li><li><div class="pq"><p>Show that \(P_n'(1)=\frac{n(n+1)}{2}\) for \(n=2,3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3,\ 6\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S7 Generating function; Fourier–Legendre
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Generating function; Fourier–Legendre" data-num="S7">
+  <div class="lesson-head"><span class="lesson-num">S7</span><h2>Generating Function, Recurrences, Orthogonality; Fourier–Legendre Series</h2></div>
+  <div class="session-meta"><span class="chip">Session 7</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.2 (generating function, recurrence: Problem Set 5.2); §11.5–11.6 (orthogonality, Fourier–Legendre series, Example 1 of §11.6)</span></div>
+  <div class="notes">
+<h3>Generating function and recurrences</h3>
+<div class="box box--result"><span class="box-label">Generating function</span><p>\[ G(u,x)=\frac{1}{\sqrt{1-2xu+u^2}}=\sum_{n=0}^\infty P_n(x)u^n\qquad(|u|&lt;1,\ |x|\le1). \]
+Consequences: \(P_n(1)=1\), \(P_n(-1)=(-1)^n\), \(P_{2k+1}(0)=0\), \(P_{2k}(0)=(-1)^k\frac{(2k)!}{2^{2k}(k!)^2}\) (so \(P_2(0)=-\frac12\), \(P_4(0)=\frac38\)).</p></div>
+<div class="box box--result"><span class="box-label">Recurrence relations</span><ol><li><p>Bonnet: \((n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}\).</p></li><li><p>\(P_{n+1}'-P_{n-1}'=(2n+1)P_n\).</p></li><li><p>From (1): \(xP_n=\frac{(n+1)P_{n+1}+nP_{n-1}}{2n+1}\) (useful for integrals).</p></li></ol></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>Differentiate \(G=(1-2xu+u^2)^{-1/2}\) with respect to \(u\): \((1-2xu+u^2)G_u=(x-u)G\). Insert \(G=\sum P_nu^n\) and compare the coefficients of
+\(u^n\): \((n+1)P_{n+1}-2xnP_n+(n-1)P_{n-1}=xP_n-P_{n-1}\), which simplifies to Bonnet's recurrence.</p></div></details>
+<h3>Orthogonality and Fourier–Legendre series</h3>
+<div class="box box--result"><span class="box-label">Orthogonality</span>\[ \int_{-1}^1P_mP_n\,\mathrm{d} x=0\ (m\neq n),\qquad \int_{-1}^1P_n^2\,\mathrm{d} x=\frac{2}{2n+1}. \]</div>
+<div class="box box--result"><span class="box-label">Fourier–Legendre series</span><p>For \(f\) piecewise smooth on \([-1,1]\):
+\[ f(x)=\sum_{m=0}^\infty a_mP_m(x),\qquad a_m=\frac{2m+1}{2}\int_{-1}^1f(x)P_m(x)\,\mathrm{d} x . \]
+The series converges to \(f\) at points of continuity in \((-1,1)\), and to the mean value at jumps. A polynomial of degree \(N\) has a finite expansion (up to \(P_N\)).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The factor is \(\frac{2m+1}{2}\), the reciprocal of the norm squared.</p></li><li><p>Use symmetry: even \(f\) has only even \(a_m\), odd \(f\) only odd \(a_m\); for even \(f\), \(a_m=(2m+1)\int_0^1fP_m\,\mathrm{d} x\).</p></li></ul></div>
+<div class="widget" id="w-legendre">
+    <div class="widget-head">
+      <span class="widget-title">Legendre polynomials and Fourier–Legendre series</span>
+      <span class="widget-hint">\(a_n = \frac{2n+1}{2}\int_{-1}^{1} f P_n\,\mathrm{d}x\); orthogonality makes each coefficient independent</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Legendre polynomials or a Fourier–Legendre partial sum"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="lgPreset">
+          <button aria-pressed="true" data-value="poly">\(P_0, \dots, P_6\)</button>
+          <button aria-pressed="false" data-value="abs">Ex. 7.3</button>
+          <button aria-pressed="false" data-value="step">Ex. 7.4</button>
+          <button aria-pressed="false" data-value="exp">Ex. 7.5</button>
+        </div>
+        <label class="slider"><span><span id="lgNLab">degree \(n\)</span> <b id="lgNOut">3</b></span><input type="range" id="lgN" min="0" max="6" step="1" value="3"></label>
+        <div class="readouts">
+          <div class="ro hl"><span id="lgR1">\(P_n(x)\)</span><b id="lgV1">—</b></div>
+          <div class="ro"><span id="lgR2">\(P_n(1)\), zeros in \((-1, 1)\)</span><b id="lgV2">—</b></div>
+        </div>
+        <p class="side-note" id="lgNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.1</span><span class="worked-title">\(P_4\) from Bonnet</span></div><div class="problem"><p>Find \(P_4\) from \(P_2\) and \(P_3\).</p></div><ol class="steps"><li class="answer"><p>\(4P_4=7xP_3-3P_2=\frac72(5x^4-3x^2)-\frac32(3x^2-1)\), so \(P_4=\frac18(35x^4-30x^2+3)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.2</span><span class="worked-title">An integral</span></div><div class="problem"><p>Evaluate \(\int_{-1}^1xP_2P_3\,\mathrm{d} x\).</p></div><ol class="steps"><li class="answer"><p>\(xP_2=\frac{3P_3+2P_1}{5}\), so the integral is \(\frac35\cdot\frac27=\frac6{35}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.3</span><span class="worked-title">Fourier–Legendre series of \(|x|\)</span></div><div class="problem"></div><ol class="steps"><li class="answer"><p>\(a_0=\frac12\), \(a_2=\frac58\), \(a_4=-\frac3{16}\), odd \(a_m=0\): \(|x|=\frac12P_0+\frac58P_2-\frac3{16}P_4+\cdots\)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.4</span><span class="worked-title">A step function</span></div><div class="problem"><p>Expand \(f=0\) on \((-1,0)\), \(f=1\) on \((0,1)\).</p></div><ol class="steps"><li><p>\(a_0=\frac12\), \(a_1=\frac34\), \(a_3=-\frac7{16}\); \(a_m=0\) for even \(m\ge2\).</p></li><li class="answer"><p>\(f=\frac12+\frac34P_1-\frac7{16}P_3+\cdots\); at \(x=0\) the series gives \(\frac12\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.5</span><span class="worked-title">An exponential</span></div><div class="problem"><p>Find \(a_0,a_1,a_2\) for \(f(x)=e^x\).</p></div><ol class="steps"><li class="answer"><p>\(a_0=\frac12\int_{-1}^1e^x\,\mathrm{d} x=\sinh1\approx1.1752\); \(a_1=\frac32\int_{-1}^1xe^x\,\mathrm{d} x=\frac32\cdot\frac2e=\frac3e\approx1.1036\);
+\(a_2=\frac52\int_{-1}^1\frac{3x^2-1}{2}e^x\,\mathrm{d} x=\frac52\big(e-\frac7e\big)\approx0.3578\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\int_{-1}^1x^4P_2\,\mathrm{d} x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac8{35}\)</p></div></details></li><li><div class="pq"><p>\(\int_{-1}^1x^2P_2\,\mathrm{d} x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac4{15}\)</p></div></details></li><li><div class="pq"><p>Fourier–Legendre series of \(x^3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac35P_1+\frac25P_3\)</p></div></details></li><li><div class="pq"><p>Use the generating function to find \(P_3(0)\) and \(P_4(0)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(0,\ \frac38\)</p></div></details></li><li><div class="pq"><p>First two nonzero coefficients for \(f=x\) on \((0,1)\), \(f=0\) on \((-1,0)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_0=\frac14,\ a_1=\frac12\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S8 Frobenius method
+     ===================================================================== -->
+<section class="lesson" id="s8" data-toc="Frobenius method" data-num="S8">
+  <div class="lesson-head"><span class="lesson-num">S8</span><h2>Regular Singular Points; the Frobenius Method; Indicial Equation</h2></div>
+  <div class="session-meta"><span class="chip">Session 8</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.3 Extended Power Series Method: Frobenius Method</span></div>
+  <div class="notes">
+<h3>Regular singular points</h3>
+<div class="box box--defn"><span class="box-label">Regular and irregular singular points</span><p>A singular point \(x_0\) of \(y''+p(x)y'+q(x)y=0\) is <strong>regular</strong> if \((x-x_0)p(x)\) and \((x-x_0)^2q(x)\) are analytic at \(x_0\), and
+<strong>irregular</strong> otherwise. For \(x_0=0\) a regular singular point means the equation can be written
+\[ x^2y''+x\,b(x)\,y'+c(x)\,y=0,\qquad b(x)=xp(x)=\sum b_mx^m,\quad c(x)=x^2q(x)=\sum c_mx^m . \]</p></div>
+<div class="box box--result"><span class="box-label">Frobenius theorem (Kreyszig §5.3, Theorem 1)</span><p>If \(b\) and \(c\) are analytic at 0, there is at least one solution \(y=x^r\sum_{m\ge0}a_mx^m\) with \(a_0\neq0\); the series converges at least as
+far as the nearest other singular point. The exponent \(r\) satisfies the <strong>indicial equation</strong>
+\[ r(r-1)+b_0r+c_0=0 . \]</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>With \(y=\sum a_mx^{m+r}\): \(x^2y''=\sum(m+r)(m+r-1)a_mx^{m+r}\), \(xby'=(b_0+b_1x+\cdots)\sum(m+r)a_mx^{m+r}\), \(cy=(c_0+c_1x+\cdots)\sum a_mx^{m+r}\).
+The lowest power \(x^r\) has coefficient \([r(r-1)+b_0r+c_0]a_0\), and \(a_0\neq0\).</p></div></details>
+<div class="box box--result"><span class="box-label">The three cases (Kreyszig §5.3, Theorem 2)</span><p>Roots \(r_1,r_2\) (with \(r_1\ge r_2\) if real):</p>
+<ul><li><p><strong>Case 1</strong> (\(r_1-r_2\notin\mathbb Z\)): \(y_1=x^{r_1}\sum a_mx^m\), \(y_2=x^{r_2}\sum A_mx^m\).</p></li><li><p><strong>Case 2</strong> (\(r_1=r_2=r\)): \(y_2=y_1\ln x+x^{r}\sum_{m\ge1}A_mx^m\).</p></li><li><p><strong>Case 3</strong> (\(r_1-r_2\) a positive integer): \(y_2=ky_1\ln x+x^{r_2}\sum A_mx^m\), \(k\) possibly 0.</p></li></ul></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>First bring the equation to the form \(x^2y''+xb(x)y'+c(x)y=0\) (multiply or divide as needed) before reading off \(b_0\) and \(c_0\).</p></li><li><p>Complex conjugate roots fall under Case 1; real solutions then involve \(\cos(\beta\ln x)\) and \(\sin(\beta\ln x)\).</p></li><li><p>For \(x&lt;0\) replace \(x^r\) by \(|x|^r\).</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.1</span><span class="worked-title">Classification</span></div><div class="problem"><p>Classify the singular points of \(x^2(x-1)y''+(x+1)y'+y=0\).</p></div><ol class="steps"><li><p>\(x=0\): \(xp=\frac{x+1}{x(x-1)}\) is not analytic, so irregular.</p></li><li class="answer"><p>\(x=1\): \((x-1)p=\frac{x+1}{x^2}\), \((x-1)^2q=\frac{x-1}{x^2}\) analytic, so regular.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.2</span><span class="worked-title">Case 1</span></div><div class="problem"><p>Solve \(2xy''+y'+y=0\).</p></div><ol class="steps"><li><p>\(b_0=\frac12\), \(c_0=0\): \(r=0,\frac12\). Recurrence \(a_m=-\frac{a_{m-1}}{(m+r)(2m+2r-1)}\).</p></li><li class="answer"><p>\(y_1=1-x+\frac{x^2}{6}-\frac{x^3}{90}+\cdots=\cos\sqrt{2x}\); \(y_2=x^{1/2}\big(1-\frac x3+\frac{x^2}{30}-\frac{x^3}{630}+\cdots\big)=\frac{1}{\sqrt2}\sin\sqrt{2x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.3</span><span class="worked-title">Case 1, larger root an integer</span></div><div class="problem"><p>Solve \(2x^2y''-xy'+(1+x)y=0\).</p></div><ol class="steps"><li><p>\((2r-1)(r-1)=0\): \(r=1,\frac12\). Recurrence: \((2m+2r-1)(m+r-1)a_m=-a_{m-1}\).</p></li><li class="answer"><p>\(y_1=x\big(1-\frac x3+\frac{x^2}{30}-\frac{x^3}{630}+\cdots\big)\), \(y_2=x^{1/2}\big(1-x+\frac{x^2}{6}-\frac{x^3}{90}+\cdots\big)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.4</span><span class="worked-title">Case 1 with \(\cos\) and \(\sin\) of \(\sqrt x\)</span></div><div class="problem"><p>Solve \(4xy''+2y'+y=0\).</p></div><ol class="steps"><li><p>\(b_0=\frac12\), \(c_0=0\): \(r=0,\frac12\). Recurrence \(2(m+r)(2m+2r-1)a_m=-a_{m-1}\).</p></li><li class="answer"><p>\(y_1=1-\frac x2+\frac{x^2}{24}-\cdots=\cos\sqrt x\), \(y_2=x^{1/2}\big(1-\frac x6+\frac{x^2}{120}-\cdots\big)=\sin\sqrt x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.5</span><span class="worked-title">Euler–Cauchy as a special case</span></div><div class="problem"><p>Solve \(x^2y''+4xy'+2y=0\).</p></div><ol class="steps"><li><p>Here \(b=4\), \(c=2\) are constants: \(r(r-1)+4r+2=r^2+3r+2=0\), \(r=-1,-2\); all \(a_m=0\) for \(m\ge1\).</p></li><li class="answer"><p>\(y=c_1x^{-1}+c_2x^{-2}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Indicial roots of \(3xy''+2y'+y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(0,\ \frac13\)</p></div></details></li><li><div class="pq"><p>Classify \(x=0\) for \(x^3y''+xy'+y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>irregular</p></div></details></li><li><div class="pq"><p>Indicial equation of \(x^2y''+(\sin x)y'+(\cos x)y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(r^2+1=0\)</p></div></details></li><li><div class="pq"><p>Solve \(2xy''+(1+x)y'+y=0\) (first three terms of each solution).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=1-x+\frac{x^2}{3}-\cdots;\ y_2=x^{1/2}\big(1-\frac x2+\frac{x^2}{8}-\cdots\big)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S9 Frobenius: Cases 2 and 3
+     ===================================================================== -->
+<section class="lesson" id="s9" data-toc="Frobenius: Cases 2 and 3" data-num="S9">
+  <div class="lesson-head"><span class="lesson-num">S9</span><h2>Frobenius Method: Double Roots and Roots Differing by an Integer</h2></div>
+  <div class="session-meta"><span class="chip">Session 9</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.3 Frobenius Method (Theorem 2, Examples 2 and 3); reduction of order (Module 1)</span></div>
+  <div class="notes">
+<h3>Second solutions</h3>
+<div class="box box--result"><span class="box-label">Forms of the second solution</span><p><strong>Case 2</strong> (double root \(r\)): \(y_2=y_1\ln x+x^r\sum_{m\ge1}A_mx^m\) (always contains \(\ln x\)).<br>
+<strong>Case 3</strong> (\(r_1-r_2=N\), a positive integer): \(y_1=x^{r_1}\sum a_mx^m\) always exists;
+\(y_2=k\,y_1\ln x+x^{r_2}\sum A_mx^m\). Whether \(k=0\) is decided at the step \(m=N\) of the recurrence for the smaller root \(r_2\):</p>
+<ul><li><p>the equation reads \(0\cdot a_N=c\) with \(c\neq0\): impossible, so \(k\neq0\) (logarithm needed);</p></li><li><p>it reads \(0\cdot a_N=0\): \(a_N\) is free and the root \(r_2\) gives the complete solution (\(k=0\)).</p></li></ul></div>
+<div class="box box--result"><span class="box-label">Reduction of order</span><p>If \(y_1\) is known in closed form: \(y_2=uy_1\) with \(u'=\dfrac{1}{y_1^2}\exp\Big(-\displaystyle\int p\,\mathrm{d} x\Big)\), where \(y''+py'+qy=0\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>For the Euler–Cauchy equation \(x^2y''+(1-2r_1)xy'+r_1^2y=0\), the indicial equation is \((r-r_1)^2=0\) and only \(x^{r_1}\) comes from \(x^r\).
+Substituting \(y=x^{r_1}\ln x\) shows that the \(\ln x\) terms cancel because \(r_1\) is a double root, and the remaining terms cancel too. In general
+\(\frac{\partial}{\partial r}x^r=x^r\ln x\), which is why a double root produces a logarithm.</p></div></details>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>In Case 3 always try the smaller root: it may give both solutions (then no logarithm is needed).</p></li><li><p>In Case 2, \(\sum A_mx^m\) starts at \(m=1\); substituting \(y_2\) into the ODE, the \(\ln x\) terms cancel because \(y_1\) is a solution.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.1</span><span class="worked-title">Case 2 with closed forms (Kreyszig §5.3, Example 2)</span></div><div class="problem"><p>Solve \(x(x-1)y''+(3x-1)y'+y=0\).</p></div><ol class="steps"><li><p>Lowest power: \(-r^2a_0=0\), so \(r=0\) is a double root; the recurrence is \(a_{s+1}=a_s\), so \(y_1=\frac1{1-x}\).</p></li><li class="answer"><p>Reduction of order: \(p=\frac1x+\frac2{x-1}\), \(e^{-\int p}=\frac1{x(x-1)^2}\), \(u'=\frac1x\), \(u=\ln x\): \(y_2=\frac{\ln x}{1-x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.2</span><span class="worked-title">Case 3 with a logarithm (Kreyszig §5.3, Example 3)</span></div><div class="problem"><p>Solve \((x^2-x)y''-xy'+y=0\).</p></div><ol class="steps"><li><p>\(r(r-1)=0\). Recurrence \((s+r-1)^2a_s=(s+r+1)(s+r)a_{s+1}\). \(r=1\): \(a_1=a_2=\dots=0\), \(y_1=x\). \(r=0\), \(s=0\): \(a_0=0\cdot a_1\), which
+contradicts \(a_0\neq0\): a logarithm is needed.</p></li><li class="answer"><p>Reduction of order: \(e^{-\int p}=x-1\), \(u'=\frac{x-1}{x^2}\), \(u=\ln x+\frac1x\): \(y_2=x\ln x+1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.3</span><span class="worked-title">Case 3 without a logarithm</span></div><div class="problem"><p>Solve \(xy''+2y'+xy=0\).</p></div><ol class="steps"><li><p>\(r=0,-1\); recurrence \((m+r)(m+r+1)a_m=-a_{m-2}\).</p></li><li class="answer"><p>With \(r=-1\), \(m=1\): \(0\cdot a_1=0\), so \(a_1\) is free:
+\(y=\frac{a_0\cos x+a_1\sin x}{x}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.4</span><span class="worked-title">Case 2 by series</span></div><div class="problem"><p>Solve \(xy''+y'-y=0\).</p></div><ol class="steps"><li><p>\(r^2=0\); \(a_m=\frac{a_{m-1}}{m^2}\): \(y_1=\sum\frac{x^m}{(m!)^2}=1+x+\frac{x^2}4+\frac{x^3}{36}+\cdots\).</p></li><li class="answer"><p>With \(y_2=y_1\ln x+\sum_{m\ge1}A_mx^m\): \(\frac{2m}{(m!)^2}+m^2A_m-A_{m-1}=0\), giving \(A_1=-2\), \(A_2=-\frac34\), \(A_3=-\frac{11}{108}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.5</span><span class="worked-title">Bessel of order 0: Case 2</span></div><div class="problem"><p>Solve \(xy''+y'+xy=0\) (first terms).</p></div><ol class="steps"><li><p>\(r^2=0\); \(y_1=J_0(x)=1-\frac{x^2}4+\frac{x^4}{64}-\cdots\).</p></li><li class="answer"><p>\(y_2=J_0\ln x+\frac{x^2}{4}-\frac{3x^4}{128}+\frac{11x^6}{13824}-\cdots\) (related to \(Y_0\)).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(x^2y''-xy'+y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(c_1x+c_2x\ln x\)</p></div></details></li><li><div class="pq"><p>Solve \(x^2y''+xy'+(x^2-\frac14)y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(x^{-1/2}(c_1\cos x+c_2\sin x)\)</p></div></details></li><li><div class="pq"><p>Which case is \(x^2y''+xy'+(x^2-1)y=0\)?</p></div><details class="ans"><summary>Answer</summary><div><p>Case 3 (\(r=\pm1\)), with logarithm</p></div></details></li><li><div class="pq"><p>Second solution of \(x^2y''-3xy'+4y=0\) given \(y_1=x^2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(x^2\ln x\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S10 Gamma function; Bessel J
+     ===================================================================== -->
+<section class="lesson" id="s10" data-toc="Gamma function; Bessel J" data-num="S10">
+  <div class="lesson-head"><span class="lesson-num">S10</span><h2>Bessel's Equation; the Gamma Function; Bessel Functions \(J_\nu\)</h2></div>
+  <div class="session-meta"><span class="chip">Session 10</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.4 Bessel's Equation. Bessel Functions \(J_\nu(x)\)</span></div>
+  <div class="notes">
+<h3>The gamma function</h3>
+<div class="box box--result"><span class="box-label">Definition and properties</span><p>\(\Gamma(\nu)=\int_0^\infty e^{-t}t^{\nu-1}\,\mathrm{d} t\) (\(\nu&gt;0\)). Integration by parts gives \(\Gamma(\nu+1)=\nu\Gamma(\nu)\); with \(\Gamma(1)=1\),
+\(\Gamma(n+1)=n!\). Also \(\Gamma(\frac12)=\sqrt\pi\). For negative non-integers, \(\Gamma(\nu)=\Gamma(\nu+1)/\nu\); \(1/\Gamma(\nu)=0\) at \(\nu=0,-1,-2,\dots\)</p></div>
+<h3>Bessel's equation and \(J_\nu\)</h3>
+<div class="box box--defn"><span class="box-label">Bessel's equation</span><p>\(x^2y''+xy'+(x^2-\nu^2)y=0\), \(\nu\ge0\). \(x=0\) is a regular singular point; \(b_0=1\), \(c_0=-\nu^2\); indicial roots \(r=\pm\nu\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>With \(y=\sum a_mx^{m+r}\), the coefficient of \(x^{m+r}\) is \([(m+r)^2-\nu^2]a_m+a_{m-2}\). For \(r=\nu\): \(m(m+2\nu)a_m=-a_{m-2}\), so \(a_1=0\)
+and all odd coefficients vanish; for even indices \(a_{2m}=-\frac{a_{2m-2}}{2^2m(\nu+m)}\). Choosing \(a_0=\frac{1}{2^\nu\Gamma(\nu+1)}\) and using
+\(\Gamma(\nu+m+1)=(\nu+m)(\nu+m-1)\cdots(\nu+1)\Gamma(\nu+1)\) gives the series below.</p></div></details>
+<div class="box box--result"><span class="box-label">Bessel function of the first kind</span><p>\[ J_\nu(x)=x^\nu\sum_{m=0}^\infty\frac{(-1)^mx^{2m}}{2^{2m+\nu}\,m!\,\Gamma(\nu+m+1)} ;\qquad
+   J_n(x)=x^n\sum_{m=0}^\infty\frac{(-1)^mx^{2m}}{2^{2m+n}\,m!\,(n+m)!}\ \ (n=0,1,2,\dots). \]
+The series converge for all \(x\). \(J_0(0)=1\), \(J_\nu(0)=0\) for \(\nu&gt;0\). Each \(J_n\) oscillates with decreasing amplitude, roughly like
+\(\sqrt{2/(\pi x)}\cos\big(x-\frac{n\pi}{2}-\frac\pi4\big)\) for large \(x\).</p></div>
+<div class="box box--result"><span class="box-label">General solution for non-integer \(\nu\)</span><p>\(J_{-\nu}\) is also a solution, independent of \(J_\nu\) when \(\nu\notin\mathbb Z\): \(y=c_1J_\nu(x)+c_2J_{-\nu}(x)\).
+For integer \(n\), \(J_{-n}=(-1)^nJ_n\), so a second solution must be found differently (\(Y_n\), Session 11).</p></div>
+<div class="box box--result"><span class="box-label">Elementary cases</span><p>\(J_{1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\sin x\), \(J_{-1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\cos x\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The power is \(x^{2m+\nu}\) and the denominator contains \(2^{2m+\nu}\); both carry the \(\nu\).</p></li><li><p>\(J_{-\nu}\) is unbounded at \(x=0\) for non-integer \(\nu&gt;0\).</p></li></ul></div>
+<div class="widget" id="w-bessel">
+    <div class="widget-head">
+      <span class="widget-title">Bessel functions \(J_\nu(x)\): decaying oscillations</span>
+      <span class="widget-hint">Change the order \(\nu\); half-integer orders are elementary functions</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Bessel function of the first kind"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="bsPreset">
+          <button aria-pressed="true" data-value="0">\(J_0\)</button>
+          <button aria-pressed="false" data-value="1">\(J_1\)</button>
+          <button aria-pressed="false" data-value="0.5">\(J_{1/2}\)</button>
+          <button aria-pressed="false" data-value="-0.5">\(J_{-1/2}\)</button>
+        </div>
+        <label class="slider"><span>order \(\nu\) <b id="bsNuOut">0</b></span><input type="range" id="bsNu" min="-0.5" max="5" step="0.5" value="0"></label>
+        <div id="bsSer" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro hl"><span>first positive zeros</span><b id="bsZ">—</b></div>
+          <div class="ro"><span>\(J_\nu(1)\)</span><b id="bsV">—</b></div>
+          <div class="ro"><span>\(\Gamma(\nu + 1)\)</span><b id="bsG">—</b></div>
+        </div>
+        <p class="side-note" id="bsNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.1</span><span class="worked-title">Gamma values</span></div><div class="problem"><p>Evaluate \(\Gamma(\frac52)\), \(\Gamma(\frac72)\), \(\Gamma(-\frac12)\), \(\Gamma(-\frac32)\).</p></div><ol class="steps"><li class="answer"><p>\(\frac34\sqrt\pi\), \(\frac{15}{8}\sqrt\pi\), \(-2\sqrt\pi\), \(\frac43\sqrt\pi\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.2</span><span class="worked-title">Series of \(J_0\), \(J_1\), \(J_2\)</span></div><div class="problem"></div><ol class="steps"><li class="answer"><p>\(J_0=1-\frac{x^2}{4}+\frac{x^4}{64}-\frac{x^6}{2304}+\cdots\); \(J_1=\frac x2-\frac{x^3}{16}+\frac{x^5}{384}-\cdots\); \(J_2=\frac{x^2}{8}-\frac{x^4}{96}+\frac{x^6}{3072}-\cdots\)
+Term by term, \(J_0'=-\frac x2+\frac{x^3}{16}-\cdots=-J_1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.3</span><span class="worked-title">\(J_{1/2}\)</span></div><div class="problem"><p>Show \(J_{1/2}=\sqrt{2/(\pi x)}\sin x\).</p></div><ol class="steps"><li class="answer"><p>\(\Gamma(m+\frac32)=\frac{(2m+1)!}{2^{2m+1}m!}\sqrt\pi\), so the general term is
+\(\frac{(-1)^mx^{2m+1/2}}{2^{2m+1/2}m!\Gamma(m+3/2)}=\sqrt{\frac{2}{\pi x}}\,\frac{(-1)^mx^{2m+1}}{(2m+1)!}\), and the sum of the last factor is \(\sin x\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.4</span><span class="worked-title">General solutions</span></div><div class="problem"><p>Solve (a) \(x^2y''+xy'+(x^2-\frac19)y=0\); (b) \(x^2y''+xy'+(x^2-\frac14)y=0\); (c) \(x^2y''+xy'+(x^2-\frac{25}{4})y=0\).</p></div><ol class="steps"><li><p>(a) \(c_1J_{1/3}+c_2J_{-1/3}\).</p></li><li><p>(b) \(x^{-1/2}(A\sin x+B\cos x)\).</p></li><li class="answer"><p>(c) \(c_1J_{5/2}+c_2J_{-5/2}\) (also elementary, via the recurrences of Session 11).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\Gamma(\frac92)/\Gamma(\frac52)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{35}4\)</p></div></details></li><li><div class="pq"><p>Show from the series that \((xJ_1)'=xJ_0\).</p></div><details class="ans"><summary>Answer</summary><div><p>term by term</p></div></details></li><li><div class="pq"><p>Estimate \(J_0(1)\) with four terms.</p></div><details class="ans"><summary>Answer</summary><div><p>\(0.7652\)</p></div></details></li><li><div class="pq"><p>Find \(J_1(0.5)\) to four decimals.</p></div><details class="ans"><summary>Answer</summary><div><p>\(0.2423\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S11 Bessel identities; Y and reducible equations
+     ===================================================================== -->
+<section class="lesson" id="s11" data-toc="Bessel identities; Y and reducible equations" data-num="S11">
+  <div class="lesson-head"><span class="lesson-num">S11</span><h2>Bessel Identities; \(Y_\nu\) and the General Solution; Equations Reducible to Bessel's Equation</h2></div>
+  <div class="session-meta"><span class="chip">Session 11</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §5.4 (Theorem 1, formulas (21a)–(21d)); §5.5 Bessel Functions \(Y_\nu\). General Solution. Aging spring: supplementary model.</span></div>
+  <div class="notes">
+<h3>Derivative and recurrence formulas</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §5.4, Theorem 1</span><p>\[ \text{(a)}\ (x^\nu J_\nu)'=x^\nu J_{\nu-1},\qquad \text{(b)}\ (x^{-\nu}J_\nu)'=-x^{-\nu}J_{\nu+1}, \]
+\[ \text{(c)}\ J_{\nu-1}+J_{\nu+1}=\frac{2\nu}{x}J_\nu,\qquad \text{(d)}\ J_{\nu-1}-J_{\nu+1}=2J_\nu' . \]
+Integral forms: \(\int x^\nu J_{\nu-1}\,\mathrm{d} x=x^\nu J_\nu+C\), \(\int x^{-\nu}J_{\nu+1}\,\mathrm{d} x=-x^{-\nu}J_\nu+C\). Special cases: \(J_0'=-J_1\),
+\(\int xJ_0\,\mathrm{d} x=xJ_1+C\), \(\int J_1\,\mathrm{d} x=-J_0+C\).</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>\((x^\nu J_\nu)'=\sum\frac{(-1)^m2(m+\nu)x^{2m+2\nu-1}}{2^{2m+\nu}m!\,\Gamma(\nu+m+1)}\); since \(\Gamma(\nu+m+1)=(\nu+m)\Gamma(\nu+m)\), this equals
+\(x^\nu\sum\frac{(-1)^mx^{2m+\nu-1}}{2^{2m+\nu-1}m!\,\Gamma(\nu+m)}=x^\nu J_{\nu-1}\). Writing (a) and (b) as \(J_\nu'+\frac\nu xJ_\nu=J_{\nu-1}\) and
+\(J_\nu'-\frac\nu xJ_\nu=-J_{\nu+1}\), adding and subtracting gives (d) and (c).</p></div></details>
+<h3>The second solution \(Y_\nu\)</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §5.5</span><p>\(Y_\nu=\frac{J_\nu\cos\nu\pi-J_{-\nu}}{\sin\nu\pi}\) for non-integer \(\nu\), and \(Y_n=\lim_{\nu\to n}Y_\nu\). \(Y_\nu\) is independent of \(J_\nu\) for every
+\(\nu\), so the general solution of Bessel's equation is \(y=c_1J_\nu(x)+c_2Y_\nu(x)\). \(Y_\nu(x)\to-\infty\) as \(x\to0^+\); \(Y_0\) contains
+\(\frac2\pi J_0(x)\ln\frac x2\). In problems on a region containing \(x=0\), boundedness forces \(c_2=0\).</p></div>
+<h3>Equations reducible to Bessel's equation</h3>
+<div class="box box--result"><span class="box-label">Two standard forms</span><p>\(x^2y''+xy'+(k^2x^2-\nu^2)y=0\ \Rightarrow\ y=c_1J_\nu(kx)+c_2Y_\nu(kx)\).<br>
+\(x^2y''+(1-2a)xy'+\big(b^2c^2x^{2c}+a^2-\nu^2c^2\big)y=0\ \Rightarrow\ y=x^a\big[c_1J_\nu(bx^c)+c_2Y_\nu(bx^c)\big]\).</p></div>
+<div class="box box--result"><span class="box-label">Aging spring (supplementary)</span><p>\(mx''+ke^{-\alpha t}x=0\) (\(\alpha&gt;0\): the spring constant decays). With \(s=\frac2\alpha\sqrt{k/m}\,e^{-\alpha t/2}\):
+\(\frac{\mathrm{d} x}{\mathrm{d} t}=-\frac\alpha2sx_s\), \(\frac{\mathrm{d}^2x}{\mathrm{d} t^2}=\frac{\alpha^2}{4}(s^2x_{ss}+sx_s)\), \(\frac kme^{-\alpha t}=\frac{\alpha^2}{4}s^2\), so
+\(s^2x_{ss}+sx_s+s^2x=0\) and \(x(t)=c_1J_0(s)+c_2Y_0(s)\). As \(t\to\infty\), \(s\to0\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>When matching the general form, first multiply the equation so that \(y''\) has coefficient \(x^2\).</p></li><li><p>For non-integer \(\nu\), \(J_{-\nu}\) may replace \(Y_\nu\); for integer \(\nu\) it may not.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.1</span><span class="worked-title">Recurrences</span></div><div class="problem"><p>Express \(J_2\), \(J_3\), \(J_4\) in \(J_0\), \(J_1\).</p></div><ol class="steps"><li class="answer"><p>\(J_2=\frac2xJ_1-J_0\); \(J_3=\big(\frac8{x^2}-1\big)J_1-\frac4xJ_0\); \(J_4=\frac6xJ_3-J_2=\big(\frac{48}{x^3}-\frac8x\big)J_1+\big(1-\frac{24}{x^2}\big)J_0\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.2</span><span class="worked-title">Half-integer order</span></div><div class="problem"><p>Find \(J_{3/2}\) and \(J_{-3/2}\).</p></div><ol class="steps"><li><p>(c) with \(\nu=\frac12\): \(J_{3/2}=\frac1xJ_{1/2}-J_{-1/2}=\sqrt{\frac{2}{\pi x}}\big(\frac{\sin x}{x}-\cos x\big)\).</p></li><li class="answer"><p>With \(\nu=-\frac12\): \(J_{-3/2}=-\frac1xJ_{-1/2}-J_{1/2}=-\sqrt{\frac{2}{\pi x}}\big(\frac{\cos x}{x}+\sin x\big)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.3</span><span class="worked-title">Integrals</span></div><div class="problem"><p>Evaluate \(\int x^3J_0\,\mathrm{d} x\) and \(\int_0^aJ_1\,\mathrm{d} x\).</p></div><ol class="steps"><li><p>\(\int x^3J_0\,\mathrm{d} x=x^3J_1-2x^2J_2+C\) (by parts and (a)).</p></li><li class="answer"><p>\(\int_0^aJ_1\,\mathrm{d} x=\big[-J_0\big]_0^a=1-J_0(a)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.4</span><span class="worked-title">Reducible equations</span></div><div class="problem"><p>Solve (a) \(x^2y''+xy'+(4x^2-9)y=0\); (b) \(xy''-y'+xy=0\); (c) \(y''+xy=0\); (d) \(xy''+y'+4xy=0\).</p></div><ol class="steps"><li><p>(a) \(c_1J_3(2x)+c_2Y_3(2x)\).</p></li><li><p>(b) \(x[c_1J_1(x)+c_2Y_1(x)]\).</p></li><li><p>(c) \(\sqrt x\,[c_1J_{1/3}(\frac23x^{3/2})+c_2J_{-1/3}(\frac23x^{3/2})]\).</p></li><li class="answer"><p>(d) \(\times x\): \(x^2y''+xy'+4x^2y=0\): \(c_1J_0(2x)+c_2Y_0(2x)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.5</span><span class="worked-title">Aging spring with numbers</span></div><div class="problem"><p>Solve \(x''+4e^{-2t}x=0\).</p></div><ol class="steps"><li class="answer"><p>\(m=1\), \(k=4\), \(\alpha=2\): \(s=2e^{-t}\), \(x=c_1J_0(2e^{-t})+c_2Y_0(2e^{-t})\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Solve \(x^2y''+xy'+(9x^2-4)y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(c_1J_2(3x)+c_2Y_2(3x)\)</p></div></details></li><li><div class="pq"><p>Show that \(\frac{\mathrm{d}}{\mathrm{d} x}\big[xJ_0J_1\big]=x\big(J_0^2-J_1^2\big)\).</p></div><details class="ans"><summary>Answer</summary><div><p>use \((xJ_1)'=xJ_0\), \(J_0'=-J_1\)</p></div></details></li><li><div class="pq"><p>Solve \(x^2y''+xy'+(x^2-\frac{9}{4})y=0\) in elementary functions.</p></div><details class="ans"><summary>Answer</summary><div><p>\(c_1J_{3/2}+c_2J_{-3/2}\)</p></div></details></li><li><div class="pq"><p>Show that \(y=\sqrt x\,J_1(2\sqrt x)\) solves \(xy''+y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>general form, \(a=\frac12,\ c=\frac12,\ b=2,\ \nu=1\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S12 Fourier–Bessel series; membrane
+     ===================================================================== -->
+<section class="lesson" id="s12" data-toc="Fourier–Bessel series; membrane" data-num="S12">
+  <div class="lesson-head"><span class="lesson-num">S12</span><h2>Orthogonality of Bessel Functions; Fourier–Bessel Series; Circular Membrane</h2></div>
+  <div class="session-meta"><span class="chip">Session 12</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref"><b>Kreyszig</b> §11.6 Orthogonal Series (Theorem 1; Examples 2, 3); §12.10 Laplacian in Polar Coordinates. Circular Membrane. Fourier–Bessel Series</span></div>
+  <div class="notes">
+<h3>Orthogonality</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §11.6, Theorem 1</span><p>For fixed \(n\ge0\) let \(\alpha_{n1}&lt;\alpha_{n2}&lt;\cdots\) be the positive zeros of \(J_n\) and \(k_m=\alpha_{nm}/R\). Then
+\[ \int_0^Rx\,J_n(k_mx)J_n(k_jx)\,\mathrm{d} x=0\ (m\neq j),\qquad \int_0^Rx\,J_n^2(k_mx)\,\mathrm{d} x=\frac{R^2}{2}J_{n+1}^2(\alpha_{nm}) . \]</p></div>
+<details class="derive"><summary><span>Derivation</span></summary><div class="derive-body"><p>\(y=J_n(kx)\) satisfies \(x^2y''+xy'+(k^2x^2-n^2)y=0\), i.e. \((xy')'+(-\frac{n^2}{x}+k^2x)y=0\): a Sturm–Liouville equation with \(p=x\),
+\(r=x\), \(\lambda=k^2\). The condition \(y(R)=0\) gives \(J_n(kR)=0\), so \(k=k_m\). As \(p(0)=0\) no condition is needed at \(x=0\), and Session 2
+gives orthogonality with weight \(x\).</p></div></details>
+<div class="box box--result"><span class="box-label">Zeros (four decimals)</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>\(m\)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>\(\alpha_{0m}\) (zeros of \(J_0\))</td><td>2.4048</td><td>5.5201</td><td>8.6537</td><td>11.7915</td></tr><tr><td>\(J_1(\alpha_{0m})\)</td><td>0.5191</td><td>\(-0.3403\)</td><td>0.2715</td><td>\(-0.2325\)</td></tr><tr><td>\(\alpha_{1m}\) (zeros of \(J_1\))</td><td>3.8317</td><td>7.0156</td><td>10.1735</td><td>13.3237</td></tr></table></div></div>
+<p>Consecutive zeros differ by roughly \(\pi\) for large \(m\).</p></div>
+<h3>Fourier–Bessel series</h3>
+<div class="box box--result"><span class="box-label">Coefficients</span><p>\[ f(x)=\sum_{m=1}^\infty a_mJ_n(k_mx),\qquad a_m=\frac{2}{R^2J_{n+1}^2(\alpha_{nm})}\int_0^Rx\,f(x)\,J_n(k_mx)\,\mathrm{d} x . \]
+For \(n=0\), the integral \(\int_0^RxJ_0(k_mx)\,\mathrm{d} x=\frac{R}{k_m}J_1(\alpha_{0m})\) (from \(\int tJ_0\,\mathrm{d} t=tJ_1\)) appears often.</p></div>
+<h3>The circular membrane (radial vibrations)</h3>
+<div class="box box--result"><span class="box-label">Kreyszig §12.10</span><p>\(u_{tt}=c^2(u_{rr}+\frac1ru_r)\), \(u(R,t)=0\), \(u(r,0)=f(r)\), \(u_t(r,0)=0\). With \(u=W(r)G(t)\): \(W''+\frac1rW'+k^2W=0\) (Bessel, order 0),
+\(W=J_0(kr)\) (bounded at \(r=0\)), \(J_0(kR)=0\Rightarrow k=\alpha_m/R\); \(G=\cos(c\alpha_mt/R)\). Hence
+\[ u(r,t)=\sum_{m=1}^\infty a_mJ_0\Big(\frac{\alpha_mr}{R}\Big)\cos\frac{c\alpha_mt}{R},\qquad a_m=\text{Fourier\textendash Bessel coefficients of }f . \]
+The frequencies \(c\alpha_m/(2\pi R)\) are in the ratio \(1:2.295:3.598:\cdots\), not integer multiples.</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>The weight is \(x\) (or \(r\)), and the norm involves \(J_{n+1}\), not \(J_n\) (which is zero at \(\alpha_{nm}\)).</p></li><li><p>Use the zeros of the Bessel function of the <em>same</em> order \(n\) as in the expansion.</p></li></ul></div>
+<div class="widget" id="w-drum">
+    <div class="widget-head">
+      <span class="widget-title">The circular membrane: radial modes \(J_0(\alpha_m r)\cos\alpha_m t\)</span>
+      <span class="widget-hint">Top view (left) and a cross-section through the centre (right)</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="A vibrating circular drum seen from above and in section"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="drPreset">
+          <button aria-pressed="true" data-value="ex">Ex. 12.3: \(f = 1 - r^2\)</button>
+          <button aria-pressed="false" data-value="1">Mode 1</button>
+          <button aria-pressed="false" data-value="2">Mode 2</button>
+          <button aria-pressed="false" data-value="3">Mode 3</button>
+        </div>
+        <label class="slider"><span>time \(t\) <b id="drTOut">0</b></span><input type="range" id="drT" min="0" max="10" step="0.01" value="0"></label>
+        <button class="btn btn-small" id="drPlay" aria-pressed="false">Play</button>
+        <div class="readouts">
+          <div class="ro"><span>zeros \(\alpha_1, \alpha_2, \alpha_3\) of \(J_0\)</span><b id="drA">—</b></div>
+          <div class="ro hl"><span>coefficients \(A_1, A_2, A_3\)</span><b id="drC">—</b></div>
+          <div class="ro"><span>\(u(0, t)\) (centre)</span><b id="drU">—</b></div>
+        </div>
+        <p class="side-note" id="drNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.1</span><span class="worked-title">\(f=1\)</span></div><div class="problem"><p>Expand \(f(x)=1\), \(0&lt;x&lt;1\), in \(J_0(\alpha_mx)\).</p></div><ol class="steps"><li><p>\(a_m=\frac{2}{J_1^2(\alpha_m)}\cdot\frac{J_1(\alpha_m)}{\alpha_m}=\frac{2}{\alpha_mJ_1(\alpha_m)}\): \(a_1\approx1.602\), \(a_2\approx-1.065\), \(a_3\approx0.851\), \(a_4\approx-0.730\).</p></li><li class="answer"><p>The slow decay reflects the mismatch at \(x=1\): \(f(1)=1\) but every \(J_0(\alpha_mx)\) vanishes there.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.2</span><span class="worked-title">\(f=1-x^2\) (Kreyszig §11.6, Example 3)</span></div><div class="problem"></div><ol class="steps"><li class="answer"><p>\(\int_0^1x(1-x^2)J_0(\alpha x)\,\mathrm{d} x=\frac{2J_2(\alpha)}{\alpha^2}=\frac{4J_1(\alpha)}{\alpha^3}\) at zeros of \(J_0\), so \(a_m=\frac{8}{\alpha_m^3J_1(\alpha_m)}\):
+\(a_1\approx1.108\), \(a_2\approx-0.140\), \(a_3\approx0.045\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.3</span><span class="worked-title">Membrane</span></div><div class="problem"><p>\(R=1\), \(c=1\), \(f(r)=1-r^2\), released from rest.</p></div><ol class="steps"><li class="answer"><p>\(u=\sum\frac{8}{\alpha_m^3J_1(\alpha_m)}J_0(\alpha_mr)\cos\alpha_mt\approx1.108J_0(2.405r)\cos2.405t-0.140J_0(5.520r)\cos5.520t+\cdots\)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 12.4</span><span class="worked-title">Checking the norm</span></div><div class="problem"><p>Verify \(\int_0^1xJ_0^2(\alpha_1x)\,\mathrm{d} x=\frac12J_1^2(\alpha_1)\).</p></div><ol class="steps"><li class="answer"><p>Right side: \(\frac12(0.5191)^2\approx0.1348\); numerical integration of the left side gives the same value.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Fourier–Bessel coefficients of \(f=1\) on \([0,R]\) in \(J_0(\alpha_mx/R)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{2}{\alpha_mJ_1(\alpha_m)}\)</p></div></details></li><li><div class="pq"><p>Fourier–Bessel coefficients of \(f=x\) on \([0,1]\) in \(J_1(\alpha_{1m}x)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac{2}{\alpha_{1m}J_0(\alpha_{1m})}\)</p></div></details></li><li><div class="pq"><p>Ratio of the third to the first membrane frequency.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\approx3.598\)</p></div></details></li><li><div class="pq"><p>Write the membrane solution for \(R=2\), \(c=1\), \(f(r)=J_0(\alpha_1r/2)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(J_0(\alpha_1r/2)\cos(\alpha_1t/2)\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S13 Problem-solving session
+     ===================================================================== -->
+<section class="lesson" id="pss" data-toc="Problem-solving session" data-num="S13">
+  <div class="lesson-head"><span class="lesson-num">S13</span><h2>Session 13: problem-solving session</h2></div>
+<p class="prose">Session 13 is a problem-solving class: mixed, exam-level problems from the whole module. Attempt each problem before it is discussed in class, then check your final answer. Full solutions are worked in class.</p>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 1</span><span class="worked-title">eigenvalues and an expansion</span></div><div class="problem"><p>Find the eigenvalues and eigenfunctions of \(y''+\lambda y=0\), \(y'(0)=0\), \(y(\pi)=0\), and expand \(f(x)=1\) in these eigenfunctions.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(\lambda_n=\big(\frac{2n-1}{2}\big)^2\), \(y_n=\cos\frac{(2n-1)x}{2}\); \(1=\frac4\pi\sum_{n\ge1}\frac{(-1)^{n+1}}{2n-1}\cos\frac{(2n-1)x}{2}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 2</span><span class="worked-title">Sturm–Liouville form</span></div><div class="problem"><p>Write \(x^2y''+3xy'+\lambda y=0\), \(y(1)=0\), \(y(e)=0\) in Sturm–Liouville form. Find the eigenvalues, the eigenfunctions and the orthogonality relation.</p></div><details class="ans"><summary>Final answer</summary><div><p>\((x^3y')'+\lambda xy=0\); \(\lambda_n=1+n^2\pi^2\), \(y_n=\sin(n\pi\ln x)/x\); orthogonal on \([1,e]\) with weight \(x\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 3</span><span class="worked-title">heat flow by eigenfunction expansion</span></div><div class="problem"><p>Solve \(u_t=u_{xx}\), \(0&lt;x&lt;\pi\), with \(u(0,t)=0\), \(u_x(\pi,t)=0\) and \(u(x,0)=x\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(u=\frac8\pi\sum_{n\ge1}\frac{(-1)^{n+1}}{(2n-1)^2}\sin\frac{(2n-1)x}{2}\,e^{-(2n-1)^2t/4}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 4</span><span class="worked-title">power series</span></div><div class="problem"><p>Solve \((1+x^2)y''+xy'-y=0\) by power series about \(x=0\). Identify both solutions in closed form and state the radius of convergence.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=c_1\sqrt{1+x^2}+c_2x\); \(R=1\) (singular points \(\pm i\)).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 5</span><span class="worked-title">Legendre polynomials</span></div><div class="problem"><p>Express \(x^4\) in terms of Legendre polynomials and hence evaluate \(\int_{-1}^1x^4P_2(x)\,\mathrm{d} x\) and \(\int_{-1}^1x^4P_3(x)\,\mathrm{d} x\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(x^4=\frac8{35}P_4+\frac47P_2+\frac15P_0\); integrals \(\frac8{35}\) and \(0\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 6</span><span class="worked-title">Frobenius, Case 1</span></div><div class="problem"><p>Solve \(4xy''+2y'+y=0\) by the Frobenius method and identify the solutions.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y=c_1\cos\sqrt x+c_2\sin\sqrt x\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 7</span><span class="worked-title">Frobenius, Case 2</span></div><div class="problem"><p>Show that \(xy''+y'+xy=0\) has a double indicial root. Find \(y_1\) and the first two terms of \(\sum A_mx^m\) in \(y_2=y_1\ln x+\sum A_mx^m\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(r=0\) (double); \(y_1=J_0(x)\); \(y_2=J_0(x)\ln x+\frac{x^2}{4}-\frac{3x^4}{128}+\cdots\)</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 8</span><span class="worked-title">Bessel equations</span></div><div class="problem"><p>(a) Solve \(x^2y''+xy'+(9x^2-4)y=0\). (b) An aging spring obeys \(x''+4e^{-2t}x=0\). Find its general solution in terms of Bessel functions.</p></div><details class="ans"><summary>Final answer</summary><div><p>(a) \(c_1J_2(3x)+c_2Y_2(3x)\); (b) \(c_1J_0(2e^{-t})+c_2Y_0(2e^{-t})\).</p></div></details></div>
+</section>
+
+
+<!-- =====================================================================
+     F Formula sheet
+     ===================================================================== -->
+<section class="lesson" id="formulas" data-toc="Formula sheet" data-num="F">
+  <div class="lesson-head"><span class="lesson-num">F</span><h2>Formula sheet</h2></div>
+<p class="prose">The one-page formula sheet for Module 4, section by section. Try to reproduce each card from memory before an exam.</p>
+<div class="fs-grid"><div class="fs-card"><h4>Sturm–Liouville problems (§11.5)</h4><p>\((py')'+(q+\lambda r)y=0\), \(k_1y(a)+k_2y'(a)=0\), \(l_1y(b)+l_2y'(b)=0\).<br>
+To S–L form: \(y''+fy'+(g+\lambda h)y=0\Rightarrow p=e^{\int f}\), \(q=pg\), \(r=ph\).<br>
+\(\lambda_m\neq\lambda_n\Rightarrow\int_a^bry_my_n\,\mathrm{d} x=0\); regular problem: \(\lambda\) real.<br>
+Singular (\(p=0\) at an end): drop that condition. Periodic: \(p(a)=p(b)\).</p></div>
+<div class="fs-card"><h4>\(y''+\lambda y=0\) on \([0,L]\)</h4><p>\(y(0)=y(L)=0\): \(\big(\frac{n\pi}{L}\big)^2\), \(\sin\frac{n\pi x}{L}\), \(n\ge1\).<br>
+\(y'(0)=y'(L)=0\): \(\big(\frac{n\pi}{L}\big)^2\), \(\cos\frac{n\pi x}{L}\), \(n\ge0\).<br>
+\(y(0)=0,\,y'(L)=0\): \(\big(\frac{(2n-1)\pi}{2L}\big)^2\), \(\sin\frac{(2n-1)\pi x}{2L}\).<br>
+\(y'(0)=0,\,y(L)=0\): \(\big(\frac{(2n-1)\pi}{2L}\big)^2\), \(\cos\frac{(2n-1)\pi x}{2L}\).<br>
+Always test \(\lambda&lt;0\), \(\lambda=0\), \(\lambda&gt;0\).</p></div>
+<div class="fs-card"><h4>Eigenfunction expansions (§11.6)</h4><p>\(f=\sum a_ny_n\), \(a_n=\dfrac{\int_a^brfy_n\,\mathrm{d} x}{\int_a^bry_n^2\,\mathrm{d} x}\); \(\|\sin\frac{n\pi x}L\|^2=\|\cos\frac{n\pi x}L\|^2=\frac L2\).<br>
+Converges to \(f\) where continuous; mean value at jumps.</p></div>
+<div class="fs-card"><h4>Applications</h4><p>Column: \(EIy''+Py=0\); Euler load \(P_1=\pi^2EI/L^2\); clamped–free \(\pi^2EI/(4L^2)\).<br>
+Rotating string: \(Ty''+\rho\omega^2y=0\); \(\omega_n=\frac{n\pi}{L}\sqrt{T/\rho}\).<br>
+Heat \(u_t=c^2u_{xx}\), ends 0: \(u=\sum b_n\sin\frac{n\pi x}{L}e^{-c^2(n\pi/L)^2t}\), \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}{L}\).<br>
+Insulated ends: cosines, \(u\to\) mean of \(f\).</p></div>
+<div class="fs-card"><h4>Power series (§5.1)</h4><p>Ordinary point: \(p,q\) analytic. \(y=\sum a_mx^m\), shift indices, recurrence.<br>
+\(\sum_{m\ge2}m(m-1)a_mx^{m-2}=\sum_{s\ge0}(s+2)(s+1)a_{s+2}x^s\).<br>
+\(R\ge\) distance to nearest (complex) singular point.</p></div>
+<div class="fs-card"><h4>Legendre (§5.2)</h4><p>\((1-x^2)y''-2xy'+n(n+1)y=0\); \(a_{s+2}=-\frac{(n-s)(n+s+1)}{(s+2)(s+1)}a_s\).<br>
+\(P_0=1\), \(P_1=x\), \(P_2=\frac12(3x^2-1)\), \(P_3=\frac12(5x^3-3x)\),<br>
+\(P_4=\frac18(35x^4-30x^2+3)\), \(P_5=\frac18(63x^5-70x^3+15x)\).<br>
+Rodrigues: \(P_n=\frac{1}{2^nn!}\frac{\mathrm{d}^n}{\mathrm{d} x^n}(x^2-1)^n\). \(\sum P_nu^n=(1-2xu+u^2)^{-1/2}\).<br>
+\((n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}\); \(P_{n+1}'-P_{n-1}'=(2n+1)P_n\).<br>
+\(P_n(1)=1\), \(P_n(-1)=(-1)^n\). \(\int_{-1}^1P_mP_n=0\), \(\int_{-1}^1P_n^2=\frac2{2n+1}\).<br>
+\(x^2=\frac13(2P_2+P_0)\), \(x^3=\frac15(2P_3+3P_1)\).<br>
+Fourier–Legendre: \(a_m=\frac{2m+1}{2}\int_{-1}^1fP_m\,\mathrm{d} x\).</p></div>
+<div class="fs-card"><h4>Frobenius (§5.3)</h4><p>Regular singular \(x_0\): \((x-x_0)p\), \((x-x_0)^2q\) analytic.<br>
+\(x^2y''+xb(x)y'+c(x)y=0\), \(y=x^r\sum a_mx^m\); \(r(r-1)+b_0r+c_0=0\).<br>
+Case 1 (\(r_1-r_2\notin\mathbb Z\)): two series. Case 2 (\(r_1=r_2\)): \(y_2=y_1\ln x+x^r\sum_{m\ge1}A_mx^m\).<br>
+Case 3 (\(r_1-r_2\in\mathbb N\)): \(y_2=ky_1\ln x+x^{r_2}\sum A_mx^m\); \(k=0\) if the recurrence reads \(0=0\).<br>
+Reduction of order: \(y_2=uy_1\), \(u'=e^{-\int p}/y_1^2\).</p></div>
+<div class="fs-card"><h4>Gamma and \(J_\nu\) (§5.4)</h4><p>\(\Gamma(\nu)=\int_0^\infty e^{-t}t^{\nu-1}\mathrm{d} t\), \(\Gamma(\nu+1)=\nu\Gamma(\nu)\), \(\Gamma(n+1)=n!\), \(\Gamma(\frac12)=\sqrt\pi\).<br>
+\(x^2y''+xy'+(x^2-\nu^2)y=0\), \(r=\pm\nu\).<br>
+\(J_\nu=\sum\frac{(-1)^mx^{2m+\nu}}{2^{2m+\nu}m!\,\Gamma(\nu+m+1)}\); \(J_0=1-\frac{x^2}4+\frac{x^4}{64}-\cdots\)<br>
+\(J_{1/2}=\sqrt{\frac2{\pi x}}\sin x\), \(J_{-1/2}=\sqrt{\frac2{\pi x}}\cos x\); \(J_{-n}=(-1)^nJ_n\).</p></div>
+<div class="fs-card"><h4>Bessel identities; \(Y_\nu\) (§5.4–5.5)</h4><p>\((x^\nu J_\nu)'=x^\nu J_{\nu-1}\), \((x^{-\nu}J_\nu)'=-x^{-\nu}J_{\nu+1}\).<br>
+\(J_{\nu-1}+J_{\nu+1}=\frac{2\nu}{x}J_\nu\), \(J_{\nu-1}-J_{\nu+1}=2J_\nu'\); \(J_0'=-J_1\), \(\int xJ_0=xJ_1\).<br>
+General solution \(c_1J_\nu+c_2Y_\nu\) (\(Y_\nu\to-\infty\) at 0); \(\nu\notin\mathbb Z\): \(c_1J_\nu+c_2J_{-\nu}\).<br>
+\(x^2y''+xy'+(k^2x^2-\nu^2)y=0\Rightarrow c_1J_\nu(kx)+c_2Y_\nu(kx)\).<br>
+\(x^2y''+(1-2a)xy'+(b^2c^2x^{2c}+a^2-\nu^2c^2)y=0\Rightarrow y=x^a[c_1J_\nu(bx^c)+c_2Y_\nu(bx^c)]\).<br>
+Aging spring \(mx''+ke^{-\alpha t}x=0\): \(x=c_1J_0(s)+c_2Y_0(s)\), \(s=\frac2\alpha\sqrt{k/m}\,e^{-\alpha t/2}\).</p></div>
+<div class="fs-card"><h4>Fourier–Bessel series (§11.6, §12.10)</h4><p>\(k_m=\alpha_{nm}/R\): \(\int_0^RxJ_n(k_mx)J_n(k_jx)\mathrm{d} x=0\) (\(m\neq j\)), \(=\frac{R^2}2J_{n+1}^2(\alpha_{nm})\) (\(m=j\)).<br>
+\(a_m=\frac{2}{R^2J_{n+1}^2(\alpha_{nm})}\int_0^RxfJ_n(k_mx)\,\mathrm{d} x\).<br>
+Zeros of \(J_0\): 2.4048, 5.5201, 8.6537, 11.7915; \(J_1\) there: 0.5191, \(-0.3403\), 0.2715, \(-0.2325\).<br>
+Membrane: \(u=\sum a_mJ_0(\alpha_mr/R)\cos(c\alpha_mt/R)\).</p></div>
+<div class="fs-card"><h4>Which method?</h4><p>Two-point conditions with \(\lambda\): Sturm–Liouville (cases \(\lambda&lt;0,=0,&gt;0\)).<br>
+\(x_0\) ordinary point: power series. \(x_0\) regular singular: Frobenius.<br>
+\((1-x^2)y''-2xy'+\dots\): Legendre. \(x^2y''+xy'+(\dots x^2-\nu^2)y\): Bessel (match the general form).<br>
+PDE on an interval: separate variables, solve the S–L problem in \(x\), expand the initial data.</p></div>
+<div class="fs-card"><h4>Quick checks</h4><p>Eigenfunction satisfies both boundary conditions; \(\lambda_n\) increases with \(n\).<br>
+Series: substitute the first terms back; recurrence indices consistent.<br>
+Legendre expansion: check at \(x=1\) (\(\sum a_m=f(1)\)). Frobenius: \(a_0\neq0\).</p></div></div>
+</section>
+
+
+<!-- =====================================================================
+     Q Objective quiz
+     ===================================================================== -->
+<section class="lesson" id="quiz" data-toc="Objective quiz" data-num="Q">
+  <div class="lesson-head"><span class="lesson-num">Q</span><h2>Objective quiz</h2></div>
+<p class="prose">20 objective questions (20 questions • 1 mark each • suggested time 20 minutes). Work through them on paper, choose one option for each, and bring your answers to class. The answers are discussed in class.</p>
+<ol class="quiz"><li><div class="qtext"><p>The eigenvalues of \(y''+\lambda y=0\), \(y(0)=0\), \(y(L)=0\) are</p></div><ul class="opts"><li><b>(A)</b>\(n\pi/L\), \(n\ge1\)</li><li><b>(B)</b>\((n\pi/L)^2\), \(n\ge0\)</li><li><b>(C)</b>\((n\pi/L)^2\), \(n\ge1\)</li><li><b>(D)</b>\(\big((2n-1)\pi/(2L)\big)^2\), \(n\ge1\)</li></ul></li><li><div class="qtext"><p>For \(y''+\lambda y=0\) on \([0,L]\), \(\lambda=0\) is an eigenvalue for the conditions</p></div><ul class="opts"><li><b>(A)</b>\(y'(0)=0,\ y'(L)=0\)</li><li><b>(B)</b>\(y(0)=0,\ y(L)=0\)</li><li><b>(C)</b>\(y(0)=0,\ y'(L)=0\)</li><li><b>(D)</b>\(y'(0)=0,\ y(L)=0\)</li></ul></li><li><div class="qtext"><p>Eigenfunctions of \((py')'+(q+\lambda r)y=0\) with different eigenvalues are orthogonal with respect to the weight</p></div><ul class="opts"><li><b>(A)</b>\(p(x)\)</li><li><b>(B)</b>\(q(x)\)</li><li><b>(C)</b>\(1\)</li><li><b>(D)</b>\(r(x)\)</li></ul></li><li><div class="qtext"><p>In Sturm–Liouville form, \(y''-2y'+\lambda y=0\) has \(p(x)=\)</p></div><ul class="opts"><li><b>(A)</b>\(e^{2x}\)</li><li><b>(B)</b>\(e^{-2x}\)</li><li><b>(C)</b>\(-2\)</li><li><b>(D)</b>\(x^{-2}\)</li></ul></li><li><div class="qtext"><p>In an eigenfunction expansion \(f=\sum a_ny_n\) with weight \(r\), \(a_n=\)</p></div><ul class="opts"><li><b>(A)</b>\(\dfrac{\int_a^brfy_n\,\mathrm{d} x}{\int_a^bry_n^2\,\mathrm{d} x}\)</li><li><b>(B)</b>\(\dfrac{\int_a^bfy_n\,\mathrm{d} x}{\int_a^bry_n^2\,\mathrm{d} x}\)</li><li><b>(C)</b>\(\int_a^brfy_n\,\mathrm{d} x\)</li><li><b>(D)</b>\(\dfrac{\int_a^bry_n^2\,\mathrm{d} x}{\int_a^brfy_n\,\mathrm{d} x}\)</li></ul></li><li><div class="qtext"><p>The Euler (critical) load of a pinned column of length \(L\) and rigidity \(EI\) is</p></div><ul class="opts"><li><b>(A)</b>\(\pi EI/L\)</li><li><b>(B)</b>\(\pi^2EI/(4L^2)\)</li><li><b>(C)</b>\(\pi^2EI/L^2\)</li><li><b>(D)</b>\(4\pi^2EI/L^2\)</li></ul></li><li><div class="qtext"><p>For \(u_t=c^2u_{xx}\), \(u(0,t)=u(L,t)=0\), the \(n\)-th term of the solution decays like</p></div><ul class="opts"><li><b>(A)</b>\(e^{-cn\pi t/L}\)</li><li><b>(B)</b>\(e^{-n^2t}\)</li><li><b>(C)</b>\(\cos(cn\pi t/L)\)</li><li><b>(D)</b>\(e^{-c^2n^2\pi^2t/L^2}\)</li></ul></li><li><div class="qtext"><p>For \(y''+\dfrac1xy'+y=0\), the point \(x=0\) is</p></div><ul class="opts"><li><b>(A)</b>an ordinary point</li><li><b>(B)</b>a regular singular point</li><li><b>(C)</b>an irregular singular point</li><li><b>(D)</b>not a singular point</li></ul></li><li><div class="qtext"><p>Power series solutions of \((x^2+9)y''+y=0\) about \(x=0\) converge at least for \(|x|&lt;\)</p></div><ul class="opts"><li><b>(A)</b>\(1\)</li><li><b>(B)</b>\(9\)</li><li><b>(C)</b>\(3\)</li><li><b>(D)</b>\(\infty\)</li></ul></li><li><div class="qtext"><p>Substituting \(y=\sum a_mx^m\) into \(y''+y=0\) gives</p></div><ul class="opts"><li><b>(A)</b>\(a_{s+2}=-\dfrac{a_s}{(s+2)(s+1)}\)</li><li><b>(B)</b>\(a_{s+2}=\dfrac{a_s}{(s+2)(s+1)}\)</li><li><b>(C)</b>\(a_{s+1}=-\dfrac{a_s}{s+1}\)</li><li><b>(D)</b>\(a_{s+2}=-\dfrac{a_s}{s+2}\)</li></ul></li><li><div class="qtext"><p>The Legendre polynomial \(P_2(x)\) is</p></div><ul class="opts"><li><b>(A)</b>\(3x^2-1\)</li><li><b>(B)</b>\(\tfrac12(3x^2-1)\)</li><li><b>(C)</b>\(\tfrac12(5x^2-3)\)</li><li><b>(D)</b>\(\tfrac12(3x^2+1)\)</li></ul></li><li><div class="qtext"><p>\(\displaystyle\int_{-1}^1P_3^2(x)\,\mathrm{d} x=\)</p></div><ul class="opts"><li><b>(A)</b>\(\tfrac23\)</li><li><b>(B)</b>\(1\)</li><li><b>(C)</b>\(\tfrac25\)</li><li><b>(D)</b>\(\tfrac27\)</li></ul></li><li><div class="qtext"><p>For every \(n\), \(P_n(1)\) and \(P_n(-1)\) equal</p></div><ul class="opts"><li><b>(A)</b>\(1\) and \((-1)^n\)</li><li><b>(B)</b>\(1\) and \(1\)</li><li><b>(C)</b>\(0\) and \(0\)</li><li><b>(D)</b>\((-1)^n\) and \(1\)</li></ul></li><li><div class="qtext"><p>The indicial roots of \(x^2y''+xy'+(x^2-4)y=0\) at \(x=0\) are</p></div><ul class="opts"><li><b>(A)</b>\(0,\ 4\)</li><li><b>(B)</b>\(\pm4\)</li><li><b>(C)</b>\(\pm2\)</li><li><b>(D)</b>\(0,\ 2\)</li></ul></li><li><div class="qtext"><p>If the indicial equation has a double root \(r\), the second Frobenius solution</p></div><ul class="opts"><li><b>(A)</b>is \(x^ry_1\)</li><li><b>(B)</b>contains \(y_1\ln x\)</li><li><b>(C)</b>is \(x^{r+1}\sum a_mx^m\)</li><li><b>(D)</b>does not exist</li></ul></li><li><div class="qtext"><p>\(\Gamma(\tfrac12)\) equals</p></div><ul class="opts"><li><b>(A)</b>\(\tfrac12\)</li><li><b>(B)</b>\(\pi\)</li><li><b>(C)</b>\(1\)</li><li><b>(D)</b>\(\sqrt\pi\)</li></ul></li><li><div class="qtext"><p>\(J_{1/2}(x)\) equals</p></div><ul class="opts"><li><b>(A)</b>\(\sqrt{\dfrac{2}{\pi x}}\,\sin x\)</li><li><b>(B)</b>\(\sqrt{\dfrac{2}{\pi x}}\,\cos x\)</li><li><b>(C)</b>\(\dfrac{\sin x}{x}\)</li><li><b>(D)</b>\(\sqrt{\dfrac{\pi}{2x}}\,\sin x\)</li></ul></li><li><div class="qtext"><p>Which identity is correct?</p></div><ul class="opts"><li><b>(A)</b>\(J_0'=J_1\)</li><li><b>(B)</b>\((xJ_1)'=J_0\)</li><li><b>(C)</b>\(J_0'=-J_1\)</li><li><b>(D)</b>\(J_1'=-J_0\)</li></ul></li><li><div class="qtext"><p>The general solution of \(x^2y''+xy'+(9x^2-1)y=0\) is</p></div><ul class="opts"><li><b>(A)</b>\(c_1J_3(x)+c_2Y_3(x)\)</li><li><b>(B)</b>\(c_1J_1(x)+c_2J_{-1}(x)\)</li><li><b>(C)</b>\(c_1J_9(x)+c_2Y_9(x)\)</li><li><b>(D)</b>\(c_1J_1(3x)+c_2Y_1(3x)\)</li></ul></li><li><div class="qtext"><p>If \(\alpha_m\) are the positive zeros of \(J_0\), the functions \(J_0(\alpha_mx)\) are orthogonal on \([0,1]\) with weight</p></div><ul class="opts"><li><b>(A)</b>\(1\)</li><li><b>(B)</b>\(x\)</li><li><b>(C)</b>\(x^2\)</li><li><b>(D)</b>\(1/x\)</li></ul></li></ol>
+</section>
+
+
+<!-- =====================================================================
+     A4 Assignment 4
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 4" data-num="A4">
+  <div class="lesson-head"><span class="lesson-num">A4</span><h2>Assignment 4 · personalised</h2></div>
+
+  <div class="assignment">
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: announced in class</span>
+      <span class="chip">10 marks: written work 8 + viva 2</span>
+      <span class="chip">Counts toward Assignment / Mini project (40%)</span>
+    </div>
+    <p class="prose" style="margin:14px 0 0">This assignment is <strong>personal</strong>: its numbers come from the last four digits of your register number, written \(P\,Q\,R\,S\). For example, 25BCE7468 gives \(P = 7,\ Q = 4,\ R = 6,\ S = 8\). Type your four digits to see your own questions. Answers that use another student's values receive no credit.</p>
+    <div class="calc" data-calc="4">
+      <div class="calc-row">
+        <label>Last four digits of your register number<input inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="7468" aria-describedby="calcMsg4"></label>
+        <div class="params"><span>a = S + 1 = <b data-param="a">?</b></span><span>b = R + 1 = <b data-param="b">?</b></span><span>c = Q + 1 = <b data-param="c">?</b></span><span>p = P + 1 = <b data-param="p">?</b></span></div>
+      </div>
+      <p class="calc-msg" id="calcMsg4">Your digits stay in this browser; nothing is sent anywhere.</p>
+    </div>
+    <div class="assign-q"><h4><span>Question 1: Sturm–Liouville problem and expansion</span><span class="marks">2 marks</span></h4><p data-template="Find all eigenvalues and eigenfunctions of \(y&#x27;&#x27;+\lambda y=0\), \(y(0)=0\), \(y&#x27;({a})=0\) (treat \(\lambda&lt;0\), \(\lambda=0\), \(\lambda&gt;0\)). Verify that the first two eigenfunctions are orthogonal on \([0,{a}]\), and expand \(f(x)=1\), \(0&lt;x&lt;{a}\), in the eigenfunctions.">With \(a=S+1\), find all eigenvalues and eigenfunctions of \(y''+\lambda y=0\), \(y(0)=0\), \(y'(a)=0\) (treat \(\lambda<0\), \(\lambda=0\), \(\lambda>0\)). Verify that the first two eigenfunctions are orthogonal on \([0,a]\), and expand \(f(x)=1\), \(0<x<a\), in the eigenfunctions.</p></div><div class="assign-q"><h4><span>Question 2: power series</span><span class="marks">2 marks</span></h4><p data-template="Find the recurrence relation and two independent power series solutions of \(y&#x27;&#x27;+{bx}y=0\) about \(x=0\) (the first four nonzero terms of each). What is the radius of convergence, and why?">With \(b=R+1\), find the recurrence relation and two independent power series solutions of \(y''+b\,x\,y=0\) about \(x=0\) (the first four nonzero terms of each). What is the radius of convergence, and why?</p></div><div class="assign-q"><h4><span>Question 3: Legendre polynomials</span><span class="marks">2 marks</span></h4><p data-template="Express \(f(x)=2x^3+{cx2}\) as a combination of Legendre polynomials. Hence evaluate \(\int_{-1}^1f(x)P_2(x)\,\mathrm{d}x\) and \(\int_{-1}^1f(x)P_4(x)\,\mathrm{d}x\) without integrating polynomials.">With \(c=Q+1\), express \(f(x)=2x^3+c\,x^2\) as a combination of Legendre polynomials. Hence evaluate \(\int_{-1}^1f(x)P_2(x)\,\mathrm{d}x\) and \(\int_{-1}^1f(x)P_4(x)\,\mathrm{d}x\) without integrating polynomials.</p></div><div class="assign-q"><h4><span>Question 4: Frobenius method</span><span class="marks">2 marks</span></h4><p data-template="Solve \(2x\,y&#x27;&#x27;+y&#x27;+{py}=0\) by the Frobenius method: find the indicial roots, the recurrence, and the first four terms of each series solution. Identify both solutions in closed form.">With \(p=P+1\), solve \(2x\,y''+y'+p\,y=0\) by the Frobenius method: find the indicial roots, the recurrence, and the first four terms of each series solution. Identify both solutions in closed form.</p></div>
+    <p class="prose" style="margin-top:14px"><strong>Instructions.</strong> Answer all four questions in your own handwriting, showing every step. Scan the pages as one PDF and
+upload it on VTOP by the date announced in class. In the viva (2 marks) you may be asked to explain any step of your work.</p>
+  </div>
+  <script>window.MAT1002_PARAMS = window.MAT1002_PARAMS || {}; window.MAT1002_PARAMS[4] = { params: [{id:"a",f:(P,Q,R,S)=>S+1},{id:"b",f:(P,Q,R,S)=>R+1},{id:"c",f:(P,Q,R,S)=>Q+1},{id:"p",f:(P,Q,R,S)=>P+1}], derived: function (v) { v.bx = v.b === 1 ? 'x' : v.b + 'x'; v.cx2 = v.c === 1 ? 'x^2' : v.c + 'x^2'; v.py = v.p === 1 ? 'y' : v.p + 'y'; } };</script>
+
+</section>
+
+
+<!-- =====================================================================
+     X Exam preparation
+     ===================================================================== -->
+<section class="lesson" id="exam" data-toc="Exam preparation" data-num="X">
+  <div class="lesson-head"><span class="lesson-num">X</span><h2>Exam preparation</h2></div>
+<p class="prose" style="color:var(--muted)">Method selection, common mistakes and a practice set with answers.</p>
+<div class="notes"><h3>Choosing the method</h3>
+<div class="flow-pair"><div class="tex-mini"><p><strong>Boundary value problems</strong></p>
+<div class="flow"><ol><li><span class="q">\(y''+\lambda y=0\)?</span><span class="yes">yes →</span><span class="a">cases \(\lambda&lt;0,=0,&gt;0\)</span></li><li><span class="q">variable coefficients?</span><span class="yes">yes →</span><span class="a">S–L form: \(p=e^{\int f}\), \(r=ph\)</span></li><li><span class="q">expand \(f\)?</span><span class="yes">yes →</span><span class="a">\(a_n=\int rfy_n/\int ry_n^2\)</span></li><li><span class="q">PDE?</span><span class="yes">yes →</span><span class="a">separate; S–L in \(x\); expand data</span></li></ol></div></div><div class="tex-mini"><p><strong>Series solutions</strong></p>
+<div class="flow"><ol><li><span class="q">\(p,q\) analytic at \(x_0\)?</span><span class="yes">yes →</span><span class="a">power series, recurrence</span></li><li><span class="q">regular singular point?</span><span class="yes">yes →</span><span class="a">Frobenius: indicial equation</span></li><li><span class="q">roots equal or integer apart?</span><span class="yes">yes →</span><span class="a">check for \(\ln x\) (Cases 2, 3)</span></li><li><span class="q">Bessel-type?</span><span class="yes">yes →</span><span class="a">match \(x^a\,J_\nu(bx^c)\) form</span></li></ol></div></div></div>
+<h3>Typical question types in this module</h3>
+<ul><li><p>Find eigenvalues and eigenfunctions of a Sturm–Liouville problem; write an equation in Sturm–Liouville form; state orthogonality.</p></li><li><p>Expand a function in eigenfunctions; solve a heat or buckling problem with them.</p></li><li><p>Find power series solutions about an ordinary point; state the radius of convergence.</p></li><li><p>Derive Legendre polynomials (series, Rodrigues, recurrence); expand in Legendre polynomials; use orthogonality to evaluate integrals.</p></li><li><p>Classify singular points; solve by Frobenius (all three cases).</p></li><li><p>Write \(J_\nu\); prove and use Bessel identities; solve equations reducible to Bessel's equation; Fourier–Bessel coefficients.</p></li></ul>
+<h3>Common mistakes</h3>
+<div class="box box--warn"><span class="box-label">Check these before you hand in</span><ol><li><p>Omitting the case \(\lambda=0\) (it is an eigenvalue for Neumann and periodic conditions).</p></li><li><p>Using weight 1 instead of the Sturm–Liouville weight \(r(x)\) in orthogonality or coefficients.</p></li><li><p>Shifting the index in one sum but not in the others, so the recurrence is wrong.</p></li><li><p>Normalizing \(P_n\) by \(a_0=1\) instead of \(P_n(1)=1\).</p></li><li><p>Forgetting the factor \(\frac{2m+1}{2}\) in Fourier–Legendre coefficients.</p></li><li><p>Reading \(b_0\), \(c_0\) before bringing the equation to the form \(x^2y''+xb(x)y'+c(x)y=0\).</p></li><li><p>Assuming every integer difference of indicial roots forces a logarithm.</p></li><li><p>Using \(J_{-n}\) as a second solution for integer \(n\) (it equals \((-1)^nJ_n\)); use \(Y_n\).</p></li><li><p>Using \(J_n\) instead of \(J_{n+1}\) in the Fourier–Bessel norm.</p></li></ol></div>
+<h3>Practice set (with final answers)</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Exam-style practice</span></div><ol class="practice-list"><li><div class="pq"><p>Eigenvalues and eigenfunctions of \(y''+\lambda y=0\), \(y'(0)=0\), \(y'(2)=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\lambda_n=(n\pi/2)^2,\ \cos(n\pi x/2),\ n\ge0\)</p></div></details></li><li><div class="pq"><p>Sturm–Liouville form and weight of \(xy''+y'+\lambda xy=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((xy')'+\lambda xy=0\); \(r=x\)</p></div></details></li><li><div class="pq"><p>Expand \(\pi-x\) in \(\sin nx\) on \((0,\pi)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(a_n=\frac2n\)</p></div></details></li><li><div class="pq"><p>Solve \(u_t=2u_{xx}\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=3\sin x-\sin4x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3e^{-2t}\sin x-e^{-32t}\sin4x\)</p></div></details></li><li><div class="pq"><p>Solve \(y''-xy'-2y=0\) by power series.</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_1=1+x^2+\frac{x^4}{3}+\frac{x^6}{15}+\cdots,\ y_2=x+\frac{x^3}{2}+\frac{x^5}{8}+\cdots=xe^{x^2/2}\)</p></div></details></li><li><div class="pq"><p>Express \(4x^3-3x^2+2\) in Legendre polynomials.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac85P_3-2P_2+\frac{12}5P_1+P_0\)</p></div></details></li><li><div class="pq"><p>Fourier–Legendre series of \(x^2+x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac13P_0+P_1+\frac23P_2\)</p></div></details></li><li><div class="pq"><p>Frobenius solutions of \(2x^2y''+3xy'-(1+x)y=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(r=\frac12,-1\): \(y_1=x^{1/2}\big(1+\frac x5+\frac{x^2}{70}+\cdots\big)\), \(y_2=x^{-1}\big(1-x-\frac{x^2}{2}-\cdots\big)\)</p></div></details></li><li><div class="pq"><p>Solve \(x^2y''+xy'+(16x^2-\frac14)y=0\) in elementary functions.</p></div><details class="ans"><summary>Answer</summary><div><p>\(x^{-1/2}(A\sin4x+B\cos4x)\)</p></div></details></li><li><div class="pq"><p>Evaluate \(\int x^2J_1(x)\,\mathrm{d} x\) and \(\int xJ_0(2x)\,\mathrm{d} x\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(x^2J_2+C;\ \ \frac x2J_1(2x)+C\)</p></div></details></li></ol></div></div>
+</section>
+
+
+<!-- =====================================================================
+     ✓ Completion checklist
+     ===================================================================== -->
+<section class="lesson" id="checklist" data-toc="Completion checklist" data-num="✓">
+  <div class="lesson-head"><span class="lesson-num">✓</span><h2>Completion checklist</h2></div>
+
+  <p class="prose">Tick each item when you can do it <em>without looking at the notes</em>. Your ticks are saved in this browser only.</p>
+  <div class="check-progress" data-progress="m4"><span class="bar"><i></i></span><span class="pct">0%</span></div>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th>Session</th><th>I can …</th><th>Read text</th><th>Notes done</th><th>Practice done</th></tr></thead><tbody><tr><td>1</td><td>I can find eigenvalues and eigenfunctions of \(y''+\lambda y=0\) for Dirichlet, Neumann, mixed, periodic and Robin conditions (§11.5)</td><td class="c"><input type="checkbox" data-key="m4-s1-0" aria-label="Session 1: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s1-1" aria-label="Session 1: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s1-2" aria-label="Session 1: practice done"></td></tr><tr><td>2</td><td>I can write an equation in Sturm–Liouville form, prove orthogonality, and name regular, periodic and singular problems (§11.5)</td><td class="c"><input type="checkbox" data-key="m4-s2-0" aria-label="Session 2: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s2-1" aria-label="Session 2: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s2-2" aria-label="Session 2: practice done"></td></tr><tr><td>3</td><td>I can expand a function in eigenfunctions, with the correct weight and norms (§11.6)</td><td class="c"><input type="checkbox" data-key="m4-s3-0" aria-label="Session 3: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s3-1" aria-label="Session 3: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s3-2" aria-label="Session 3: practice done"></td></tr><tr><td>4</td><td>I can find Euler loads and critical speeds; solve the heat equation by eigenfunction expansion (§12.6)</td><td class="c"><input type="checkbox" data-key="m4-s4-0" aria-label="Session 4: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s4-1" aria-label="Session 4: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s4-2" aria-label="Session 4: practice done"></td></tr><tr><td>5</td><td>I can classify ordinary points and find power series solutions with a recurrence; solve the Tower of Hanoi recurrence (§5.1)</td><td class="c"><input type="checkbox" data-key="m4-s5-0" aria-label="Session 5: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s5-1" aria-label="Session 5: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s5-2" aria-label="Session 5: practice done"></td></tr><tr><td>6</td><td>I can solve Legendre's equation; find \(P_n\) from the series and from Rodrigues' formula (§5.2)</td><td class="c"><input type="checkbox" data-key="m4-s6-0" aria-label="Session 6: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s6-1" aria-label="Session 6: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s6-2" aria-label="Session 6: practice done"></td></tr><tr><td>7</td><td>I can use the generating function and recurrences; find Fourier–Legendre coefficients (§5.2, §11.6)</td><td class="c"><input type="checkbox" data-key="m4-s7-0" aria-label="Session 7: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s7-1" aria-label="Session 7: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s7-2" aria-label="Session 7: practice done"></td></tr><tr><td>8</td><td>I can classify singular points; derive the indicial equation; solve Case 1 Frobenius problems (§5.3)</td><td class="c"><input type="checkbox" data-key="m4-s8-0" aria-label="Session 8: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s8-1" aria-label="Session 8: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s8-2" aria-label="Session 8: practice done"></td></tr><tr><td>9</td><td>I can find second solutions in Cases 2 and 3, by series or reduction of order (§5.3)</td><td class="c"><input type="checkbox" data-key="m4-s9-0" aria-label="Session 9: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s9-1" aria-label="Session 9: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s9-2" aria-label="Session 9: practice done"></td></tr><tr><td>10</td><td>I can use the gamma function; write \(J_\nu\); find \(J_{\pm1/2}\) (§5.4)</td><td class="c"><input type="checkbox" data-key="m4-s10-0" aria-label="Session 10: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s10-1" aria-label="Session 10: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s10-2" aria-label="Session 10: practice done"></td></tr><tr><td>11</td><td>I can prove and use Bessel identities; use \(Y_\nu\); solve reducible equations and the aging spring (§5.4, §5.5)</td><td class="c"><input type="checkbox" data-key="m4-s11-0" aria-label="Session 11: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s11-1" aria-label="Session 11: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s11-2" aria-label="Session 11: practice done"></td></tr><tr><td>12</td><td>I can use orthogonality of Bessel functions; compute Fourier–Bessel coefficients; solve the circular membrane (§11.6, §12.10)</td><td class="c"><input type="checkbox" data-key="m4-s12-0" aria-label="Session 12: read the text"></td><td class="c"><input type="checkbox" data-key="m4-s12-1" aria-label="Session 12: notes done"></td><td class="c"><input type="checkbox" data-key="m4-s12-2" aria-label="Session 12: practice done"></td></tr></tbody></table></div>
+  <h3>Module tasks</h3>
+  <ul class="task-list"><li><label><input type="checkbox" data-key="m4-task-0"><span>Attempted all eight problems of the problem-solving session (Session 13) before the solutions were discussed.</span></label></li><li><label><input type="checkbox" data-key="m4-task-1"><span>Submitted the module assignment on VTOP using my own register-number parameters.</span></label></li><li><label><input type="checkbox" data-key="m4-task-2"><span>Prepared for the assignment viva: I can explain every step of my own answers.</span></label></li><li><label><input type="checkbox" data-key="m4-task-3"><span>Attempted the objective quiz and reviewed every question I got wrong.</span></label></li><li><label><input type="checkbox" data-key="m4-task-4"><span>Reproduced the formula sheet from memory (standard eigenvalue table, \(P_0\)–\(P_4\), Bessel identities, the three Frobenius cases).</span></label></li><li><label><input type="checkbox" data-key="m4-task-5"><span>Completed the exam-preparation practice set and compared with the final answers.</span></label></li><li><label><input type="checkbox" data-key="m4-task-6"><span>Revised the prerequisite topics (index shifting, integration by parts, Euler–Cauchy equations) where I was unsure.</span></label></li></ul>
+  <h3>Self-assessment</h3>
+  <p class="prose">Rate your confidence in each topic; for every topic rated 1 or 2, revisit its session and practice problems.</p>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th></th><th>Topic</th><th>1 · not yet</th><th>2</th><th>3 · confident</th></tr></thead><tbody><tr><td>1</td><td>Sturm–Liouville problems</td><td class="c"><input type="radio" name="m4-conf-0" value="1" data-key="m4-conf-0" aria-label="Sturm–Liouville problems: 1"></td><td class="c"><input type="radio" name="m4-conf-0" value="2" data-key="m4-conf-0" aria-label="Sturm–Liouville problems: 2"></td><td class="c"><input type="radio" name="m4-conf-0" value="3" data-key="m4-conf-0" aria-label="Sturm–Liouville problems: 3"></td></tr><tr><td>2</td><td>Eigenfunction expansions; applications</td><td class="c"><input type="radio" name="m4-conf-1" value="1" data-key="m4-conf-1" aria-label="Eigenfunction expansions; applications: 1"></td><td class="c"><input type="radio" name="m4-conf-1" value="2" data-key="m4-conf-1" aria-label="Eigenfunction expansions; applications: 2"></td><td class="c"><input type="radio" name="m4-conf-1" value="3" data-key="m4-conf-1" aria-label="Eigenfunction expansions; applications: 3"></td></tr><tr><td>3</td><td>Power series method</td><td class="c"><input type="radio" name="m4-conf-2" value="1" data-key="m4-conf-2" aria-label="Power series method: 1"></td><td class="c"><input type="radio" name="m4-conf-2" value="2" data-key="m4-conf-2" aria-label="Power series method: 2"></td><td class="c"><input type="radio" name="m4-conf-2" value="3" data-key="m4-conf-2" aria-label="Power series method: 3"></td></tr><tr><td>4</td><td>Legendre polynomials</td><td class="c"><input type="radio" name="m4-conf-3" value="1" data-key="m4-conf-3" aria-label="Legendre polynomials: 1"></td><td class="c"><input type="radio" name="m4-conf-3" value="2" data-key="m4-conf-3" aria-label="Legendre polynomials: 2"></td><td class="c"><input type="radio" name="m4-conf-3" value="3" data-key="m4-conf-3" aria-label="Legendre polynomials: 3"></td></tr><tr><td>5</td><td>Frobenius method</td><td class="c"><input type="radio" name="m4-conf-4" value="1" data-key="m4-conf-4" aria-label="Frobenius method: 1"></td><td class="c"><input type="radio" name="m4-conf-4" value="2" data-key="m4-conf-4" aria-label="Frobenius method: 2"></td><td class="c"><input type="radio" name="m4-conf-4" value="3" data-key="m4-conf-4" aria-label="Frobenius method: 3"></td></tr><tr><td>6</td><td>Bessel functions; Fourier–Bessel series</td><td class="c"><input type="radio" name="m4-conf-5" value="1" data-key="m4-conf-5" aria-label="Bessel functions; Fourier–Bessel series: 1"></td><td class="c"><input type="radio" name="m4-conf-5" value="2" data-key="m4-conf-5" aria-label="Bessel functions; Fourier–Bessel series: 2"></td><td class="c"><input type="radio" name="m4-conf-5" value="3" data-key="m4-conf-5" aria-label="Bessel functions; Fourier–Bessel series: 3"></td></tr></tbody></table></div>
+  <p><button class="step-btn" data-clear="m4">Clear my ticks</button></p>
+
+</section>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-3/"><small>← Previous</small>Module 3 · Matrix Methods for Systems of ODEs</a>
+    <a class="next" href="../module-5/"><small>Next →</small>Module 5 · Difference Equations and Z-Transforms</a>
+  </nav>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1002 · Module 4 · Differential Equations with Variable Coefficients</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

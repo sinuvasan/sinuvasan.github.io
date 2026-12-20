@@ -1,0 +1,27 @@
+<div class="widget" id="w-periodic">
+    <div class="widget-head">
+      <span class="widget-title">A periodic function needs only one period</span>
+      <span class="widget-hint">Gold: \(f(t)\) · blue: \(f(t)e^{-st}\), whose area is \(F(s)\)</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A periodic function and the integrand of its Laplace transform"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="pePreset">
+          <button aria-pressed="true" data-value="tri">Triangle</button>
+          <button aria-pressed="false" data-value="sq">Square</button>
+          <button aria-pressed="false" data-value="saw">Sawtooth</button>
+          <button aria-pressed="false" data-value="rect">|sin 2t|</button>
+        </div>
+        <p class="side-note" id="peLab"></p>
+        <label class="slider"><span>\(s\) <b id="peSOut">1</b></span><input type="range" id="peS" min="0.2" max="5" step="0.01" value="1"></label>
+        <div class="readouts">
+          <div class="ro"><span>one period \(\int_0^p f e^{-st}\,dt\)</span><b id="peOne">—</b></div>
+          <div class="ro hl"><span>divided by \(1 - e^{-ps}\)</span><b id="peFormula">—</b></div>
+          <div class="ro"><span>closed form</span><b id="peClosed">—</b></div>
+          <div class="ro"><span>numerical \(\int_0^\infty f e^{-st}\,dt\)</span><b id="peNum">—</b></div>
+        </div>
+        <div id="peTex" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <p class="side-note">The three values agree: \(F(s) = \dfrac{1}{1 - e^{-ps}}\displaystyle\int_0^p e^{-st}f(t)\,dt\).</p>
+      </div>
+    </div>
+  </div>

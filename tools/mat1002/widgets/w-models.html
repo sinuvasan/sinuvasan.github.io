@@ -1,0 +1,30 @@
+<div class="widget" id="w-models">
+    <div class="widget-head">
+      <span class="widget-title">Five models, one equation: \(y' = -\lambda\,(y - y_\infty)\)</span>
+      <span class="widget-hint">Pick a model, then move the sliders</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Exponential approach of a first-order model to its final value"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="mdPreset">
+          <button aria-pressed="true" data-value="cool">Cooling</button>
+          <button aria-pressed="false" data-value="decay">Decay</button>
+          <button aria-pressed="false" data-value="fall">Falling</button>
+          <button aria-pressed="false" data-value="mix">Mixing</button>
+          <button aria-pressed="false" data-value="rl">RL circuit</button>
+        </div>
+        <div id="mdEq" class="no-math" style="margin-top:10px"></div>
+        <label class="slider"><span><span id="mdLamLab">rate</span> <b id="mdLamOut">—</b></span><input type="range" id="mdLam"></label>
+        <label class="slider"><span><span id="mdY0Lab">start</span> <b id="mdY0Out">—</b></span><input type="range" id="mdY0"></label>
+        <label class="slider" id="mdYiRow"><span><span id="mdYiLab">final</span> <b id="mdYiOut">—</b></span><input type="range" id="mdYi"></label>
+        <label class="slider"><span>time \(t\) <b id="mdTOut">—</b></span><input type="range" id="mdT" min="0" max="100" step="0.5" value="30"></label>
+        <div class="readouts">
+          <div class="ro hl"><span>value at \(t\)</span><b id="mdVal">—</b></div>
+          <div class="ro"><span>time constant \(1/\lambda\)</span><b id="mdTau">—</b></div>
+          <div class="ro"><span>half-way time \(\ln 2/\lambda\)</span><b id="mdHalf">—</b></div>
+        </div>
+        <div id="mdSol" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <p class="side-note" id="mdRead"></p>
+      </div>
+    </div>
+  </div>

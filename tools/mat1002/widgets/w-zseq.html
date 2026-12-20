@@ -1,0 +1,27 @@
+<div class="widget" id="w-zseq">
+    <div class="widget-head">
+      <span class="widget-title">A sequence and the poles of its Z-transform</span>
+      <span class="widget-hint">\(x_n = r^n\cos n\theta\): poles at \(re^{\pm i\theta}\); the sequence decays exactly when the poles are inside the unit circle</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A sampled sequence and its poles in the z-plane"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="zsPreset">
+          <button aria-pressed="true" data-value="fig">\(3(0.75)^n\)</button>
+          <button aria-pressed="false" data-value="alt">\((-1)^n\)</button>
+          <button aria-pressed="false" data-value="cos">Ex. 5.3</button>
+          <button aria-pressed="false" data-value="samp">Ex. 5.2</button>
+        </div>
+        <label class="slider" id="zsRRow"><span>\(r\) <b id="zsROut">0.75</b></span><input type="range" id="zsR" min="-1.25" max="1.25" step="0.01" value="0.75"></label>
+        <label class="slider" id="zsThRow"><span>\(\theta\) <b id="zsThOut">0</b></span><input type="range" id="zsTh" min="0" max="3.14159" step="0.015708" value="0"></label>
+        <label class="slider" id="zsTRow" hidden><span>sampling period \(T\) <b id="zsTOut">0.2</b></span><input type="range" id="zsT" min="0.05" max="1" step="0.01" value="0.2"></label>
+        <div id="zsX" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>poles</span><b id="zsPoles">—</b></div>
+          <div class="ro"><span>region of convergence</span><b id="zsRoc">—</b></div>
+          <div class="ro hl"><span>as \(n\to\infty\)</span><b id="zsKind">—</b></div>
+        </div>
+        <p class="side-note" id="zsNote"></p>
+      </div>
+    </div>
+  </div>

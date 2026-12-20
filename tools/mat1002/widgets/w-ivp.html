@@ -1,0 +1,25 @@
+<div class="widget" id="w-ivp">
+    <div class="widget-head">
+      <span class="widget-title">Two initial conditions pick out one solution</span>
+      <span class="widget-hint">Drag the starting point and the slope handle</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="ivpCanvas" aria-label="A family of solution curves with one highlighted by its initial value and slope"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="ivPreset">
+          <button aria-pressed="false" data-value="grow">Ex. 4.1</button>
+          <button aria-pressed="true" data-value="osc">Oscillator</button>
+          <button aria-pressed="false" data-value="damp">Damped</button>
+          <button aria-pressed="false" data-value="crit">Critical</button>
+        </div>
+        <div id="ivEq" class="no-math"></div>
+        <div id="ivBasis" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>\(y(0)\)</span><b id="ivY0">—</b></div>
+          <div class="ro"><span>\(y'(0)\)</span><b id="ivV0">—</b></div>
+          <div class="ro hl"><span>constants \(c_1, c_2\)</span><b id="ivC">—</b></div>
+        </div>
+        <p class="side-note">The faint curves are other members of the two-parameter family \(c_1y_1 + c_2y_2\). One value plus one slope picks out exactly one curve: the uniqueness theorem in action.</p>
+      </div>
+    </div>
+  </div>

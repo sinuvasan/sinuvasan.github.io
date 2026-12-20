@@ -1,0 +1,27 @@
+<div class="widget" id="w-conv">
+    <div class="widget-head">
+      <span class="widget-title">Convolution: flip, slide, multiply, integrate</span>
+      <button class="step-btn" id="cvPlay">Slide t from 0</button>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="cvSlide" aria-label="f of tau, g of t minus tau and their product"></canvas></div>
+        <div><canvas id="cvResult" aria-label="The convolution as a function of t"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="cvPreset">
+            <button aria-pressed="false" data-value="oneSin">1 ∗ sin t</button>
+            <button aria-pressed="true" data-value="exps">e⁻ᵗ ∗ e⁻²ᵗ</button>
+            <button aria-pressed="false" data-value="ramp">t ∗ e⁻ᵗ</button>
+          </div>
+          <div id="cvTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <label class="slider"><span>\(t\) <b id="cvTOut">0</b></span><input type="range" id="cvT" min="0" max="100" value="45"></label>
+        <div class="readouts">
+          <div class="ro"><span>shaded area</span><b id="cvArea">—</b></div>
+          <div class="ro hl"><span>formula \((f*g)(t)\)</span><b id="cvExact">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,30 @@
+<div class="widget" id="w-ivt">
+    <div class="widget-head">
+      <span class="widget-title">Reading the start and the end from F(s)</span>
+      <span class="widget-hint">Try each example</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="ivtTime" aria-label="f(t)"></canvas></div>
+        <div><canvas id="ivtS" aria-label="s F(s) against log s"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="ivtPreset">
+            <button aria-pressed="true" data-value="a">Converges</button>
+            <button aria-pressed="false" data-value="b">Step input</button>
+            <button aria-pressed="false" data-value="c">Oscillates</button>
+            <button aria-pressed="false" data-value="d">Grows</button>
+          </div>
+          <div id="ivtTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>\(sF(s)\), \(s \to \infty\)</span><b id="ivtInf">—</b></div>
+          <div class="ro"><span>\(f(0^+)\)</span><b id="ivtF0">—</b></div>
+          <div class="ro"><span>\(sF(s)\), \(s \to 0\)</span><b id="ivtZero">—</b></div>
+          <div class="ro"><span>\(f(t)\) as \(t \to \infty\)</span><b id="ivtFinf">—</b></div>
+        </div>
+        <div class="verdict" id="ivtVerdict"></div>
+      </div>
+    </div>
+  </div>

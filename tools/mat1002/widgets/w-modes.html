@@ -1,0 +1,30 @@
+<div class="widget" id="w-modes">
+    <div class="widget-head">
+      <span class="widget-title">Two masses, two normal modes</span>
+      <span class="widget-hint">Start in one mode and the masses keep a fixed pattern; start anywhere else and the modes mix</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="Two masses on springs and their displacements over time"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="mdPreset">
+          <button aria-pressed="true" data-value="ex3">Ex. 10.3</button>
+          <button aria-pressed="false" data-value="ex4">Ex. 10.4</button>
+          <button aria-pressed="false" data-value="kc">Coupling \(k\)</button>
+        </div>
+        <label class="slider" id="mdKRow"><span>coupling spring \(k\) <b id="mdKOut">1</b></span><input type="range" id="mdK" min="0.1" max="5" step="0.1" value="1"></label>
+        <div class="seg" id="mdStart">
+          <button aria-pressed="true" data-value="given">\(\mathbf y(0) = (1, 0)\)</button>
+          <button aria-pressed="false" data-value="m1">Mode 1 only</button>
+          <button aria-pressed="false" data-value="m2">Mode 2 only</button>
+        </div>
+        <button class="btn btn-small" id="mdPlay" aria-pressed="false">Play motion</button>
+        <div id="mdEq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues \(\lambda = -\omega^2\)</span><b id="mdLam">—</b></div>
+          <div class="ro hl"><span>frequencies \(\omega_1, \omega_2\)</span><b id="mdOm">—</b></div>
+          <div class="ro"><span>mode shapes</span><b id="mdVec">—</b></div>
+        </div>
+        <p class="side-note" id="mdNote"></p>
+      </div>
+    </div>
+  </div>

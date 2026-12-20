@@ -1,0 +1,24 @@
+<div class="widget" id="w-dconv">
+    <div class="widget-head">
+      <span class="widget-title">Convolution \((x * y)_n = \sum_{k=0}^{n} x_ky_{n-k}\), one term at a time</span>
+      <span class="widget-hint">Move \(n\): the reversed sequence \(y_{n-k}\) slides under \(x_k\); multiply and add</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="Discrete convolution step by step"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="dcPreset">
+          <button aria-pressed="true" data-value="fin">Ex. 8.1</button>
+          <button aria-pressed="false" data-value="geo">Ex. 8.2(a)</button>
+          <button aria-pressed="false" data-value="ramp">Ex. 8.2(b)</button>
+          <button aria-pressed="false" data-value="sum">Ex. 8.3</button>
+        </div>
+        <label class="slider"><span>output index \(n\) <b id="dcNOut">2</b></span><input type="range" id="dcN" min="0" max="6" step="1" value="2"></label>
+        <div class="readouts">
+          <div class="ro"><span>sequences</span><b id="dcSeq">—</b></div>
+          <div class="ro hl"><span>\((x * y)_n\)</span><b id="dcSum">—</b></div>
+          <div class="ro"><span>closed form</span><b id="dcForm">—</b></div>
+        </div>
+        <p class="side-note" id="dcNote"></p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAT1002 · Applications of Differential &amp; Difference Equations</title>
+  <meta name="description" content="Course hub for MAT1002 Applications of Differential and Difference Equations: ordinary differential equations, Laplace transforms, matrix methods for systems, equations with variable coefficients, difference equations and Z-transforms. Session notes, live graphs, worked examples, practice problems and assignments.">
+  <meta name="theme-color" content="#070a14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAT1002 · Applications of Differential & Difference Equations">
+  <meta property="og:description" content="Five modules and 60 hours of engineering mathematics, with session notes, live graphs, worked examples, practice problems and personal assignments.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="course.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="../../assets/js/flowfield.js"></script>
+  <script defer src="course.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "courseCode": "MAT1002",
+    "name": "Applications of Differential and Difference Equations",
+    "description": "Ordinary differential equations, Laplace transforms, matrix methods for systems of differential equations, equations with variable coefficients, difference equations and Z-transforms.",
+    "coursePrerequisites": "MAT1001",
+    "numberOfCredits": 4
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Site navigation ===================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">∂</span>
+        <span>Sinuvasan</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#research">Research</a></li>
+        <li><a href="../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="courseTitle">
+      <canvas class="hero-canvas" id="flow" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <span aria-current="page">MAT1002</span>
+        </nav>
+
+        <div class="hero-chips">
+          <span class="chip chip--gold">MAT1002</span>
+          <span class="chip">Syllabus v4.1</span>
+        </div>
+
+        <h1 class="hero-title" id="courseTitle">
+          Applications of Differential<br>
+          <em>&amp;</em> Difference Equations
+        </h1>
+
+        <p class="hero-lede">
+          Differential equations for engineers, in continuous and discrete time: solve ODEs by hand,
+          handle switched and impulsive inputs with the Laplace transform, treat systems with matrices,
+          and model sampled signals with difference equations and Z-transforms. Every module follows
+          the session plan, with notes, live graphs, worked examples and practice problems; model
+          question papers and a mini-project bank complete the course.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modules">
+            Explore the modules
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn" href="MAT1002-syllabus-v4.1.docx" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>
+            Syllabus (.docx)
+          </a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>Credits</dt><dd>4</dd></div>
+          <div><dt>Course type</dt><dd>Theory</dd></div>
+          <div><dt>Lecture hours</dt><dd>60</dd></div>
+          <div><dt>Prerequisite</dt><dd class="mono">MAT1001</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-caption" aria-hidden="true">
+        <span class="hero-caption-label">orbits of</span>
+        <span data-tex="m\,y'' + c\,y' + k\,y = F_0\,u(t-a)"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== Sticky course tabs ===================== -->
+    <nav class="course-tabs" id="courseTabs" aria-label="Course sections">
+      <div class="container">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+          <li><a href="#books">Books</a></li>
+        </ul>
+        <span class="tabs-progress" aria-hidden="true"><span id="tabsProgressBar"></span></span>
+      </div>
+    </nav>
+
+    <!-- ===================== Overview ===================== -->
+    <section class="section" id="overview" aria-labelledby="overviewTitle">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="reveal">
+            <span class="eyebrow">Overview</span>
+            <h2 class="section-title" id="overviewTitle">What this course <em>builds</em></h2>
+            <p class="section-lede">
+              The equations behind springs, circuits, heat flow and digital signals, and the
+              methods that solve them: by hand, with transforms, with matrices, with power series,
+              and step by step in discrete time.
+            </p>
+
+            <ol class="objectives">
+              <li>
+                <span class="obj-num">i</span>
+                <p>Give a comprehensive, introductory knowledge of ordinary differential equations and difference equations.</p>
+              </li>
+              <li>
+                <span class="obj-num">ii</span>
+                <p>Understand Laplace transforms and their application to differential equations.</p>
+              </li>
+              <li>
+                <span class="obj-num">iii</span>
+                <p>Understand matrix algebra, in particular eigenvalues and eigenvectors.</p>
+              </li>
+              <li>
+                <span class="obj-num">iv</span>
+                <p>Develop the skills to analyse discrete-time signals with Z-transforms.</p>
+              </li>
+              <li>
+                <span class="obj-num">v</span>
+                <p>Model and analyse simple engineering problems with analytical methods and MATLAB.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="reveal" style="--d:.1s">
+            <h3 class="sub-title">Course outcomes</h3>
+            <p class="sub-lede">By the end of the course, students will be able to:</p>
+            <ul class="outcomes" id="outcomes"></ul>
+          </div>
+        </div>
+
+        <!-- Hours budget -->
+        <div class="budget card reveal">
+          <div class="budget-head">
+            <h3 class="sub-title">Where the 60 hours go</h3>
+            <p class="sub-lede">60 hours across five modules, each ending with a problem-solving session.</p>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Sessions <b>60 h</b></span>
+            <div class="budget-bar" id="budgetLectures" role="img"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Modules ===================== -->
+    <section class="section" id="modules" aria-labelledby="modulesTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Syllabus</span>
+            <h2 class="section-title" id="modulesTitle">Five modules, <em>one</em> story</h2>
+            <p class="section-lede">
+              Open a module to see its topics, its key results and its lesson page: session notes,
+              live graphs, worked examples, practice, quiz and a personal assignment. Modules 1 and 2
+              are available now; the rest appear here as they are published.
+            </p>
+          </div>
+          <div class="progress-card" id="progressCard" aria-live="polite"></div>
+        </div>
+
+        <div class="module-list" id="moduleList"></div>
+
+        <noscript>
+          <p class="section-lede">Turn on JavaScript to see the interactive module list, or download the syllabus above.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== Explore (interactive demos) ===================== -->
+    <section class="section" id="explore" aria-labelledby="exploreTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Explore</span>
+          <h2 class="section-title" id="exploreTitle">Play with the <em>mathematics</em></h2>
+          <p class="section-lede">
+            Two interactive demos from Modules 1 and 2. Move the sliders and watch the theory respond.
+          </p>
+        </div>
+
+        <div class="demo card reveal" style="--d:.05s">
+          <div class="demo-tabs" role="tablist" aria-label="Interactive demos">
+            <button role="tab" id="tab-spring" aria-controls="panel-spring" aria-selected="true">
+              <span class="mono">M1</span> Mass–spring–damper
+            </button>
+            <button role="tab" id="tab-poles" aria-controls="panel-poles" aria-selected="false" tabindex="-1">
+              <span class="mono">M2</span> Poles &amp; stability
+            </button>
+          </div>
+
+          <!-- Poles -->
+          <div class="demo-panel" role="tabpanel" id="panel-poles" aria-labelledby="tab-poles" hidden>
+            <div class="demo-stage">
+              <canvas id="polesCanvas" aria-label="A pair of poles in the s-plane and the impulse response they produce"></canvas>
+            </div>
+            <div class="demo-controls">
+              <label class="slider">
+                <span>Real part <i>σ</i> <b id="sigOut">−0.30</b></span>
+                <input type="range" id="sigSlider" min="-1.5" max="0.4" step="0.01" value="-0.3">
+              </label>
+              <label class="slider">
+                <span>Imaginary part <i>ω</i> <b id="omOut">2.00</b></span>
+                <input type="range" id="omSlider" min="0" max="3" step="0.01" value="2">
+              </label>
+              <div class="readout">
+                <span class="readout-label">System</span>
+                <span class="readout-value" id="stabOut">—</span>
+              </div>
+              <div class="demo-formula" id="polesTex"></div>
+              <p class="demo-note">Drag the poles in the s-plane. Poles to the left of the imaginary axis give a response that dies out: the system is <em>stable</em>. On the axis it oscillates for ever; to the right it grows.</p>
+            </div>
+          </div>
+
+          <!-- Spring -->
+          <div class="demo-panel" role="tabpanel" id="panel-spring" aria-labelledby="tab-spring">
+            <div class="demo-stage">
+              <canvas id="springCanvas" aria-label="Animated mass-spring-damper and its displacement over time"></canvas>
+            </div>
+            <div class="demo-controls">
+              <label class="slider">
+                <span>Mass <i>m</i> <b id="mOut">1.0</b></span>
+                <input type="range" id="mSlider" min="0.5" max="5" step="0.1" value="1">
+              </label>
+              <label class="slider">
+                <span>Damping <i>c</i> <b id="cOut">0.5</b></span>
+                <input type="range" id="cSlider" min="0" max="8" step="0.05" value="0.5">
+              </label>
+              <label class="slider">
+                <span>Stiffness <i>k</i> <b id="kOut">4.0</b></span>
+                <input type="range" id="kSlider" min="0.5" max="12" step="0.1" value="4">
+              </label>
+              <div class="readout">
+                <span class="readout-label">Regime</span>
+                <span class="readout-value" id="regimeOut">—</span>
+                <span class="readout-sub" id="rootsOut"></span>
+              </div>
+              <div class="demo-formula" data-tex="m\,y'' + c\,y' + k\,y = 0,\quad y(0)=1,\; y'(0)=0" data-display></div>
+              <p class="demo-note">The same equation describes an <em>LCR circuit</em>: <span data-tex="L\,q'' + R\,q' + \tfrac{1}{C}\,q = 0"></span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Assessment ===================== -->
+    <section class="section" id="assessment" aria-labelledby="assessTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Evaluation</span>
+          <h2 class="section-title" id="assessTitle">How you are <em>assessed</em></h2>
+        </div>
+
+        <div class="assess-grid">
+          <div class="card assess-card reveal">
+            <h3 class="sub-title">Theory</h3>
+            <p class="sub-lede">Continuous assessment: CATs, FAT, assignments and a mini project.</p>
+            <div class="donut-wrap" id="donutTheory"></div>
+          </div>
+          <div class="card assess-card reveal">
+            <h3 class="sub-title">Prepare and practise</h3>
+            <p class="sub-lede">Model papers in the exam's own layout, and the mini-project bank with its rubric.</p>
+            <div class="assess-links">
+              <a class="lesson-cta" href="exams/">
+                <span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+                <span><b>Model question papers</b><small>CAT-1 (Modules 1–2) · CAT-2 (Modules 3–4) · FAT (Modules 1–5), with marks, CO and Bloom's level, and an exam timer</small></span>
+              </a>
+              <a class="lesson-cta" href="projects/">
+                <span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span>
+                <span><b>Mini-projects</b><small>14 modelling projects across the five modules · guidelines, 100-mark rubric, timeline and a LaTeX report template</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card matrix-card reveal">
+          <div class="matrix-head">
+            <div>
+              <h3 class="sub-title">Outcome → programme mapping</h3>
+              <p class="sub-lede">The programme outcomes (PO) that each course outcome (CO) supports, as listed in the syllabus.</p>
+            </div>
+            <div class="matrix-legend" aria-hidden="true">
+              <span><i class="lv lv3"></i>mapped</span>
+            </div>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix" id="coPoMatrix"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Books ===================== -->
+    <section class="section" id="books" aria-labelledby="booksTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Reading</span>
+          <h2 class="section-title" id="booksTitle">The <em>bookshelf</em></h2>
+        </div>
+        <div class="shelf" id="shelf"></div>
+
+        <div class="card guide-card reveal">
+          <h3 class="sub-title">Reading guide</h3>
+          <p class="sub-lede">Where each module lives in the books. Kreyszig (10th edition) is the textbook; the study material also draws on Grewal and Glyn James where Kreyszig is brief. Each session on the lesson pages names its Kreyszig sections.</p>
+          <div class="matrix-scroll"><table class="guide" id="readingGuide"></table></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <div>MAT1002 · Syllabus version 4.1</div>
+        <div>Recommended by the Board of Studies on 15 Nov 2023 · Approved by the Academic Council (11th meeting) on 22 Nov 2023</div>
+      </div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

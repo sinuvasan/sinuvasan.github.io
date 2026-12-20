@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-projects · MAT1002</title>
+  <meta name="description" content="MAT1002 mini-projects: guidelines, a 100-mark rubric, fourteen modelling projects across the five modules, and a LaTeX report template.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1002/projects/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23e3c27a' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../mat1002.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="../study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-module="mat1002-projects">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1002</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Mini-projects</span>
+        </nav>
+        <div class="lesson-kicker"><span class="eyebrow">Mini-projects</span></div>
+        <h1 class="lesson-title">Mini-<em>projects</em></h1>
+        <p class="lesson-sub">Model a real engineering situation, solve it by the methods of the course, check it in MATLAB and explain what the mathematics says. Teams of 3–4 choose one of fourteen projects drawn from the syllabus applications.</p>
+        <div class="lesson-facts"><span class="chip chip--gold">14 projects</span><span class="chip">Teams of 3–4</span><span class="chip">Rubric: 100 marks</span><span class="chip">Part of the 40% component</span></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+        <article>
+
+<section class="lesson" id="guide" data-toc="Guidelines and rubric" data-num="G">
+  <div class="lesson-head"><span class="lesson-num">G</span><h2>Guidelines and assessment rubric</h2></div>
+<p class="prose" style="color:var(--muted)">Part of the Assignment/Mini project component • addresses CO5: model real-world problems and solve them with analytical and computational tools.</p>
+<div class="notes"><h3 class="g-h">Purpose</h3>
+<p>The mini-project asks you to take one engineering situation from the <em>Related Applications</em> of the syllabus, build a mathematical model,
+solve it by the methods of this course, check the solution with MATLAB, and explain what the mathematics says about the real system.</p>
+<h3 class="g-h">Organisation</h3>
+<ul><li><p><strong>Teams</strong> of 3–4 students. Each team takes one project from the Mini-Project Bank, as allotted by the faculty.</p></li><li><p><strong>Parameters.</strong> Use the values printed in your project unless the faculty gives your team its own values.</p></li><li><p><strong>Software.</strong> MATLAB (desktop or MATLAB Online, through the university licence if one is available) or GNU Octave. The symbolic
+ commands need the Symbolic Math Toolbox; <code>tf</code>, <code>step</code> and <code>impulse</code> need the Control System Toolbox. If a toolbox is not
+ available, use <code>ode45</code> and your own formulas instead.</p></li><li><p><strong>Every member</strong> must be able to explain every part of the work in the viva.</p></li></ul>
+<h3 class="g-h">Suggested timeline</h3>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><td>Week 1</td><td>Projects allotted; teams read the project and the relevant notes.</td></tr><tr><td>Week 3</td><td>Progress review (5 minutes per team): model derived, analytical solution started.</td></tr><tr><td>Week 5</td><td>MATLAB work complete; draft of the report.</td></tr><tr><td>Week 6</td><td>Report and code submitted on VTOP.</td></tr><tr><td>Week 7</td><td>Presentation (8 minutes) and viva (5 minutes) per team.</td></tr></table></div></div>
+<p>The faculty will announce the actual dates.</p>
+<h3 class="g-h">Deliverables</h3>
+<ol><li><p><strong>Report</strong> of 8–12 pages using the report template (LaTeX or an equivalent word-processor layout), with the sections:
+ Abstract; Introduction; Mathematical model; Analytical solution; Computational solution; Results and discussion; Conclusions; References;
+ Appendix (MATLAB code).</p></li><li><p><strong>MATLAB code</strong>: commented <code>.m</code> files that reproduce every figure in the report.</p></li><li><p><strong>Presentation</strong>: at most 8 slides; one slide each for the model, the solution, the key graph and the interpretation.</p></li></ol>
+<h3 class="g-h">Academic integrity</h3>
+<p>Derivations must be your own. Cite every source you use (textbooks, web pages, measured data). If you use software or AI tools to help with
+code or text, say so in the report; you remain responsible for checking every result. Copied reports or code receive no credit.</p>
+<h3 class="g-h">Assessment rubric (100 marks)</h3>
+<p>Scale the total to the marks your course allots to the mini-project within the Assignment/Mini project component.</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Criterion</th><th>Marks</th><th>Excellent (full marks)</th><th>Satisfactory (about half)</th><th>Inadequate (little or none)</th></tr><tr><td>Mathematical model</td><td>20</td><td>Derived from first principles; assumptions stated and justified; variables and units defined</td><td>Correct equations, assumptions partly stated</td><td>Equations copied without derivation or wrong</td></tr><tr><td>Analytical solution</td><td>25</td><td>Complete and correct; method justified; results checked (substitution, special cases)</td><td>Mostly correct with minor errors or gaps</td><td>Major errors or missing steps</td></tr><tr><td>Computational work</td><td>20</td><td>Code correct, commented and reproducible; agrees with the analytical solution; clear, labelled graphs</td><td>Works but poorly documented; graphs unlabelled</td><td>Missing, incorrect or not reproducible</td></tr><tr><td>Interpretation</td><td>15</td><td>Physical meaning explained; limitations of the model discussed; sensible extensions</td><td>Some interpretation, limited discussion</td><td>Results stated without interpretation</td></tr><tr><td>Report quality</td><td>10</td><td>Well organised; correct notation; figures and references cited</td><td>Readable with some lapses</td><td>Disorganised or incomplete</td></tr><tr><td>Presentation and viva</td><td>10</td><td>Clear talk; every member answers questions confidently</td><td>Adequate; some members unsure</td><td>Unable to explain own work</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td><td></td><td></td><td></td></tr></table></div></div>
+<h3 class="g-h">Mapping to course outcomes</h3>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Projects</th><th>Modules</th><th>Course outcomes</th></tr><tr><td>1–4</td><td>1 (ordinary differential equations)</td><td>CO1, CO5</td></tr><tr><td>5, 6</td><td>2 (Laplace transforms)</td><td>CO2, CO5</td></tr><tr><td>7, 8</td><td>3 (matrix methods)</td><td>CO3, CO5</td></tr><tr><td>9</td><td>2, 3</td><td>CO2, CO3</td></tr><tr><td>10–12</td><td>4 (variable coefficients)</td><td>CO1, CO5</td></tr><tr><td>13, 14</td><td>5 (difference equations and Z-transforms)</td><td>CO4, CO5</td></tr></table></div></div></div>
+</section>
+
+
+<section class="lesson" id="bank" data-toc="Project bank" data-num="B">
+  <div class="lesson-head"><span class="lesson-num">B</span><h2>The project bank: fourteen projects</h2></div>
+<div class="notes"><p>Each project asks for (i) a model derived from first principles, (ii) an analytical solution by the methods of the course, (iii) a computational
+solution and graphs in MATLAB (MATLAB Online or GNU Octave are acceptable), and (iv) an interpretation of the results. Parameter values are given
+so that answers can be checked; your faculty may assign different values to each team.</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>No.</th><th>Project</th><th>Modules</th><th>COs</th></tr><tr><td>1</td><td>Cooling, radioactive decay and carbon dating</td><td>1</td><td>CO1, CO5</td></tr><tr><td>2</td><td>Motion of a particle in a resisting medium (skydiver)</td><td>1</td><td>CO1, CO5</td></tr><tr><td>3</td><td>Mass–spring system: damping, resonance and beats</td><td>1</td><td>CO1, CO5</td></tr><tr><td>4</td><td>LCR circuits: transients, resonance and the mechanical analogy</td><td>1</td><td>CO1, CO5</td></tr><tr><td>5</td><td>Mass–spring system with unit-step and impulse inputs</td><td>2</td><td>CO2, CO5</td></tr><tr><td>6</td><td>Transfer function and stability of a feedback loop</td><td>2</td><td>CO2, CO5</td></tr><tr><td>7</td><td>Vibrations of a two-mass system (two-storey building)</td><td>3</td><td>CO3, CO5</td></tr><tr><td>8</td><td>Vibrations of the CO\(_2\) molecule</td><td>3</td><td>CO3, CO5</td></tr><tr><td>9</td><td>State-space representation and the matrix exponential</td><td>2, 3</td><td>CO2, CO3</td></tr><tr><td>10</td><td>Heat flow in a rod by eigenfunction expansion</td><td>4</td><td>CO1, CO5</td></tr><tr><td>11</td><td>Buckling of a column and critical speeds of a rotating string</td><td>4</td><td>CO1, CO5</td></tr><tr><td>12</td><td>The aging spring and Bessel functions</td><td>4</td><td>CO1, CO5</td></tr><tr><td>13</td><td>Discrete models: loans, cooling and harvesting</td><td>5</td><td>CO4, CO5</td></tr><tr><td>14</td><td>Digital filters as discrete LTI systems</td><td>5</td><td>CO4, CO5</td></tr></table></div></div></div>
+<div class="proj-tools"><button class="step-btn" data-proj="open">Open all</button><button class="step-btn" data-proj="close">Close all</button></div>
+<div class="proj-list"><details class="proj" id="p1">
+  <summary><span class="p-num">1</span><span class="p-title">Cooling, radioactive decay and carbon dating</span><span class="p-meta">Module 1 (first-order equations) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A cup of tea in a room cools according to Newton's law \(\dfrac{\mathrm{d} T}{\mathrm{d} t}=-\kappa(T-T_s)\); a radioactive substance decays
+according to \(\dfrac{\mathrm{d} N}{\mathrm{d} t}=-\lambda N\). Both are first-order linear equations with exponential solutions, and both parameters can be
+estimated from measurements.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Derive and solve both equations. Show how \(\kappa\) follows from two temperature readings and how \(\lambda\) follows from the half-life.</p></li><li><p>Measure the temperature of a cup of tea every 5 minutes for 30 minutes and record the room temperature. (If you cannot measure, use the sample
+ data below, taken in a room at \(T_s=25^\circ\)C.) Estimate \(\kappa\) (a) from two readings and (b) by a least-squares fit of \(\ln(T-T_s)\) against \(t\).</p></li><li><p>Predict when the tea reaches \(40^\circ\)C and compare with the measurement.</p></li><li><p>The half-life of carbon-14 is 5730 years. A wooden sample contains \(30\%\) of the carbon-14 of living wood. Find its age, and find how much the
+ age changes if the half-life is taken as 5700 years.</p></li></ol>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><td>\(t\) (min)</td><td>0</td><td>5</td><td>10</td><td>15</td><td>20</td><td>30</td></tr><tr><td>\(T\) (\(^\circ\)C)</td><td>90.0</td><td>78.2</td><td>68.6</td><td>60.7</td><td>54.2</td><td>44.6</td></tr></table></div></div>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Solve both equations with <code>dsolve</code>; fit \(\kappa\) with <code>polyfit</code>; plot the data, the fitted model and the residuals on one figure.</p>
+<h4>Discussion</h4>
+<p>When does Newton's law fail (very hot liquid, evaporation, a draught)? Why is carbon dating unreliable beyond about 50&thinsp;000 years?</p></div>
+</details><details class="proj" id="p2">
+  <summary><span class="p-num">2</span><span class="p-title">Motion of a particle in a resisting medium</span><span class="p-meta">Module 1 (first-order equations) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A skydiver of mass \(m=70\) kg falls from rest (\(g=9.8\) m/s\(^2\)). Air resistance is modelled either as linear, \(kv\), or as
+quadratic, \(cv^2\).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Linear drag, \(k=14\) kg/s: solve \(m\dot v=mg-kv\), \(v(0)=0\). Find the terminal velocity, the time to reach \(90\%\) of it and the distance
+ fallen in the first 10 s.</p></li><li><p>Quadratic drag, \(c=0.25\) kg/m: solve \(m\dot v=mg-cv^2\) by separation of variables and show \(v=v_T\tanh(gt/v_T)\). Find \(v_T\) and the time
+ to reach \(90\%\) of it.</p></li><li><p>The parachute opens and \(c\) becomes \(25\) kg/m. Find the new terminal (landing) velocity and explain why the skydiver decelerates.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Solve both models with <code>ode45</code> and compare with your formulas. Simulate a jump in which the parachute opens at \(t=20\) s and plot \(v(t)\) and
+the height \(h(t)\) from an initial height of 3000 m.</p>
+<h4>Discussion</h4>
+<p>Which drag law is more realistic at skydiving speeds, and why? What does the model ignore (variation of air density with height)?</p></div>
+</details><details class="proj" id="p3">
+  <summary><span class="p-num">3</span><span class="p-title">Mass–spring system: damping, resonance and beats</span><span class="p-meta">Module 1 (second-order equations) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A mass \(m=1\) kg on a spring \(k=16\) N/m with damping constant \(c\) is driven by \(F(t)=8\cos\omega t\):
+\(\;m\ddot y+c\dot y+ky=F(t)\).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Free motion (\(F=0\)): classify the motion for \(c=0,2,8,10\) and find the critical damping constant.</p></li><li><p>Undamped resonance: \(c=0\), \(\omega=4\), \(y(0)=\dot y(0)=0\). Solve and describe the growth of the amplitude.</p></li><li><p>Beats: \(c=0\), \(\omega=3.8\), \(y(0)=\dot y(0)=0\). Write the solution as a product of sines and find the beat period.</p></li><li><p>With \(c=2\): find the steady-state amplitude \(A(\omega)=\dfrac{8}{\sqrt{(k-m\omega^2)^2+c^2\omega^2}}\), the frequency at which it is largest and
+ the largest amplitude.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Plot \(y(t)\) for each case of Tasks 1–3 (<code>dsolve</code> or <code>ode45</code>). Plot the amplitude-response curves \(A(\omega)\) for
+\(c=0.5,1,2,4\) on one figure and mark the peaks.</p>
+<h4>Discussion</h4>
+<p>Explain why soldiers break step on a bridge and how dampers protect buildings and vehicles.</p></div>
+</details><details class="proj" id="p4">
+  <summary><span class="p-num">4</span><span class="p-title">LCR circuits: transients, resonance and the mechanical analogy</span><span class="p-meta">Module 1 (second-order equations) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A series circuit has \(L=0.5\) H, \(R=10\ \Omega\), \(C=0.01\) F and source \(E(t)=100\sin\omega t\) V.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Derive \(Lq''+Rq'+q/C=E(t)\) from Kirchhoff's voltage law, and the equation for the current \(I=q'\).</p></li><li><p>Find the characteristic roots and the type of transient.</p></li><li><p>Find the steady-state current amplitude \(I_0(\omega)=\dfrac{E_0}{\sqrt{R^2+(\omega L-1/(\omega C))^2}}\), the resonance frequency \(\omega_0\) and
+ \(I_0(\omega_0)\); the quality factor \(Q=\omega_0L/R\) and the half-power bandwidth \(R/L\).</p></li><li><p>At \(\omega=\omega_0\) with \(q(0)=0\), \(I(0)=0\): find \(I(t)\) and the time after which the transient is below \(1\%\) of the steady-state amplitude.</p></li><li><p>Make a table of the analogy between the circuit and a mass–spring system.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Plot \(I(t)\) for \(0\le t\le1\) s; plot \(I_0(\omega)\) for \(R=2,5,10,20\ \Omega\). (Optional: build the circuit in Simulink/Simscape and compare.)</p>
+<h4>Discussion</h4>
+<p>How is resonance used to tune a radio receiver? What does a larger \(R\) do to the resonance curve?</p></div>
+</details><details class="proj" id="p5">
+  <summary><span class="p-num">5</span><span class="p-title">Mass–spring system with unit-step and impulse inputs</span><span class="p-meta">Module 2 (Laplace transforms) · CO2, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A machine part obeys \(y''+2y'+5y=f(t)\), \(y(0)=y'(0)=0\). Compare a constant push for 2 seconds with a sudden hammer blow.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Find the transfer function \(H(s)\), its poles, the impulse response \(h(t)\) and the unit-step response \(g(t)\).</p></li><li><p>Rectangular pulse \(f(t)=10\,[u(t-1)-u(t-3)]\): solve using the second shifting theorem.</p></li><li><p>Hammer blow \(f(t)=10\,\delta(t-1)\): solve, and find the time and size of the largest displacement.</p></li><li><p>Show that pulses of area 10 and width \(\varepsilon=1,0.5,0.1\), starting at \(t=1\), give responses approaching that of Task 3.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Use <code>laplace</code>, <code>ilaplace</code>, <code>heaviside</code> and <code>dirac</code>. Plot the responses of Tasks 2–4 on one figure.</p>
+<h4>Discussion</h4>
+<p>Why is the impulse response a complete description of the system? Relate \(y=h*f\) (convolution) to your results.</p></div>
+</details><details class="proj" id="p6">
+  <summary><span class="p-num">6</span><span class="p-title">Transfer function and stability of a feedback loop</span><span class="p-meta">Module 2 (Laplace transforms) · CO2, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A plant with transfer function \(G(s)=\dfrac{1}{(s+1)(s+2)}\) is controlled by a proportional controller of gain \(K\) with unity feedback.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Show that the closed-loop transfer function is \(T(s)=\dfrac{K}{s^2+3s+2+K}\).</p></li><li><p>Find the poles as functions of \(K\). For which \(K\) is the loop stable? Overdamped, critically damped, underdamped?</p></li><li><p>Use the final value theorem to find the steady-state output and error for a unit-step input.</p></li><li><p>For \(K=10\): find the poles, the steady-state output and (from the step response) the percentage overshoot.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Plot the step responses for \(K=0.1,0.25,1,10,50\) (<code>tf</code> and <code>step</code>, or <code>ilaplace</code>). Plot the pole locations as \(K\) increases.</p>
+<h4>Discussion</h4>
+<p>Explain the trade-off between steady-state accuracy and oscillation. What would an integral term in the controller achieve?</p></div>
+</details><details class="proj" id="p7">
+  <summary><span class="p-num">7</span><span class="p-title">Vibrations of a two-mass system (two-storey building)</span><span class="p-meta">Module 3 (systems, eigenvalues) · CO3, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> Two masses \(m_1=m_2=1\) (the floors of a two-storey frame, with the column stiffness modelled as springs) are connected by springs \(k_1=3\) (ground to mass 1) and \(k_2=2\) (mass 1 to mass 2). \(y_1,y_2\) are the horizontal displacements.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Derive \(y_1''=-5y_1+2y_2\), \(y_2''=2y_1-2y_2\) and write them as \(\mathbf y''=A\mathbf y\).</p></li><li><p>Find the eigenvalues and eigenvectors of \(A\), the natural frequencies and the two normal modes; describe each mode physically.</p></li><li><p>Solve with \(\mathbf y(0)=(1,2)^T\), \(\mathbf y'(0)=\mathbf 0\), and with \(\mathbf y(0)=(1,0)^T\), \(\mathbf y'(0)=\mathbf 0\).</p></li><li><p>Reduce the system to four first-order equations and find the eigenvalues of the \(4\times4\) matrix.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Use <code>eig</code>; plot \(y_1,y_2\) for both initial conditions; animate the two floors (a short loop with <code>plot</code> and <code>drawnow</code>).</p>
+<h4>Discussion</h4>
+<p>Why does an earthquake with a frequency near a natural frequency cause the most damage?</p></div>
+</details><details class="proj" id="p8">
+  <summary><span class="p-num">8</span><span class="p-title">Vibrations of the CO\(_2\) molecule</span><span class="p-meta">Module 3 (systems, eigenvalues) · CO3, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> Model CO\(_2\) as three masses on a line, O–C–O, with oxygen mass \(m\), carbon mass \(M\) and two identical bonds of
+stiffness \(k\). Let \(x_1,x_2,x_3\) be the displacements from equilibrium.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Derive \(m x_1''=k(x_2-x_1)\), \(Mx_2''=k(x_1-2x_2+x_3)\), \(mx_3''=k(x_2-x_3)\) and write \(\mathbf x''=A\mathbf x\).</p></li><li><p>Find the eigenvalues of \(A\): \(0\), \(-k/m\), \(-\frac km\big(1+\frac{2m}{M}\big)\), and the eigenvectors. Interpret each mode
+ (translation, symmetric stretch, asymmetric stretch).</p></li><li><p>Explain the zero eigenvalue using conservation of momentum.</p></li><li><p>With \(m=16\), \(M=12\) (atomic mass units), find the ratio of the two vibration frequencies. Look up the measured wavenumbers of the two
+ stretching modes of CO\(_2\) (cite your source) and compare.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Compute the eigenvalues symbolically (<code>syms</code>, <code>eig</code>) and numerically; animate the two stretching modes.</p>
+<h4>Discussion</h4>
+<p>Which mode absorbs infrared radiation, and why does this matter for the greenhouse effect? What does the linear model leave out (bending modes)?</p></div>
+</details><details class="proj" id="p9">
+  <summary><span class="p-num">9</span><span class="p-title">State-space representation and the matrix exponential</span><span class="p-meta">Modules 2, 3 · CO2, CO3</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> Engineering software represents an \(n\)-th order ODE as a first-order system \(\mathbf x'=A\mathbf x+\mathbf bu\). Consider
+\[ y'''+6y''+11y'+6y=u(t),\qquad y(0)=y'(0)=y''(0)=0 . \]</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>With \(x_1=y\), \(x_2=y'\), \(x_3=y''\), write the system and the companion matrix \(A\). Find its eigenvalues and eigenvectors.</p></li><li><p>Compute \(e^{At}\) in three ways: (a) diagonalization \(Pe^{Dt}P^{-1}\); (b) \(\mathcal L^{-1}\{(sI-A)^{-1}\}\); (c) Cayley–Hamilton,
+ \(e^{At}=\alpha_0I+\alpha_1A+\alpha_2A^2\).</p></li><li><p>Find the unit-step response \(y(t)\) by the Laplace transform and from \(\mathbf x(t)=\int_0^te^{A(t-\tau)}\mathbf b\,\mathrm{d}\tau\); find its steady-state value.</p></li><li><p>Check that \(\operatorname{tr}e^{At}=e^{-t}+e^{-2t}+e^{-3t}\) and \(\det e^{At}=e^{\operatorname{tr}A\,t}\).</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Compare your \(e^{At}\) with <code>expm(A*t)</code> at \(t=1\); plot the step response (<code>ss</code> and <code>step</code>, or <code>ode45</code>).</p>
+<h4>Discussion</h4>
+<p>Why are state-space models preferred for systems with several inputs and outputs?</p></div>
+</details><details class="proj" id="p10">
+  <summary><span class="p-num">10</span><span class="p-title">Heat flow in a rod by eigenfunction expansion</span><span class="p-meta">Module 4 (Sturm–Liouville problems) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A rod \(0\le x\le\pi\) has temperature \(u(x,t)\) with \(u_t=u_{xx}\) (scaled units) and initial temperature \(u(x,0)=x(\pi-x)\).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Ends kept at \(0\): separate variables, solve the Sturm–Liouville problem for \(X(x)\), and show
+ \(u=\sum_{n\text{ odd}}\frac{8}{\pi n^3}\sin nx\,e^{-n^2t}\).</p></li><li><p>How many terms are needed to reproduce \(u(\pi/2,0)=\pi^2/4\) to within \(0.1\%\)? Why does one term suffice for \(t\ge1\)?</p></li><li><p>Find the time at which the midpoint temperature falls to \(10\%\) of its initial value.</p></li><li><p>Insulated ends (\(u_x=0\) at \(x=0,\pi\)): solve again and find the limiting temperature as \(t\to\infty\). Interpret physically.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Plot \(u(x,t)\) as a surface and as curves at \(t=0,0.25,0.5,1,2\). Compare with a numerical solution (<code>pdepe</code> or an explicit finite-difference scheme).</p>
+<h4>Discussion</h4>
+<p>Why do the high-frequency terms die out fastest? Relate this to the smoothing effect of heat conduction.</p></div>
+</details><details class="proj" id="p11">
+  <summary><span class="p-num">11</span><span class="p-title">Buckling of a column and critical speeds of a rotating string</span><span class="p-meta">Module 4 (Sturm–Liouville problems) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A slender column under an axial load \(P\) satisfies \(EIy''+Py=0\); a string of tension \(T\) and density \(\rho\) rotating with
+angular speed \(\omega\) satisfies \(Ty''+\rho\omega^2y=0\). Nonzero solutions exist only for special values of \(P\) or \(\omega\).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Pinned ends \(y(0)=y(L)=0\): show that the critical (Euler) load is \(P_1=\pi^2EI/L^2\) and sketch the first three buckling shapes.</p></li><li><p>Clamped base, free top (\(y(0)=0\), \(y'(L)=0\) in this model): show \(P_1=\pi^2EI/(4L^2)\).</p></li><li><p>A solid steel rod: \(E=200\) GPa, diameter 2 cm, \(L=2\) m (\(I=\pi d^4/64\)). Compute both critical loads.</p></li><li><p>Rotating string, \(y(0)=y(L)=0\): show \(\omega_n=\frac{n\pi}{L}\sqrt{T/\rho}\). For \(T=100\) N, \(\rho=0.01\) kg/m, \(L=1\) m, find the first
+ critical speed in rad/s and rpm.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Find the first eigenvalue of \(y''+\lambda y=0\) numerically by the shooting method (<code>ode45</code> + <code>fzero</code>) for both sets of boundary
+conditions and compare with the exact values.</p>
+<h4>Discussion</h4>
+<p>Why are long columns more dangerous than short ones? Why must a shaft pass quickly through its critical speeds when starting up?</p></div>
+</details><details class="proj" id="p12">
+  <summary><span class="p-num">12</span><span class="p-title">The aging spring and Bessel functions</span><span class="p-meta">Module 4 (Bessel functions) · CO1, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A spring whose stiffness decays with time, \(k(t)=k_0e^{-\alpha t}\), carries a mass \(m\):
+\(\;mx''+k_0e^{-\alpha t}x=0\). Take \(m=1\), \(k_0=4\), \(\alpha=0.1\), \(x(0)=1\), \(x'(0)=0\).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Show that \(s=\dfrac2\alpha\sqrt{\dfrac{k_0}{m}}\,e^{-\alpha t/2}\) turns the equation into Bessel's equation of order 0,
+ \(s^2x_{ss}+sx_s+s^2x=0\).</p></li><li><p>Write \(x=c_1J_0(s)+c_2Y_0(s)\) and determine \(c_1,c_2\) from the initial conditions (use \(J_0'=-J_1\), \(Y_0'=-Y_1\)).</p></li><li><p>Evaluate \(x(10)\), \(x(20)\), \(x(40)\). Explain why the oscillations become slower and larger as the spring weakens.</p></li><li><p>What happens as \(t\to\infty\) (\(s\to0\))? Use the behaviour of \(J_0\) and \(Y_0\) near 0.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Plot the Bessel solution (<code>besselj</code>, <code>bessely</code>) and the <code>ode45</code> solution on one figure for \(0\le t\le60\); plot their difference.</p>
+<h4>Discussion</h4>
+<p>Give engineering examples of systems whose stiffness or mass changes with time (fatigue, a rocket burning fuel).</p></div>
+</details><details class="proj" id="p13">
+  <summary><span class="p-num">13</span><span class="p-title">Discrete models: loans, cooling and harvesting</span><span class="p-meta">Module 5 (difference equations) · CO4, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> Many quantities change in steps: monthly loan balances, readings taken every few minutes, yearly populations.</p>
+<h4>Analytical tasks</h4>
+<ol><li><p><strong>Home loan.</strong> Rs.&thinsp;30 lakh at \(8.5\%\) per year (monthly rate \(i=0.085/12\)) is repaid in \(N\) equal monthly instalments. From
+ \(B_{n+1}=(1+i)B_n-R\) derive \(R=\dfrac{iB_0(1+i)^N}{(1+i)^N-1}\). Find the EMI and the total interest for \(N=240\) and for \(N=180\).</p></li><li><p><strong>Discrete cooling.</strong> With \(\kappa=0.1\) per minute and time step \(h\), \(T_{n+1}=(1-\kappa h)T_n+\kappa hT_s\). Compare with the exact solution
+ for \(h=1,5,15,25\) minutes and explain the behaviour using the characteristic root.</p></li><li><p><strong>Harvesting.</strong> \(P_{n+1}=1.1P_n-H\), \(P_0=400\) (thousand). Find the largest yearly catch \(H\) that does not exhaust the stock, and the
+ year of exhaustion for \(H=50\).</p></li><li><p>Solve each model also by the Z-transform.</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Simulate each model with a <code>for</code> loop and with <code>filter</code>; plot the loan balance for \(N=180\) and \(240\), and the cooling curves.</p>
+<h4>Discussion</h4>
+<p>How much interest does a shorter tenure save? Why can a numerical scheme with too large a step give nonsense?</p></div>
+</details><details class="proj" id="p14">
+  <summary><span class="p-num">14</span><span class="p-title">Digital filters as discrete LTI systems</span><span class="p-meta">Module 5 (Z-transforms) · CO4, CO5</span></summary>
+  <div class="p-body"><p><strong>Background.</strong> A sampled signal \(x_n\) is smoothed by (i) the three-point moving average \(y_n=\frac13(x_n+x_{n-1}+x_{n-2})\), or (ii) the
+recursive filter \(y_n=a\,y_{n-1}+(1-a)\,x_n\) with \(a=0.8\) (zero initial state).</p>
+<h4>Analytical tasks</h4>
+<ol><li><p>Find the transfer functions \(H(z)\), their poles and zeros, and decide stability.</p></li><li><p>Find the impulse and unit-step responses. For filter (ii), after how many samples does the step response first exceed \(95\%\) of its final value?</p></li><li><p>Frequency response: put \(z=e^{i\omega}\). Show \(|H(e^{i\omega})|=\frac13|1+2\cos\omega|\) for (i) and find \(|H|\) at \(\omega=0\) and
+ \(\omega=\pi\) for (ii). Which frequencies does each filter remove?</p></li><li><p>What happens to filter (ii) if \(a=1.2\)?</p></li></ol>
+<h4>Computational tasks (MATLAB)</h4>
+<p>Generate \(x_n=\sin(2\pi n/50)+\) noise (<code>randn</code>), apply both filters with <code>filter</code>, and plot input and outputs with <code>stem</code>/<code>plot</code>;
+plot \(|H(e^{i\omega})|\) for \(0\le\omega\le\pi\). Check your \(H(z)\) with <code>ztrans</code>/<code>iztrans</code>.</p>
+<h4>Discussion</h4>
+<p>Compare the delay and smoothing of the two filters. Where are such filters used (sensor data, audio, stock-price averages)?</p></div>
+</details></div>
+</section>
+
+
+<section class="lesson" id="report" data-toc="Report template" data-num="R">
+  <div class="lesson-head"><span class="lesson-num">R</span><h2>Report template</h2></div>
+
+  <div class="prose">
+    <p>Write the report (8–12 pages) with the LaTeX template below. It compiles on its own, for example on Overleaf: upload the file, fill in the
+    title page and replace the guidance text in each section. The template has the sections the rubric expects: abstract, introduction,
+    mathematical model, analytical solution, computational solution, results and discussion, conclusions, references, MATLAB code in an
+    appendix, and a declaration.</p>
+  </div>
+  <p><a class="btn btn-small" href="MAT1002-mini-project-report-template.tex" download>Download the report template (.tex)</a></p>
+  <p class="side-note">A word processor may be used instead, with the same sections in the same order.</p>
+
+</section>
+
+  <nav class="pager" aria-label="Course navigation">
+    <a href="../"><small>← Back</small>Course hub</a>
+    <span></span>
+  </nav>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1002 · Mini-projects</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

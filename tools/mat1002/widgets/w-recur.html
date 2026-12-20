@@ -1,0 +1,27 @@
+<div class="widget" id="w-recur">
+    <div class="widget-head">
+      <span class="widget-title">First-order equations \(y_{n+1} = ay_n + b\): equilibrium plus a geometric term</span>
+      <span class="widget-hint">\(y_n = y^* + (y_0 - y^*)a^n\) with \(y^* = b/(1 - a)\); the size and sign of \(a\) decide everything</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Terms of a first-order difference equation"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="rcPreset">
+          <button aria-pressed="false" data-value="hanoi">Ex. 2.1</button>
+          <button aria-pressed="true" data-value="tea">Ex. 2.2</button>
+          <button aria-pressed="false" data-value="fish">Ex. 2.4</button>
+          <button aria-pressed="false" data-value="osc">\(a &lt; 0\)</button>
+        </div>
+        <label class="slider"><span>\(a\) <b id="rcAOut">0.8</b></span><input type="range" id="rcA" min="-1.5" max="2.2" step="0.05" value="0.8"></label>
+        <label class="slider"><span>\(b\) <b id="rcBOut">5</b></span><input type="range" id="rcB" min="-60" max="60" step="1" value="5"></label>
+        <label class="slider"><span>\(y_0\) <b id="rcYOut">95</b></span><input type="range" id="rcY" min="-50" max="500" step="1" value="95"></label>
+        <div class="readouts">
+          <div class="ro"><span>equilibrium \(y^*\)</span><b id="rcEq">—</b></div>
+          <div class="ro"><span>solution</span><b id="rcSol">—</b></div>
+          <div class="ro hl"><span>behaviour</span><b id="rcKind">—</b></div>
+          <div class="ro"><span id="rcExtraL">—</span><b id="rcExtra">—</b></div>
+        </div>
+        <p class="side-note" id="rcNote"></p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,24 @@
+<div class="widget" id="w-expand">
+    <div class="widget-head">
+      <span class="widget-title">An eigenfunction expansion converges to \(f\)</span>
+      <span class="widget-hint">Add terms and watch the partial sum settle onto the function</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A function and the partial sum of its eigenfunction expansion"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="exPreset">
+          <button aria-pressed="true" data-value="xsin">Ex. 3.1</button>
+          <button aria-pressed="false" data-value="mixed">Ex. 3.2</button>
+          <button aria-pressed="false" data-value="xcos">Ex. 3.3</button>
+          <button aria-pressed="false" data-value="para">Ex. 3.4</button>
+        </div>
+        <div id="exF" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>number of terms \(N\) <b id="exNOut">3</b></span><input type="range" id="exN" min="1" max="40" step="1" value="3"></label>
+        <div class="readouts">
+          <div class="ro"><span>first coefficients</span><b id="exC">—</b></div>
+          <div class="ro hl"><span>mean-square error</span><b id="exE">—</b></div>
+        </div>
+        <p class="side-note" id="exNote"></p>
+      </div>
+    </div>
+  </div>

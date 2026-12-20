@@ -34,6 +34,39 @@
     });
   }
 
+  // Teaching card 2: a damped response, continuous and sampled
+  function teachArt2() {
+    const c = $("#teachArt2");
+    if (!c) return;
+    let t = 0, raf = null, visible = false;
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = r.width, h = r.height, y0 = h * 0.5, A = h * 0.34, L = 26, R = w - 20;
+      ctx.clearRect(0, 0, w, h);
+      const f = (x) => Math.exp(-2.2 * x) * Math.cos(14 * x - t);
+      ctx.strokeStyle = "rgba(227,194,122,.25)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(L, y0); ctx.lineTo(R, y0); ctx.stroke();
+      ctx.setLineDash([3, 5]);
+      [1, -1].forEach((sg) => { ctx.beginPath(); for (let i = 0; i <= 200; i++) { const x = i / 200, X = L + x * (R - L), Y = y0 - sg * A * Math.exp(-2.2 * x); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); });
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(244,236,219,.75)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = i / 400, X = L + x * (R - L), Y = y0 - A * f(x); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke();
+      for (let n = 0; n <= 28; n++) {
+        const x = n / 28, X = L + x * (R - L), Y = y0 - A * f(x);
+        ctx.strokeStyle = "rgba(227,194,122,.6)"; ctx.beginPath(); ctx.moveTo(X, y0); ctx.lineTo(X, Y); ctx.stroke();
+        ctx.fillStyle = "#f3d791"; ctx.beginPath(); ctx.arc(X, Y, 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.font = "italic 15px Fraunces, Georgia, serif"; ctx.fillStyle = "rgba(231,225,211,.75)";
+      ctx.fillText("y(t) and its samples yₙ", 18, h - 18);
+    }
+    const loop = () => { if (!visible) { raf = null; return; } t += 0.02; draw(); raf = requestAnimationFrame(loop); };
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting && !reduceMotion; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(c);
+    draw();
+    window.addEventListener("resize", draw);
+  }
+
   // Teaching card: level curves of a saddle drifting slowly
   function teachArt() {
     const c = $("#teachArt");
@@ -79,7 +112,7 @@
   }
 
   function boot() {
-    nav(); reveal(); math(); teachArt();
+    nav(); reveal(); math(); teachArt(); teachArt2();
     const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
     const hero = $("#heroFlow");
     if (hero && window.SymmetryFlow) SymmetryFlow.mount(hero, { centre: [0.72, 0.5] });

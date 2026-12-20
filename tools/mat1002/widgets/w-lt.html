@@ -1,0 +1,29 @@
+<div class="widget" id="w-lt">
+    <div class="widget-head">
+      <span class="widget-title">The transform is an area</span>
+      <span class="widget-hint">Change s and the function</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="ltTime" aria-label="f(t), the weight e to the minus st, and their product with the area shaded"></canvas></div>
+        <div><canvas id="ltS" aria-label="F(s) as a function of s"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="ltF">
+            <button aria-pressed="false" data-value="one">1</button>
+            <button aria-pressed="false" data-value="t">t</button>
+            <button aria-pressed="false" data-value="exp">eᵗ</button>
+            <button aria-pressed="true" data-value="sin">sin 2t</button>
+            <button aria-pressed="false" data-value="cos">cos 2t</button>
+          </div>
+          <div id="ltTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <label class="slider"><span>\(s\) <b id="ltSOut">1</b></span><input type="range" id="ltSv" min="0.05" max="4" step="0.01" value="1"></label>
+        <div class="readouts">
+          <div class="ro"><span>shaded area (numerical)</span><b id="ltNum">—</b></div>
+          <div class="ro hl"><span>formula \(F(s)\)</span><b id="ltExact">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>

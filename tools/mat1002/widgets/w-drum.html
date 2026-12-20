@@ -1,0 +1,25 @@
+<div class="widget" id="w-drum">
+    <div class="widget-head">
+      <span class="widget-title">The circular membrane: radial modes \(J_0(\alpha_m r)\cos\alpha_m t\)</span>
+      <span class="widget-hint">Top view (left) and a cross-section through the centre (right)</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="A vibrating circular drum seen from above and in section"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="drPreset">
+          <button aria-pressed="true" data-value="ex">Ex. 12.3: \(f = 1 - r^2\)</button>
+          <button aria-pressed="false" data-value="1">Mode 1</button>
+          <button aria-pressed="false" data-value="2">Mode 2</button>
+          <button aria-pressed="false" data-value="3">Mode 3</button>
+        </div>
+        <label class="slider"><span>time \(t\) <b id="drTOut">0</b></span><input type="range" id="drT" min="0" max="10" step="0.01" value="0"></label>
+        <button class="btn btn-small" id="drPlay" aria-pressed="false">Play</button>
+        <div class="readouts">
+          <div class="ro"><span>zeros \(\alpha_1, \alpha_2, \alpha_3\) of \(J_0\)</span><b id="drA">—</b></div>
+          <div class="ro hl"><span>coefficients \(A_1, A_2, A_3\)</span><b id="drC">—</b></div>
+          <div class="ro"><span>\(u(0, t)\) (centre)</span><b id="drU">—</b></div>
+        </div>
+        <p class="side-note" id="drNote"></p>
+      </div>
+    </div>
+  </div>

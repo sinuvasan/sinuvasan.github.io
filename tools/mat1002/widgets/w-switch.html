@@ -1,0 +1,28 @@
+<div class="widget" id="w-switch">
+    <div class="widget-head">
+      <span class="widget-title">Switch on, switch off, or strike: the response of a spring</span>
+      <span class="widget-hint">Move the switching time and the damping</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage rows">
+        <div><canvas id="swY" aria-label="Displacement y(t)"></canvas></div>
+        <div><canvas id="swIn" aria-label="Input r(t)"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div class="seg" id="swPreset">
+          <button aria-pressed="true" data-value="blow">Ex. 8.2</button>
+          <button aria-pressed="false" data-value="off">Ex. 8.4</button>
+          <button aria-pressed="false" data-value="step">Step</button>
+          <button aria-pressed="false" data-value="hammer">Impulse</button>
+        </div>
+        <div id="swEq" class="no-math" style="overflow-x:auto;font-size:14px;margin-top:10px"></div>
+        <label class="slider"><span><span id="swALab">time</span> <b id="swAOut">—</b></span><input type="range" id="swA" min="0" max="12" step="0.01" value="6.2832"></label>
+        <label class="slider"><span>damping \(c\) <b id="swCOut">0</b></span><input type="range" id="swC" min="0" max="4" step="0.05" value="0"></label>
+        <div class="readouts">
+          <div class="ro hl"><span>largest \(|y|\) after the input acts</span><b id="swAmp">—</b></div>
+          <div class="ro"><span>\(y\) at the end of the plot</span><b id="swEnd">—</b></div>
+        </div>
+        <p class="side-note" id="swNote"></p>
+      </div>
+    </div>
+  </div>

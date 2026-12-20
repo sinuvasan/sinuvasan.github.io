@@ -1,0 +1,22 @@
+<div class="widget" id="w-family">
+    <div class="widget-head">
+      <span class="widget-title">One initial condition picks one curve from the family</span>
+      <span class="widget-hint">Drag the point; short strokes show the slope \(y' = r - p\,y\)</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Slope field and solution curves of a first-order linear ODE"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="fmPreset">
+          <button aria-pressed="true" data-value="ex1">Ex. 1.1</button>
+          <button aria-pressed="false" data-value="ex2">Ex. 1.2</button>
+          <button aria-pressed="false" data-value="ex4">Ex. 1.4</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>ODE</span><b id="fmEq" class="no-math">—</b></div>
+          <div class="ro"><span>general solution</span><b id="fmSol" class="no-math">—</b></div>
+          <div class="ro hl"><span>\(c\) for this curve</span><b id="fmC">—</b></div>
+        </div>
+        <p class="side-note" id="fmNote"></p>
+      </div>
+    </div>
+  </div>

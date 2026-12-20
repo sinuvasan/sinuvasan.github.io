@@ -1,0 +1,28 @@
+<div class="widget" id="w-qform">
+    <div class="widget-head">
+      <span class="widget-title">Principal axes of \(Q = ax_1^2 + 2bx_1x_2 + cx_2^2\)</span>
+      <span class="widget-hint">The eigenvectors of the matrix of \(Q\) are the axes of every level curve</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Level curves of a quadratic form with its principal axes"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="qfPreset">
+          <button aria-pressed="true" data-value="5,2,2,6">Ex. 7.1</button>
+          <button aria-pressed="false" data-value="1,2,1,3">Ex. 7.2</button>
+          <button aria-pressed="false" data-value="1,1,1,2">Semidefinite</button>
+          <button aria-pressed="false" data-value="-3,1,-2,-4">Negative</button>
+        </div>
+        <label class="slider"><span>\(a\) <b id="qfAOut">5</b></span><input type="range" id="qfA" min="-5" max="6" step="0.5" value="5"></label>
+        <label class="slider"><span>\(b\) <b id="qfBOut">2</b></span><input type="range" id="qfB" min="-4" max="4" step="0.5" value="2"></label>
+        <label class="slider"><span>\(c\) <b id="qfCOut">2</b></span><input type="range" id="qfC" min="-5" max="6" step="0.5" value="2"></label>
+        <label class="slider"><span>level \(Q = k\) <b id="qfKOut">6</b></span><input type="range" id="qfK" min="-8" max="8" step="0.5" value="6"></label>
+        <div class="readouts">
+          <div class="ro"><span>eigenvalues of \(\begin{bmatrix}a&b\\b&c\end{bmatrix}\)</span><b id="qfLam">—</b></div>
+          <div class="ro"><span>canonical form</span><b id="qfCan">—</b></div>
+          <div class="ro hl"><span>nature</span><b id="qfNat">—</b></div>
+          <div class="ro"><span>rank · index · signature</span><b id="qfRIS">—</b></div>
+        </div>
+        <p class="side-note">Gold: the curve \(Q = k\). Faint: other levels. Blue and red: the principal axes \(\mathbf x_1, \mathbf x_2\), along which \(Q = \lambda_1y_1^2 + \lambda_2y_2^2\).</p>
+      </div>
+    </div>
+  </div>

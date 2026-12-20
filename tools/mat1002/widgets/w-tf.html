@@ -1,0 +1,31 @@
+<div class="widget" id="w-tf">
+    <div class="widget-head">
+      <span class="widget-title">Poles of G(s) and the response</span>
+      <span class="widget-hint">Change damping ratio ζ and natural frequency ω</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage split">
+        <div><canvas id="tfPlane" aria-label="Poles of the transfer function"></canvas></div>
+        <div><canvas id="tfTime" aria-label="Response of the system"></canvas></div>
+      </div>
+      <div class="widget-side">
+        <div>
+          <div class="seg" id="tfInput">
+            <button aria-pressed="true" data-value="step">Step</button>
+            <button aria-pressed="false" data-value="impulse">Impulse</button>
+            <button aria-pressed="false" data-value="sine">sin t</button>
+          </div>
+          <div id="tfTex" class="no-math" style="margin-top:12px;overflow-x:auto"></div>
+        </div>
+        <div>
+          <label class="slider"><span>damping ratio \(\zeta\) <b id="tfZOut">0.3</b></span><input type="range" id="tfZ" min="0" max="2" step="0.01" value="0.3"></label>
+          <label class="slider" style="margin-top:12px"><span>natural frequency \(\omega\) <b id="tfWOut">2</b></span><input type="range" id="tfW" min="0.5" max="4" step="0.05" value="2"></label>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>poles</span><b id="tfPoles">—</b></div>
+          <div class="ro hl"><span>step overshoot</span><b id="tfOver">—</b></div>
+          <div class="ro"><span>type</span><b id="tfKind" style="font-size:12px">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>

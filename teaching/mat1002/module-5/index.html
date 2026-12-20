@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 5 · Difference Equations and Z-Transforms · MAT1002</title>
+  <meta name="description" content="MAT1002 Module 5: difference equations, first and second order linear equations, particular integrals, the Z-transform and its properties, inverse Z-transform, convolution, solving difference equations, transfer functions and stability of discrete systems, with live graphs, worked examples and practice problems.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/teaching/mat1002/module-5/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='21' font-family='Georgia' font-style='italic' font-size='15' fill='%23e3c27a' text-anchor='middle'%3E%F0%9D%92%B5%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../mat1002.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../../../assets/js/flowfield.js"></script>
+  <script defer src="../../../assets/js/lesson-kit.js"></script>
+  <script defer src="widgets.js"></script>
+  <script defer src="../study.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../../">Home</a></li>
+        <li><a href="../../../#research">Research</a></li>
+        <li><a href="../../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../../#projects">Projects</a></li>
+        <li><a href="../../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" data-module="mat1002-m5">
+    <section class="lesson-hero">
+      <canvas id="heroFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <a href="../">MAT1002</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Module 5</span>
+        </nav>
+        <div class="lesson-kicker"><span class="big">05</span><span class="eyebrow">Module</span></div>
+        <h1 class="lesson-title">Difference Equations &amp; <em>Z-Transforms</em></h1>
+        <p class="lesson-sub">Mathematics in discrete time. Difference equations and their models (loans, cooling, harvesting, Fibonacci), solved by characteristic roots and particular integrals; then the Z-transform, its inverse and convolution, and their use for discrete systems: transfer functions, impulse and step responses, and stability.</p>
+        <div class="lesson-facts">
+          <span class="chip chip--gold">12 hours · 11 sessions + problem solving</span>
+          <span class="chip">Outcome CO4</span>
+          <span class="chip">5 live graphs</span>
+          <span class="chip">47 worked examples</span>
+        </div>
+        <p class="follows">Follows the MAT1002 study material (student notes, problem-solving session, formula sheet and study aids). Kreyszig does not treat difference equations or the Z-transform, so this module follows <b>Glyn James, Advanced Modern Engineering Mathematics</b> and <b>B. S. Grewal, Higher Engineering Mathematics</b>. Session, example and practice numbers match the printed notes.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="toc-mobile"><label class="sr-only" for="tocSelect">Jump to section</label><select id="tocSelect"></select></div>
+
+      <div class="lesson-layout">
+        <aside class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol id="tocList"></ol>
+          <div class="toc-progress" aria-hidden="true"><i id="tocBar"></i></div>
+        </aside>
+
+        <article>
+
+<!-- =====================================================================
+     Plan Module at a glance
+     ===================================================================== -->
+<section class="lesson" id="plan" data-toc="Module at a glance" data-num="Plan">
+  <div class="lesson-head"><span class="lesson-num">Plan</span><h2>Module at a glance: session plan and materials</h2></div>
+
+  <div class="prose"><p>The syllabus gives Module 5 twelve hours: eleven one-hour sessions and one problem-solving session. Sessions 1–4 solve difference equations directly: operators and models, first-order equations, characteristic roots and particular integrals. Sessions 5–9 build the Z-transform, its inverse and convolution, and use them to solve difference equations. Sessions 10–11 treat discrete-time systems: transfer functions, responses and stability. The one-sided transform is used throughout; inverses are found by partial fractions and long division.</p></div>
+  <div class="plan-scroll">
+    <table class="plan">
+      <thead><tr><th>Session</th><th>Topic</th><th>Sources</th></tr></thead>
+      <tbody><tr><td>1</td><td><a href="#s1">Difference Equations: Operators, Order, Solutions and Models</a><small>Sequences and difference equations; The operators \(\Delta\) and \(E\); The simplest equation and verifying solutions; Forming a difference equation; Models.</small></td><td class="books">B.&nbsp;S.&nbsp;Grewal, , Difference Equations; Glyn James, , difference equations (in the \(z\)-transform chapter). Kreyszig does not treat difference equations.</td></tr><tr><td>2</td><td><a href="#s2">First-Order Linear Difference Equations</a><small>The equation \(y_{n+1}=ay_n+b\); CF + PI for \(y_{n+1}-ay_n=f(n)\).</small></td><td class="books">B.&nbsp;S.&nbsp;Grewal, , Difference Equations (complementary function, particular integral); Glyn James, , first-order difference equations.</td></tr><tr><td>3</td><td><a href="#s3">Homogeneous Linear Difference Equations with Constant Coefficients</a><small>The characteristic equation.</small></td><td class="books">B.&nbsp;S.&nbsp;Grewal, , Difference Equations (complementary function); Glyn James, , second-order difference equations. The Fibonacci recursion also appears in Kreyszig, Problem Set 15.3, Problem 20.</td></tr><tr><td>4</td><td><a href="#s4">Nonhomogeneous Equations: the Particular Integral</a><small>Structure of the solution; Rules for the particular integral.</small></td><td class="books">B.&nbsp;S.&nbsp;Grewal, , Difference Equations (rules for finding the particular integral); Glyn James, , second-order difference equations.</td></tr><tr><td>5</td><td><a href="#s5">The Z-Transform: Definition, Sampled Signals and Standard Transforms</a><small>Definition; Sampled signals; Standard transforms.</small></td><td class="books">Glyn James, , the \(z\) transform (definition, sampling, standard transforms); B.&nbsp;S.&nbsp;Grewal, , Z-transforms. Kreyszig does not treat the Z-transform.</td></tr><tr><td>6</td><td><a href="#s6">Properties of the Z-Transform</a><small>The properties.</small></td><td class="books">Glyn James, , properties of the \(z\) transform (shift theorems, multiplication by \(a^n\) and \(n\), initial and final value theorems); B.&nbsp;S.&nbsp;Grewal, , Z-transforms.</td></tr><tr><td>7</td><td><a href="#s7">The Inverse Z-Transform</a><small>Methods.</small></td><td class="books">Glyn James, , the inverse \(z\) transform (partial fractions, power series); B.&nbsp;S.&nbsp;Grewal, , inverse Z-transforms. (The residue method is not part of this course.)</td></tr><tr><td>8</td><td><a href="#s8">Convolution and the Convolution Theorem</a><small>Definitions and theorems.</small></td><td class="books">Glyn James, , convolution and the \(z\) transform; B.&nbsp;S.&nbsp;Grewal, , Z-transforms (convolution theorem).</td></tr><tr><td>9</td><td><a href="#s9">Solving Difference Equations by the Z-Transform</a><small>The method.</small></td><td class="books">Glyn James, , solution of difference equations using \(z\) transforms; B.&nbsp;S.&nbsp;Grewal, , application of Z-transforms to difference equations.</td></tr><tr><td>10</td><td><a href="#s10">Transfer Function; Impulse and Step Responses; Discrete LTI Systems</a><small>Transfer function; Impulse response and convolution.</small></td><td class="books">Glyn James, , discrete-time linear systems, the \(z\) transfer function, impulse response and convolution; B.&nbsp;S.&nbsp;Grewal, , Z-transforms. Compare the transfer function \(H(s)\) of Module 2.</td></tr><tr><td>11</td><td><a href="#s11">Stability of Discrete Systems; the \(s\)-Plane and the \(z\)-Plane</a><small>BIBO stability; The \(s\)-plane and the \(z\)-plane; A test for second-order systems.</small></td><td class="books">Glyn James, , stability of discrete-time systems (pole locations, Jury criterion for second-order systems); B.&nbsp;S.&nbsp;Grewal, , Z-transforms. The full Jury table is not part of this course.</td></tr><tr class="review"><td>12</td><td><a href="#pss">Problem-solving session</a><small>Mixed exam-level problems from the whole module, with final answers.</small></td><td class="books">–</td></tr></tbody>
+    </table>
+  </div>
+  <h3>Materials on this page</h3>
+  <div class="materials"><a href="#prereq"><span class="m-num">Before you start</span><b>Prerequisite knowledge</b><small>What you need from MAT1001 and school mathematics, with a self-check.</small></a><a href="#s1"><span class="m-num">Sessions</span><b>11 sessions of notes</b><small>Definitions, results, derivations, worked examples (step by step) and practice problems with answers.</small></a><a href="#pss"><span class="m-num">Session 12</span><b>Problem-solving session</b><small>Exam-level problems; check your final answers.</small></a><a href="#formulas"><span class="m-num">Revise</span><b>Formula sheet</b><small>Every formula of the module on cards.</small></a><a href="#quiz"><span class="m-num">Test yourself</span><b>Objective quiz</b><small>20 multiple-choice questions (answers discussed in class).</small></a><a href="#assignment"><span class="m-num">Assess</span><b>Personal assignment</b><small>Type the last four digits of your register number to get your own questions.</small></a><a href="#exam"><span class="m-num">Exam</span><b>Exam preparation</b><small>Choosing the method, common mistakes and a practice set with answers.</small></a><a href="#checklist"><span class="m-num">Track</span><b>Completion checklist</b><small>Tick off what you can do; saved in your browser.</small></a></div>
+
+</section>
+
+
+<!-- =====================================================================
+     Pre Before you start
+     ===================================================================== -->
+<section class="lesson" id="prereq" data-toc="Before you start" data-num="Pre">
+  <div class="lesson-head"><span class="lesson-num">Pre</span><h2>Before you start: prerequisite knowledge</h2></div>
+<p class="prose" style="color:var(--muted)">What you need before difference equations and Z-transforms: series, partial fractions, complex numbers, Modules 1 and 2.</p>
+  <div class="notes">
+<p>Module 5 is the discrete counterpart of Modules 1 and 2: difference equations play the role of ODEs, and the Z-transform plays the role of the
+Laplace transform. Revise the items below and try the self-check at the end.</p>
+<h3>Sequences and series</h3>
+<div class="box box--result"><span class="box-label">Facts used constantly</span><p>Finite geometric sum: \(\sum_{k=0}^{n-1}r^k=\dfrac{1-r^n}{1-r}\) (\(r\neq1\)). Infinite: \(\sum_{n\ge0}r^n=\dfrac1{1-r}\) for \(|r|&lt;1\).<br>
+Differentiating term by term: \(\sum_{n\ge1}nw^{n-1}=\dfrac{1}{(1-w)^2}\), so \(\sum_{n\ge0}nw^n=\dfrac{w}{(1-w)^2}\) (\(|w|&lt;1\)).<br>
+\(\sum_{k=0}^nk=\tfrac12n(n+1)\); \(a^n\to0\) iff \(|a|&lt;1\). To solve \(a^n&lt;c\) (\(0&lt;a&lt;1\)): \(n&gt;\dfrac{\ln c}{\ln a}\).</p></div>
+<h3>Partial fractions</h3>
+<div class="box box--result"><span class="box-label">Rules</span><p>Simple factors: \(\dfrac{N(z)}{(z-a)(z-b)}=\dfrac{A}{z-a}+\dfrac{B}{z-b}\), with \(A=\dfrac{N(a)}{a-b}\) (cover-up).<br>
+Repeated factor: \(\dfrac{A}{z-a}+\dfrac{B}{(z-a)^2}\); find \(B\) by cover-up and \(A\) by comparing the highest power (or putting a convenient \(z\)).<br>
+The numerator must have lower degree than the denominator; this is why we expand \(X(z)/z\) rather than \(X(z)\).</p></div>
+<h3>Complex numbers</h3>
+<div class="box box--result"><span class="box-label">Polar form</span><p>\(\alpha+i\beta=re^{i\theta}\), \(r=\sqrt{\alpha^2+\beta^2}\), \(\theta=\arg(\alpha+i\beta)\) (watch the quadrant). De Moivre: \((re^{i\theta})^n=r^ne^{in\theta}\),
+so \(\operatorname{Re}\) and \(\operatorname{Im}\) give \(r^n\cos n\theta\), \(r^n\sin n\theta\). \(e^{i\theta}=\cos\theta+i\sin\theta\); \(|z|&lt;1\) is the inside of
+the unit circle.</p></div>
+<h3>From Modules 1 and 2</h3>
+<ul><li><p>Constant-coefficient ODEs: characteristic equation; real, repeated and complex roots; undetermined coefficients with the modification rule.</p></li><li><p>Laplace transform: \(\mathcal{L}\{y'\}=sY-y(0)\), solving IVPs by transform, partial fractions, convolution \(\mathcal{L}\{f*g\}=FG\).</p></li><li><p>Transfer function \(H(s)=Y/X\) with zero initial conditions; stability from the poles of \(H(s)\) (left half-plane).</p></li></ul>
+<h3>Self-check</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Try these; answers on the right</span></div><ol class="practice-list"><li><div class="pq"><p>\(\sum_{k=0}^{n-1}3^k\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac12(3^n-1)\)</p></div></details></li><li><div class="pq"><p>Partial fractions of \(\dfrac{1}{(z-1)(z-2)}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac1{z-1}+\frac1{z-2}\)</p></div></details></li><li><div class="pq"><p>Polar form of \(-1+i\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\sqrt2\,e^{i3\pi/4}\)</p></div></details></li><li><div class="pq"><p>\((1+i)^8\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(16\)</p></div></details></li><li><div class="pq"><p>Smallest integer \(n\) with \(0.9^n&lt;0.1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(22\)</p></div></details></li><li><div class="pq"><p>Roots of \(\lambda^2-2\lambda+5=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1\pm2i\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{L}\{e^{-2t}\}\) and its pole.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac1{s+2}\); \(s=-2\)</p></div></details></li><li><div class="pq"><p>\(\sum_{n\ge0}nw^n\) for \(|w|&lt;1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{w}{(1-w)^2}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S1 Operators, order, models
+     ===================================================================== -->
+<section class="lesson" id="s1" data-toc="Operators, order, models" data-num="S1">
+  <div class="lesson-head"><span class="lesson-num">S1</span><h2>Difference Equations: Operators, Order, Solutions and Models</h2></div>
+  <div class="session-meta"><span class="chip">Session 1</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Difference Equations; Glyn James, <em>Advanced Modern Engineering Mathematics</em>, difference equations (in the \(z\)-transform chapter). Kreyszig does not treat difference equations.</span></div>
+  <div class="notes">
+<h3>Sequences and difference equations</h3>
+<div class="box box--defn"><span class="box-label">Difference equation</span><p>A <strong>difference equation</strong> is a relation between terms of a sequence \(y_0,y_1,y_2,\dots\) (we write \(y_n=y(n)\)). Its <strong>order</strong> is the
+difference between the largest and the smallest index that occur. A <strong>linear equation of order \(k\) with constant coefficients</strong> is
+\[ y_{n+k}+a_{k-1}y_{n+k-1}+\dots+a_1y_{n+1}+a_0y_n=f(n),\qquad a_0\neq0 . \]
+It is <strong>homogeneous</strong> if \(f(n)\equiv0\). A <strong>solution</strong> is a sequence that satisfies the equation for every \(n\ge0\).</p></div>
+<div class="box box--note"><span class="box-label">The discrete analogue of an ODE</span><p>\(y_n\) is the state of a system at the \(n\)-th step (day, year, sampling instant). Given the \(k\) starting values \(y_0,\dots,y_{k-1}\), the
+equation produces every later term, so an initial value problem has exactly one solution. The general solution of a linear equation of order
+\(k\) contains \(k\) arbitrary constants.</p></div>
+<h3>The operators \(\Delta\) and \(E\)</h3>
+<div class="box box--defn"><span class="box-label">Forward difference and shift operators</span><p>\[ \Delta y_n=y_{n+1}-y_n,\qquad Ey_n=y_{n+1},\qquad \Delta=E-1,\qquad E^ky_n=y_{n+k}, \]
+\[ \Delta^2y_n=\Delta(\Delta y_n)=y_{n+2}-2y_{n+1}+y_n,\qquad \Delta^ky_n=(E-1)^ky_n . \]</p></div>
+<div class="box box--result"><span class="box-label">Differences of standard sequences</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>\(y_n\)</th><th>\(\Delta y_n\)</th><th>\(y_n\)</th><th>\(\Delta y_n\)</th></tr><tr><td>\(c\) (constant)</td><td>\(0\)</td><td>\(n^2\)</td><td>\(2n+1\)</td></tr><tr><td>\(n\)</td><td>\(1\)</td><td>\(n^3\)</td><td>\(3n^2+3n+1\)</td></tr><tr><td>\(a^n\)</td><td>\((a-1)a^n\)</td><td>\(na^n\)</td><td>\(a^n\big[(a-1)n+a\big]\)</td></tr></table></div></div>
+<p>\(\Delta\) lowers the degree of a polynomial by one, just as \(\dfrac{\mathrm{d}}{\mathrm{d} x}\) does; \(a^n\) plays the role of \(e^{\lambda x}\).</p></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>An equation written with \(\Delta\) must be converted to shift form before reading off the order:
+ \(\Delta^2y_n+3\Delta y_n+2y_n=0\) looks like second order but equals \(y_{n+2}+y_{n+1}=0\), which has order \(1\).</p></li><li><p>The order counts the <em>spread</em> of indices: \(y_{n+3}-2y_{n+1}=0\) has order \(2\), not \(3\).</p></li></ul></div>
+<h3>The simplest equation and verifying solutions</h3>
+<details class="derive"><summary><span>Derivation</span> · \(y_{n+1}=ay_n\)</summary><div class="derive-body"><p>Iterating, \(y_1=ay_0\), \(y_2=a^2y_0\), …, so \(y_n=a^ny_0\) (by induction). For \(a&gt;1\) the solution grows geometrically; for \(0&lt;a&lt;1\)
+it decays to \(0\); for \(-1&lt;a&lt;0\) it decays while alternating in sign; for \(a&lt;-1\) it alternates with growing size. This is the discrete
+analogue of \(y'=ky\Rightarrow y=y_0e^{kt}\).</p></div></details>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.1</span><span class="worked-title">Verifying solutions</span></div><div class="problem"><p>Show that \(y_n=2^n\) and \(y_n=n2^n\) satisfy \(y_{n+2}-4y_{n+1}+4y_n=0\).</p></div><ol class="steps"><li><p>\(2^{n+2}-4\cdot2^{n+1}+4\cdot2^n=2^n(4-8+4)=0\); \((n+2)2^{n+2}-4(n+1)2^{n+1}+4n2^n=2^n\big[4n+8-8n-8+4n\big]=0\).</p></li><li class="answer"><p>By linearity \(y_n=(A+Bn)2^n\) is a solution for all constants \(A,B\).</p></li></ol></div>
+<h3>Forming a difference equation</h3>
+<div class="box box--result"><span class="box-label">Elimination of arbitrary constants</span><p>If the general solution contains \(k\) arbitrary constants, write \(y_n,y_{n+1},\dots,y_{n+k}\) and eliminate the constants (a determinant is
+convenient). The result is a difference equation of order \(k\).</p></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.2</span><span class="worked-title">Two exponentials</span></div><div class="problem"><p>Form the difference equation whose general solution is \(y_n=A2^n+B3^n\).</p></div><ol class="steps"><li><p>\(y_{n+1}=2A2^n+3B3^n\), \(y_{n+2}=4A2^n+9B3^n\). Eliminating \(A2^n\) and \(B3^n\):
+\[ \begin{vmatrix}y_n&amp;1&amp;1\\y_{n+1}&amp;2&amp;3\\y_{n+2}&amp;4&amp;9\end{vmatrix}=0\ \Longrightarrow\ y_{n+2}-5y_{n+1}+6y_n=0 . \]</p></li><li class="answer"><p>The numbers \(2,3\) are the roots of \(\lambda^2-5\lambda+6=0\): this is the characteristic equation of Session 3.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.3</span><span class="worked-title">An equation in \(\Delta\)</span></div><div class="problem"><p>Write \(\Delta^2y_n-2\Delta y_n+y_n=0\) in shift form.</p></div><ol class="steps"><li><p>\((y_{n+2}-2y_{n+1}+y_n)-2(y_{n+1}-y_n)+y_n=y_{n+2}-4y_{n+1}+4y_n=0\): order \(2\).</p></li><li class="answer"><p>(Equivalently \((E-1)^2-2(E-1)+1=(E-2)^2\).)</p></li></ol></div>
+<h3>Models</h3>
+<div class="box box--result"><span class="box-label">Standard models</span><ul><li><p><strong>Growth or decay</strong> at rate \(r\) per step: \(P_{n+1}=(1+r)P_n\Rightarrow P_n=(1+r)^nP_0\).</p></li><li><p><strong>Newton's law of cooling</strong> \(T'=-\kappa(T-T_s)\) with time step \(h\) and \(T'\approx(T_{n+1}-T_n)/h\):
+ \(T_{n+1}=(1-k)T_n+kT_s\), \(k=\kappa h\).</p></li><li><p><strong>Tower of Hanoi</strong>: move \(n\) discs, then the largest, then \(n\) discs again: \(T_{n+1}=2T_n+1\), \(T_0=0\).</p></li><li><p><strong>Loan repayment</strong>: balance \(B_n\), interest \(i\) per month, payment \(R\): \(B_{n+1}=(1+i)B_n-R\).</p></li></ul></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 1.4</span><span class="worked-title">Population growth</span></div><div class="problem"><p>A population of \(1000\) grows by \(5\%\) per year. Find \(P_{10}\).</p></div><ol class="steps"><li class="answer"><p>\(P_{n+1}=1.05P_n\Rightarrow P_n=1000(1.05)^n\), \(P_{10}=1000(1.05)^{10}\approx1629\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Find \(\Delta(n^3)\) and \(\Delta^2(n^2)\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3n^2+3n+1;\ 2\)</p></div></details></li><li><div class="pq"><p>Form the difference equation for \(y_n=A+B(-1)^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{n+2}-y_n=0\)</p></div></details></li><li><div class="pq"><p>Form the difference equation for \(y_n=(A+Bn)3^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{n+2}-6y_{n+1}+9y_n=0\)</p></div></details></li><li><div class="pq"><p>Form the difference equation for \(y_n=A2^n+3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{n+1}-2y_n=-3\)</p></div></details></li><li><div class="pq"><p>State the order of \(y_{n+3}-2y_{n+1}=0\) and of \(\Delta^2y_n+3\Delta y_n+2y_n=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2;\ 1\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S2 First-order equations
+     ===================================================================== -->
+<section class="lesson" id="s2" data-toc="First-order equations" data-num="S2">
+  <div class="lesson-head"><span class="lesson-num">S2</span><h2>First-Order Linear Difference Equations</h2></div>
+  <div class="session-meta"><span class="chip">Session 2</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Difference Equations (complementary function, particular integral); Glyn James, <em>Advanced Modern Engineering Mathematics</em>, first-order difference equations.</span></div>
+  <div class="notes">
+<h3>The equation \(y_{n+1}=ay_n+b\)</h3>
+<details class="derive"><summary><span>Derivation</span> · Equilibrium form</summary><div class="derive-body"><p>Iterating, \(y_n=a^ny_0+b(1+a+\dots+a^{n-1})=a^ny_0+b\dfrac{1-a^n}{1-a}\) for \(a\neq1\). The constant solution (<strong>equilibrium</strong>) satisfies
+\(y^*=ay^*+b\), so \(y^*=\dfrac{b}{1-a}\), and
+\[ \boxed{y_n=y^*+(y_0-y^*)\,a^n}\qquad(a\neq1);\qquad y_n=y_0+nb\quad(a=1). \]</p></div></details>
+<div class="box box--result"><span class="box-label">Behaviour</span><p>\(|a|&lt;1\): \(y_n\to y^*\) (stable equilibrium; the approach oscillates if \(-1&lt;a&lt;0\)). \(|a|&gt;1\): \(|y_n-y^*|\) grows (unstable equilibrium).</p></div>
+<h3>CF + PI for \(y_{n+1}-ay_n=f(n)\)</h3>
+<div class="box box--result"><span class="box-label">Structure of the solution</span><p>\(y_n=\underbrace{Ca^n}_{\text{CF}}+\underbrace{Y_n}_{\text{PI}}\), where \(Y_n\) is any one solution of the full equation. Apply the initial value to
+the <em>complete</em> solution.</p></div>
+<div class="box box--result"><span class="box-label">Trial functions for the PI</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>\(f(n)\)</th><th>Trial \(Y_n\)</th><th>Modification</th></tr><tr><td>\(c\) (constant)</td><td>\(A\)</td><td>\(An\) if \(a=1\)</td></tr><tr><td>\(c\,k^n\)</td><td>\(Ak^n\)</td><td>\(Ank^n\) if \(k=a\)</td></tr><tr><td>polynomial of degree \(m\)</td><td>\(A_0+A_1n+\dots+A_mn^m\)</td><td>multiply by \(n\) if \(a=1\)</td></tr><tr><td>\(\cos n\theta\) or \(\sin n\theta\)</td><td>\(A\cos n\theta+B\sin n\theta\)</td><td>–</td></tr></table></div></div>
+<p>Substitute, compare coefficients. The modification is needed when the trial is already part of the CF (<strong>resonance</strong>).</p></div>
+<div class="widget" id="w-recur">
+    <div class="widget-head">
+      <span class="widget-title">First-order equations \(y_{n+1} = ay_n + b\): equilibrium plus a geometric term</span>
+      <span class="widget-hint">\(y_n = y^* + (y_0 - y^*)a^n\) with \(y^* = b/(1 - a)\); the size and sign of \(a\) decide everything</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Terms of a first-order difference equation"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="rcPreset">
+          <button aria-pressed="false" data-value="hanoi">Ex. 2.1</button>
+          <button aria-pressed="true" data-value="tea">Ex. 2.2</button>
+          <button aria-pressed="false" data-value="fish">Ex. 2.4</button>
+          <button aria-pressed="false" data-value="osc">\(a &lt; 0\)</button>
+        </div>
+        <label class="slider"><span>\(a\) <b id="rcAOut">0.8</b></span><input type="range" id="rcA" min="-1.5" max="2.2" step="0.05" value="0.8"></label>
+        <label class="slider"><span>\(b\) <b id="rcBOut">5</b></span><input type="range" id="rcB" min="-60" max="60" step="1" value="5"></label>
+        <label class="slider"><span>\(y_0\) <b id="rcYOut">95</b></span><input type="range" id="rcY" min="-50" max="500" step="1" value="95"></label>
+        <div class="readouts">
+          <div class="ro"><span>equilibrium \(y^*\)</span><b id="rcEq">—</b></div>
+          <div class="ro"><span>solution</span><b id="rcSol">—</b></div>
+          <div class="ro hl"><span>behaviour</span><b id="rcKind">—</b></div>
+          <div class="ro"><span id="rcExtraL">—</span><b id="rcExtra">—</b></div>
+        </div>
+        <p class="side-note" id="rcNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.1</span><span class="worked-title">Tower of Hanoi</span></div><div class="problem"><p>Solve \(T_{n+1}=2T_n+1\), \(T_0=0\).</p></div><ol class="steps"><li><p>CF \(C2^n\); PI: \(A=2A+1\Rightarrow A=-1\).</p></li><li class="answer"><p>\(T_n=C2^n-1\) and \(T_0=0\Rightarrow C=1\): \(T_n=2^n-1\) (e.g. \(T_{10}=1023\) moves).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.2</span><span class="worked-title">Cooling of tea</span></div><div class="problem"><p>Tea at \(95^\circ\)C in a room at \(25^\circ\)C loses \(20\%\) of its excess temperature each minute: \(T_{n+1}=0.8T_n+5\). Find \(T_n\), \(T_5\) and the
+first minute at which \(T_n&lt;30^\circ\)C.</p></div><ol class="steps"><li><p>\(T^*=5/0.2=25\): \(T_n=25+70(0.8)^n\), \(T_5=25+70(0.32768)\approx47.9^\circ\)C.</p></li><li class="answer"><p>\(70(0.8)^n&lt;5\iff n&gt;\ln14/\ln1.25\approx11.8\): first at
+\(n=12\) (\(T_{12}\approx29.8^\circ\)C).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.3</span><span class="worked-title">Polynomial and resonant forcing</span></div><div class="problem"><p>Find the general solutions of (a) \(y_{n+1}-2y_n=3n\), (b) \(y_{n+1}-3y_n=3^n\).</p></div><ol class="steps"><li><p>(a) Try \(An+B\): \(-An+(A-B)=3n\Rightarrow A=B=-3\): \(y_n=C2^n-3n-3\).</p></li><li class="answer"><p>(b) \(3^n\) is in the CF; try \(An3^n\): \(3A\cdot3^n=3^n\Rightarrow A=\tfrac13\): \(y_n=C3^n+n3^{n-1}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.4</span><span class="worked-title">Harvesting</span></div><div class="problem"><p>A fish stock grows by \(10\%\) a year and \(50\) (thousand) are caught each year: \(P_{n+1}=1.1P_n-50\), \(P_0=400\). Find \(P_n\) and when the stock is
+exhausted.</p></div><ol class="steps"><li><p>\(P^*=500\), \(P_n=500-100(1.1)^n\). The equilibrium is unstable (\(a=1.1\)).</p></li><li class="answer"><p>\(P_n=0\iff n=\ln5/\ln1.1\approx16.9\): \(P_{16}\approx40.5\),
+\(P_{17}&lt;0\), so the stock is exhausted in the 17th year.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 2.5</span><span class="worked-title">Loan repayment (EMI)</span></div><div class="problem"><p>A loan \(B_0=\text{Rs.}\,1{,}00{,}000\) at \(1\%\) per month is repaid in \(12\) equal monthly instalments \(R\). Find \(R\).</p></div><ol class="steps"><li><p>\(B_{n+1}=1.01B_n-R\), \(B^*=R/0.01\): \(B_n=B^*+(B_0-B^*)(1.01)^n\).</p></li><li class="answer"><p>Setting \(B_{12}=0\):
+\(R=\dfrac{iB_0}{1-(1+i)^{-12}}=\dfrac{1000}{1-1.01^{-12}}\approx\text{Rs.}\,8884.88\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y_{n+1}=0.5y_n+3\), \(y_0=10\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_n=6+4(0.5)^n\)</p></div></details></li><li><div class="pq"><p>\(y_{n+1}-y_n=2n+1\), \(y_0=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_n=n^2\)</p></div></details></li><li><div class="pq"><p>\(y_{n+1}+y_n=2^n\), \(y_0=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_n=\frac13\big(2^n-(-1)^n\big)\)</p></div></details></li><li><div class="pq"><p>\(y_{n+1}-2y_n=2^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_n=C2^n+n2^{n-1}\)</p></div></details></li><li><div class="pq"><p>Equilibrium of \(B_{n+1}=(1+i)B_n-R\); is it stable?</p></div><details class="ans"><summary>Answer</summary><div><p>\(B^*=R/i\); unstable</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S3 Constant coefficients
+     ===================================================================== -->
+<section class="lesson" id="s3" data-toc="Constant coefficients" data-num="S3">
+  <div class="lesson-head"><span class="lesson-num">S3</span><h2>Homogeneous Linear Difference Equations with Constant Coefficients</h2></div>
+  <div class="session-meta"><span class="chip">Session 3</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Difference Equations (complementary function); Glyn James, <em>Advanced Modern Engineering Mathematics</em>, second-order difference equations. The Fibonacci recursion also appears in Kreyszig, Problem Set 15.3, Problem 20.</span></div>
+  <div class="notes">
+<h3>The characteristic equation</h3>
+<div class="box box--result"><span class="box-label">Method</span><p>For \(y_{n+2}+ay_{n+1}+by_n=0\) try \(y_n=\lambda^n\): \(\lambda^n(\lambda^2+a\lambda+b)=0\). The <strong>characteristic equation</strong> is
+\(P(\lambda)=\lambda^2+a\lambda+b=0\) (in operator form \(P(E)y_n=0\)).</p>
+<div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Roots</th><th>General solution</th></tr><tr><td>real, distinct \(\lambda_1\neq\lambda_2\)</td><td>\(y_n=C_1\lambda_1^n+C_2\lambda_2^n\)</td></tr><tr><td>real, repeated \(\lambda_1\)</td><td>\(y_n=(C_1+C_2n)\lambda_1^n\)</td></tr><tr><td>complex \(\alpha\pm i\beta=r e^{\pm i\theta}\)</td><td>\(y_n=r^n\big(C_1\cos n\theta+C_2\sin n\theta\big)\), \(r=\sqrt{\alpha^2+\beta^2}\), \(\tan\theta=\beta/\alpha\)</td></tr></table></div></div>
+<p>The same rules apply to higher orders: each root \(\lambda\) of multiplicity \(m\) contributes \((C_1+C_2n+\dots+C_mn^{m-1})\lambda^n\).</p></div>
+<details class="derive"><summary><span>Derivation</span> · Why \(n\lambda_1^n\) for a double root</summary><div class="derive-body"><p>If \(P(\lambda)=(\lambda-\lambda_1)^2\) then \(a=-2\lambda_1\), \(b=\lambda_1^2\), and
+\((n+2)\lambda_1^{n+2}+a(n+1)\lambda_1^{n+1}+bn\lambda_1^n=\lambda_1^n\big[nP(\lambda_1)+\lambda_1(2\lambda_1+a)\big]=\lambda_1^{n+1}P'(\lambda_1)=0\).
+This mirrors \(xe^{\lambda x}\) for ODEs.</p></div></details>
+<div class="box box--note"><span class="box-label">Size of the solution</span><p>\(|\lambda|&lt;1\) for every root: \(y_n\to0\). Some \(|\lambda|&gt;1\): growth. Complex roots give oscillation with factor \(r^n\): decaying if \(r&lt;1\),
+growing if \(r&gt;1\), of constant size if \(r=1\).</p></div>
+<div class="widget" id="w-roots2">
+    <div class="widget-head">
+      <span class="widget-title">Second-order equations: the characteristic roots set the pattern</span>
+      <span class="widget-hint">Left: the roots of \(m^2 + pm + q = 0\) and the unit circle. Right: the terms \(y_n\)</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="Characteristic roots and terms of a second-order difference equation"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="r2Preset">
+          <button aria-pressed="true" data-value="-5,6,0,1">Ex. 3.1</button>
+          <button aria-pressed="false" data-value="-4,4,1,4">Ex. 3.2</button>
+          <button aria-pressed="false" data-value="-2,2,1,2">Ex. 3.3</button>
+          <button aria-pressed="false" data-value="-1,-1,0,1">Fibonacci</button>
+        </div>
+        <div id="r2Eq" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <label class="slider"><span>\(p\) <b id="r2POut">−5</b></span><input type="range" id="r2P" min="-5" max="3" step="0.05" value="-5"></label>
+        <label class="slider"><span>\(q\) <b id="r2QOut">6</b></span><input type="range" id="r2Q" min="-2" max="6" step="0.05" value="6"></label>
+        <div class="readouts">
+          <div class="ro"><span>roots</span><b id="r2Roots">—</b></div>
+          <div class="ro hl"><span>general solution</span><b id="r2Gen">—</b></div>
+          <div class="ro"><span>\(y_2, y_3, \dots, y_6\)</span><b id="r2Vals">—</b></div>
+        </div>
+        <p class="side-note" id="r2Note"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.1</span><span class="worked-title">Distinct roots</span></div><div class="problem"><p>Solve \(y_{n+2}-5y_{n+1}+6y_n=0\), \(y_0=0\), \(y_1=1\).</p></div><ol class="steps"><li><p>\(\lambda=2,3\).</p></li><li class="answer"><p>\(C_1+C_2=0\), \(2C_1+3C_2=1\Rightarrow C_1=-1\), \(C_2=1\): \(y_n=3^n-2^n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.2</span><span class="worked-title">Repeated root</span></div><div class="problem"><p>Solve \(y_{n+2}-4y_{n+1}+4y_n=0\), \(y_0=1\), \(y_1=4\).</p></div><ol class="steps"><li class="answer"><p>\((\lambda-2)^2=0\): \(y_n=(C_1+C_2n)2^n\); \(C_1=1\), \(2(1+C_2)=4\Rightarrow C_2=1\): \(y_n=(1+n)2^n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.3</span><span class="worked-title">Complex roots</span></div><div class="problem"><p>Solve \(y_{n+2}-2y_{n+1}+2y_n=0\), \(y_0=1\), \(y_1=2\).</p></div><ol class="steps"><li><p>\(\lambda=1\pm i=\sqrt2e^{\pm i\pi/4}\): \(y_n=2^{n/2}\big(C_1\cos\frac{n\pi}4+C_2\sin\frac{n\pi}4\big)\).</p></li><li class="answer"><p>\(C_1=1\); \(1+C_2=2\Rightarrow C_2=1\):
+\(y_n=2^{n/2}\big(\cos\frac{n\pi}4+\sin\frac{n\pi}4\big)\), a growing oscillation.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.4</span><span class="worked-title">Fibonacci numbers and Binet's formula</span></div><div class="problem"><p>Solve \(F_{n+2}=F_{n+1}+F_n\), \(F_0=0\), \(F_1=1\).</p></div><ol class="steps"><li><p>\(\lambda^2-\lambda-1=0\): \(\varphi=\frac{1+\sqrt5}2\approx1.618\), \(\psi=\frac{1-\sqrt5}2\approx-0.618\). From \(C_1+C_2=0\), \(C_1(\varphi-\psi)=1\):
+\[ F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\qquad(F_{10}=55). \]</p></li><li class="answer"><p>Since \(|\psi|&lt;1\), \(F_{n+1}/F_n\to\varphi\), the golden ratio.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 3.5</span><span class="worked-title">Third order</span></div><div class="problem"><p>Find the general solution of \(y_{n+3}-6y_{n+2}+11y_{n+1}-6y_n=0\).</p></div><ol class="steps"><li class="answer"><p>\(\lambda^3-6\lambda^2+11\lambda-6=(\lambda-1)(\lambda-2)(\lambda-3)\): \(y_n=C_1+C_22^n+C_33^n\).</p></li></ol></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Use the initial values only after writing the full general solution.</p></li><li><p>For complex roots, \(\theta\) must be the true argument of \(\alpha+i\beta\): for \(-1+i\) it is \(3\pi/4\), not \(-\pi/4\).</p></li></ul></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y_{n+2}+4y_n=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2^n\big(C_1\cos\frac{n\pi}2+C_2\sin\frac{n\pi}2\big)\)</p></div></details></li><li><div class="pq"><p>\(y_{n+2}-6y_{n+1}+9y_n=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((C_1+C_2n)3^n\)</p></div></details></li><li><div class="pq"><p>\(y_{n+2}-y_{n+1}+y_n=0\) (show the solution has period 6).</p></div><details class="ans"><summary>Answer</summary><div><p>\(C_1\cos\frac{n\pi}3+C_2\sin\frac{n\pi}3\)</p></div></details></li><li><div class="pq"><p>\(y_{n+2}+y_{n+1}-2y_n=0\), \(y_0=0\), \(y_1=3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1-(-2)^n\)</p></div></details></li><li><div class="pq"><p>Lucas numbers \(L_{n+2}=L_{n+1}+L_n\), \(L_0=2\), \(L_1=1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(L_n=\varphi^n+\psi^n\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S4 Particular integrals
+     ===================================================================== -->
+<section class="lesson" id="s4" data-toc="Particular integrals" data-num="S4">
+  <div class="lesson-head"><span class="lesson-num">S4</span><h2>Nonhomogeneous Equations: the Particular Integral</h2></div>
+  <div class="session-meta"><span class="chip">Session 4</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Difference Equations (rules for finding the particular integral); Glyn James, <em>Advanced Modern Engineering Mathematics</em>, second-order difference equations.</span></div>
+  <div class="notes">
+<h3>Structure of the solution</h3>
+<div class="box box--result"><span class="box-label">Complete solution</span><p>For \(P(E)y_n=y_{n+2}+ay_{n+1}+by_n=f(n)\): \(y_n=\text{CF}+\text{PI}\), where the CF solves \(P(E)y_n=0\) (Session 3) and the PI is any one
+solution of the full equation. Initial values are applied to the complete solution.</p></div>
+<h3>Rules for the particular integral</h3>
+<div class="box box--result"><span class="box-label">Exponential forcing \(f(n)=c\,k^n\)</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>Case</th><th>PI</th></tr><tr><td>\(P(k)\neq0\)</td><td>\(\dfrac{c\,k^n}{P(k)}\)</td></tr><tr><td>\(k\) a simple root of \(P\)</td><td>\(\dfrac{c\,n\,k^{n-1}}{P'(k)}\)</td></tr><tr><td>\(k\) a double root of \(P\)</td><td>\(\dfrac{c\,n(n-1)\,k^{n-2}}{P''(k)}\) (\(P''=2\) for \(\lambda^2+a\lambda+b\))</td></tr></table></div></div>
+<p>A constant \(c\) is the case \(k=1\).</p></div>
+<details class="derive"><summary><span>Derivation</span> · The resonant case</summary><div class="derive-body"><p>Let \(k\) be a simple root. With \(Y_n=Ank^n\):
+\(A\big[(n+2)k^{n+2}+a(n+1)k^{n+1}+bnk^n\big]=Ak^n\big[nP(k)+k(2k+a)\big]=Ak^{n+1}P'(k)\). Setting this equal to \(ck^n\) gives
+\(A=\dfrac{c}{kP'(k)}\), i.e. \(Y_n=\dfrac{c\,nk^{n-1}}{P'(k)}\).</p></div></details>
+<div class="box box--result"><span class="box-label">Other forcing terms</span><ul><li><p><strong>Polynomial</strong> of degree \(m\): try a polynomial of degree \(m\); if \(1\) is a root of \(P\) (simple or double), multiply the trial by \(n\) (or \(n^2\)).</p></li><li><p>\(\cos n\theta\), \(\sin n\theta\): try \(A\cos n\theta+B\sin n\theta\) (unless \(e^{\pm i\theta}\) are roots of \(P\)).</p></li><li><p>\(k^n\times\)polynomial: try \(k^n\times\)(polynomial of the same degree), modified as above.</p></li></ul></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.1</span><span class="worked-title">Exponential forcing, with and without resonance</span></div><div class="problem"><p>General solutions of (a) \(y_{n+2}-5y_{n+1}+6y_n=4^n\), (b) \(y_{n+2}-5y_{n+1}+6y_n=2^n\).</p></div><ol class="steps"><li><p>CF \(C_12^n+C_23^n\); \(P(\lambda)=\lambda^2-5\lambda+6\), \(P'(\lambda)=2\lambda-5\).</p></li><li class="answer"><p>(a) \(P(4)=2\): \(y_n=C_12^n+C_23^n+\tfrac12\,4^n\). (b) \(P(2)=0\), \(P'(2)=-1\): PI \(=-n2^{n-1}\), \(y_n=C_12^n+C_23^n-n2^{n-1}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.2</span><span class="worked-title">Polynomial and constant forcing</span></div><div class="problem"><p>(a) \(y_{n+2}-5y_{n+1}+6y_n=n\); (b) \(y_{n+2}-4y_{n+1}+3y_n=5\).</p></div><ol class="steps"><li><p>(a) \(An+B\): \(2An+(2B-3A)=n\Rightarrow A=\frac12\), \(B=\frac34\): \(y_n=C_12^n+C_23^n+\frac n2+\frac34\).</p></li><li class="answer"><p>(b) Roots \(1,3\): try \(An\): \(-2A=5\Rightarrow A=-\frac52\): \(y_n=C_1+C_23^n-\frac52n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.3</span><span class="worked-title">Trigonometric forcing</span></div><div class="problem"><p>\(y_{n+2}+4y_n=\sin\frac{n\pi}2\).</p></div><ol class="steps"><li><p>\(\cos\frac{(n+2)\pi}2=-\cos\frac{n\pi}2\), \(\sin\frac{(n+2)\pi}2=-\sin\frac{n\pi}2\); \(Y_n=A\cos\frac{n\pi}2+B\sin\frac{n\pi}2\) gives \(3A=0\), \(3B=1\).</p></li><li class="answer"><p>CF from \(\lambda=\pm2i\): \(y_n=2^n\big(C_1\cos\frac{n\pi}2+C_2\sin\frac{n\pi}2\big)+\frac13\sin\frac{n\pi}2\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 4.4</span><span class="worked-title">An initial value problem</span></div><div class="problem"><p>Solve \(y_{n+2}-3y_{n+1}+2y_n=2^n\), \(y_0=1\), \(y_1=0\).</p></div><ol class="steps"><li><p>Roots \(1,2\); \(P'(2)=1\): PI \(=n2^{n-1}\).</p></li><li class="answer"><p>\(y_n=C_1+C_22^n+n2^{n-1}\); \(C_1+C_2=1\), \(C_1+2C_2+1=0\Rightarrow C_1=3\), \(C_2=-2\):
+\(y_n=3-2^{n+1}+n2^{n-1}\).</p></li></ol></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Always find the CF first: you cannot tell whether resonance occurs until you know its roots.</p></li><li><p>Do not apply the initial values to the CF alone.</p></li></ul></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y_{n+2}-3y_{n+1}+2y_n=1\), \(y_0=y_1=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2^n-n-1\)</p></div></details></li><li><div class="pq"><p>PI of \(y_{n+2}-y_{n+1}-6y_n=5\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac56\)</p></div></details></li><li><div class="pq"><p>PI of \(y_{n+2}+y_{n+1}+y_n=n^2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac13n^2-\frac23n+\frac19\)</p></div></details></li><li><div class="pq"><p>PI of \(y_{n+2}-4y_{n+1}+4y_n=2^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(n(n-1)2^{n-3}\)</p></div></details></li><li><div class="pq"><p>PI of \(y_{n+2}-y_n=\cos\frac{n\pi}2\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac12\cos\frac{n\pi}2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S5 Z-transform: definition
+     ===================================================================== -->
+<section class="lesson" id="s5" data-toc="Z-transform: definition" data-num="S5">
+  <div class="lesson-head"><span class="lesson-num">S5</span><h2>The Z-Transform: Definition, Sampled Signals and Standard Transforms</h2></div>
+  <div class="session-meta"><span class="chip">Session 5</span><span class="chip">3 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, the \(z\) transform (definition, sampling, standard transforms); B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Z-transforms. Kreyszig does not treat the Z-transform.</span></div>
+  <div class="notes">
+<h3>Definition</h3>
+<div class="box box--defn"><span class="box-label">One-sided Z-transform</span><p>For a sequence \(\{x_n\}_{n\ge0}\),
+\[ \mathcal{Z}\{x_n\}=X(z)=\sum_{n=0}^\infty x_nz^{-n}=x_0+\frac{x_1}{z}+\frac{x_2}{z^2}+\cdots \]
+The series converges for \(|z|&gt;R\), the <strong>region of convergence</strong> (ROC). \(\mathcal{Z}\) is <strong>linear</strong>: \(\mathcal{Z}\{\alpha x_n+\beta y_n\}=\alpha X+\beta Y\). The ROC of a sum is the <em>intersection</em> of the separate regions; a finite sequence has a polynomial in \(z^{-1}\) as its transform.</p></div>
+<div class="tex-center"><div class="widget" id="w-zseq">
+    <div class="widget-head">
+      <span class="widget-title">A sequence and the poles of its Z-transform</span>
+      <span class="widget-hint">\(x_n = r^n\cos n\theta\): poles at \(re^{\pm i\theta}\); the sequence decays exactly when the poles are inside the unit circle</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas aria-label="A sampled sequence and its poles in the z-plane"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="zsPreset">
+          <button aria-pressed="true" data-value="fig">\(3(0.75)^n\)</button>
+          <button aria-pressed="false" data-value="alt">\((-1)^n\)</button>
+          <button aria-pressed="false" data-value="cos">Ex. 5.3</button>
+          <button aria-pressed="false" data-value="samp">Ex. 5.2</button>
+        </div>
+        <label class="slider" id="zsRRow"><span>\(r\) <b id="zsROut">0.75</b></span><input type="range" id="zsR" min="-1.25" max="1.25" step="0.01" value="0.75"></label>
+        <label class="slider" id="zsThRow"><span>\(\theta\) <b id="zsThOut">0</b></span><input type="range" id="zsTh" min="0" max="3.14159" step="0.015708" value="0"></label>
+        <label class="slider" id="zsTRow" hidden><span>sampling period \(T\) <b id="zsTOut">0.2</b></span><input type="range" id="zsT" min="0.05" max="1" step="0.01" value="0.2"></label>
+        <div id="zsX" class="no-math" style="overflow-x:auto;font-size:14px"></div>
+        <div class="readouts">
+          <div class="ro"><span>poles</span><b id="zsPoles">—</b></div>
+          <div class="ro"><span>region of convergence</span><b id="zsRoc">—</b></div>
+          <div class="ro hl"><span>as \(n\to\infty\)</span><b id="zsKind">—</b></div>
+        </div>
+        <p class="side-note" id="zsNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<h3>Sampled signals</h3>
+<div class="box box--result"><span class="box-label">Link with the Laplace transform</span><p>Sampling \(f(t)\) every \(T\) seconds gives \(x_n=f(nT)\) and the impulse train \(f^*(t)=\sum_{n\ge0}f(nT)\delta(t-nT)\). Then
+\[ \mathcal{L}\{f^*\}=\sum_{n\ge0}f(nT)e^{-snT}=X(z)\big|_{z=e^{sT}} . \]
+A Laplace pole \(s=-a\) becomes the \(z\)-pole \(z=e^{-aT}\); a decaying signal (\(a&gt;0\)) has its pole inside the unit circle.</p></div>
+<h3>Standard transforms</h3>
+<details class="derive"><summary><span>Derivation</span> · Geometric and arithmetic sequences</summary><div class="derive-body"><p>\(\mathcal{Z}\{a^n\}=\sum(a/z)^n=\dfrac1{1-a/z}=\dfrac{z}{z-a}\) for \(|z|&gt;|a|\). Differentiating \(\sum w^n=\frac1{1-w}\) gives
+\(\sum nw^n=\frac{w}{(1-w)^2}\); with \(w=1/z\), \(\mathcal{Z}\{n\}=\dfrac{z}{(z-1)^2}\). From \(\mathcal{Z}\{e^{in\theta}\}=\dfrac{z}{z-e^{i\theta}}\), taking real and
+imaginary parts gives the cosine and sine transforms.</p></div></details>
+<div class="box box--result"><span class="box-label">Table of Z-transforms</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><th>\(x_n\)</th><th>\(X(z)\)</th><th>ROC</th><th>\(x_n\)</th><th>\(X(z)\)</th><th>ROC</th></tr><tr><td>\(\delta_n\)</td><td>\(1\)</td><td>all \(z\)</td><td>\(1\) (step \(u_n\))</td><td>\(\dfrac{z}{z-1}\)</td><td>\(|z|&gt;1\)</td></tr><tr><td>\(a^n\)</td><td>\(\dfrac{z}{z-a}\)</td><td>\(|z|&gt;|a|\)</td><td>\(n\)</td><td>\(\dfrac{z}{(z-1)^2}\)</td><td>\(|z|&gt;1\)</td></tr><tr><td>\(n^2\)</td><td>\(\dfrac{z(z+1)}{(z-1)^3}\)</td><td>\(|z|&gt;1\)</td><td>\(na^n\)</td><td>\(\dfrac{az}{(z-a)^2}\)</td><td>\(|z|&gt;|a|\)</td></tr><tr><td>\(\cos n\theta\)</td><td>\(\dfrac{z(z-\cos\theta)}{z^2-2z\cos\theta+1}\)</td><td>\(|z|&gt;1\)</td><td>\(\sin n\theta\)</td><td>\(\dfrac{z\sin\theta}{z^2-2z\cos\theta+1}\)</td><td>\(|z|&gt;1\)</td></tr></table></div></div>
+<p>\(\delta_n\) is the unit impulse: \(1\) at \(n=0\), \(0\) otherwise. \(\mathcal{Z}\{n^2\}\) and \(\mathcal{Z}\{na^n\}\) are derived in Session 6.</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.1</span><span class="worked-title">Linearity</span></div><div class="problem"><p>Find the Z-transforms of (a) \(3^n+2n-1\); (b) \((\frac12)^n+(-1)^n\); (c) the finite sequence \(\{1,2,3\}\).</p></div><ol class="steps"><li><p>(a) \(\dfrac{z}{z-3}+\dfrac{2z}{(z-1)^2}-\dfrac{z}{z-1}\), \(|z|&gt;3\).</p></li><li><p>(b) \(\dfrac{z}{z-\frac12}+\dfrac{z}{z+1}\), \(|z|&gt;1\).</p></li><li class="answer"><p>(c) \(1+\dfrac2z+\dfrac3{z^2}=\dfrac{z^2+2z+3}{z^2}\), \(z\neq0\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.2</span><span class="worked-title">A sampled exponential</span></div><div class="problem"><p>\(f(t)=e^{-2t}\) is sampled with period \(T\). Find \(X(z)\) and its pole.</p></div><ol class="steps"><li><p>\(x_n=(e^{-2T})^n\Rightarrow X(z)=\dfrac{z}{z-e^{-2T}}\).</p></li><li class="answer"><p>The pole \(e^{-2T}\) lies in \((0,1)\); for \(T=0.1\) it is \(e^{-0.2}\approx0.819\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 5.3</span><span class="worked-title">Special angles</span></div><div class="problem"><p>Find \(\mathcal{Z}\{\cos\frac{n\pi}2\}\) and \(\mathcal{Z}\{\sin\frac{n\pi}3\}\).</p></div><ol class="steps"><li><p>\(\theta=\frac\pi2\): \(\cos\theta=0\), \(\dfrac{z^2}{z^2+1}\).</p></li><li class="answer"><p>\(\theta=\frac\pi3\): \(\dfrac{z\cdot\frac{\sqrt3}2}{z^2-z+1}=\dfrac{\sqrt3\,z}{2(z^2-z+1)}\).</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathcal{Z}\{(-1)^n\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{z+1}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{2^n-n\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{z-2}-\frac{z}{(z-1)^2}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{\delta_n+\delta_{n-2}\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1+z^{-2}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{e^{-an}\}\), \(a&gt;0\); where is the pole?</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{z-e^{-a}}\); inside \(|z|&lt;1\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{\cos n\pi\}\) and compare with Problem 1.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{z+1}\) (\(\cos n\pi=(-1)^n\))</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S6 Z-transform properties
+     ===================================================================== -->
+<section class="lesson" id="s6" data-toc="Z-transform properties" data-num="S6">
+  <div class="lesson-head"><span class="lesson-num">S6</span><h2>Properties of the Z-Transform</h2></div>
+  <div class="session-meta"><span class="chip">Session 6</span><span class="chip">3 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, properties of the \(z\) transform (shift theorems, multiplication by \(a^n\) and \(n\), initial and final value theorems); B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Z-transforms.</span></div>
+  <div class="notes">
+<h3>The properties</h3>
+<div class="box box--result"><span class="box-label">If \(\mathcal{Z}\{x_n\}=X(z)\)</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><td>Linearity</td><td>\(\mathcal{Z}\{\alpha x_n+\beta y_n\}=\alpha X(z)+\beta Y(z)\)</td></tr><tr><td>Damping (multiplication by \(a^n\))</td><td>\(\mathcal{Z}\{a^nx_n\}=X(z/a)\)</td></tr><tr><td>Multiplication by \(n\)</td><td>\(\mathcal{Z}\{nx_n\}=-z\,X'(z)\)</td></tr><tr><td>Delay (right shift by \(k\))</td><td>\(\mathcal{Z}\{x_{n-k}u_{n-k}\}=z^{-k}X(z)\)</td></tr><tr><td>Advance (left shift)</td><td>\(\mathcal{Z}\{x_{n+1}\}=zX(z)-zx_0\)</td></tr><tr><td></td><td>\(\mathcal{Z}\{x_{n+2}\}=z^2X(z)-z^2x_0-zx_1\)</td></tr><tr><td>Initial value theorem</td><td>\(x_0=\lim_{z\to\infty}X(z)\), \(x_1=\lim_{z\to\infty}z\big(X(z)-x_0\big)\)</td></tr><tr><td>Final value theorem</td><td>\(\lim_{n\to\infty}x_n=\lim_{z\to1}(z-1)X(z)\), if \(\lim x_n\) exists</td></tr></table></div></div></div>
+<details class="derive"><summary><span>Derivation</span> · The advance theorem</summary><div class="derive-body"><p>\(\mathcal{Z}\{x_{n+1}\}=\sum_{n\ge0}x_{n+1}z^{-n}=z\sum_{m\ge1}x_mz^{-m}=z\big(X(z)-x_0\big)\) (put \(m=n+1\)). Applying this to \(w_n=x_{n+1}\):
+\(\mathcal{Z}\{x_{n+2}\}=z\big(zX-zx_0\big)-zx_1\). Compare \(\mathcal{L}\{y'\}=sY-y(0)\): initial values enter automatically, which is why the Z-transform
+solves initial value problems (Session 9).</p></div></details>
+<div class="box box--warn"><span class="box-label">Final value theorem</span><p>It applies only when \(\lim x_n\) exists, i.e. when all poles of \((z-1)X(z)\) lie inside \(|z|&lt;1\). For \(X=\frac{z}{z-2}\) the formula gives
+\(\lim_{z\to1}\frac{(z-1)z}{z-2}=0\), but \(x_n=2^n\to\infty\).</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.1</span><span class="worked-title">Multiplication by \(n\) and damping</span></div><div class="problem"><p>Find \(\mathcal{Z}\{n^2\}\), \(\mathcal{Z}\{na^n\}\) and \(\mathcal{Z}\{2^n\cos\frac{n\pi}2\}\).</p></div><ol class="steps"><li class="answer"><p>\(\mathcal{Z}\{n^2\}=-z\dfrac{\mathrm{d}}{\mathrm{d} z}\dfrac{z}{(z-1)^2}=-z\dfrac{(z-1)-2z}{(z-1)^3}=\dfrac{z(z+1)}{(z-1)^3}\). 
+\(\mathcal{Z}\{na^n\}=\dfrac{z/a}{(z/a-1)^2}=\dfrac{az}{(z-a)^2}\).<br>
+\(\mathcal{Z}\{\cos\frac{n\pi}2\}=\dfrac{z^2}{z^2+1}\Rightarrow\mathcal{Z}\{2^n\cos\frac{n\pi}2\}=\dfrac{(z/2)^2}{(z/2)^2+1}=\dfrac{z^2}{z^2+4}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.2</span><span class="worked-title">Shifts</span></div><div class="problem"><p>(a) \(\mathcal{Z}\{u_{n-3}\}\). (b) With \(x_0=1\), \(x_1=2\): \(\mathcal{Z}\{x_{n+2}-3x_{n+1}+2x_n\}\). (c) Check the advance theorem on \(x_n=2^n\).</p></div><ol class="steps"><li><p>(a) \(z^{-3}\dfrac{z}{z-1}=\dfrac{1}{z^2(z-1)}\).</p></li><li><p>(b) \((z^2X-z^2-2z)-3(zX-z)+2X=(z^2-3z+2)X-z^2+z\).</p></li><li class="answer"><p>(c) \(z\dfrac{z}{z-2}-z=\dfrac{2z}{z-2}=\mathcal{Z}\{2^{n+1}\}\). ✓</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 6.3</span><span class="worked-title">Initial and final values</span></div><div class="problem"><p>For \(X(z)=\dfrac{z^2}{(z-1)(z-\frac12)}\) find \(x_0\), \(x_1\) and \(\lim x_n\) without inverting.</p></div><ol class="steps"><li><p>\(x_0=\lim_{z\to\infty}X=1\); \(x_1=\lim_{z\to\infty}z(X-1)=\lim\dfrac{z(\frac32z-\frac12)}{z^2-\frac32z+\frac12}=\frac32\).</p></li><li class="answer"><p>The poles of \((z-1)X\) are
+inside the unit circle, so \(\lim x_n=\lim_{z\to1}\dfrac{z^2}{z-\frac12}=2\). (Indeed \(x_n=2-(\frac12)^n\).)</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathcal{Z}\{(n-1)3^n\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z(6-z)}{(z-3)^2}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{3^n\cos\frac{n\pi}2\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z^2}{z^2+9}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{n(-1)^n\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-\frac{z}{(z+1)^2}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{u_{n-2}\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{1}{z(z-1)}\)</p></div></details></li><li><div class="pq"><p>Final value of \(x_n\) if \(X=\frac{z^2}{(z-1)(z-0.2)}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1.25\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S7 Inverse Z-transform
+     ===================================================================== -->
+<section class="lesson" id="s7" data-toc="Inverse Z-transform" data-num="S7">
+  <div class="lesson-head"><span class="lesson-num">S7</span><h2>The Inverse Z-Transform</h2></div>
+  <div class="session-meta"><span class="chip">Session 7</span><span class="chip">6 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, the inverse \(z\) transform (partial fractions, power series); B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, inverse Z-transforms. (The residue method is not part of this course.)</span></div>
+  <div class="notes">
+<h3>Methods</h3>
+<div class="box box--result"><span class="box-label">Partial fractions of \(X(z)/z\)</span><p>The table pairs carry a factor \(z\) in the numerator: \(\dfrac{z}{z-a}\leftrightarrow a^n\), \(\dfrac{az}{(z-a)^2}\leftrightarrow na^n\). Hence:</p>
+<ol><li><p>divide by \(z\) and expand \(X(z)/z\) in partial fractions (cover-up rule for simple poles);</p></li><li><p>multiply back by \(z\) and read off each term from the table.</p></li></ol></div>
+<div class="box box--result"><span class="box-label">Useful inverse pairs</span><div class="tex-center"><div class="table-scroll"><table class="tex-table"><tr><td>\(\dfrac{z}{z-a}\)</td><td>\(a^n\)</td><td>\(\dfrac{z}{(z-a)^2}\)</td><td>\(na^{n-1}\)</td></tr><tr><td>\(\dfrac{z}{z^2+1}\)</td><td>\(\sin\frac{n\pi}2\)</td><td>\(\dfrac{z^2}{z^2+1}\)</td><td>\(\cos\frac{n\pi}2\)</td></tr><tr><td>\(\dfrac{1}{z-a}=z^{-1}\dfrac{z}{z-a}\)</td><td>\(0\) for \(n=0\); \(a^{n-1}\) for \(n\ge1\)</td><td>\(z^{-k}X(z)\)</td><td>\(x_{n-k}u_{n-k}\) (delay)</td></tr></table></div></div></div>
+<div class="box box--result"><span class="box-label">Long division</span><p>Divide the numerator by the denominator in descending powers of \(z\): \(X(z)=x_0+x_1z^{-1}+x_2z^{-2}+\cdots\). This gives the first few terms
+quickly; a closed form needs partial fractions (or recognising the pattern).</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.1</span><span class="worked-title">Why divide by \(z\)?</span></div><div class="problem"><p>Invert \(X(z)=\dfrac{z}{(z-1)(z-2)}\).</p></div><ol class="steps"><li><p>\(\dfrac Xz=\dfrac{-1}{z-1}+\dfrac1{z-2}\Rightarrow X=-\dfrac{z}{z-1}+\dfrac{z}{z-2}\Rightarrow x_n=2^n-1\).</p></li><li class="answer"><p>Expanding \(X\) itself gives
+\(\frac{-1}{z-1}+\frac2{z-2}\), i.e. delayed sequences \(-u_{n-1}+2\cdot2^{n-1}u_{n-1}\): the same answer, but clumsier.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.2</span><span class="worked-title">Simple poles</span></div><div class="problem"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-\frac12)(z-\frac14)}\Big\}\).</p></div><ol class="steps"><li><p>Cover-up on \(\dfrac{z}{(z-\frac12)(z-\frac14)}\): \(2\) at \(z=\frac12\), \(-1\) at \(z=\frac14\).</p></li><li class="answer"><p>\(x_n=2(\frac12)^n-(\frac14)^n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.3</span><span class="worked-title">A repeated pole</span></div><div class="problem"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{z}{(z-1)^2(z+1)}\Big\}\).</p></div><ol class="steps"><li><p>\(\dfrac{1}{(z-1)^2(z+1)}=\dfrac{A}{z-1}+\dfrac{B}{(z-1)^2}+\dfrac{C}{z+1}\): \(B=\frac12\), \(C=\frac14\), \(A=-\frac14\) (compare \(z^2\)).</p></li><li class="answer"><p>\(x_n=-\frac14+\frac n2+\frac14(-1)^n\) (\(0,0,1,1,2,\dots\)).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.4</span><span class="worked-title">Complex poles</span></div><div class="problem"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{z}{z^2+1}\Big\}\) and \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{z^2+1}\Big\}\).</p></div><ol class="steps"><li class="answer"><p>\(z^2+1=z^2-2z\cos\theta+1\) with \(\theta=\frac\pi2\): \(\sin\frac{n\pi}2\) (\(0,1,0,-1,\dots\)) and \(\cos\frac{n\pi}2\) (\(1,0,-1,0,\dots\)).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.5</span><span class="worked-title">Long division</span></div><div class="problem"><p>First terms of \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2+z}{(z-1)^2}\Big\}\).</p></div><ol class="steps"><li><p>\((z^2+z)\div(z^2-2z+1)=1+3z^{-1}+5z^{-2}+7z^{-3}+\cdots\): \(x_n=2n+1\).</p></li><li class="answer"><p>Check: \(\frac{2z}{(z-1)^2}+\frac{z}{z-1}=\frac{z^2+z}{(z-1)^2}\). ✓</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 7.6</span><span class="worked-title">Exam type</span></div><div class="problem"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{z(z+1)}{(z-1)(z-2)^2}\Big\}\).</p></div><ol class="steps"><li class="answer"><p>\(\dfrac{z+1}{(z-1)(z-2)^2}=\dfrac{2}{z-1}-\dfrac{2}{z-2}+\dfrac{3}{(z-2)^2}\Rightarrow x_n=2-2^{n+1}+3n2^{n-1}\); \(x_0=0\), \(x_1=1\) agree with
+the initial value theorem.</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z}{z^2-5z+6}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3^n-2^n\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{3z}{z+\frac12}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3(-\frac12)^n\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z^2}{z^2-1}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac12\big(1+(-1)^n\big)\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z}{(z-\frac12)^2}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(n(\frac12)^{n-1}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z}{z^2+4}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2^{n-1}\sin\frac{n\pi}2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S8 Convolution
+     ===================================================================== -->
+<section class="lesson" id="s8" data-toc="Convolution" data-num="S8">
+  <div class="lesson-head"><span class="lesson-num">S8</span><h2>Convolution and the Convolution Theorem</h2></div>
+  <div class="session-meta"><span class="chip">Session 8</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, convolution and the \(z\) transform; B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Z-transforms (convolution theorem).</span></div>
+  <div class="notes">
+<h3>Definitions and theorems</h3>
+<div class="box box--defn"><span class="box-label">Convolution of sequences</span><p>\[ (x*y)_n=\sum_{k=0}^nx_k\,y_{n-k}=x_0y_n+x_1y_{n-1}+\dots+x_ny_0 . \]
+Convolution is commutative and associative, and \(\delta*x=x\).</p></div>
+<div class="box box--result"><span class="box-label">Convolution theorem</span><p>\(\mathcal{Z}\{x*y\}=X(z)\,Y(z)\), so \(\mathcal{Z}^{-1}\{X(z)Y(z)\}=\displaystyle\sum_{k=0}^nx_ky_{n-k}\).</p></div>
+<details class="derive"><summary><span>Derivation</span> · Proof: the Cauchy product</summary><div class="derive-body"><p>\(X(z)Y(z)=\sum_{k\ge0}\sum_{j\ge0}x_ky_jz^{-(k+j)}\). The terms with \(k+j=n\), i.e. \(j=n-k\) with \(0\le k\le n\), give the coefficient of
+\(z^{-n}\): \(\sum_{k=0}^nx_ky_{n-k}=(x*y)_n\).</p></div></details>
+<div class="box box--result"><span class="box-label">Summation property</span><p>\(\sum_{k=0}^nx_k=(x*1)_n\), so \(\mathcal{Z}\Big\{\sum_{k=0}^nx_k\Big\}=\dfrac{z}{z-1}X(z)\).</p></div>
+<div class="box box--note"><span class="box-label">Why convolution matters</span><p>For a discrete linear system with impulse response \(h_n\), the response to any input \(x_n\) is \(y=h*x\) (Session 10). The convolution
+theorem turns this sum into the product \(Y=HX\), exactly as for the Laplace transform in Module 2.</p></div>
+<div class="widget" id="w-dconv">
+    <div class="widget-head">
+      <span class="widget-title">Convolution \((x * y)_n = \sum_{k=0}^{n} x_ky_{n-k}\), one term at a time</span>
+      <span class="widget-hint">Move \(n\): the reversed sequence \(y_{n-k}\) slides under \(x_k\); multiply and add</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas aria-label="Discrete convolution step by step"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="dcPreset">
+          <button aria-pressed="true" data-value="fin">Ex. 8.1</button>
+          <button aria-pressed="false" data-value="geo">Ex. 8.2(a)</button>
+          <button aria-pressed="false" data-value="ramp">Ex. 8.2(b)</button>
+          <button aria-pressed="false" data-value="sum">Ex. 8.3</button>
+        </div>
+        <label class="slider"><span>output index \(n\) <b id="dcNOut">2</b></span><input type="range" id="dcN" min="0" max="6" step="1" value="2"></label>
+        <div class="readouts">
+          <div class="ro"><span>sequences</span><b id="dcSeq">—</b></div>
+          <div class="ro hl"><span>\((x * y)_n\)</span><b id="dcSum">—</b></div>
+          <div class="ro"><span>closed form</span><b id="dcForm">—</b></div>
+        </div>
+        <p class="side-note" id="dcNote"></p>
+      </div>
+    </div>
+  </div>
+
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.1</span><span class="worked-title">Finite sequences</span></div><div class="problem"><p>Convolve \(x=\{1,2,3\}\) with \(y=\{1,1\}\).</p></div><ol class="steps"><li><p>\((x*y)_0=1\), \((x*y)_1=2+1=3\), \((x*y)_2=3+2=5\), \((x*y)_3=3\): \(\{1,3,5,3\}\).</p></li><li class="answer"><p>Check: \((1+2z^{-1}+3z^{-2})(1+z^{-1})=1+3z^{-1}+5z^{-2}+3z^{-3}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.2</span><span class="worked-title">Inverse transforms by convolution</span></div><div class="problem"><p>(a) \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-2)(z-3)}\Big\}\); (b) \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-1)^2}\Big\}\).</p></div><ol class="steps"><li><p>(a) \(\sum_{k=0}^n2^k3^{n-k}=3^n\dfrac{1-(2/3)^{n+1}}{1/3}=3^{n+1}-2^{n+1}\).</p></li><li class="answer"><p>(b) \(\sum_{k=0}^n1=n+1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.3</span><span class="worked-title">Summation</span></div><div class="problem"><p>Evaluate \(\sum_{k=0}^nk\) and \(\sum_{k=0}^n2^k\).</p></div><ol class="steps"><li class="answer"><p>\(\dfrac{z}{z-1}\cdot\dfrac{z}{(z-1)^2}=\dfrac{z^2}{(z-1)^3}=\dfrac12\big(\mathcal{Z}\{n^2\}+\mathcal{Z}\{n\}\big)\Rightarrow\sum k=\frac12n(n+1)\).<br>
+\(\dfrac{z}{z-1}\cdot\dfrac{z}{z-2}\): \(\dfrac{z}{(z-1)(z-2)}=\dfrac{-1}{z-1}+\dfrac2{z-2}\Rightarrow\sum2^k=2^{n+1}-1\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 8.4</span><span class="worked-title">Exam type</span></div><div class="problem"><p>Find \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-\frac12)(z-\frac13)}\Big\}\) by convolution and check by partial fractions.</p></div><ol class="steps"><li class="answer"><p>\(\sum_{k=0}^n(\frac12)^k(\frac13)^{n-k}=\dfrac{(\frac12)^{n+1}-(\frac13)^{n+1}}{\frac12-\frac13}=3(\frac12)^n-2(\frac13)^n\); the cover-up
+coefficients of \(\frac{z}{(z-\frac12)(z-\frac13)}\) are \(3\) and \(-2\). ✓</p></li></ol></div>
+<div class="box box--result"><span class="box-label">A general formula</span><p>For \(a\neq b\): \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-a)(z-b)}\Big\}=\dfrac{a^{n+1}-b^{n+1}}{a-b}\); for \(a=b\): \((n+1)a^n\).</p></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z^2}{(z-a)^2}\Big\}\) by convolution.</p></div><details class="ans"><summary>Answer</summary><div><p>\((n+1)a^n\)</p></div></details></li><li><div class="pq"><p>\(\{1,-1\}*\{1,2,4\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\{1,1,2,-4\}\)</p></div></details></li><li><div class="pq"><p>\(\sum_{k=0}^n(\frac12)^k\) by the summation property.</p></div><details class="ans"><summary>Answer</summary><div><p>\(2-(\frac12)^n\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z^2}{(z-2)(z+1)}\Big\}\) by convolution.</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac13\big(2^{n+1}+(-1)^n\big)\)</p></div></details></li><li><div class="pq"><p>\(\{1,2,1\}*\{1,2,1\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\{1,4,6,4,1\}\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S9 Solving by Z-transform
+     ===================================================================== -->
+<section class="lesson" id="s9" data-toc="Solving by Z-transform" data-num="S9">
+  <div class="lesson-head"><span class="lesson-num">S9</span><h2>Solving Difference Equations by the Z-Transform</h2></div>
+  <div class="session-meta"><span class="chip">Session 9</span><span class="chip">5 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, solution of difference equations using \(z\) transforms; B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, application of Z-transforms to difference equations.</span></div>
+  <div class="notes">
+<h3>The method</h3>
+<div class="box box--result"><span class="box-label">Three steps</span><ol><li><p>Take \(\mathcal{Z}\) of both sides, using \(\mathcal{Z}\{y_{n+1}\}=zY-zy_0\) and \(\mathcal{Z}\{y_{n+2}\}=z^2Y-z^2y_0-zy_1\).</p></li><li><p>Solve the resulting algebraic equation for \(Y(z)\).</p></li><li><p>Invert, using partial fractions of \(Y(z)/z\).</p></li></ol>
+<p>For \(y_{n+2}+ay_{n+1}+by_n=f_n\) with \(\mathcal{Z}\{f_n\}=F(z)\):
+\[ Y(z)=\frac{F(z)+y_0(z^2+az)+y_1z}{z^2+az+b} . \]</p></div>
+<div class="box box--note"><span class="box-label">What the formula shows</span><p>The denominator is the characteristic polynomial, so its roots produce the natural (CF) terms; the poles of \(F(z)\) produce the forced (PI)
+terms. A forcing term with the same pole as the denominator gives a repeated pole – the resonant case is handled automatically.</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.1</span><span class="worked-title">Homogeneous</span></div><div class="problem"><p>\(y_{n+2}-5y_{n+1}+6y_n=0\), \(y_0=0\), \(y_1=1\).</p></div><ol class="steps"><li class="answer"><p>\((z^2-5z+6)Y=z\); \(\dfrac Yz=\dfrac{-1}{z-2}+\dfrac{1}{z-3}\Rightarrow y_n=3^n-2^n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.2</span><span class="worked-title">Fibonacci</span></div><div class="problem"><p>\(F_{n+2}=F_{n+1}+F_n\), \(F_0=0\), \(F_1=1\).</p></div><ol class="steps"><li class="answer"><p>\((z^2-z-1)F(z)=z\Rightarrow F(z)=\dfrac{z}{(z-\varphi)(z-\psi)}\), \(\dfrac Fz=\dfrac{1}{\sqrt5}\Big(\dfrac1{z-\varphi}-\dfrac1{z-\psi}\Big)\Rightarrow F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.3</span><span class="worked-title">First order: Hanoi and cooling</span></div><div class="problem"><p>(a) \(T_{n+1}-2T_n=1\), \(T_0=0\). (b) \(T_{n+1}-0.8T_n=5\), \(T_0=95\).</p></div><ol class="steps"><li><p>(a) \((z-2)T=\dfrac{z}{z-1}\), \(\dfrac Tz=\dfrac{-1}{z-1}+\dfrac{1}{z-2}\Rightarrow T_n=2^n-1\).</p></li><li class="answer"><p>(b) \((z-0.8)T-95z=\dfrac{5z}{z-1}\Rightarrow T=\dfrac{95z}{z-0.8}+\dfrac{25z}{z-1}-\dfrac{25z}{z-0.8}\Rightarrow T_n=25+70(0.8)^n\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.4</span><span class="worked-title">Forced second order</span></div><div class="problem"><p>\(y_{n+2}+3y_{n+1}+2y_n=3^n\), \(y_0=0\), \(y_1=1\).</p></div><ol class="steps"><li><p>\((z^2+3z+2)Y-z=\dfrac{z}{z-3}\Rightarrow Y=\dfrac{z}{(z+1)(z+2)}+\dfrac{z}{(z-3)(z+1)(z+2)}\).</p></li><li class="answer"><p>With \(\dfrac{1}{(z-3)(z+1)(z+2)}=\dfrac{1/20}{z-3}-\dfrac{1/4}{z+1}+\dfrac{1/5}{z+2}\):
+\[ y_n=\tfrac1{20}\,3^n+\tfrac34(-1)^n-\tfrac45(-2)^n . \]</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 9.5</span><span class="worked-title">Resonance</span></div><div class="problem"><p>\(y_{n+1}-3y_n=3^n\), \(y_0=1\).</p></div><ol class="steps"><li class="answer"><p>\((z-3)Y-z=\dfrac{z}{z-3}\Rightarrow Y=\dfrac{z}{z-3}+\dfrac{z}{(z-3)^2}\Rightarrow y_n=3^n+n3^{n-1}\) (the double pole gives the \(n3^{n-1}\) term).</p></li></ol></div>
+<div class="box box--warn"><span class="box-label">Caution</span><ul><li><p>Do not forget the initial-value terms \(-z^2y_0-zy_1\) and \(-zy_0\); they are the most common source of error.</p></li><li><p>Check your answer: substitute \(n=0,1\) and confirm the initial values, and compute \(y_2\) from the equation.</p></li></ul></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(y_{n+2}-y_{n+1}-2y_n=1\), \(y_0=y_1=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac13\,2^n+\frac16(-1)^n-\frac12\)</p></div></details></li><li><div class="pq"><p>\(y_{n+1}+2y_n=0\), \(y_0=3\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(3(-2)^n\)</p></div></details></li><li><div class="pq"><p>\(y_{n+2}-4y_{n+1}+4y_n=0\), \(y_0=1\), \(y_1=4\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((1+n)2^n\)</p></div></details></li><li><div class="pq"><p>\(y_{n+1}-2y_n=n\), \(y_0=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2^n-n-1\)</p></div></details></li><li><div class="pq"><p>\(y_{n+2}+y_n=0\), \(y_0=1\), \(y_1=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\cos\frac{n\pi}2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S10 Transfer function; responses
+     ===================================================================== -->
+<section class="lesson" id="s10" data-toc="Transfer function; responses" data-num="S10">
+  <div class="lesson-head"><span class="lesson-num">S10</span><h2>Transfer Function; Impulse and Step Responses; Discrete LTI Systems</h2></div>
+  <div class="session-meta"><span class="chip">Session 10</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, discrete-time linear systems, the \(z\) transfer function, impulse response and convolution; B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Z-transforms. Compare the transfer function \(H(s)\) of Module 2.</span></div>
+  <div class="notes">
+<h3>Transfer function</h3>
+<div class="box box--defn"><span class="box-label">Discrete linear time-invariant (LTI) system</span><p>A system whose input \(x_n\) and output \(y_n\) are related by a linear constant-coefficient difference equation, e.g.
+\[ y_{n+2}+a_1y_{n+1}+a_0y_n=b_1x_{n+1}+b_0x_n . \]
+With <strong>zero initial conditions</strong>, \(\mathcal{Z}\) gives \(Y(z)=H(z)X(z)\), where the <strong>transfer function</strong> is
+\[ H(z)=\frac{Y(z)}{X(z)}=\frac{b_1z+b_0}{z^2+a_1z+a_0} . \]
+Its poles are the roots of the characteristic polynomial.</p></div>
+<div class="tex-center"><figure class="svg-figure" style="max-width:620px"><svg viewBox="0 0 620 110" role="img" aria-label="Block diagram of a discrete system H(z) and a unit delay">
+<defs><marker id="zarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f4ecdb"/></marker></defs>
+<g stroke="#f4ecdb" stroke-width="2" fill="none"><line x1="70" y1="50" x2="150" y2="50" marker-end="url(#zarr)"/><line x1="250" y1="50" x2="330" y2="50" marker-end="url(#zarr)"/>
+<rect x="150" y="28" width="100" height="44" rx="4" fill="rgba(150,190,255,0.10)" stroke="#9cbcf0"/>
+<line x1="470" y1="50" x2="520" y2="50" marker-end="url(#zarr)"/><line x1="568" y1="50" x2="612" y2="50" marker-end="url(#zarr)"/>
+<rect x="520" y="34" width="48" height="32" rx="3" stroke="#f0a08c"/></g>
+<g font-family="Georgia" font-style="italic" fill="#f4ecdb" font-size="15">
+<text x="200" y="56" text-anchor="middle">H(z)</text><text x="66" y="44" text-anchor="end">xₙ, X(z)</text><text x="336" y="44">yₙ, Y(z) = H(z)X(z)</text>
+<text x="544" y="55" text-anchor="middle" font-size="14">z⁻¹</text><text x="466" y="44" text-anchor="end" font-size="14">xₙ</text><text x="612" y="30" text-anchor="end" font-size="14">xₙ₋₁</text></g>
+<text x="544" y="90" text-anchor="middle" fill="#a9a394" font-family="Inter, sans-serif" font-size="11">unit delay</text></svg>
+<figcaption>A discrete system multiplies the transform of the input by \(H(z)\); the unit delay \(z^{-1}\) shifts a sequence one step.</figcaption></figure></div>
+<h3>Impulse response and convolution</h3>
+<div class="box box--result"><span class="box-label">Responses</span><ul><li><p><strong>Impulse response</strong>: the output for \(x_n=\delta_n\) (\(X=1\)): \(h_n=\mathcal{Z}^{-1}\{H(z)\}\).</p></li><li><p><strong>Any input</strong>: \(Y=HX\Rightarrow y_n=(h*x)_n=\sum_{k=0}^nh_kx_{n-k}\).</p></li><li><p><strong>Unit-step response</strong>: \(Y=H(z)\dfrac{z}{z-1}\). If the system is stable (Session 11), \(y_n\to H(1)\), the <strong>steady-state gain</strong>.</p></li></ul></div>
+<div class="box box--note"><span class="box-label">Finite impulse response</span><p>If \(H\) is a polynomial in \(z^{-1}\), the impulse response is a finite sequence (an FIR filter), e.g. a moving average. Otherwise the impulse
+response is infinite (IIR).</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.1</span><span class="worked-title">First order</span></div><div class="problem"><p>\(y_{n+1}-0.5y_n=x_n\): find \(H\), \(h_n\) and the unit-step response.</p></div><ol class="steps"><li><p>\(H=\dfrac1{z-0.5}=z^{-1}\dfrac{z}{z-0.5}\): \(h_0=0\), \(h_n=(0.5)^{n-1}\) (\(n\ge1\)).</p></li><li class="answer"><p>Step: \(\dfrac{Y}{z}=\dfrac{1}{(z-1)(z-0.5)}=\dfrac2{z-1}-\dfrac2{z-0.5}\),
+\(y_n=2-2(0.5)^n\to2=H(1)\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.2</span><span class="worked-title">Second order</span></div><div class="problem"><p>\(y_{n+2}-0.75y_{n+1}+0.125y_n=x_n\).</p></div><ol class="steps"><li><p>\(H=\dfrac{1}{(z-0.5)(z-0.25)}\). \(\dfrac{z}{(z-0.5)(z-0.25)}\leftrightarrow4(0.5^n-0.25^n)\), delayed by one step: \(h_0=0\),
+\(h_n=4\big(0.5^{n-1}-0.25^{n-1}\big)\).</p></li><li class="answer"><p>Steady-state step response \(H(1)=1/0.375=8/3\).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.3</span><span class="worked-title">From \(H(z)\) to the equation; a moving average</span></div><div class="problem"><p>(a) \(H=\dfrac{z+1}{z^2-z+0.5}\). (b) \(y_n=\frac12(x_n+x_{n-1})\).</p></div><ol class="steps"><li><p>(a) \((z^2-z+0.5)Y=(z+1)X\Rightarrow y_{n+2}-y_{n+1}+0.5y_n=x_{n+1}+x_n\).</p></li><li class="answer"><p>(b) \(Y=\frac12(1+z^{-1})X\), \(H=\dfrac{z+1}{2z}\); \(h=\{\frac12,\frac12,0,0,\dots\}\) (FIR); step response \(\frac12,1,1,\dots\)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 10.4</span><span class="worked-title">An input matching the system's mode</span></div><div class="problem"><p>\(y_{n+1}-0.5y_n=x_n\) with \(x_n=(0.5)^n\) and zero initial state.</p></div><ol class="steps"><li><p>\(Y=\dfrac{z}{(z-0.5)^2}\Rightarrow y_n=n(0.5)^{n-1}\).</p></li><li class="answer"><p>By convolution: \(\sum_{k=1}^n0.5^{k-1}0.5^{n-k}=n(0.5)^{n-1}\). ✓</p></li></ol></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>\(H\) and \(h_n\) for \(y_{n+2}-0.7y_{n+1}+0.1y_n=x_{n+1}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{(z-0.5)(z-0.2)}\); \(\frac{10}3(0.5^n-0.2^n)\)</p></div></details></li><li><div class="pq"><p>Steady-state step response of Problem 1.</p></div><details class="ans"><summary>Answer</summary><div><p>\(2.5\)</p></div></details></li><li><div class="pq"><p>Difference equation for \(H=\frac{2z}{z-0.3}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{n+1}-0.3y_n=2x_{n+1}\)</p></div></details></li><li><div class="pq"><p>\(H\) and \(h_n\) for \(y_n=0.5y_{n-1}+x_n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{z}{z-0.5}\); \(0.5^n\)</p></div></details></li><li><div class="pq"><p>Impulse response of \(y_{n+1}+0.5y_n=x_{n+1}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\((-0.5)^n\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S11 Stability of discrete systems
+     ===================================================================== -->
+<section class="lesson" id="s11" data-toc="Stability of discrete systems" data-num="S11">
+  <div class="lesson-head"><span class="lesson-num">S11</span><h2>Stability of Discrete Systems; the \(s\)-Plane and the \(z\)-Plane</h2></div>
+  <div class="session-meta"><span class="chip">Session 11</span><span class="chip">4 worked examples</span></div>
+  <div class="read-strip"><span class="read-label">Read</span><span class="ref">Glyn James, <em>Advanced Modern Engineering Mathematics</em>, stability of discrete-time systems (pole locations, Jury criterion for second-order systems); B.&nbsp;S.&nbsp;Grewal, <em>Higher Engineering Mathematics</em>, Z-transforms. The full Jury table is not part of this course.</span></div>
+  <div class="notes">
+<h3>BIBO stability</h3>
+<div class="box box--defn"><span class="box-label">Stability</span><p>A discrete LTI system is <strong>BIBO stable</strong> if every bounded input produces a bounded output. This holds if and only if
+\(\sum_{n\ge0}|h_n|&lt;\infty\).</p></div>
+<div class="box box--result"><span class="box-label">Pole test</span><ul><li><p><strong>Stable</strong>: all poles of \(H(z)\) lie strictly inside the unit circle, \(|z|&lt;1\).</p></li><li><p><strong>Marginally stable</strong>: no pole outside, simple poles on \(|z|=1\); \(h_n\) is bounded but some bounded inputs give unbounded outputs.</p></li><li><p><strong>Unstable</strong>: a pole with \(|z|&gt;1\), or a repeated pole on \(|z|=1\).</p></li></ul></div>
+<details class="derive"><summary><span>Derivation</span> · Why \(|z|&lt;1\)</summary><div class="derive-body"><p>For a simple pole \(p\), partial fractions give a term \(Cp^n\) in \(h_n\), and \(\sum|p|^n\) converges exactly when \(|p|&lt;1\). A repeated pole
+gives terms \(n^kp^n\), which are also summable when \(|p|&lt;1\).</p></div></details>
+<h3>The \(s\)-plane and the \(z\)-plane</h3>
+<div class="box box--result"><span class="box-label">\(z=e^{sT}\)</span><p>With \(s=\sigma+i\omega\), \(|z|=e^{\sigma T}\). So the left half-plane \(\sigma&lt;0\) maps into the unit disc \(|z|&lt;1\), the imaginary axis onto the
+unit circle and the right half-plane outside it. A stable continuous system, sampled, gives a stable discrete system.</p></div>
+<div class="tex-center"><div class="widget" id="w-zstab">
+    <div class="widget-head">
+      <span class="widget-title">Stability of \(y_{n+2} + a_1y_{n+1} + a_0y_n = x_n\)</span>
+      <span class="widget-hint">Drag the point in the triangle: inside it both poles lie in the unit circle and the impulse response dies out</span>
+    </div>
+    <div class="widget-body stacked">
+      <div class="widget-stage"><canvas class="grab" aria-label="Stability triangle, poles in the z-plane and the impulse response"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="zbPreset">
+          <button aria-pressed="true" data-value="-1,0.5">Ex. 11.1(d)</button>
+          <button aria-pressed="false" data-value="-1,0.9">Ex. 11.2, \(K = 0.9\)</button>
+          <button aria-pressed="false" data-value="-1,1">Marginal</button>
+          <button aria-pressed="false" data-value="-2.5,1">Unstable</button>
+        </div>
+        <div class="readouts">
+          <div class="ro"><span>\(H(z)\)</span><b id="zbH">—</b></div>
+          <div class="ro"><span>poles and \(|z|\)</span><b id="zbPoles">—</b></div>
+          <div class="ro"><span>test \(|a_0| &lt; 1,\ |a_1| &lt; 1 + a_0\)</span><b id="zbTest">—</b></div>
+          <div class="ro hl"><span>system</span><b id="zbKind">—</b></div>
+        </div>
+        <p class="side-note" id="zbNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<h3>A test for second-order systems</h3>
+<div class="box box--result"><span class="box-label">Jury conditions for \(z^2+a_1z+a_0\)</span><p>Both roots lie in \(|z|&lt;1\) if and only if \(|a_0|&lt;1\) and \(|a_1|&lt;1+a_0\).</p></div>
+<h3>Worked examples</h3>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.1</span><span class="worked-title">Classification</span></div><div class="problem"><p>(a) \(\frac1{z-0.5}\); (b) \(\frac1{z-1}\); (c) \(\frac1{z+2}\); (d) \(\frac{z}{z^2-z+0.5}\).</p></div><ol class="steps"><li><p>(a) stable.</p></li><li><p>(b) marginally stable: for the step input \(Y=\frac{z}{(z-1)^2}\), \(y_n=n\to\infty\).</p></li><li><p>(c) unstable.</p></li><li class="answer"><p>(d) poles \(0.5\pm0.5i\),
+\(|z|=1/\sqrt2\approx0.707\): stable, with a decaying oscillation.</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.2</span><span class="worked-title">A parameter range</span></div><div class="problem"><p>For which \(K\) is \(y_{n+2}-y_{n+1}+Ky_n=x_n\) stable?</p></div><ol class="steps"><li><p>\(|K|&lt;1\) and \(1&lt;1+K\): \(0&lt;K&lt;1\).</p></li><li class="answer"><p>(\(K=0.5\): roots \(0.5\pm0.5i\), \(|z|\approx0.707\).)</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.3</span><span class="worked-title">Discrete cooling</span></div><div class="problem"><p>\(T_{n+1}=(1-k)T_n+kT_s\), \(k=\kappa h\).</p></div><ol class="steps"><li><p>Root \(1-k\); stable iff \(0&lt;k&lt;2\).</p></li><li class="answer"><p>For \(0&lt;k&lt;1\) the approach is monotone; for \(1&lt;k&lt;2\) the computed values oscillate about \(T_s\);
+for \(k&gt;2\) they diverge – the time step is too large (\(h&gt;2/\kappa\)).</p></li></ol></div>
+<div class="worked" data-steps><div class="worked-top"><span class="tag">Example 11.4</span><span class="worked-title">Stability and steady state</span></div><div class="problem"><p>\(y_{n+2}+ay_{n+1}+0.25y_n=x_n\).</p></div><ol class="steps"><li><p>\(|a|&lt;1.25\) for stability.</p></li><li class="answer"><p>For \(a=-1\): double pole \(0.5\), stable, steady-state step response \(H(1)=1/0.25=4\).</p></li></ol></div>
+<div class="box box--note"><span class="box-label">Models revisited</span><p>The harvesting model \(P_{n+1}=1.1P_n-50\) has root \(1.1\): its equilibrium is unstable. The Fibonacci recursion has the pole \(\varphi&gt;1\):
+\(F_n\) grows without bound.</p></div>
+<h3>Practice problems</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Practice problems</span></div><ol class="practice-list"><li><div class="pq"><p>Is \(y_{n+2}-1.5y_{n+1}+0.7y_n=x_n\) stable?</p></div><details class="ans"><summary>Answer</summary><div><p>yes; \(|z|\approx0.837\)</p></div></details></li><li><div class="pq"><p>Is \(y_{n+2}-2.5y_{n+1}+y_n=x_n\) stable?</p></div><details class="ans"><summary>Answer</summary><div><p>no; poles \(2,\ 0.5\)</p></div></details></li><li><div class="pq"><p>Range of \(K\) for stability of \(y_{n+2}+0.5y_{n+1}+Ky_n=x_n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(-0.5&lt;K&lt;1\)</p></div></details></li><li><div class="pq"><p>Classify \(H=\frac{z}{z^2+0.81}\).</p></div><details class="ans"><summary>Answer</summary><div><p>stable; poles \(\pm0.9i\)</p></div></details></li><li><div class="pq"><p>Classify \(H=\frac{z}{z^2+1}\) and give a bounded input with unbounded output.</p></div><details class="ans"><summary>Answer</summary><div><p>marginal; \(x_n=\sin\frac{n\pi}2\)</p></div></details></li></ol></div>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     S12 Problem-solving session
+     ===================================================================== -->
+<section class="lesson" id="pss" data-toc="Problem-solving session" data-num="S12">
+  <div class="lesson-head"><span class="lesson-num">S12</span><h2>Session 12: problem-solving session</h2></div>
+<p class="prose">Session 12 is a problem-solving class: mixed, exam-level problems from the whole module. Attempt each problem before it is discussed in class, then check your final answer. Full solutions are worked in class.</p>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 1</span><span class="worked-title">forming a difference equation</span></div><div class="problem"><p>Form the difference equation whose general solution is \(y_n=A\,4^n+B(-1)^n+n\), where \(A\), \(B\) are arbitrary constants.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y_{n+2}-3y_{n+1}-4y_n=-6n-1\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 2</span><span class="worked-title">double resonance</span></div><div class="problem"><p>Solve \(y_{n+2}-4y_{n+1}+4y_n=2^n\), \(y_0=y_1=0\), (a) by CF + PI, (b) by the Z-transform.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y_n=(n^2-n)\,2^{n-3}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 3</span><span class="worked-title">transforms from properties</span></div><div class="problem"><p>Find (a) \(\mathcal{Z}\{(n+1)2^n\}\) and (b) \(\mathcal{Z}\{2^n\sin\tfrac{n\pi}{2}\}\).</p></div><details class="ans"><summary>Final answer</summary><div><p>(a) \(\dfrac{z^2}{(z-2)^2}\); (b) \(\dfrac{2z}{z^2+4}\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 4</span><span class="worked-title">inverse with a repeated pole</span></div><div class="problem"><p>Find \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-1)^2(z-3)}\Big\}\). Check \(x_0\), \(x_1\) by the initial value theorem; does the final value theorem apply?</p></div><details class="ans"><summary>Final answer</summary><div><p>\(x_n=\frac14\big(3^{n+1}-2n-3\big)\) (\(0,1,5,18,\dots\)); FVT does not apply (poles at \(1\) and \(3\)).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 5</span><span class="worked-title">convolution</span></div><div class="problem"><p>Use the convolution theorem to show \(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-a)(z-b)}\Big\}=\dfrac{a^{n+1}-b^{n+1}}{a-b}\) (\(a\neq b\)). Hence find
+\(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{z^2-0.5z-0.5}\Big\}\).</p></div><details class="ans"><summary>Final answer</summary><div><p>\(x_n=\frac23+\frac13\big(-\frac12\big)^n\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 6</span><span class="worked-title">solution by Z-transform</span></div><div class="problem"><p>Solve \(y_{n+2}-3y_{n+1}+2y_n=4^n\), \(y_0=0\), \(y_1=1\), by the Z-transform.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(y_n=-\frac23+2^{n-1}+\frac16\,4^n\).</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 7</span><span class="worked-title">transfer function and response</span></div><div class="problem"><p>For \(y_{n+2}-0.9y_{n+1}+0.2y_n=x_{n+1}\): find \(H(z)\), the impulse response, the steady-state step response, and decide stability.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(H=\dfrac{z}{(z-0.5)(z-0.4)}\), \(h_n=10(0.5^n-0.4^n)\); steady state \(\frac{10}3\); stable.</p></div></details></div>
+<div class="exercise"><div class="worked-top"><span class="tag">Problem 8</span><span class="worked-title">a stability range</span></div><div class="problem"><p>For \(y_{n+2}-1.2y_{n+1}+Ky_n=x_n\): find the values of \(K\) for stability. For \(K=0.35\), find the poles, \(h_n\) and the steady-state step response.</p></div><details class="ans"><summary>Final answer</summary><div><p>\(0.2&lt;K&lt;1\); poles \(0.5,\ 0.7\); \(h_0=0\), \(h_n=5(0.7^{n-1}-0.5^{n-1})\); steady state \(\frac{20}3\).</p></div></details></div>
+</section>
+
+
+<!-- =====================================================================
+     F Formula sheet
+     ===================================================================== -->
+<section class="lesson" id="formulas" data-toc="Formula sheet" data-num="F">
+  <div class="lesson-head"><span class="lesson-num">F</span><h2>Formula sheet</h2></div>
+<p class="prose">The one-page formula sheet for Module 5, section by section. Try to reproduce each card from memory before an exam.</p>
+<div class="fs-grid"><div class="fs-card"><h4>Operators and order</h4><p>\(\Delta y_n=y_{n+1}-y_n\), \(Ey_n=y_{n+1}\), \(\Delta=E-1\), \(E^ky_n=y_{n+k}\).<br>
+\(\Delta^2y_n=y_{n+2}-2y_{n+1}+y_n\); \(\Delta n^2=2n+1\), \(\Delta a^n=(a-1)a^n\).<br>
+Order = largest index \(-\) smallest index (in shift form).<br>
+Forming: \(k\) arbitrary constants \(\Rightarrow\) eliminate from \(y_n,\dots,y_{n+k}\).</p></div>
+<div class="fs-card"><h4>First order: \(y_{n+1}=ay_n+b\)</h4><p>\(y^*=\dfrac{b}{1-a}\), \(y_n=y^*+(y_0-y^*)a^n\) (\(a\neq1\)); \(y_n=y_0+nb\) (\(a=1\)).<br>
+Stable equilibrium iff \(|a|&lt;1\) (oscillating if \(a&lt;0\)).<br>
+Cooling: \(T_{n+1}=(1-k)T_n+kT_s\); Hanoi \(T_n=2^n-1\); loan \(B_{n+1}=(1+i)B_n-R\).</p></div>
+<div class="fs-card"><h4>Homogeneous: \(P(E)y_n=0\), \(P(\lambda)=\lambda^2+a\lambda+b\)</h4><p>Distinct real roots: \(C_1\lambda_1^n+C_2\lambda_2^n\).<br>
+Double root: \((C_1+C_2n)\lambda_1^n\).<br>
+\(\lambda=re^{\pm i\theta}\): \(r^n(C_1\cos n\theta+C_2\sin n\theta)\).<br>
+Fibonacci: \(F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}\), \(\varphi,\psi=\frac{1\pm\sqrt5}2\).</p></div>
+<div class="fs-card"><h4>Particular integral of \(P(E)y_n=f(n)\)</h4><p>\(ck^n\): \(\dfrac{ck^n}{P(k)}\); simple root: \(\dfrac{c\,nk^{n-1}}{P'(k)}\); double root: \(\dfrac{c\,n(n-1)k^{n-2}}{P''(k)}\).<br>
+Polynomial: polynomial trial (\(\times n\) if \(1\) is a root).<br>
+\(\cos n\theta,\sin n\theta\): \(A\cos n\theta+B\sin n\theta\).<br>
+Complete solution = CF + PI; then apply initial values.</p></div>
+<div class="fs-card"><h4>Z-transform \(X(z)=\sum_{n\ge0}x_nz^{-n}\)</h4><p>\(\delta_n\leftrightarrow1\); \(1\leftrightarrow\dfrac{z}{z-1}\); \(a^n\leftrightarrow\dfrac{z}{z-a}\) (\(|z|&gt;|a|\)).<br>
+\(n\leftrightarrow\dfrac{z}{(z-1)^2}\); \(n^2\leftrightarrow\dfrac{z(z+1)}{(z-1)^3}\); \(na^n\leftrightarrow\dfrac{az}{(z-a)^2}\).<br>
+\(\cos n\theta\leftrightarrow\dfrac{z(z-\cos\theta)}{z^2-2z\cos\theta+1}\); \(\sin n\theta\leftrightarrow\dfrac{z\sin\theta}{z^2-2z\cos\theta+1}\).<br>
+Sampling: \(x_n=f(nT)\), \(z=e^{sT}\); pole \(s=-a\mapsto z=e^{-aT}\).</p></div>
+<div class="fs-card"><h4>Quick checks</h4><p>Substitute \(n=0,1\): the solution must reproduce \(y_0,y_1\).<br>
+Compute \(y_2\) (and \(y_3\)) from the recurrence and compare.<br>
+Inverse transforms: \(x_0=X(\infty)\); expand a few terms by long division.<br>
+Convolution of finite sequences = product of polynomials in \(z^{-1}\).<br>
+Step response of a stable system: \(y_n\to H(1)\).</p></div>
+<div class="fs-card"><h4>Properties</h4><p>Damping: \(a^nx_n\leftrightarrow X(z/a)\); \(nx_n\leftrightarrow-zX'(z)\).<br>
+Delay: \(x_{n-k}u_{n-k}\leftrightarrow z^{-k}X(z)\).<br>
+Advance: \(x_{n+1}\leftrightarrow zX-zx_0\); \(x_{n+2}\leftrightarrow z^2X-z^2x_0-zx_1\).<br>
+IVT: \(x_0=\lim_{z\to\infty}X\), \(x_1=\lim_{z\to\infty}z(X-x_0)\).<br>
+FVT: \(\lim x_n=\lim_{z\to1}(z-1)X\), only if the poles of \((z-1)X\) are in \(|z|&lt;1\).</p></div>
+<div class="fs-card"><h4>Inverse Z-transform</h4><p>Expand \(X(z)/z\) in partial fractions, multiply by \(z\), use the table.<br>
+\(\dfrac{z}{(z-a)^2}\leftrightarrow na^{n-1}\); \(\dfrac1{z-a}\leftrightarrow0\ (n=0),\ a^{n-1}\ (n\ge1)\).<br>
+\(\dfrac{z}{z^2+1}\leftrightarrow\sin\frac{n\pi}2\); \(\dfrac{z^2}{z^2+1}\leftrightarrow\cos\frac{n\pi}2\).<br>
+Long division in powers of \(z^{-1}\): first few terms.</p></div>
+<div class="fs-card"><h4>Convolution</h4><p>\((x*y)_n=\sum_{k=0}^nx_ky_{n-k}\); \(\mathcal{Z}\{x*y\}=X(z)Y(z)\).<br>
+\(\mathcal{Z}\big\{\sum_{k=0}^nx_k\big\}=\dfrac{z}{z-1}X(z)\).<br>
+\(\mathcal{Z}^{-1}\Big\{\dfrac{z^2}{(z-a)(z-b)}\Big\}=\dfrac{a^{n+1}-b^{n+1}}{a-b}\); \(a=b\): \((n+1)a^n\).</p></div>
+<div class="fs-card"><h4>Solving by the Z-transform</h4><p>Transform with the advance formulas, solve for \(Y\), invert.<br>
+\(y_{n+2}+ay_{n+1}+by_n=f_n\): \(Y=\dfrac{F(z)+y_0(z^2+az)+y_1z}{z^2+az+b}\).</p></div>
+<div class="fs-card"><h4>Discrete LTI systems</h4><p>\(H(z)=\dfrac{Y(z)}{X(z)}\) (zero initial state); \(h_n=\mathcal{Z}^{-1}\{H\}\); \(y=h*x\).<br>
+Step response \(Y=H\frac{z}{z-1}\); steady state \(H(1)\) if stable.<br>
+\(y_{n+2}+a_1y_{n+1}+a_0y_n=b_1x_{n+1}+b_0x_n\Rightarrow H=\dfrac{b_1z+b_0}{z^2+a_1z+a_0}\).</p></div>
+<div class="fs-card"><h4>Stability</h4><p>Stable \(\iff\sum|h_n|&lt;\infty\iff\) all poles in \(|z|&lt;1\).<br>
+Simple poles on \(|z|=1\): marginal; \(|z|&gt;1\) or repeated on \(|z|=1\): unstable.<br>
+\(z=e^{sT}\): \(\operatorname{Re}s&lt;0\leftrightarrow|z|&lt;1\).<br>
+\(z^2+a_1z+a_0\): stable iff \(|a_0|&lt;1\) and \(|a_1|&lt;1+a_0\).</p></div>
+<div class="fs-card"><h4>Common errors</h4><p>Initial values applied to the CF alone (apply to CF + PI).<br>
+Missing \(-zy_0\), \(-z^2y_0-zy_1\) terms when transforming \(y_{n+1}\), \(y_{n+2}\).<br>
+Partial fractions of \(X\) instead of \(X/z\) (gives delayed terms).<br>
+FVT used when a pole lies on or outside \(|z|=1\).<br>
+Trial PI already in the CF: multiply by \(n\).</p></div></div>
+</section>
+
+
+<!-- =====================================================================
+     Q Objective quiz
+     ===================================================================== -->
+<section class="lesson" id="quiz" data-toc="Objective quiz" data-num="Q">
+  <div class="lesson-head"><span class="lesson-num">Q</span><h2>Objective quiz</h2></div>
+<p class="prose">20 objective questions (20 questions • 1 mark each • suggested time 20 minutes). Work through them on paper, choose one option for each, and bring your answers to class. The answers are discussed in class.</p>
+<ol class="quiz"><li><div class="qtext"><p>\(\Delta(n^2)\), where \(\Delta y_n=y_{n+1}-y_n\), equals</p></div><ul class="opts"><li><b>(A)</b>\(2n\)</li><li><b>(B)</b>\(2n+1\)</li><li><b>(C)</b>\(2n-1\)</li><li><b>(D)</b>\((n+1)^2\)</li></ul></li><li><div class="qtext"><p>The order of \(\Delta^2y_n+3\Delta y_n+2y_n=0\) is</p></div><ul class="opts"><li><b>(A)</b>\(3\)</li><li><b>(B)</b>\(2\)</li><li><b>(C)</b>\(1\)</li><li><b>(D)</b>\(0\)</li></ul></li><li><div class="qtext"><p>The difference equation whose general solution is \(y_n=A2^n+B3^n\) is</p></div><ul class="opts"><li><b>(A)</b>\(y_{n+2}-5y_{n+1}+6y_n=0\)</li><li><b>(B)</b>\(y_{n+2}+5y_{n+1}+6y_n=0\)</li><li><b>(C)</b>\(y_{n+2}-6y_{n+1}+5y_n=0\)</li><li><b>(D)</b>\(y_{n+2}-y_{n+1}-6y_n=0\)</li></ul></li><li><div class="qtext"><p>The solution of \(T_{n+1}=2T_n+1\), \(T_0=0\) (Tower of Hanoi) is</p></div><ul class="opts"><li><b>(A)</b>\(2^n\)</li><li><b>(B)</b>\(2^{n+1}-1\)</li><li><b>(C)</b>\(n2^n\)</li><li><b>(D)</b>\(2^n-1\)</li></ul></li><li><div class="qtext"><p>The general solution of \(y_{n+2}-4y_{n+1}+4y_n=0\) is</p></div><ul class="opts"><li><b>(A)</b>\(C_12^n+C_2(-2)^n\)</li><li><b>(B)</b>\(C_12^n+C_24^n\)</li><li><b>(C)</b>\((C_1+C_2n)2^n\)</li><li><b>(D)</b>\((C_1+C_2n)4^n\)</li></ul></li><li><div class="qtext"><p>A particular integral of \(y_{n+2}-5y_{n+1}+6y_n=2^n\) is</p></div><ul class="opts"><li><b>(A)</b>\(-n2^{n-1}\)</li><li><b>(B)</b>\(\tfrac12\,2^n\)</li><li><b>(C)</b>\(n2^{n-1}\)</li><li><b>(D)</b>\(-\tfrac12\,2^n\)</li></ul></li><li><div class="qtext"><p>\(\mathcal{Z}\{a^n\}\) and its region of convergence are</p></div><ul class="opts"><li><b>(A)</b>\(\dfrac{z}{z+a}\), \(|z|&gt;|a|\)</li><li><b>(B)</b>\(\dfrac{1}{z-a}\), \(|z|&gt;|a|\)</li><li><b>(C)</b>\(\dfrac{z}{z-a}\), \(|z|&lt;|a|\)</li><li><b>(D)</b>\(\dfrac{z}{z-a}\), \(|z|&gt;|a|\)</li></ul></li><li><div class="qtext"><p>If \(\mathcal{Z}\{x_n\}=X(z)\), then \(\mathcal{Z}\{a^nx_n\}=\)</p></div><ul class="opts"><li><b>(A)</b>\(aX(z)\)</li><li><b>(B)</b>\(X(z/a)\)</li><li><b>(C)</b>\(X(az)\)</li><li><b>(D)</b>\(-zX'(z)\)</li></ul></li><li><div class="qtext"><p>\(\mathcal{Z}\{x_{n+1}\}=\)</p></div><ul class="opts"><li><b>(A)</b>\(zX(z)-zx_0\)</li><li><b>(B)</b>\(zX(z)+zx_0\)</li><li><b>(C)</b>\(z^{-1}X(z)\)</li><li><b>(D)</b>\(zX(z)-x_0\)</li></ul></li><li><div class="qtext"><p>If \(X(z)=\dfrac{z^2}{(z-1)(z-0.5)}\), then \(\lim_{n\to\infty}x_n=\)</p></div><ul class="opts"><li><b>(A)</b>\(1\)</li><li><b>(B)</b>\(0.5\)</li><li><b>(C)</b>\(0\)</li><li><b>(D)</b>\(2\)</li></ul></li><li><div class="qtext"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{z}{(z-1)(z-2)}\Big\}=\)</p></div><ul class="opts"><li><b>(A)</b>\(2^n+1\)</li><li><b>(B)</b>\(2^n-1\)</li><li><b>(C)</b>\(2^{n-1}\)</li><li><b>(D)</b>\(1-2^n\)</li></ul></li><li><div class="qtext"><p>\(\mathcal{Z}^{-1}\Big\{\dfrac{1}{z-3}\Big\}\) is</p></div><ul class="opts"><li><b>(A)</b>\(3^n\) for all \(n\ge0\)</li><li><b>(B)</b>\(3^{n+1}\) for all \(n\ge0\)</li><li><b>(C)</b>\(0\) for \(n=0\), \(3^{n-1}\) for \(n\ge1\)</li><li><b>(D)</b>\(n3^{n-1}\)</li></ul></li><li><div class="qtext"><p>The convolution \(\{1,2\}*\{1,1\}\) is</p></div><ul class="opts"><li><b>(A)</b>\(\{1,2\}\)</li><li><b>(B)</b>\(\{2,3\}\)</li><li><b>(C)</b>\(\{1,2,1\}\)</li><li><b>(D)</b>\(\{1,3,2\}\)</li></ul></li><li><div class="qtext"><p>Taking the Z-transform of \(y_{n+1}-3y_n=0\), \(y_0=2\), gives \(Y(z)=\)</p></div><ul class="opts"><li><b>(A)</b>\(\dfrac{2}{z-3}\)</li><li><b>(B)</b>\(\dfrac{2z}{z-3}\)</li><li><b>(C)</b>\(\dfrac{z}{z-3}\)</li><li><b>(D)</b>\(\dfrac{2z}{z+3}\)</li></ul></li><li><div class="qtext"><p>For \(y_{n+2}+ay_{n+1}+by_n=f_n\), the denominator of \(Y(z)\) is</p></div><ul class="opts"><li><b>(A)</b>\(z^2+bz+a\)</li><li><b>(B)</b>\(bz^2+az+1\)</li><li><b>(C)</b>\(z^2+az+b\)</li><li><b>(D)</b>\(z^2-az-b\)</li></ul></li><li><div class="qtext"><p>The transfer function of \(y_{n+1}-0.5y_n=x_n\) is</p></div><ul class="opts"><li><b>(A)</b>\(\dfrac{1}{z-0.5}\)</li><li><b>(B)</b>\(\dfrac{z}{z-0.5}\)</li><li><b>(C)</b>\(z-0.5\)</li><li><b>(D)</b>\(\dfrac{1}{z+0.5}\)</li></ul></li><li><div class="qtext"><p>The steady-state value of the unit-step response of \(H(z)=\dfrac{1}{z-0.5}\) is</p></div><ul class="opts"><li><b>(A)</b>\(0.5\)</li><li><b>(B)</b>\(2\)</li><li><b>(C)</b>\(1\)</li><li><b>(D)</b>\(\infty\)</li></ul></li><li><div class="qtext"><p>The system with \(H(z)=\dfrac{z}{(z-0.5)(z+1.2)}\) is</p></div><ul class="opts"><li><b>(A)</b>unstable</li><li><b>(B)</b>stable</li><li><b>(C)</b>marginally stable</li><li><b>(D)</b>stable for positive inputs only</li></ul></li><li><div class="qtext"><p>Under \(z=e^{sT}\), the left half-plane \(\operatorname{Re}s&lt;0\) is mapped onto</p></div><ul class="opts"><li><b>(A)</b>\(|z|&gt;1\)</li><li><b>(B)</b>\(\operatorname{Re}z&lt;0\)</li><li><b>(C)</b>the unit circle \(|z|=1\)</li><li><b>(D)</b>the inside of the unit circle, \(|z|&lt;1\)</li></ul></li><li><div class="qtext"><p>\(y_{n+2}-y_{n+1}+Ky_n=x_n\) is stable exactly when</p></div><ul class="opts"><li><b>(A)</b>\(|K|&lt;1\)</li><li><b>(B)</b>\(K&gt;0\)</li><li><b>(C)</b>\(0&lt;K&lt;1\)</li><li><b>(D)</b>\(-1&lt;K&lt;0\)</li></ul></li></ol>
+</section>
+
+
+<!-- =====================================================================
+     A5 Assignment 5
+     ===================================================================== -->
+<section class="lesson" id="assignment" data-toc="Assignment 5" data-num="A5">
+  <div class="lesson-head"><span class="lesson-num">A5</span><h2>Assignment 5 · personalised</h2></div>
+
+  <div class="assignment">
+    <div class="assign-meta">
+      <span class="chip chip--gold">Due: announced in class</span>
+      <span class="chip">10 marks: written work 8 + viva 2</span>
+      <span class="chip">Counts toward Assignment / Mini project (40%)</span>
+    </div>
+    <p class="prose" style="margin:14px 0 0">This assignment is <strong>personal</strong>: its numbers come from the last four digits of your register number, written \(P\,Q\,R\,S\). For example, 25BCE7468 gives \(P = 7,\ Q = 4,\ R = 6,\ S = 8\). Type your four digits to see your own questions. Answers that use another student's values receive no credit.</p>
+    <div class="calc" data-calc="5">
+      <div class="calc-row">
+        <label>Last four digits of your register number<input inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="7468" aria-describedby="calcMsg5"></label>
+        <div class="params"><span>k = (S + 1)/20 = <b data-param="k">?</b></span><span>m = R + 1 = <b data-param="m">?</b></span><span>q = Q + 2 = <b data-param="q">?</b></span><span>b = (P − 4)/4 = <b data-param="b">?</b></span></div>
+      </div>
+      <p class="calc-msg" id="calcMsg5">Your digits stay in this browser; nothing is sent anywhere.</p>
+    </div>
+    <div class="assign-q"><h4><span>Question 1: a discrete cooling model</span><span class="marks">2 marks</span></h4><p data-template="With \(k={k}\), a hot object at \(T_0=100^\circ\)C in a room at \(20^\circ\)C follows \(T_{n+1}={omk}\,T_n+{tk}\) (one step per minute). (a) Solve for \(T_n\) and find \(T_3\). (b) Find the first minute \(n\) at which \(T_n&lt;25^\circ\)C. (c) For which values of \(k\) would the computed temperatures oscillate about \(20^\circ\)C, and for which would they diverge?">With \(k=\frac{S+1}{20}\), a hot object at \(T_0=100^\circ\)C in a room at \(20^\circ\)C follows \(T_{n+1}=(1-k)T_n+20k\) (one step per minute). (a) Solve for \(T_n\) and find \(T_3\). (b) Find the first minute \(n\) at which \(T_n<25^\circ\)C. (c) For which values of \(k\) would the computed temperatures oscillate about \(20^\circ\)C, and for which would they diverge?</p></div><div class="assign-q"><h4><span>Question 2: a second-order equation</span><span class="marks">2 marks</span></h4><p data-template="Solve \(y_{n+2}-5y_{n+1}+6y_n={mn}\), \(y_0=y_1=0\), by the CF + PI method (take care if the base of the forcing term is a root of the characteristic equation). Check your answer by the Z-transform, and confirm \(y_2\) and \(y_3\) directly from the equation.">With \(m=R+1\), solve \(y_{n+2}-5y_{n+1}+6y_n=m^n\), \(y_0=y_1=0\), by the CF + PI method (take care if \(m\) is a root of the characteristic equation). Check your answer by the Z-transform, and confirm \(y_2\) and \(y_3\) directly from the equation.</p></div><div class="assign-q"><h4><span>Question 3: inverse Z-transform</span><span class="marks">2 marks</span></h4><p data-template="Let \(X(z)=\dfrac{z}{(z-1)(z-{q})}\). (a) Find \(x_n\) by partial fractions. (b) Find \(x_n\) again by the convolution theorem. (c) Find \(x_0,\dots,x_3\) by long division and check \(x_0\), \(x_1\) with the initial value theorem. Does the final value theorem apply?">With \(q=Q+2\), let \(X(z)=\dfrac{z}{(z-1)(z-q)}\). (a) Find \(x_n\) by partial fractions. (b) Find \(x_n\) again by the convolution theorem. (c) Find \(x_0,\dots,x_3\) by long division and check \(x_0\), \(x_1\) with the initial value theorem. Does the final value theorem apply?</p></div><div class="assign-q"><h4><span>Question 4: a discrete system</span><span class="marks">2 marks</span></h4><p data-template="Consider the system \(y_{n+1}{by}=x_n\) (zero initial state). Find the transfer function \(H(z)\), the impulse response \(h_n\) and the unit-step response \(y_n\). Is the system stable, marginally stable or unstable? If it is stable, find the steady-state value of the step response.">With \(b=\frac{P-4}{4}\), consider the system \(y_{n+1}-b\,y_n=x_n\) (zero initial state). Find the transfer function \(H(z)\), the impulse response \(h_n\) and the unit-step response \(y_n\). Is the system stable, marginally stable or unstable? If it is stable, find the steady-state value of the step response.</p></div>
+    <p class="prose" style="margin-top:14px"><strong>Instructions.</strong> Answer all four questions in your own handwriting, showing every step. Scan the pages as one PDF and
+upload it on VTOP by the date announced in class. In the viva (2 marks) you may be asked to explain any step of your work.</p>
+  </div>
+  <script>window.MAT1002_PARAMS = window.MAT1002_PARAMS || {}; window.MAT1002_PARAMS[5] = { params: [{id:"k",f:(P,Q,R,S)=>(S+1)/20},{id:"m",f:(P,Q,R,S)=>R+1},{id:"q",f:(P,Q,R,S)=>Q+2},{id:"b",f:(P,Q,R,S)=>(P-4)/4}], derived: function (v) { var r2 = function (x) { return String(Math.round(x * 100) / 100); }; v.omk = r2(1 - v.k); v.tk = r2(20 * v.k); v.mn = v.m === 1 ? '1' : v.m + '^n'; var ab = Math.abs(v.b); v.by = v.b === 0 ? '' : (v.b > 0 ? '-' : '+') + (ab === 1 ? '' : r2(ab)) + 'y_n'; } };</script>
+
+</section>
+
+
+<!-- =====================================================================
+     X Exam preparation
+     ===================================================================== -->
+<section class="lesson" id="exam" data-toc="Exam preparation" data-num="X">
+  <div class="lesson-head"><span class="lesson-num">X</span><h2>Exam preparation</h2></div>
+<p class="prose" style="color:var(--muted)">Method selection, common mistakes and a practice set with answers.</p>
+<div class="notes"><h3>Choosing the method</h3>
+<div class="flow-pair"><div class="tex-mini"><p><strong>Difference equations</strong></p>
+<div class="flow"><ol><li><span class="q">homogeneous part</span><span class="yes"></span><span></span></li><li><span class="q">forcing \(f(n)\)?</span><span class="yes"></span><span></span></li><li><span class="q">trial already in CF?</span><span class="yes"></span><span></span></li><li><span class="q">initial values?</span><span class="yes"></span><span></span></li></ol></div></div><div class="tex-mini"><p><strong>Z-transform problems</strong></p>
+<div class="flow"><ol><li><span class="q">find \(X(z)\)?</span><span class="yes">yes →</span><span class="a">table + linearity, damping, \(nx_n\)</span></li><li><span class="q">find \(x_n\)?</span><span class="yes">yes →</span><span class="a">partial fractions of \(X/z\); long division</span></li><li><span class="q">product \(X\,Y\)?</span><span class="yes">yes →</span><span class="a">convolution \(\sum x_ky_{n-k}\)</span></li><li><span class="q">system?</span><span class="yes">yes →</span><span class="a">\(H=Y/X\); \(h=\mathcal{Z}^{-1} H\); poles in \(|z|&lt;1\)?</span></li></ol></div></div></div>
+<h3>Typical question types in this module</h3>
+<ul><li><p>Form a difference equation by eliminating arbitrary constants; find its order; set up a model (growth, cooling, loan, Hanoi).</p></li><li><p>Solve first- and second-order linear difference equations, including resonant forcing and initial values.</p></li><li><p>Find Z-transforms from the definition, the table and the properties; use the initial and final value theorems.</p></li><li><p>Find inverse Z-transforms by partial fractions, long division and convolution.</p></li><li><p>Solve a difference equation with initial values by the Z-transform.</p></li><li><p>Find a transfer function, impulse response, step response and steady-state value; decide stability.</p></li></ul>
+<h3>Common mistakes</h3>
+<div class="box box--warn"><span class="box-label">Check these before you hand in</span><ol><li><p>Order read from an equation still written with \(\Delta\) (convert to shift form first).</p></li><li><p>Initial values applied to the CF before adding the PI.</p></li><li><p>Resonance missed: the trial \(Ak^n\) when \(k\) is a characteristic root.</p></li><li><p>Wrong argument \(\theta\) for complex roots in the second or third quadrant.</p></li><li><p>Missing initial-value terms in \(\mathcal{Z}\{y_{n+1}\}=zY-zy_0\) and \(\mathcal{Z}\{y_{n+2}\}=z^2Y-z^2y_0-zy_1\).</p></li><li><p>Partial fractions of \(X(z)\) instead of \(X(z)/z\), followed by a wrong table look-up.</p></li><li><p>Final value theorem used when \(x_n\) does not converge (a pole on or outside the unit circle).</p></li><li><p>Stability decided from the zeros instead of the poles of \(H(z)\).</p></li></ol></div>
+<h3>Practice set (with final answers)</h3>
+<div class="practice"><div class="practice-head"><span class="tag">Practice</span><span class="worked-title">Exam-style practice</span></div><ol class="practice-list"><li><div class="pq"><p>Form the difference equation for \(y_n=A3^n+B(-2)^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(y_{n+2}-y_{n+1}-6y_n=0\)</p></div></details></li><li><div class="pq"><p>Solve \(y_{n+1}=0.9y_n+2\), \(y_0=0\); find \(\lim y_n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(20-20(0.9)^n\); \(20\)</p></div></details></li><li><div class="pq"><p>Solve \(y_{n+2}+2y_{n+1}+2y_n=0\), \(y_0=0\), \(y_1=1\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(2^{n/2}\sin\frac{3n\pi}4\)</p></div></details></li><li><div class="pq"><p>PI of \(y_{n+2}-y_{n+1}-6y_n=3^n\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac15\,n3^{n-1}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}\{n^22^n\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac{2z(z+2)}{(z-2)^3}\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{z^2}{z^2-0.25}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac12\big(0.5^n+(-0.5)^n\big)\)</p></div></details></li><li><div class="pq"><p>\(\mathcal{Z}^{-1}\Big\{\frac{2z^2-3z}{(z-1)(z-2)}\Big\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(1+2^n\)</p></div></details></li><li><div class="pq"><p>\(\{1,1,1\}*\{1,-1\}\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\{1,0,0,-1\}\)</p></div></details></li><li><div class="pq"><p>Solve by \(\mathcal{Z}\): \(y_{n+2}-7y_{n+1}+12y_n=2^n\), \(y_0=y_1=0\).</p></div><details class="ans"><summary>Answer</summary><div><p>\(\frac12\,2^n-3^n+\frac12\,4^n\)</p></div></details></li><li><div class="pq"><p>For \(y_{n+2}-0.6y_{n+1}+0.08y_n=x_n\): \(h_n\) and the steady-state step response.</p></div><details class="ans"><summary>Answer</summary><div><p>\(5(0.4^{n-1}-0.2^{n-1})\), \(n\ge1\); \(\frac{25}{12}\)</p></div></details></li><li><div class="pq"><p>Values of \(a\) for which \(y_{n+2}+ay_{n+1}+0.6y_n=x_n\) is stable.</p></div><details class="ans"><summary>Answer</summary><div><p>\(-1.6&lt;a&lt;1.6\)</p></div></details></li></ol></div></div>
+</section>
+
+
+<!-- =====================================================================
+     ✓ Completion checklist
+     ===================================================================== -->
+<section class="lesson" id="checklist" data-toc="Completion checklist" data-num="✓">
+  <div class="lesson-head"><span class="lesson-num">✓</span><h2>Completion checklist</h2></div>
+
+  <p class="prose">Tick each item when you can do it <em>without looking at the notes</em>. Your ticks are saved in this browser only.</p>
+  <div class="check-progress" data-progress="m5"><span class="bar"><i></i></span><span class="pct">0%</span></div>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th>Session</th><th>I can …</th><th>Read text</th><th>Notes done</th><th>Practice done</th></tr></thead><tbody><tr><td>1</td><td>I can use \(\Delta\) and \(E\); find the order; verify solutions; form a difference equation; write growth, cooling and Hanoi models</td><td class="c"><input type="checkbox" data-key="m5-s1-0" aria-label="Session 1: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s1-1" aria-label="Session 1: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s1-2" aria-label="Session 1: practice done"></td></tr><tr><td>2</td><td>I can solve \(y_{n+1}=ay_n+b\) with the equilibrium; find a PI for first-order equations, including resonance; solve the harvesting and loan models</td><td class="c"><input type="checkbox" data-key="m5-s2-0" aria-label="Session 2: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s2-1" aria-label="Session 2: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s2-2" aria-label="Session 2: practice done"></td></tr><tr><td>3</td><td>I can solve homogeneous equations with distinct, repeated and complex characteristic roots; derive Binet's formula</td><td class="c"><input type="checkbox" data-key="m5-s3-0" aria-label="Session 3: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s3-1" aria-label="Session 3: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s3-2" aria-label="Session 3: practice done"></td></tr><tr><td>4</td><td>I can find particular integrals (exponential, resonant, polynomial, trigonometric) and solve initial value problems</td><td class="c"><input type="checkbox" data-key="m5-s4-0" aria-label="Session 4: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s4-1" aria-label="Session 4: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s4-2" aria-label="Session 4: practice done"></td></tr><tr><td>5</td><td>I can find Z-transforms from the definition and the table; relate \(z\) and \(s\) by \(z=e^{sT}\)</td><td class="c"><input type="checkbox" data-key="m5-s5-0" aria-label="Session 5: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s5-1" aria-label="Session 5: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s5-2" aria-label="Session 5: practice done"></td></tr><tr><td>6</td><td>I can use damping, multiplication by \(n\), shifting, and the initial and final value theorems</td><td class="c"><input type="checkbox" data-key="m5-s6-0" aria-label="Session 6: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s6-1" aria-label="Session 6: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s6-2" aria-label="Session 6: practice done"></td></tr><tr><td>7</td><td>I can find inverse Z-transforms by partial fractions of \(X/z\) and by long division</td><td class="c"><input type="checkbox" data-key="m5-s7-0" aria-label="Session 7: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s7-1" aria-label="Session 7: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s7-2" aria-label="Session 7: practice done"></td></tr><tr><td>8</td><td>I can compute convolutions; use the convolution theorem and the summation property</td><td class="c"><input type="checkbox" data-key="m5-s8-0" aria-label="Session 8: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s8-1" aria-label="Session 8: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s8-2" aria-label="Session 8: practice done"></td></tr><tr><td>9</td><td>I can solve difference equations with initial values by the Z-transform</td><td class="c"><input type="checkbox" data-key="m5-s9-0" aria-label="Session 9: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s9-1" aria-label="Session 9: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s9-2" aria-label="Session 9: practice done"></td></tr><tr><td>10</td><td>I can find transfer functions, impulse and step responses, and steady-state values</td><td class="c"><input type="checkbox" data-key="m5-s10-0" aria-label="Session 10: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s10-1" aria-label="Session 10: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s10-2" aria-label="Session 10: practice done"></td></tr><tr><td>11</td><td>I can decide stability from pole locations and the second-order test; interpret the \(s\)-to-\(z\) map</td><td class="c"><input type="checkbox" data-key="m5-s11-0" aria-label="Session 11: read the text"></td><td class="c"><input type="checkbox" data-key="m5-s11-1" aria-label="Session 11: notes done"></td><td class="c"><input type="checkbox" data-key="m5-s11-2" aria-label="Session 11: practice done"></td></tr></tbody></table></div>
+  <h3>Module tasks</h3>
+  <ul class="task-list"><li><label><input type="checkbox" data-key="m5-task-0"><span>Attempted all eight problems of the problem-solving session (Session 12) before the solutions were discussed.</span></label></li><li><label><input type="checkbox" data-key="m5-task-1"><span>Submitted the module assignment on VTOP using my own register-number parameters.</span></label></li><li><label><input type="checkbox" data-key="m5-task-2"><span>Prepared for the assignment viva: I can explain every step of my own answers.</span></label></li><li><label><input type="checkbox" data-key="m5-task-3"><span>Attempted the objective quiz and reviewed every question I got wrong.</span></label></li><li><label><input type="checkbox" data-key="m5-task-4"><span>Reproduced the formula sheet from memory (PI rules, Z-transform table, shift theorems, stability test).</span></label></li><li><label><input type="checkbox" data-key="m5-task-5"><span>Completed the exam-preparation practice set and compared with the final answers.</span></label></li><li><label><input type="checkbox" data-key="m5-task-6"><span>Revised the prerequisite topics (partial fractions, polar form of complex numbers, geometric sums) where I was unsure.</span></label></li></ul>
+  <h3>Self-assessment</h3>
+  <p class="prose">Rate your confidence in each topic; for every topic rated 1 or 2, revisit its session and practice problems.</p>
+  <div class="table-scroll"><table class="checklist"><thead><tr><th></th><th>Topic</th><th>1 · not yet</th><th>2</th><th>3 · confident</th></tr></thead><tbody><tr><td>1</td><td>Forming equations; models</td><td class="c"><input type="radio" name="m5-conf-0" value="1" data-key="m5-conf-0" aria-label="Forming equations; models: 1"></td><td class="c"><input type="radio" name="m5-conf-0" value="2" data-key="m5-conf-0" aria-label="Forming equations; models: 2"></td><td class="c"><input type="radio" name="m5-conf-0" value="3" data-key="m5-conf-0" aria-label="Forming equations; models: 3"></td></tr><tr><td>2</td><td>Solving difference equations (CF + PI)</td><td class="c"><input type="radio" name="m5-conf-1" value="1" data-key="m5-conf-1" aria-label="Solving difference equations (CF + PI): 1"></td><td class="c"><input type="radio" name="m5-conf-1" value="2" data-key="m5-conf-1" aria-label="Solving difference equations (CF + PI): 2"></td><td class="c"><input type="radio" name="m5-conf-1" value="3" data-key="m5-conf-1" aria-label="Solving difference equations (CF + PI): 3"></td></tr><tr><td>3</td><td>Z-transforms and properties</td><td class="c"><input type="radio" name="m5-conf-2" value="1" data-key="m5-conf-2" aria-label="Z-transforms and properties: 1"></td><td class="c"><input type="radio" name="m5-conf-2" value="2" data-key="m5-conf-2" aria-label="Z-transforms and properties: 2"></td><td class="c"><input type="radio" name="m5-conf-2" value="3" data-key="m5-conf-2" aria-label="Z-transforms and properties: 3"></td></tr><tr><td>4</td><td>Inverse Z-transform; convolution</td><td class="c"><input type="radio" name="m5-conf-3" value="1" data-key="m5-conf-3" aria-label="Inverse Z-transform; convolution: 1"></td><td class="c"><input type="radio" name="m5-conf-3" value="2" data-key="m5-conf-3" aria-label="Inverse Z-transform; convolution: 2"></td><td class="c"><input type="radio" name="m5-conf-3" value="3" data-key="m5-conf-3" aria-label="Inverse Z-transform; convolution: 3"></td></tr><tr><td>5</td><td>Solving by the Z-transform</td><td class="c"><input type="radio" name="m5-conf-4" value="1" data-key="m5-conf-4" aria-label="Solving by the Z-transform: 1"></td><td class="c"><input type="radio" name="m5-conf-4" value="2" data-key="m5-conf-4" aria-label="Solving by the Z-transform: 2"></td><td class="c"><input type="radio" name="m5-conf-4" value="3" data-key="m5-conf-4" aria-label="Solving by the Z-transform: 3"></td></tr><tr><td>6</td><td>Transfer functions and stability</td><td class="c"><input type="radio" name="m5-conf-5" value="1" data-key="m5-conf-5" aria-label="Transfer functions and stability: 1"></td><td class="c"><input type="radio" name="m5-conf-5" value="2" data-key="m5-conf-5" aria-label="Transfer functions and stability: 2"></td><td class="c"><input type="radio" name="m5-conf-5" value="3" data-key="m5-conf-5" aria-label="Transfer functions and stability: 3"></td></tr></tbody></table></div>
+  <p><button class="step-btn" data-clear="m5">Clear my ticks</button></p>
+
+</section>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-4/"><small>← Previous</small>Module 4 · Differential Equations with Variable Coefficients</a>
+    <a class="next" href="../"><small>Next →</small>Course hub</a>
+  </nav>
+
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>MAT1002 · Module 5 · Difference Equations and Z-Transforms</div>
+      <div><a href="../">Course hub</a> · <a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

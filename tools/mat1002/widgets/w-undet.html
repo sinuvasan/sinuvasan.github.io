@@ -1,0 +1,33 @@
+<div class="widget" id="w-undet">
+    <div class="widget-head">
+      <span class="widget-title">Trial form, modification rule, and the steady state</span>
+      <span class="widget-hint">Choose the left side and the forcing</span>
+    </div>
+    <div class="widget-body">
+      <div class="widget-stage"><canvas id="udCanvas" aria-label="The particular solution and several full solutions"></canvas></div>
+      <div class="widget-side">
+        <div class="seg" id="udLhs">
+          <button aria-pressed="true" data-value="stable">y″+5y′+6y</button>
+          <button aria-pressed="false" data-value="spring">y″+4y</button>
+          <button aria-pressed="false" data-value="mixed">y″−y′−2y</button>
+        </div>
+        <div class="seg" id="udRhs">
+          <button aria-pressed="true" data-value="exp">e<sup>kx</sup></button>
+          <button aria-pressed="false" data-value="cos">cos ωx</button>
+          <button aria-pressed="false" data-value="poly">x²</button>
+        </div>
+        <label class="slider" id="udKRow"><span>\(k\) <b id="udKOut">0.5</b></span><input type="range" id="udK" min="-3" max="3" step="0.05" value="0.5"></label>
+        <label class="slider" id="udWRow" hidden><span>\(\omega\) <b id="udWOut">1</b></span><input type="range" id="udW" min="0.2" max="4" step="0.05" value="1"></label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="step-btn" data-res="mixed,exp,2">Modification rule</button>
+          <button class="step-btn" data-res="spring,cos,2">Resonance</button>
+        </div>
+        <div id="udEq" class="no-math" style="overflow-x:auto"></div>
+        <div id="udRoots" class="no-math" style="font-size:14px"></div>
+        <div class="texbox is-on"><small>trial form</small><div id="udTrial" class="no-math"></div></div>
+        <div class="texbox"><small>particular solution</small><div id="udYp" class="no-math"></div></div>
+        <div class="verdict" id="udNote"></div>
+        <p class="side-note" id="udSettle"></p>
+      </div>
+    </div>
+  </div>
