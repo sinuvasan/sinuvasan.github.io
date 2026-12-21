@@ -27,7 +27,7 @@ def priority(url):
 pages = []
 for root, dirs, files in os.walk(SITE):
     dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith("."))
-    if "index.html" in files:
+    if "index.html" in files and 'name="robots" content="noindex"' not in open(os.path.join(root, "index.html")).read():
         rel = os.path.relpath(root, SITE)
         url = BASE if rel == "." else BASE + rel.replace(os.sep, "/") + "/"
         pages.append((url, lastmod(os.path.join(root, "index.html"))))
