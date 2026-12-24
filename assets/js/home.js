@@ -67,6 +67,37 @@
     window.addEventListener("resize", draw);
   }
 
+  // Teaching card 3: a histogram settling on the normal curve
+  function teachArt3() {
+    const c = $("#teachArt3");
+    if (!c) return;
+    const N = 25;
+    let t = 0, raf = null, visible = false;
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+      c.width = r.width * dpr; c.height = r.height * dpr;
+      const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = r.width, h = r.height, base = h - 46, H = base - 40, L = 26, W = w - 52, b = W / N;
+      const f = (u) => Math.exp(-0.5 * (6 * (u - 0.5)) ** 2);
+      ctx.clearRect(0, 0, w, h);
+      const amp = 0.16 * (0.55 + 0.45 * Math.cos(t * 0.6));
+      for (let i = 0; i < N; i++) {
+        const y = H * f((i + 0.5) / N) * (1 + amp * Math.sin(i * 2.4 + t));
+        ctx.fillStyle = "rgba(227,194,122,.28)"; ctx.fillRect(L + b * i + 1, base - y, b - 2, y);
+        ctx.strokeStyle = "rgba(227,194,122,.45)"; ctx.lineWidth = 1; ctx.strokeRect(L + b * i + 1, base - y, b - 2, y);
+      }
+      ctx.strokeStyle = "rgba(244,236,219,.8)"; ctx.lineWidth = 1.8; ctx.beginPath();
+      for (let i = 0; i <= 200; i++) { const X = L + (W * i) / 200, Y = base - H * f(i / 200); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke();
+      ctx.strokeStyle = "rgba(227,194,122,.35)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, base); ctx.lineTo(L + W, base); ctx.stroke();
+      ctx.font = "italic 15px Fraunces, Georgia, serif"; ctx.fillStyle = "rgba(231,225,211,.75)";
+      ctx.fillText("sample means and their normal limit", 18, h - 18);
+    }
+    const loop = () => { if (!visible) { raf = null; return; } t += 0.02; draw(); raf = requestAnimationFrame(loop); };
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting && !reduceMotion; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(c);
+    draw();
+    window.addEventListener("resize", draw);
+  }
+
   // Teaching card: level curves of a saddle drifting slowly
   function teachArt() {
     const c = $("#teachArt");
@@ -112,7 +143,7 @@
   }
 
   function boot() {
-    nav(); reveal(); math(); teachArt(); teachArt2();
+    nav(); reveal(); math(); teachArt(); teachArt2(); teachArt3();
     const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
     const hero = $("#heroFlow");
     if (hero && window.SymmetryFlow) SymmetryFlow.mount(hero, { centre: [0.72, 0.5] });

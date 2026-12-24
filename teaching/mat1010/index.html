@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAT1010 · Probability and Statistics</title>
+  <meta name="description" content="Course hub for MAT1010 Probability and Statistics: probability, random variables, distributions, hypothesis tests, correlation, regression and analysis of variance. Session notes, live graphs, worked examples, practice problems, statistical tables and R code.">
+  <meta name="theme-color" content="#070a14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAT1010 · Probability and Statistics">
+  <meta property="og:description" content="Five modules from the axioms of probability to analysis of variance, with 42 live graphs, 432 worked examples, statistical tables and R code.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%CF%83%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="course.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="../../assets/js/flowfield.js"></script>
+  <script defer src="course.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "courseCode": "MAT1010",
+    "name": "Probability and Statistics",
+    "description": "Probability, random variables, probability and sampling distributions, tests of hypotheses, correlation and regression, analysis of variance, with laboratory work in R.",
+    "numberOfCredits": 4
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Site navigation ===================== -->
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">∂</span>
+        <span>Sinuvasan</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../#research">Research</a></li>
+        <li><a href="../../teaching/" aria-current="page">Teaching</a></li>
+        <li><a href="../../#projects">Projects</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" aria-labelledby="courseTitle">
+      <canvas class="hero-canvas" id="flow" aria-hidden="true"></canvas>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="../../">Home</a><span aria-hidden="true">/</span>
+          <a href="../../teaching/">Teaching</a><span aria-hidden="true">/</span>
+          <span aria-current="page">MAT1010</span>
+        </nav>
+
+        <div class="hero-chips">
+          <span class="chip chip--gold">MAT1010</span>
+          <span class="chip">Syllabus v2.2</span>
+        </div>
+
+        <h1 class="hero-title" id="courseTitle">
+          Probability<br>
+          <em>and</em> Statistics
+        </h1>
+
+        <p class="hero-lede">
+          Reason with uncertainty, then decide with data. The course starts from the axioms of
+          probability, builds the distributions that describe counts, waiting times and
+          measurements, and uses them to test claims, fit regression lines and analyse
+          experiments. Every session has notes, a live graph, worked examples and practice
+          problems with answers.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modules">
+            Explore the modules
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn" href="tables/">Statistical tables</a>
+          <a class="btn" href="r-lab/">R lab</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div><dt>Credits</dt><dd>4</dd></div>
+          <div><dt>Course type</dt><dd>Theory + lab</dd></div>
+          <div><dt>Lecture hours</dt><dd>45</dd></div>
+          <div><dt>Lab hours</dt><dd>30</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-caption" aria-hidden="true">
+        <span class="hero-caption-label">standard normal</span>
+        <span data-tex="\varphi(z) = \tfrac{1}{\sqrt{2\pi}}\,e^{-z^2/2}"></span>
+      </figure>
+    </section>
+
+    <!-- ===================== Sticky course tabs ===================== -->
+    <nav class="course-tabs" id="courseTabs" aria-label="Course sections">
+      <div class="container">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+          <li><a href="#books">Books</a></li>
+        </ul>
+        <span class="tabs-progress" aria-hidden="true"><span id="tabsProgressBar"></span></span>
+      </div>
+    </nav>
+
+    <!-- ===================== Overview ===================== -->
+    <section class="section" id="overview" aria-labelledby="overviewTitle">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="reveal">
+            <span class="eyebrow">Overview</span>
+            <h2 class="section-title" id="overviewTitle">What this course <em>builds</em></h2>
+            <p class="section-lede">
+              From a model of chance to a decision based on data. Each module uses the one before
+              it: distributions need probability, tests need distributions, and regression and
+              analysis of variance need tests.
+            </p>
+
+            <ol class="objectives">
+              <li>
+                <span class="obj-num">i</span>
+                <p>Reason about random events with the axioms, conditional probability and Bayes' theorem.</p>
+              </li>
+              <li>
+                <span class="obj-num">ii</span>
+                <p>Describe random quantities by their distributions, means, variances and correlations.</p>
+              </li>
+              <li>
+                <span class="obj-num">iii</span>
+                <p>Decide between two claims with the right test, and state the risk of error.</p>
+              </li>
+              <li>
+                <span class="obj-num">iv</span>
+                <p>Measure association and predict one quantity from others.</p>
+              </li>
+              <li>
+                <span class="obj-num">v</span>
+                <p>Plan an experiment and analyse it, by hand and in R.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="reveal" style="--d:.1s">
+            <h3 class="sub-title">Course outcomes</h3>
+            <p class="sub-lede">By the end of the course, students will be able to:</p>
+            <ul class="outcomes" id="outcomes"></ul>
+          </div>
+        </div>
+
+        <!-- Hours budget -->
+        <div class="budget card reveal">
+          <div class="budget-head">
+            <h3 class="sub-title">Where the 75 hours go</h3>
+            <p class="sub-lede">45 lecture hours in five modules, each ending with a problem-solving session, and 30 laboratory hours in R.</p>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Lectures <b>45 h</b></span>
+            <div class="budget-bar" id="budgetLectures" role="img"></div>
+          </div>
+          <div class="budget-row">
+            <span class="budget-label">Laboratory <b>30 h</b></span>
+            <div class="budget-bar" role="img" aria-label="12 experiments in R, 30 hours" style="max-width:66.6%"><div class="budget-seg" style="flex:1;--seg:#c9a45c"><span>12 experiments in R</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Modules ===================== -->
+    <section class="section" id="modules" aria-labelledby="modulesTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Syllabus</span>
+            <h2 class="section-title" id="modulesTitle">Five modules, <em>one</em> story</h2>
+            <p class="section-lede">
+              Open a module to see its topics, its key results and its lesson page: session notes,
+              live graphs, worked examples, practice, quiz and a personal assignment.
+            </p>
+          </div>
+          <div class="progress-card" id="progressCard" aria-live="polite"></div>
+        </div>
+
+        <div class="module-list" id="moduleList"></div>
+
+        <noscript>
+          <p class="section-lede">Turn on JavaScript to see the interactive module list, or go straight to <a href="module-1/">Module 1</a>, <a href="module-2/">2</a>, <a href="module-3/">3</a>, <a href="module-4/">4</a> or <a href="module-5/">5</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== Explore (interactive demos) ===================== -->
+    <section class="section" id="explore" aria-labelledby="exploreTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Explore</span>
+          <h2 class="section-title" id="exploreTitle">Order out of <em>chance</em></h2>
+          <p class="section-lede">
+            Each ball turns left or right at random, yet together they build a predictable shape.
+          </p>
+        </div>
+
+        <div class="demo card reveal" style="--d:.05s">
+          <div class="demo-panel">
+            <div class="demo-stage">
+              <canvas id="galtonCanvas" aria-label="Balls falling through a triangle of pegs into bins, with the binomial distribution drawn over the bins"></canvas>
+            </div>
+            <div class="demo-controls">
+              <label class="slider">
+                <span>Rows of pegs (n) <b id="gRowsOut">10</b></span>
+                <input type="range" id="gRows" min="2" max="16" step="1" value="10">
+              </label>
+              <label class="slider">
+                <span>Chance of going right (p) <b id="gPOut">0.50</b></span>
+                <input type="range" id="gP" min="0.1" max="0.9" step="0.01" value="0.5">
+              </label>
+              <button class="btn" id="gReset" style="justify-content:center" type="button">Start again</button>
+              <div class="readout">
+                <span class="readout-label">Balls counted</span>
+                <span class="readout-value" id="gCount">0</span>
+                <span class="readout-sub" id="gMean"></span>
+              </div>
+              <div class="demo-formula" data-tex="P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}" data-display></div>
+              <p class="demo-note">Bars: share of balls in each bin. Blue: the <em>binomial</em> distribution of <a href="module-2/#s1">Module 2</a>. With many rows it takes the shape of the normal curve, which is the <a href="module-2/#s7">normal approximation</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Assessment ===================== -->
+    <section class="section" id="assessment" aria-labelledby="assessTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Evaluation</span>
+          <h2 class="section-title" id="assessTitle">How you are <em>assessed</em></h2>
+        </div>
+
+        <div class="assess-grid">
+          <div class="card assess-card reveal">
+            <h3 class="sub-title">Theory</h3>
+            <p class="sub-lede">Two continuous assessment tests, a final test, and assignments, mini project and quizzes.</p>
+            <div class="donut-wrap" id="donutTheory"></div>
+          </div>
+          <div class="card assess-card reveal">
+            <h3 class="sub-title">Tools for the course</h3>
+            <p class="sub-lede">Used in every module from the second onward, and in the laboratory.</p>
+            <div class="assess-links">
+              <a class="lesson-cta" href="tables/">
+                <span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 9.5h16M4 15h16M10 4v16"/></svg></span>
+                <span><b>Statistical tables</b><small>Normal, t, χ², F, signed-rank, Mann–Whitney and Kolmogorov–Smirnov tables, with a calculator</small></span>
+              </a>
+              <a class="lesson-cta" href="r-lab/">
+                <span class="res-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M7.5 9.5 10 12l-2.5 2.5M12.5 15H16"/></svg></span>
+                <span><b>R for the laboratory</b><small>R commands for each module and code for Experiments 3 to 12, using the data of the notes</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Books ===================== -->
+    <section class="section" id="books" aria-labelledby="booksTitle">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Reading</span>
+          <h2 class="section-title" id="booksTitle">The <em>bookshelf</em></h2>
+        </div>
+        <div class="shelf" id="shelf"></div>
+
+        <div class="card guide-card reveal">
+          <h3 class="sub-title">Reading guide</h3>
+          <p class="sub-lede">Where each module lives in the books. Ross's Introduction and Gupta &amp; Kapoor are the prescribed textbooks. The section numbers below belong to the books that the notes follow; each session on the lesson pages names its own sections.</p>
+          <div class="matrix-scroll"><table class="guide" id="readingGuide"></table></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>
+        <div>MAT1010 · Syllabus version 2.2</div>
+        <div>17th Board of Studies, 29 July 2026</div>
+      </div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
