@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · R. Sinuvasan</title>
+  <meta name="description" content="Research of R. Sinuvasan, VIT-AP University: Lie symmetries, conservation laws, exact solutions and integrability of differential equations, with live demonstrations and a publication list.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="canonical" href="https://sinuvasan.com/research/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sinuvasan.com/research/">
+  <meta property="og:title" content="Research · R. Sinuvasan">
+  <meta property="og:description" content="Research of R. Sinuvasan, VIT-AP University: Lie symmetries, conservation laws, exact solutions and integrability of differential equations, with live demonstrations and a publication list.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23070a14'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='18' fill='%23e3c27a' text-anchor='middle'%3E%E2%88%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="research.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="../assets/js/flowfield.js"></script>
+  <script defer src="../assets/js/home.js"></script>
+  <script defer src="research.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://sinuvasan.com/research/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "R. Sinuvasan",
+      "url": "https://sinuvasan.com/",
+      "jobTitle": "Assistant Professor of Mathematics",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "VIT-AP University" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Pondicherry University" },
+      "sameAs": ["https://orcid.org/0000-0001-7891-3860", "https://scholar.google.com/citations?user=xQSldSoAAAAJ", "https://www.scopus.com/authid/detail.uri?authorId=56912325700", "https://github.com/sinuvasan"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="siteNav">
+    <div class="container">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">∂</span><span>Sinuvasan</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../">Home</a></li>
+        <li><a href="./" aria-current="page">Research</a></li>
+        <li><a href="../teaching/">Teaching</a></li>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="r-hero" aria-labelledby="rTitle">
+      <canvas id="rFlow" aria-hidden="true"></canvas>
+      <div class="container">
+        <span class="eyebrow">Research</span>
+        <h1 class="r-title" id="rTitle">Symmetry, <em>and what it solves</em></h1>
+        <p class="r-lede">I use Lie symmetries and singularity analysis to reduce nonlinear differential equations, to find their exact solutions, and to decide whether they are integrable. Many of the equations come from fluid motion, waves and quantum physics.</p>
+        <p class="r-who">R. Sinuvasan · Assistant Professor of Mathematics, VIT-AP University · Ph.D., Pondicherry University</p>
+        <div class="r-links">
+          <a class="btn btn-primary" href="#publications">Publications</a>
+          <a class="btn" href="https://scholar.google.com/citations?user=xQSldSoAAAAJ&amp;hl=en" target="_blank" rel="me noopener">Google Scholar ↗</a>
+          <a class="btn" href="https://orcid.org/0000-0001-7891-3860" target="_blank" rel="me noopener">ORCID ↗</a>
+          <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56912325700" target="_blank" rel="me noopener">Scopus ↗</a>
+        </div>
+        <dl class="r-stats">
+          <!-- BEGIN stats -->
+          <div><dt>Published</dt><dd>16</dd></div>
+          <div><dt>Preprints</dt><dd>2</dd></div>
+          <div><dt>Co-authors</dt><dd>12</dd></div>
+          <div><dt>Since</dt><dd>2015</dd></div>
+          <!-- END stats -->
+        </dl>
+      </div>
+    </section>
+
+    <section class="thread" id="symmetry" aria-labelledby="symmetryT">
+      <div class="container">
+        <div class="thread-head reveal">
+          <div>
+            <span class="thread-num">01</span>
+            <h2 id="symmetryT">Lie point symmetries</h2>
+            <p>A symmetry is a change of variables that turns every solution of an equation into another solution. Lie's method finds all the continuous ones by solving linear equations, even when the original equation is nonlinear.</p>
+            <button type="button" class="thread-more" data-goto="all">All papers ↓</button>
+          </div>
+          <div class="eq" data-tex="\mathrm{pr}^{(n)}X\,\big(\Delta\big)\Big|_{\Delta = 0} = 0"></div>
+        </div>
+        <div class="lab reveal" id="lab-symmetry">
+          <div class="lab-stage"><canvas role="img" aria-label="A solitary wave and the wave produced from it by the chosen transformation"></canvas></div>
+          <div class="lab-side">
+            <h3>Move a solution</h3>
+            <div class="lab-seg"><button type="button" data-set="move:scale">Scaling</button><button type="button" data-set="move:shift">Shift</button><button type="button" data-set="move:galilean">Galilean</button><button type="button" data-set="move:stretch">Stretch only</button></div><label><span>amount ε<b data-v="e"></b></span><input type="range" data-k="e" min="-1" max="1" step="0.05"></label><label><span>time t<b data-v="t"></b></span><input type="range" data-k="t" min="-6" max="8" step="0.1"></label><dl class="lab-out"><div><dt>error in the equation</dt><dd data-o="defect"></dd></div><div><dt>transformed wave</dt><dd data-o="verdict"></dd></div></dl>
+            <p class="lab-note">The equation is Korteweg–de Vries (KdV). The first three moves are symmetries, so the error stays zero. Stretching only the height is not a symmetry, and the equation fails.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="thread" id="conservation" aria-labelledby="conservationT">
+      <div class="container">
+        <div class="thread-head reveal">
+          <div>
+            <span class="thread-num">02</span>
+            <h2 id="conservationT">Conservation laws</h2>
+            <p>Some totals never change while a system evolves. Noether's theorem gives them from the symmetries of a Lagrangian, and the multiplier method finds them without one.</p>
+            
+          </div>
+          <div class="eq" data-tex="D_t\,T^t + D_x\,T^x \,\big|_{\Delta = 0} = 0"></div>
+        </div>
+        <div class="lab reveal" id="lab-conservation">
+          <div class="lab-stage"><canvas role="img" aria-label="A hump of water breaking into separate waves, with its conserved totals"></canvas></div>
+          <div class="lab-side">
+            <h3>A changing wave, constant totals</h3>
+            <label><span>starting height<b data-v="a"></b></span><input type="range" data-k="a" min="0.5" max="1.2" step="0.05"></label><div class="lab-seg"><button type="button" data-play>Pause</button><button type="button" data-reset>Start again</button></div><dl class="lab-out"><div><dt>∫ u dx</dt><dd data-o="mass"></dd></div><div><dt>∫ u² dx</dt><dd data-o="mom"></dd></div><div><dt>∫ (u³ − ½uₓ²) dx</dt><dd data-o="energy"></dd></div><div><dt>greatest height</dt><dd data-o="top"></dd></div></dl>
+            <p class="lab-note">KdV is solved step by step in your browser. The hump breaks up and its height changes, but the first three totals hold, apart from small errors of the numerical method.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="thread" id="similarity" aria-labelledby="similarityT">
+      <div class="container">
+        <div class="thread-head reveal">
+          <div>
+            <span class="thread-num">03</span>
+            <h2 id="similarityT">Exact and similarity solutions</h2>
+            <p>A scaling symmetry can reduce a partial differential equation to an ordinary one. Solutions at different times are then copies of one curve.</p>
+            <button type="button" class="thread-more" data-goto="exact">Papers on exact solutions ↓</button>
+          </div>
+          <div class="eq" data-tex="u(x,t) = \frac{1}{\sqrt{t}}\,F\!\left(\frac{x}{\sqrt{t}}\right)"></div>
+        </div>
+        <div class="lab reveal" id="lab-similarity">
+          <div class="lab-stage"><canvas role="img" aria-label="Five profiles of a spreading wave that fall on one curve after rescaling"></canvas></div>
+          <div class="lab-side">
+            <h3>Five times, one curve</h3>
+            <label><span>rescale by √t<b data-v="m"></b></span><input type="range" data-k="m" min="0" max="1" step="0.01"></label><label><span>strength R<b data-v="R"></b></span><input type="range" data-k="R" min="0.2" max="4" step="0.1"></label><dl class="lab-out"><div><dt>on the graph</dt><dd data-o="curves"></dd></div><div><dt>area under u (= 2R)</dt><dd data-o="area"></dd></div></dl>
+            <p class="lab-note">This is an exact solution of the Burgers equation. Move the first slider to the right, and the five profiles fall on the single curve F.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="thread" id="solitons" aria-labelledby="solitonsT">
+      <div class="container">
+        <div class="thread-head reveal">
+          <div>
+            <span class="thread-num">04</span>
+            <h2 id="solitonsT">Integrability and singularity analysis</h2>
+            <p>Integrable equations have unusually rich structure: infinitely many conservation laws, and solitons that survive collisions. The Painlevé test looks for this property by studying the singularities of the solutions.</p>
+            <button type="button" class="thread-more" data-goto="sing">Papers on singularity analysis ↓</button>
+          </div>
+          <div class="eq" data-tex="u_t + 6\,u\,u_x + u_{xxx} = 0"></div>
+        </div>
+        <div class="lab reveal" id="lab-solitons">
+          <div class="lab-stage"><canvas role="img" aria-label="Two solitary waves collide and separate unchanged"></canvas></div>
+          <div class="lab-side">
+            <h3>Two solitons meet</h3>
+            <label><span>fast soliton k₁<b data-v="k1"></b></span><input type="range" data-k="k1" min="1.1" max="1.5" step="0.05"></label><label><span>slow soliton k₂<b data-v="k2"></b></span><input type="range" data-k="k2" min="0.4" max="0.95" step="0.05"></label><label><span>time t<b data-v="t"></b></span><input type="range" data-k="t" min="-10" max="10" step="0.1"></label><div class="lab-seg"><button type="button" data-play>Pause</button></div><dl class="lab-out"><div><dt>heights</dt><dd data-o="h"></dd></div><div><dt>fast one shifted by</dt><dd data-o="fast"></dd></div><div><dt>slow one shifted by</dt><dd data-o="slow"></dd></div></dl>
+            <p class="lab-note">The exact two-soliton solution of KdV. Both waves leave with the height and speed they came with. Only their positions have shifted.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="publications" aria-labelledby="pubT">
+      <div class="container">
+        <span class="eyebrow">Publications</span>
+        <h2 class="section-title" id="pubT">Papers and <em>chapters</em></h2>
+        <!-- The list is written by tools/research/build.py from tools/research/papers.py -->
+        <div class="filters">
+          <input type="search" id="pubSearch" placeholder="Search title, co-author, journal or year" aria-label="Search publications">
+          <button type="button" data-topic="all" aria-pressed="true">All</button>
+          <!-- BEGIN topics -->
+          <button type="button" data-topic="exact" aria-pressed="false">Exact solutions <small>6</small></button>
+          <button type="button" data-topic="sing" aria-pressed="false">Singularity analysis <small>8</small></button>
+          <button type="button" data-topic="hier" aria-pressed="false">Hierarchies &amp; sequences <small>4</small></button>
+          <button type="button" data-topic="phys" aria-pressed="false">Mathematical physics <small>5</small></button>
+          <!-- END topics -->
+        </div>
+        <p class="pub-count" id="pubCount" aria-live="polite"></p>
+        <ol class="pubs">
+      <!-- BEGIN papers -->
+      <li class="pub" data-kind="chapter" data-topics="lie exact">
+        <span class="pub-year">2027</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/978-981-95-4526-1_18" target="_blank" rel="noopener">Group-Invariant Solutions of Nonlinear Schrödinger Equation</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, S. Prakash</p>
+          <p class="pub-where"><i>Proceedings of the International Conference on Symmetries and Integrability of Dynamical Systems, Studies in Smart Technologies</i>, Springer, pp. 291–305 <span class="pub-note">(online October 2026)</span></p>
+          <div class="pub-row"><span class="pub-kind">Book chapter</span><a href="https://doi.org/10.1007/978-981-95-4526-1_18" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@incollection{Sinuvasan2027NLS,
+  title = {{Group-Invariant Solutions of Nonlinear Schr{\&quot;o}dinger Equation}},
+  author = {R. Sinuvasan and S. Prakash},
+  booktitle = {Proceedings of the International Conference on Symmetries and Integrability of Dynamical Systems, Studies in Smart Technologies},
+  pages = {291--305},
+  publisher = {Springer},
+  year = {2027},
+  doi = {10.1007/978-981-95-4526-1_18}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="chapter" data-topics="lie">
+        <span class="pub-year">2027</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/978-981-95-4526-1_24" target="_blank" rel="noopener">Ramanujan Equation: An Approach Through Symmetry</a></h3>
+          <p class="pub-who">V. Monishwar Reddy, A. K. Halder, R. Seshadri, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>Proceedings of the International Conference on Symmetries and Integrability of Dynamical Systems, Studies in Smart Technologies</i>, Springer, pp. 393–400 <span class="pub-note">(online October 2026)</span></p>
+          <div class="pub-row"><span class="pub-kind">Book chapter</span><a href="https://doi.org/10.1007/978-981-95-4526-1_24" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@incollection{Reddy2027Ramanujan,
+  title = {{Ramanujan Equation: An Approach Through Symmetry}},
+  author = {V. Monishwar Reddy and A. K. Halder and R. Seshadri and R. Sinuvasan and P. G. L. Leach},
+  booktitle = {Proceedings of the International Conference on Symmetries and Integrability of Dynamical Systems, Studies in Smart Technologies},
+  pages = {393--400},
+  publisher = {Springer},
+  year = {2027},
+  doi = {10.1007/978-981-95-4526-1_24}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie exact">
+        <span class="pub-year">2025</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1088/1402-4896/adc638" target="_blank" rel="noopener">Exploring the (3+1)-generalized Kadomtsev–Petviashvili equation: symmetries, reductions, and exact solutions</a></h3>
+          <p class="pub-who">J. Mohammed Zubair Ahamed, <strong>R. Sinuvasan</strong></p>
+          <p class="pub-where"><i>Physica Scripta</i> <b>100</b>(5), 055210</p>
+          <p class="pub-sum">Classifies the symmetries of a KP equation in three space dimensions with an arbitrary nonlinearity, builds one-dimensional optimal systems for the power and exponential cases, and uses invariants to reduce the equation to fewer variables.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.1088/1402-4896/adc638" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Ahamed2025gKP,
+  title = {{Exploring the (3+1)-generalized Kadomtsev--Petviashvili equation: symmetries, reductions, and exact solutions}},
+  author = {J. Mohammed Zubair Ahamed and R. Sinuvasan},
+  journal = {Physica Scripta},
+  volume = {100},
+  number = {5},
+  pages = {055210},
+  year = {2025},
+  doi = {10.1088/1402-4896/adc638}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie exact sing hier">
+        <span class="pub-year">2025</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1016/j.aej.2024.10.063" target="_blank" rel="noopener">Symmetries, travelling-wave and self-similar solutions of two-component BKP hierarchy</a></h3>
+          <p class="pub-who">J. Mohammed Zubair Ahamed, <strong>R. Sinuvasan</strong></p>
+          <p class="pub-where"><i>Alexandria Engineering Journal</i> <b>111</b>, 601–609</p>
+          <p class="pub-sum">Finds the point symmetries and their optimal system, then the invariant solutions: elliptic functions, solitons, a bounded travelling wave and a self-similar solution. Singularity analysis gives a further series solution.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.1016/j.aej.2024.10.063" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Ahamed2025BKP,
+  title = {{Symmetries, travelling-wave and self-similar solutions of two-component BKP hierarchy}},
+  author = {J. Mohammed Zubair Ahamed and R. Sinuvasan},
+  journal = {Alexandria Engineering Journal},
+  volume = {111},
+  pages = {601--609},
+  year = {2025},
+  doi = {10.1016/j.aej.2024.10.063}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing phys">
+        <span class="pub-year">2023</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/sym15101908" target="_blank" rel="noopener">Solutions of Magnetohydrodynamics Equation through Symmetries</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, A. K. Halder, R. Seshadri, A. Paliathanasis, P. G. L. Leach</p>
+          <p class="pub-where"><i>Symmetry</i> <b>15</b>(10), 1908</p>
+          <p class="pub-sum">Studies the magnetohydrodynamics equation in one space dimension, with and without a force term. The reductions lead to an Abel equation of the second kind, to Euler&#x27;s equation, and to second-order systems tested for integrability.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.3390/sym15101908" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2023MHD,
+  title = {{Solutions of Magnetohydrodynamics Equation through Symmetries}},
+  author = {R. Sinuvasan and A. K. Halder and R. Seshadri and A. Paliathanasis and P. G. L. Leach},
+  journal = {Symmetry},
+  volume = {15},
+  number = {10},
+  pages = {1908},
+  year = {2023},
+  doi = {10.3390/sym15101908}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="preprint" data-topics="lie">
+        <span class="pub-year">2023</span>
+        <div class="pub-main">
+          <h3><a href="https://arxiv.org/abs/2302.05712" target="_blank" rel="noopener">Symmetries and Lie Algebra of Ramanujan Equation</a></h3>
+          <p class="pub-who">A. K. Halder, R. Seshadri, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>arXiv preprint</i> · arXiv:2302.05712</p>
+          <p class="pub-sum">Writes Ramanujan&#x27;s system as a third-order equation and compares its Lie algebra with that of an equivalent mixed system.</p>
+          <div class="pub-row"><span class="pub-kind">Preprint</span><span class="pub-free">Free to read</span><a href="https://arxiv.org/abs/2302.05712" target="_blank" rel="noopener">arXiv ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@misc{Halder2023RamanujanArxiv,
+  title = {{Symmetries and Lie Algebra of Ramanujan Equation}},
+  author = {A. K. Halder and R. Seshadri and R. Sinuvasan and P. G. L. Leach},
+  note = {arXiv preprint},
+  year = {2023},
+  eprint = {2302.05712},
+  archivePrefix = {arXiv}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie phys">
+        <span class="pub-year">2021</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/s13370-021-00926-1" target="_blank" rel="noopener">Lie algebra of coupled higher-dimensional forced Burgers&#x27; equation</a></h3>
+          <p class="pub-who">A. K. Halder, K. Charalambous, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>Afrika Matematika</i> <b>32</b>(7–8), 1657–1667</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1007/s13370-021-00926-1" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Halder2021Burgers,
+  title = {{Lie algebra of coupled higher-dimensional forced Burgers&#x27; equation}},
+  author = {A. K. Halder and K. Charalambous and R. Sinuvasan and P. G. L. Leach},
+  journal = {Afrika Matematika},
+  volume = {32},
+  number = {7--8},
+  pages = {1657--1667},
+  year = {2021},
+  doi = {10.1007/s13370-021-00926-1}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing exact">
+        <span class="pub-year">2021</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/s12043-021-02103-2" target="_blank" rel="noopener">Symmetries and integrability of the modified Camassa–Holm equation with an arbitrary parameter</a></h3>
+          <p class="pub-who">A. Durga Devi, K. Krishnakumar, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>Pramana</i> <b>95</b>(2), 85</p>
+          <p class="pub-sum">Uses point symmetries to lower the order of a modified Camassa–Holm equation, finds new solutions of the reduced equations, and applies the Painlevé test to them.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.1007/s12043-021-02103-2" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/1911.05713" target="_blank" rel="noopener">arXiv ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Devi2021CamassaHolm,
+  title = {{Symmetries and integrability of the modified Camassa--Holm equation with an arbitrary parameter}},
+  author = {A. Durga Devi and K. Krishnakumar and R. Sinuvasan and P. G. L. Leach},
+  journal = {Pramana},
+  volume = {95},
+  number = {2},
+  pages = {85},
+  year = {2021},
+  doi = {10.1007/s12043-021-02103-2},
+  eprint = {1911.05713},
+  archivePrefix = {arXiv}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie exact">
+        <span class="pub-year">2020</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.2989/16073606.2019.1584593" target="_blank" rel="noopener">Cheng equation: a revisit through symmetry analysis</a></h3>
+          <p class="pub-who">A. K. Halder, P. G. L. Leach, A. Paliathanasis, <strong>R. Sinuvasan</strong></p>
+          <p class="pub-where"><i>Quaestiones Mathematicae</i> <b>43</b>(7), 857–867</p>
+          <p class="pub-sum">Reduces the Cheng equation to first-order equations of Abel, Riccati and Euler type, and discusses its general solution and a generalised form.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.2989/16073606.2019.1584593" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/1901.04337" target="_blank" rel="noopener">arXiv ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Halder2020Cheng,
+  title = {{Cheng equation: a revisit through symmetry analysis}},
+  author = {A. K. Halder and P. G. L. Leach and A. Paliathanasis and R. Sinuvasan},
+  journal = {Quaestiones Mathematicae},
+  volume = {43},
+  number = {7},
+  pages = {857--867},
+  year = {2020},
+  doi = {10.2989/16073606.2019.1584593},
+  eprint = {1901.04337},
+  archivePrefix = {arXiv}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing">
+        <span class="pub-year">2020</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/s12591-016-0327-5" target="_blank" rel="noopener">Algebraic and Singularity Properties of a Class of Generalisations of the Kummer–Schwarz Equation</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, K. M. Tamizhmani, P. G. L. Leach</p>
+          <p class="pub-where"><i>Differential Equations and Dynamical Systems</i> <b>28</b>(2), 315–324</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1007/s12591-016-0327-5" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2020KS,
+  title = {{Algebraic and Singularity Properties of a Class of Generalisations of the Kummer--Schwarz Equation}},
+  author = {R. Sinuvasan and K. M. Tamizhmani and P. G. L. Leach},
+  journal = {Differential Equations and Dynamical Systems},
+  volume = {28},
+  number = {2},
+  pages = {315--324},
+  year = {2020},
+  doi = {10.1007/s12591-016-0327-5}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing phys">
+        <span class="pub-year">2019</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1016/j.ijnonlinmec.2019.03.003" target="_blank" rel="noopener">Singularity analysis and an approach to obtaining symmetry for a system of ordinary differential equations: Euler and Ramanujan equations</a></h3>
+          <p class="pub-who">A. K. Halder, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>International Journal of Non-Linear Mechanics</i> <b>112</b>, 1–5</p>
+          <p class="pub-sum">Applies singularity analysis to Euler&#x27;s equations for a rotating rigid body, and shows how treating one dependent variable as independent simplifies the symmetry analysis of a first-order system, with Ramanujan&#x27;s system as the example.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1016/j.ijnonlinmec.2019.03.003" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Halder2019EulerRamanujan,
+  title = {{Singularity analysis and an approach to obtaining symmetry for a system of ordinary differential equations: Euler and Ramanujan equations}},
+  author = {A. K. Halder and R. Sinuvasan and P. G. L. Leach},
+  journal = {International Journal of Non-Linear Mechanics},
+  volume = {112},
+  pages = {1--5},
+  year = {2019},
+  doi = {10.1016/j.ijnonlinmec.2019.03.003}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing hier">
+        <span class="pub-year">2019</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.2989/16073606.2018.1461706" target="_blank" rel="noopener">Some properties of the Nesterenko differential sequence</a></h3>
+          <p class="pub-who">K. Charalambous, P. G. L. Leach, <strong>R. Sinuvasan</strong></p>
+          <p class="pub-where"><i>Quaestiones Mathematicae</i> <b>42</b>(4), 517–532</p>
+          <p class="pub-sum">Examines the symmetry, singularity and integrability properties of the members of a differential sequence suggested by a formula of Maryna Nesterenko.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.2989/16073606.2018.1461706" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Charalambous2019Nesterenko,
+  title = {{Some properties of the Nesterenko differential sequence}},
+  author = {K. Charalambous and P. G. L. Leach and R. Sinuvasan},
+  journal = {Quaestiones Mathematicae},
+  volume = {42},
+  number = {4},
+  pages = {517--532},
+  year = {2019},
+  doi = {10.2989/16073606.2018.1461706}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="preprint" data-topics="lie sing">
+        <span class="pub-year">2019</span>
+        <div class="pub-main">
+          <h3><a href="https://arxiv.org/abs/1911.05724" target="_blank" rel="noopener">Symmetry and Singularity Properties of Steen–Ermakov–Milne–Pinney Equations</a></h3>
+          <p class="pub-who">K. Krishnakumar, A. Durga Devi, <strong>R. Sinuvasan</strong>, P. G. L. Leach</p>
+          <p class="pub-where"><i>arXiv preprint</i> · arXiv:1911.05724</p>
+          <p class="pub-sum">Finds the patterns in the symmetry algebras of a family of higher-order equations containing one parameter, and studies their singularities.</p>
+          <div class="pub-row"><span class="pub-kind">Preprint</span><span class="pub-free">Free to read</span><a href="https://arxiv.org/abs/1911.05724" target="_blank" rel="noopener">arXiv ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@misc{Krishnakumar2019Steen,
+  title = {{Symmetry and Singularity Properties of Steen--Ermakov--Milne--Pinney Equations}},
+  author = {K. Krishnakumar and A. Durga Devi and R. Sinuvasan and P. G. L. Leach},
+  note = {arXiv preprint},
+  year = {2019},
+  eprint = {1911.05724},
+  archivePrefix = {arXiv}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie sing">
+        <span class="pub-year">2017</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.14311/ap.2017.57.0467" target="_blank" rel="noopener">Further generalisations of the Kummer–Schwarz equation: algebraic and singularity properties</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, K. Krishnakumar, K. M. Tamizhmani, P. G. L. Leach</p>
+          <p class="pub-where"><i>Acta Polytechnica</i> <b>57</b>(6), 467</p>
+          <p class="pub-sum">Introduces a new class of equations that extends the generalised Kummer–Schwarz equation, and studies its symmetries and singularities.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.14311/ap.2017.57.0467" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2017KS,
+  title = {{Further generalisations of the Kummer--Schwarz equation: algebraic and singularity properties}},
+  author = {R. Sinuvasan and K. Krishnakumar and K. M. Tamizhmani and P. G. L. Leach},
+  journal = {Acta Polytechnica},
+  volume = {57},
+  number = {6},
+  pages = {467},
+  year = {2017},
+  doi = {10.14311/ap.2017.57.0467}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie exact hier">
+        <span class="pub-year">2017</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1016/j.amc.2017.01.036" target="_blank" rel="noopener">Symmetries, travelling-wave and self-similar solutions of the Burgers hierarchy</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, K. M. Tamizhmani, P. G. L. Leach</p>
+          <p class="pub-where"><i>Applied Mathematics and Computation</i> <b>303</b>, 165–170</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1016/j.amc.2017.01.036" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2017Hierarchy,
+  title = {{Symmetries, travelling-wave and self-similar solutions of the Burgers hierarchy}},
+  author = {R. Sinuvasan and K. M. Tamizhmani and P. G. L. Leach},
+  journal = {Applied Mathematics and Computation},
+  volume = {303},
+  pages = {165--170},
+  year = {2017},
+  doi = {10.1016/j.amc.2017.01.036}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie phys">
+        <span class="pub-year">2017</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/s12043-017-1382-3" target="_blank" rel="noopener">Algebraic resolution of the Burgers equation with a forcing term</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, K. M. Tamizhmani, P. G. L. Leach</p>
+          <p class="pub-where"><i>Pramana</i> <b>88</b>(5), 74</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1007/s12043-017-1382-3" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2017Forcing,
+  title = {{Algebraic resolution of the Burgers equation with a forcing term}},
+  author = {R. Sinuvasan and K. M. Tamizhmani and P. G. L. Leach},
+  journal = {Pramana},
+  volume = {88},
+  number = {5},
+  pages = {74},
+  year = {2017},
+  doi = {10.1007/s12043-017-1382-3}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie phys">
+        <span class="pub-year">2017</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.3390/math5010001" target="_blank" rel="noopener">Solution of the Master Equation for Quantum Brownian Motion Given by the Schrödinger Equation</a></h3>
+          <p class="pub-who"><strong>R. Sinuvasan</strong>, A. Paliathanasis, R. Morris, P. G. L. Leach</p>
+          <p class="pub-where"><i>Mathematics</i> <b>5</b>(1), 1 <span class="pub-note">(online December 2016)</span></p>
+          <p class="pub-sum">Shows, with a group-invariant transformation, that on a certain surface the master equation of quantum Brownian motion is solved by a one-dimensional Schrödinger equation.</p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><span class="pub-free">Free to read</span><a href="https://doi.org/10.3390/math5010001" target="_blank" rel="noopener">DOI ↗</a><a href="https://arxiv.org/abs/1612.04070" target="_blank" rel="noopener">arXiv ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Sinuvasan2017Brownian,
+  title = {{Solution of the Master Equation for Quantum Brownian Motion Given by the Schr{\&quot;o}dinger Equation}},
+  author = {R. Sinuvasan and A. Paliathanasis and R. Morris and P. G. L. Leach},
+  journal = {Mathematics},
+  volume = {5},
+  number = {1},
+  pages = {1},
+  year = {2017},
+  doi = {10.3390/math5010001},
+  eprint = {1612.04070},
+  archivePrefix = {arXiv}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <li class="pub" data-kind="article" data-topics="lie hier">
+        <span class="pub-year">2015</span>
+        <div class="pub-main">
+          <h3><a href="https://doi.org/10.1007/s13370-014-0292-5" target="_blank" rel="noopener">Some symmetry properties of the Riccati Differential Sequence and its integrals</a></h3>
+          <p class="pub-who">K. M. Tamizhmani, <strong>R. Sinuvasan</strong>, K. Krishnakumar, P. G. L. Leach</p>
+          <p class="pub-where"><i>Afrika Matematika</i> <b>26</b>(7–8), 1343–1348 <span class="pub-note">(online September 2014)</span></p>
+          <div class="pub-row"><span class="pub-kind">Journal</span><a href="https://doi.org/10.1007/s13370-014-0292-5" target="_blank" rel="noopener">DOI ↗</a><button type="button" class="pub-bib" aria-expanded="false">BibTeX</button></div>
+          <div class="bib" hidden><pre>@article{Tamizhmani2015Riccati,
+  title = {{Some symmetry properties of the Riccati Differential Sequence and its integrals}},
+  author = {K. M. Tamizhmani and R. Sinuvasan and K. Krishnakumar and P. G. L. Leach},
+  journal = {Afrika Matematika},
+  volume = {26},
+  number = {7--8},
+  pages = {1343--1348},
+  year = {2015},
+  doi = {10.1007/s13370-014-0292-5}
+}</pre><button type="button" class="bib-copy">Copy</button></div>
+        </div>
+      </li>
+      <!-- END papers -->
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-section" id="now" aria-labelledby="nowT">
+      <div class="container">
+        <span class="eyebrow">Now</span>
+        <h2 class="section-title" id="nowT">In <em>progress</em></h2>
+        <div class="now-grid">
+          <article class="now reveal">
+            <span class="chip chip--gold">Current work</span>
+            <h3>Time-fractional equations</h3>
+            <p>Symmetries and conservation laws of equations whose time derivative has a fractional order, used to model processes with memory.</p>
+          </article>
+          <article class="now reveal">
+            <span class="chip chip--gold">Software · in development</span>
+            <h3>Lie Symmetry Toolkit</h3>
+            <p>An open-source Python package that derives the determining equations of a differential equation and works towards its symmetries, reductions and conservation laws.</p>
+            <a href="https://github.com/sinuvasan/lie_symmetry_toolkit" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="people" aria-labelledby="peopleT">
+      <div class="container">
+        <span class="eyebrow">People</span>
+        <h2 class="section-title" id="peopleT">Co-<em>authors</em></h2>
+        <ul class="people">
+          <!-- BEGIN people -->
+          <li>P. G. L. Leach <small>15 papers</small></li>
+          <li>A. K. Halder <small>6 papers</small></li>
+          <li>K. M. Tamizhmani <small>5 papers</small></li>
+          <li>K. Krishnakumar <small>4 papers</small></li>
+          <li>A. Paliathanasis <small>3 papers</small></li>
+          <li>R. Seshadri <small>3 papers</small></li>
+          <li>J. Mohammed Zubair Ahamed <small>2 papers</small></li>
+          <li>K. Charalambous <small>2 papers</small></li>
+          <li>A. Durga Devi <small>2 papers</small></li>
+          <li>R. Morris <small>1 paper</small></li>
+          <li>S. Prakash <small>1 paper</small></li>
+          <li>V. Monishwar Reddy <small>1 paper</small></li>
+          <!-- END people -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span id="year">2026</span> Sinuvasan · sinuvasan.com</div>
+      <div><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

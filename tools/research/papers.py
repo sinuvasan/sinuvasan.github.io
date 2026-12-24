@@ -1,0 +1,77 @@
+"""Publications shown on sinuvasan.com/research/.
+
+To add a paper: copy an entry, change it, then run  python3 tools/research/build.py
+year = year of the journal volume.  topics: exact, sing, hier, phys (lie marks symmetry papers; it has no
+filter button because every paper uses symmetries).
+summary is optional.  star=True shows the paper on the home page (keep it to three).
+"""
+S, L, T, H = "R. Sinuvasan", "P. G. L. Leach", "K. M. Tamizhmani", "A. K. Halder"
+P, K, D = "A. Paliathanasis", "K. Krishnakumar", "A. Durga Devi"
+Z, R, C = "J. Mohammed Zubair Ahamed", "R. Seshadri", "K. Charalambous"
+ICS = "Proceedings of the International Conference on Symmetries and Integrability of Dynamical Systems, Studies in Smart Technologies"
+
+PAPERS = [
+    dict(key="Sinuvasan2027NLS", kind="chapter", year=2027, note="online October 2026", authors=[S, "S. Prakash"],
+         title="Group-Invariant Solutions of Nonlinear Schrödinger Equation", venue=ICS, pub="Springer", pages="291–305",
+         doi="10.1007/978-981-95-4526-1_18", topics=["lie", "exact"]),
+    dict(key="Reddy2027Ramanujan", kind="chapter", year=2027, note="online October 2026", authors=["V. Monishwar Reddy", H, R, S, L],
+         title="Ramanujan Equation: An Approach Through Symmetry", venue=ICS, pub="Springer", pages="393–400",
+         doi="10.1007/978-981-95-4526-1_24", topics=["lie"]),
+    dict(key="Ahamed2025gKP", kind="article", year=2025, authors=[Z, S], star=True, free=True,
+         title="Exploring the (3+1)-generalized Kadomtsev–Petviashvili equation: symmetries, reductions, and exact solutions",
+         venue="Physica Scripta", vol="100", no="5", pages="055210", doi="10.1088/1402-4896/adc638", topics=["lie", "exact"],
+         summary="Classifies the symmetries of a KP equation in three space dimensions with an arbitrary nonlinearity, builds one-dimensional optimal systems for the power and exponential cases, and uses invariants to reduce the equation to fewer variables."),
+    dict(key="Ahamed2025BKP", kind="article", year=2025, authors=[Z, S], star=True, free=True,
+         title="Symmetries, travelling-wave and self-similar solutions of two-component BKP hierarchy",
+         venue="Alexandria Engineering Journal", vol="111", pages="601–609", doi="10.1016/j.aej.2024.10.063", topics=["lie", "exact", "sing", "hier"],
+         summary="Finds the point symmetries and their optimal system, then the invariant solutions: elliptic functions, solitons, a bounded travelling wave and a self-similar solution. Singularity analysis gives a further series solution."),
+    dict(key="Sinuvasan2023MHD", kind="article", year=2023, authors=[S, H, R, P, L], star=True, free=True,
+         title="Solutions of Magnetohydrodynamics Equation through Symmetries",
+         venue="Symmetry", vol="15", no="10", pages="1908", doi="10.3390/sym15101908", topics=["lie", "sing", "phys"],
+         summary="Studies the magnetohydrodynamics equation in one space dimension, with and without a force term. The reductions lead to an Abel equation of the second kind, to Euler's equation, and to second-order systems tested for integrability."),
+    dict(key="Halder2021Burgers", kind="article", year=2021, authors=[H, C, S, L],
+         title="Lie algebra of coupled higher-dimensional forced Burgers' equation",
+         venue="Afrika Matematika", vol="32", no="7–8", pages="1657–1667", doi="10.1007/s13370-021-00926-1", topics=["lie", "phys"]),
+    dict(key="Devi2021CamassaHolm", kind="article", year=2021, authors=[D, K, S, L], arxiv="1911.05713",
+         title="Symmetries and integrability of the modified Camassa–Holm equation with an arbitrary parameter",
+         venue="Pramana", vol="95", no="2", pages="85", doi="10.1007/s12043-021-02103-2", topics=["lie", "sing", "exact"],
+         summary="Uses point symmetries to lower the order of a modified Camassa–Holm equation, finds new solutions of the reduced equations, and applies the Painlevé test to them."),
+    dict(key="Halder2020Cheng", kind="article", year=2020, authors=[H, L, P, S], arxiv="1901.04337",
+         title="Cheng equation: a revisit through symmetry analysis",
+         venue="Quaestiones Mathematicae", vol="43", no="7", pages="857–867", doi="10.2989/16073606.2019.1584593", topics=["lie", "exact"],
+         summary="Reduces the Cheng equation to first-order equations of Abel, Riccati and Euler type, and discusses its general solution and a generalised form."),
+    dict(key="Sinuvasan2020KS", kind="article", year=2020, authors=[S, T, L],
+         title="Algebraic and Singularity Properties of a Class of Generalisations of the Kummer–Schwarz Equation",
+         venue="Differential Equations and Dynamical Systems", vol="28", no="2", pages="315–324", doi="10.1007/s12591-016-0327-5", topics=["lie", "sing"]),
+    dict(key="Halder2019EulerRamanujan", kind="article", year=2019, authors=[H, S, L],
+         title="Singularity analysis and an approach to obtaining symmetry for a system of ordinary differential equations: Euler and Ramanujan equations",
+         venue="International Journal of Non-Linear Mechanics", vol="112", pages="1–5", doi="10.1016/j.ijnonlinmec.2019.03.003", topics=["lie", "sing", "phys"],
+         summary="Applies singularity analysis to Euler's equations for a rotating rigid body, and shows how treating one dependent variable as independent simplifies the symmetry analysis of a first-order system, with Ramanujan's system as the example."),
+    dict(key="Charalambous2019Nesterenko", kind="article", year=2019, authors=[C, L, S],
+         title="Some properties of the Nesterenko differential sequence",
+         venue="Quaestiones Mathematicae", vol="42", no="4", pages="517–532", doi="10.2989/16073606.2018.1461706", topics=["lie", "sing", "hier"],
+         summary="Examines the symmetry, singularity and integrability properties of the members of a differential sequence suggested by a formula of Maryna Nesterenko."),
+    dict(key="Sinuvasan2017KS", kind="article", year=2017, authors=[S, K, T, L], free=True,
+         title="Further generalisations of the Kummer–Schwarz equation: algebraic and singularity properties",
+         venue="Acta Polytechnica", vol="57", no="6", pages="467", doi="10.14311/ap.2017.57.0467", topics=["lie", "sing"],
+         summary="Introduces a new class of equations that extends the generalised Kummer–Schwarz equation, and studies its symmetries and singularities."),
+    dict(key="Sinuvasan2017Hierarchy", kind="article", year=2017, authors=[S, T, L],
+         title="Symmetries, travelling-wave and self-similar solutions of the Burgers hierarchy",
+         venue="Applied Mathematics and Computation", vol="303", pages="165–170", doi="10.1016/j.amc.2017.01.036", topics=["lie", "exact", "hier"]),
+    dict(key="Sinuvasan2017Forcing", kind="article", year=2017, authors=[S, T, L],
+         title="Algebraic resolution of the Burgers equation with a forcing term",
+         venue="Pramana", vol="88", no="5", pages="74", doi="10.1007/s12043-017-1382-3", topics=["lie", "phys"]),
+    dict(key="Sinuvasan2017Brownian", kind="article", year=2017, note="online December 2016", authors=[S, P, "R. Morris", L], free=True, arxiv="1612.04070",
+         title="Solution of the Master Equation for Quantum Brownian Motion Given by the Schrödinger Equation",
+         venue="Mathematics", vol="5", no="1", pages="1", doi="10.3390/math5010001", topics=["lie", "phys"],
+         summary="Shows, with a group-invariant transformation, that on a certain surface the master equation of quantum Brownian motion is solved by a one-dimensional Schrödinger equation."),
+    dict(key="Tamizhmani2015Riccati", kind="article", year=2015, note="online September 2014", authors=[T, S, K, L],
+         title="Some symmetry properties of the Riccati Differential Sequence and its integrals",
+         venue="Afrika Matematika", vol="26", no="7–8", pages="1343–1348", doi="10.1007/s13370-014-0292-5", topics=["lie", "hier"]),
+    dict(key="Halder2023RamanujanArxiv", kind="preprint", year=2023, authors=[H, R, S, L], arxiv="2302.05712",
+         title="Symmetries and Lie Algebra of Ramanujan Equation", venue="arXiv preprint", topics=["lie"],
+         summary="Writes Ramanujan's system as a third-order equation and compares its Lie algebra with that of an equivalent mixed system."),
+    dict(key="Krishnakumar2019Steen", kind="preprint", year=2019, authors=[K, D, S, L], arxiv="1911.05724",
+         title="Symmetry and Singularity Properties of Steen–Ermakov–Milne–Pinney Equations", venue="arXiv preprint", topics=["lie", "sing"],
+         summary="Finds the patterns in the symmetry algebras of a family of higher-order equations containing one parameter, and studies their singularities."),
+]
